@@ -57,7 +57,7 @@ window.addEventListener('click',e=>{if(!e.target.closest('[data-a=sesave]')||!SE
 // the list: a small tag; the button says what it does
 {const _v=suppV;suppV=function(){let h=_v.apply(this,arguments);try{SUP().list.forEach(x=>{if(x.med)h=h.replace(new RegExp(`(data-a="sped" data-i="${x.id}"><b>)([^<]*)(</b>)`),`$1$2<span class="medt">Medicine</span>$3`)});h=h.replace('>Add a supplement<','>Add a supplement or medicine<')}catch(_){}return h}}
 // lock screen: never a medicine's name
-{const _rp=remPlan;remPlan=function(){const L=_rp.apply(this,arguments);try{const meds=new Set(SUP().list.filter(x=>x.med).map(x=>x.n));if(meds.size)L.forEach(x=>{if(x.t==='supp'&&x.p&&x.p.n){const ns=String(x.k||'').split('|').slice(3).join('|').split(',').filter(Boolean);if(!ns.length)ns.push(...x.p.n.split(', '));const hasMed=ns.some(n=>meds.has(n)),keep=ns.filter(n=>!meds.has(n));x.p.n=(keep.length?keep.slice(0,3).join(', ')+(hasMed?' and your medicine':''):'your medicine')}})}catch(_){}return L}}
+// reminders for medicines never named on the lock screen: now part of src/lib/reminders.js (2.0 Phase 2)
 // the doctor report: medicines and how often they were taken
 {const _h=rpHTML;rpHTML=function(o){let h=_h.apply(this,arguments);try{const t=realToday(),from=addDays(t,-Math.round(o.m*30.44)),M=SUP().list.filter(x=>x.med);if(!M.length)return h;
   const row=x=>{let due=0,tk=0;for(let d=from;d<=t;d=addDays(d,1)){if(supDue(d).some(y=>y.id===x.id)){due++;if(((S.supl||{})[d]||[]).includes(x.id))tk++}}return`<tr><td>${esc(x.n)}</td><td>${esc(x.dose||'')}</td><td>${esc(hm12(toMin(supTime(x))))}${x.days&&x.days.length&&x.days.length<7?' · '+esc(daysTxt(x)):''}</td><td class="rpn">${due?Math.round(tk/due*100)+'%':'—'}</td><td class="rpn">${tk} of ${due}</td></tr>`};

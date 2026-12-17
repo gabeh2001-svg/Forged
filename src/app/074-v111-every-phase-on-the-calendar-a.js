@@ -36,7 +36,7 @@ function cyPhaseOf(d){return SWL.cycle.phaseOf(CYC(),d,realToday(),pmsLen())}
 const CYLG=`<div class="cylg"><span><i style="background:#ff6f91"></i>Period</span><span><i style="box-shadow:inset 0 0 0 1.5px #ff6f91"></i>Period forecast</span><span><i class="lgt" style="background:rgba(127,214,160,.5)"></i>After period (follicular)</span><span><i class="lgt" style="background:rgba(127,208,255,.6)"></i>Ovulation (estimate)</span><span><i class="lgt" style="background:rgba(255,192,98,.45)"></i>Second half (luteal)</span><span><i class="lgt" style="background:rgba(255,138,92,.75)"></i>Before your period (PMS)</span></div>`;
 
 /* ---------- 3. a heads-up before PMS ---------- */
-{const _rp=remPlan;remPlan=function(){const L=_rp.apply(this,arguments);try{const c=CYC();if(cycOn()&&c.pmsr!==false){const n=cycNow();if(n&&n.ph!=='period'&&n.ph!=='late'){const d=addDays(n.next,-pmsLen()),x=at(d,'09:00');if(d>realToday()&&x.getTime()>Date.now())L.push({k:'pms|'+d,t:'pms',at:x,p:{}})}}}catch(_){}return L}}
+// reminders for the PMS heads-up: now part of src/lib/reminders.js (2.0 Phase 2)
 {const _rs=remSig;remSig=function(){let v='';try{v=JSON.stringify([S.cyc&&S.cyc.pmsr,cycOn()?pmsLen():0])}catch(_){}return _rs.apply(this,arguments)+v}}
 window.addEventListener('click',e=>{const el=e.target.closest('[data-a=cypmsr]');if(!el)return;e.stopImmediatePropagation();e.preventDefault();const c=CYC();c.pmsr=c.pmsr===false;save();fsr();try{remSync&&remSync()}catch(_){}},true);
 

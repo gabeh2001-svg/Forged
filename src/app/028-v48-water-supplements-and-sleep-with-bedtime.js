@@ -366,13 +366,7 @@ NT.push(['water','Water','At the times you picked on the Water screen, until you
 {const _ns=notifSheet;notifSheet=function(){const all=NT.slice();if(!SLP().bed){const k=NT.findIndex(x=>x[0]==='bed');if(k>=0)NT.splice(k,1)}
  {const n=NT.find(x=>x[0]==='week');if(n)n[2]=`${WK7[S.wkEnd==null?0:+S.wkEnd]} mornings, to log your weight and look back on the week.`}
  try{_ns.apply(this,arguments)}finally{NT.splice(0,NT.length,...all)}}}
-{const _rp=remPlan;remPlan=function(){const P=npGet(),t=realToday(),now=Date.now();let L=_rp.apply(this,arguments).filter(x=>x.t!=='week');
- for(let i=0;i<7;i++){const d=addDays(t,i),dow=new Date(d+'T12:00').getDay();
-  if(P.week&&dow===(S.wkEnd==null?0:+S.wkEnd))L.push({k:'week|'+d,t:'week',at:at(d,'10:00')});
-  if(P.water&&i<2&&!(i===0&&watOn(d)>=watGoal(d))){const w=WAT(),a=toMin(w.from),b=toMin(w.to);for(let m=a;m<=b;m+=w.ev*60)L.push({k:'water|'+d+'|'+m,t:'water',at:at(d,pad2(Math.floor(m/60))+':'+pad2(m%60))})}
-  if(P.supp&&i<3){const tk=i===0?supTaken(d):[],by={};supDue(d).filter(x=>!tk.includes(x.id)).forEach(x=>{(by[supTime(x)]=by[supTime(x)]||[]).push(x.n)});Object.entries(by).forEach(([tm,ns])=>L.push({k:'supp|'+d+'|'+tm+'|'+ns.join(','),t:'supp',at:at(d,tm),p:{n:ns.slice(0,3).join(', ')}}))}
-  if(P.bed&&SLP().bed){const m=toMin(SLP().bed)-SLP().lead;L.push({k:'bed|'+d+'|'+m,t:'bed',at:at(d,pad2(Math.floor(((m+1440)%1440)/60))+':'+pad2(((m%60)+60)%60)),p:{n:hm12f(toMin(SLP().bed))}})}}
- return L.filter(x=>x.at.getTime()>now+60e3).sort((a,b)=>a.at-b.at).slice(0,40)}}
+// reminders for water, supplements, bedtime and the weekly check-in: now part of src/lib/reminders.js (2.0 Phase 2)
 {const _rs=remSig;remSig=function(){const d=realToday();return _rs.apply(this,arguments)+JSON.stringify([S.wat||0,S.sup||0,(S.slp||{}).bed||'',(S.slp||{}).lead,S.wkEnd,watOn(d)>=watGoal(d),supTaken(d)])}}
 
 /* ---------- barcode: scan, look up on Open Food Facts, add ---------- */

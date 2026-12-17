@@ -73,8 +73,7 @@ window.addEventListener('click',e=>{const el=e.target.closest('[data-a^=fst]');i
 document.addEventListener('change',e=>{if(e.target.matches&&e.target.matches('[data-fsts]')){FST().start=e.target.value||'12:00';save();try{remSync&&remSync()}catch(_){}render();fstSheet()}});
 {const _r=render;render=function(){const r=_r.apply(this,arguments);try{if(tab==='diet'&&!$('#app .fstc')){const a=$('#app>.mpdc')||$('#app>.fpc');if(a)a.insertAdjacentHTML('afterend',fstCard())}}catch(_){}return r}}
 setInterval(()=>{try{const b=$('#app [data-fstl]');if(b&&FST().on){const N=fstNow();if(N.left<=0)render();else b.textContent=fdur(N.left)}}catch(_){}},30000);
-{const _rp=remPlan;remPlan=function(){const L=_rp.apply(this,arguments);try{const F=FST();if(F.on&&F.rem){const now=Date.now();if(F.long){const end=F.long.st+F.long.h*36e5;if(end>now)L.push({k:'fastl|'+end,t:'fastl',at:new Date(end),p:{h:F.long.h}})}
-  else for(let i=0;i<2;i++){const d=addDays(realToday(),i),x=at(d,F.start);if(x.getTime()>now)L.push({k:'fast|'+d,t:'fast',at:x,p:{plan:F.plan}})}}}catch(_){}return L}}
+// reminders for fasting reminders: now part of src/lib/reminders.js (2.0 Phase 2)
 {const _rs=remSig;remSig=function(){let v='';try{v=JSON.stringify(S.fast||{})}catch(_){}return _rs.apply(this,arguments)+v}}
 
 /* ---------- 2. strength standards ---------- */

@@ -254,6 +254,7 @@ var SWL = (() => {
     nutrition: () => nutrition_exports,
     product: () => product_exports,
     recovery: () => recovery_exports,
+    reminders: () => reminders_exports,
     streaks: () => streaks_exports,
     units: () => units_exports
   });
@@ -1385,6 +1386,155 @@ var SWL = (() => {
     return out;
   }
   var rtN = (v) => v >= 100 ? Math.round(v) : v >= 10 ? Math.round(v * 10) / 10 : Math.round(v * 100) / 100;
+
+  // src/lib/reminders.js
+  var reminders_exports = {};
+  __export(reminders_exports, {
+    MONTHS: () => MONTHS,
+    TRAIN: () => TRAIN,
+    at: () => at,
+    hhmm: () => hhmm,
+    hm12: () => hm12,
+    hm12f: () => hm12f,
+    plan: () => plan,
+    toMin: () => toMin
+  });
+  var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  var pad2 = (n) => String(n).padStart(2, "0");
+  var toMin = (t) => {
+    const [h, m] = String(t || "0:0").split(":").map(Number);
+    return (h || 0) * 60 + (m || 0);
+  };
+  var hhmm = (m) => pad2(Math.floor((m % 1440 + 1440) % 1440 / 60)) + ":" + pad2((m % 60 + 60) % 60);
+  var hm12 = (m) => {
+    m = (m % 1440 + 1440) % 1440;
+    let h = Math.floor(m / 60);
+    const mm = m % 60, ap = h >= 12 ? "pm" : "am";
+    h = h % 12 || 12;
+    return h + (mm ? ":" + pad2(mm) : "") + ap;
+  };
+  var hm12f = (m) => {
+    m = (m % 1440 + 1440) % 1440;
+    let h = Math.floor(m / 60);
+    const mm = m % 60, ap = h >= 12 ? "pm" : "am";
+    h = h % 12 || 12;
+    return h + ":" + pad2(mm) + ap;
+  };
+  function at(d, hm) {
+    const [h, m] = (hm || "08:00").split(":").map(Number), x = /* @__PURE__ */ new Date(d + "T00:00:00");
+    x.setHours(h || 0, m || 0, 0, 0);
+    return x;
+  }
+  var TRAIN = { morning: ["Morning", 7 * 60], afternoon: ["Afternoon", 13 * 60], evening: ["Evening", 18 * 60] };
+  var soon = (L, now2) => L.filter((x) => x.at.getTime() > now2 + 6e4);
+  function plan(ctx) {
+    const { P, today: t, now: now2 } = ctx, L = [];
+    ctx.days.forEach((x, i) => {
+      const d = x.d;
+      if (P.workout && ctx.hasPlan && x.sch !== void 0) L.push({ k: "workout|" + d, t: "workout", at: at(d, "08:00"), p: { n: x.dayName } });
+      if (P.meal) (ctx.eat || []).forEach((m) => L.push({ k: "meal|" + d + "|" + m.n + "|" + m.t, t: "meal", at: at(d, m.t), p: { n: m.n } }));
+      if (P.log && i > 0 || P.log && !x.logged) L.push({ k: "log|" + d, t: "log", at: at(d, ctx.eodT || "21:00") });
+    });
+    if (P.miss) L.push({ k: "miss", t: "miss", at: at(addDays(t, 3), "18:00") });
+    if (P.wrap) {
+      const nx = addDays(t.slice(0, 7) + "-28", 7).slice(0, 7) + "-01";
+      L.push({ k: "wrap|" + nx, t: "wrap", at: at(nx, "10:00"), p: { m: MONTHS[+t.slice(5, 7) - 1] } });
+    }
+    let R = soon(L, now2);
+    ctx.days.forEach((x, i) => {
+      const d = x.d, dow = (/* @__PURE__ */ new Date(d + "T12:00")).getDay();
+      if (P.week && dow === (ctx.wkEnd == null ? 0 : +ctx.wkEnd)) R.push({ k: "week|" + d, t: "week", at: at(d, "10:00") });
+      if (P.water && i < 2 && !(i === 0 && x.water.on >= x.water.goal)) {
+        const w = ctx.water, a = toMin(w.from), b = toMin(w.to);
+        for (let m = a; m <= b; m += w.ev * 60) R.push({ k: "water|" + d + "|" + m, t: "water", at: at(d, pad2(Math.floor(m / 60)) + ":" + pad2(m % 60)) });
+      }
+      if (P.supp && i < 3) {
+        const tk = i === 0 ? x.sup.taken : [], by = {};
+        x.sup.due.filter((s) => !tk.includes(s.id)).forEach((s) => {
+          (by[s.t] = by[s.t] || []).push(s.n);
+        });
+        Object.entries(by).forEach(([tm, ns]) => R.push({ k: "supp|" + d + "|" + tm + "|" + ns.join(","), t: "supp", at: at(d, tm), p: { n: ns.slice(0, 3).join(", ") } }));
+      }
+      if (P.bed && ctx.sleep.bed) {
+        const m = toMin(ctx.sleep.bed) - ctx.sleep.lead;
+        R.push({ k: "bed|" + d + "|" + m, t: "bed", at: at(d, pad2(Math.floor((m + 1440) % 1440 / 60)) + ":" + pad2((m % 60 + 60) % 60)), p: { n: hm12f(toMin(ctx.sleep.bed)) } });
+      }
+    });
+    R = soon(R, now2).sort((a, b) => a.at - b.at).slice(0, 40);
+    const u = ctx.usage || {}, on = ctx.adapt;
+    R = R.map((x) => {
+      var _a, _b;
+      if (x.t !== "bed") return x;
+      const m = ((_a = ctx.sleep.eff) != null ? _a : toMin(ctx.sleep.bed)) - ctx.sleep.lead, d = x.k.split("|")[1], dd2 = (m % 1440 + 1440) % 1440 < 12 * 60 ? addDays(d, 1) : d;
+      return { ...x, k: "bed|" + d + "|" + m, at: at(dd2, hhmm(m)), p: { n: hm12f((_b = ctx.sleep.eff) != null ? _b : toMin(ctx.sleep.bed)) } };
+    });
+    R = R.filter((x) => x.t !== "workout" || (ctx.days.find((y) => y.d === x.k.split("|")[1]) || {}).sch != null);
+    if (ctx.trainAt && ctx.trainAt !== "varies") R = R.map((x) => {
+      var _a;
+      if (x.t !== "workout") return x;
+      const d = x.k.split("|")[1], st = (_a = (ctx.days.find((y) => y.d === d) || {}).trainStart) != null ? _a : TRAIN[ctx.trainAt][1], m = ctx.trainAt === "morning" ? Math.max(6 * 60 + 30, st - 30) : st - 90;
+      return { ...x, at: at(d, hhmm(m)) };
+    });
+    if (on && u.batch) {
+      const days = /* @__PURE__ */ new Set();
+      R = R.filter((x) => {
+        if (x.t === "meal" && x.at.getHours() < 17) {
+          days.add(x.k.split("|")[1]);
+          return false;
+        }
+        return true;
+      });
+      days.forEach((d) => {
+        var _a;
+        return R.push({ k: "mealb|" + d, t: "mealb", at: at(d, hhmm(((_a = u.logHour) != null ? _a : 20) * 60)) });
+      });
+    }
+    if (on && u.logHour != null) R = R.map((x) => x.t === "log" ? { ...x, at: at(x.k.split("|")[1], hhmm(Math.max(u.logHour, 18) * 60 + 30)) } : x);
+    if (P.caf) {
+      for (let i = 0; i < 2; i++) {
+        const d = addDays(t, i);
+        (ctx.days[i].caf || []).filter((p) => !p.skip && !p.done).forEach((p) => R.push({ k: "caf|" + d + "|" + p.k + "|" + p.t, t: p.k === "pre" ? "cafp" : "cafw", at: at(d, hhmm(p.t)), p: { n: p.mg + " mg" } }));
+        const c = ctx.cafCutoff;
+        R.push({ k: "cafl|" + d + "|" + c, t: "cafl", at: at(d, hhmm(c - 30)), p: { n: hm12(c) } });
+      }
+    }
+    R = soon(R, now2).sort((a, b) => a.at - b.at).slice(0, 40);
+    const cy = ctx.cycle;
+    if (cy && cy.heads) {
+      const n = cy.now;
+      if (n && n.ph !== "period" && n.toNext >= 2) {
+        const d = addDays(n.next, -2), x = at(d, "09:00");
+        if (x.getTime() > now2) R.push({ k: "cyc|" + d, t: "cyc", at: x, p: {} });
+      }
+    }
+    if (cy && cy.pms) {
+      const n = cy.now;
+      if (n && n.ph !== "period" && n.ph !== "late") {
+        const d = addDays(n.next, -cy.pmsLen), x = at(d, "09:00");
+        if (d > t && x.getTime() > now2) R.push({ k: "pms|" + d, t: "pms", at: x, p: {} });
+      }
+    }
+    const meds = new Set(ctx.meds || []);
+    if (meds.size) R.forEach((x) => {
+      if (x.t === "supp" && x.p && x.p.n) {
+        const ns = String(x.k || "").split("|").slice(3).join("|").split(",").filter(Boolean);
+        if (!ns.length) ns.push(...x.p.n.split(", "));
+        const hasMed = ns.some((n) => meds.has(n)), keep = ns.filter((n) => !meds.has(n));
+        x.p.n = keep.length ? keep.slice(0, 3).join(", ") + (hasMed ? " and your medicine" : "") : "your medicine";
+      }
+    });
+    const F = ctx.fast;
+    if (F && F.on && F.rem) {
+      if (F.long) {
+        const end = F.long.st + F.long.h * 36e5;
+        if (end > now2) R.push({ k: "fastl|" + end, t: "fastl", at: new Date(end), p: { h: F.long.h } });
+      } else for (let i = 0; i < 2; i++) {
+        const d = addDays(t, i), x = at(d, F.start);
+        if (x.getTime() > now2) R.push({ k: "fast|" + d, t: "fast", at: x, p: { plan: F.plan } });
+      }
+    }
+    return R;
+  }
   return __toCommonJS(index_exports);
 })();
 const $=s=>document.querySelector(s);
@@ -2895,16 +3045,25 @@ function notifSheet(){const st=pushState(),P=npGet(),col={on:'var(--G)',off:'var
 {const _ss=settingsSheet;settingsSheet=function(){_ss.apply(this,arguments);const b=$('#sheet .setl [data-a=pushask]');if(b){b.dataset.a='npopen';const st=pushState(),n=NT.filter(x=>npGet()[x[0]]).length;const sm=b.querySelector('small');if(sm&&st==='on')sm.textContent=`On, ${n} of ${NT.length} types. Tap to choose.`;else if(sm&&st==='off')sm.textContent='Off. Tap to choose what you get.'}}}
 /* personal reminders: work out what's due over the next week and ask the server to schedule it */
 const REM_URL='/.netlify/functions/remind';
-function at(d,hm){const [h,m]=(hm||'08:00').split(':').map(Number),x=new Date(d+'T00:00:00');x.setHours(h||0,m||0,0,0);return x}
-function remPlan(){const P=npGet(),t=realToday(),now=Date.now(),L=[];try{ensureSched()}catch(_){}const p=activePlan();
- for(let i=0;i<7;i++){const d=addDays(t,i);
-  if(P.workout&&p&&S.sch&&S.sch[d]!==undefined){const dy=p.days[S.sch[d]%p.days.length];L.push({k:'workout|'+d,t:'workout',at:at(d,'08:00'),p:{n:dy&&dy.name}})}
-  if(P.meal)(S.eat||[]).forEach(x=>L.push({k:'meal|'+d+'|'+x.n+'|'+x.t,t:'meal',at:at(d,x.t),p:{n:x.n}}));
-  if(P.log&&i>0||P.log&&!((S.meals||{})[d]||[]).length)L.push({k:'log|'+d,t:'log',at:at(d,S.eodT||'21:00')});
-  if(P.week&&new Date(d+'T12:00').getDay()===0)L.push({k:'week|'+d,t:'week',at:at(d,'10:00')})}
- if(P.miss)L.push({k:'miss',t:'miss',at:at(addDays(t,3),'18:00')});
- if(P.wrap){const nx=addDays(t.slice(0,7)+'-28',7).slice(0,7)+'-01';L.push({k:'wrap|'+nx,t:'wrap',at:at(nx,'10:00'),p:{m:MON[+t.slice(5,7)-1]}})}
- return L.filter(x=>x.at.getTime()>now+60e3)}
+// what fires when now lives in src/lib/reminders.js (2.0 Phase 2); remCtx gathers the facts it needs, asking for each
+// only when that reminder type is on (some lookups set up defaults in your data)
+const at=SWL.reminders.at;
+function remCtx(){const P=npGet(),t=realToday(),now=Date.now();try{ensureSched()}catch(_){}const p=activePlan();
+ const days=[];for(let i=0;i<7;i++){const d=addDays(t,i),sch=S.sch?S.sch[d]:undefined,x={d,sch,dayName:p&&sch!==undefined?(p.days[sch%p.days.length]||{}).name:undefined,logged:((S.meals||{})[d]||[]).length};
+  if(P.water&&i<2)x.water={on:watOn(d),goal:watGoal(d)};
+  if(P.supp&&i<3)x.sup={due:supDue(d).map(s=>({id:s.id,n:s.n,t:supTime(s)})),taken:i===0?supTaken(d):[]};
+  if(P.caf&&i<2)x.caf=cafPlan(d);
+  if(S.trainAt&&S.trainAt!=='varies'&&sch!=null)x.trainStart=trainStart(d);
+  days.push(x)}
+ const ctx={P,today:t,now,eat:S.eat||[],eodT:S.eodT,wkEnd:S.wkEnd,hasPlan:!!p,days,trainAt:S.trainAt,adapt:S.adapt!==false,usage:usage()};
+ if(P.water)ctx.water=WAT();
+ if(P.bed){const sl=SLP();ctx.sleep={bed:sl.bed,lead:sl.lead,eff:sl.bed?bedEff():null}}
+ if(P.caf)ctx.cafCutoff=cutoffFor(100);
+ try{if(cycOn()){const c=CYC(),n=cycNow();ctx.cycle={heads:c.rem!==false,pms:c.pmsr!==false,now:n&&{ph:n.ph,toNext:n.toNext,next:n.next},pmsLen:pmsLen()}}}catch(_){}
+ try{ctx.meds=SUP().list.filter(x=>x.med).map(x=>x.n)}catch(_){}
+ try{ctx.fast=FST()}catch(_){}
+ return ctx}
+function remPlan(){return SWL.reminders.plan(remCtx())}
 let REMBUSY=false;
 async function remSync(force){if(!OS_ON||REMBUSY||pushState()!=='on'||!S.uid)return;const day=realToday();if(!force&&S.remDay===day&&S.remSig===remSig())return;REMBUSY=true;
  try{S.remIds=S.remIds||{};const want=remPlan(),wk=new Set(want.map(x=>x.k)),cancel=[],keep={};
@@ -4197,13 +4356,7 @@ NT.push(['water','Water','At the times you picked on the Water screen, until you
 {const _ns=notifSheet;notifSheet=function(){const all=NT.slice();if(!SLP().bed){const k=NT.findIndex(x=>x[0]==='bed');if(k>=0)NT.splice(k,1)}
  {const n=NT.find(x=>x[0]==='week');if(n)n[2]=`${WK7[S.wkEnd==null?0:+S.wkEnd]} mornings, to log your weight and look back on the week.`}
  try{_ns.apply(this,arguments)}finally{NT.splice(0,NT.length,...all)}}}
-{const _rp=remPlan;remPlan=function(){const P=npGet(),t=realToday(),now=Date.now();let L=_rp.apply(this,arguments).filter(x=>x.t!=='week');
- for(let i=0;i<7;i++){const d=addDays(t,i),dow=new Date(d+'T12:00').getDay();
-  if(P.week&&dow===(S.wkEnd==null?0:+S.wkEnd))L.push({k:'week|'+d,t:'week',at:at(d,'10:00')});
-  if(P.water&&i<2&&!(i===0&&watOn(d)>=watGoal(d))){const w=WAT(),a=toMin(w.from),b=toMin(w.to);for(let m=a;m<=b;m+=w.ev*60)L.push({k:'water|'+d+'|'+m,t:'water',at:at(d,pad2(Math.floor(m/60))+':'+pad2(m%60))})}
-  if(P.supp&&i<3){const tk=i===0?supTaken(d):[],by={};supDue(d).filter(x=>!tk.includes(x.id)).forEach(x=>{(by[supTime(x)]=by[supTime(x)]||[]).push(x.n)});Object.entries(by).forEach(([tm,ns])=>L.push({k:'supp|'+d+'|'+tm+'|'+ns.join(','),t:'supp',at:at(d,tm),p:{n:ns.slice(0,3).join(', ')}}))}
-  if(P.bed&&SLP().bed){const m=toMin(SLP().bed)-SLP().lead;L.push({k:'bed|'+d+'|'+m,t:'bed',at:at(d,pad2(Math.floor(((m+1440)%1440)/60))+':'+pad2(((m%60)+60)%60)),p:{n:hm12f(toMin(SLP().bed))}})}}
- return L.filter(x=>x.at.getTime()>now+60e3).sort((a,b)=>a.at-b.at).slice(0,40)}}
+// reminders for water, supplements, bedtime and the weekly check-in: now part of src/lib/reminders.js (2.0 Phase 2)
 {const _rs=remSig;remSig=function(){const d=realToday();return _rs.apply(this,arguments)+JSON.stringify([S.wat||0,S.sup||0,(S.slp||{}).bed||'',(S.slp||{}).lead,S.wkEnd,watOn(d)>=watGoal(d),supTaken(d)])}}
 
 /* ---------- barcode: scan, look up on Open Food Facts, add ---------- */
@@ -4920,19 +5073,7 @@ useTick();document.addEventListener('visibilitychange',()=>{if(!document.hidden)
 function usage(){const L=S.logH||[],eve=L.filter(h=>h>=17),cnt={};eve.forEach(h=>cnt[h]=(cnt[h]||0)+1);const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0];
  const days=new Set(Object.keys(S.useD||{}).map(k=>k.split('|')[0])).size,mid=Object.keys(S.useD||{}).filter(k=>{const h=+k.split('|')[1];return h>=11&&h<17}).length;
  return{n:L.length,days,batch:L.length>=10&&eve.length/L.length>=.7,logHour:top&&top[1]>=4?+top[0]:null,midday:days?mid/days:0}}
-{const _rp=remPlan;remPlan=function(){let L=_rp.apply(this,arguments);const P=npGet(),t=realToday(),now=Date.now(),u=usage(),on=S.adapt!==false;
- // the bedtime reminder follows the eased-in time
- L=L.map(x=>{if(x.t!=='bed')return x;const m=(bedEff()??toMin(SLP().bed))-SLP().lead,d=x.k.split('|')[1],dd=(((m%1440)+1440)%1440)<12*60?addDays(d,1):d;return{...x,k:'bed|'+d+'|'+m,at:at(dd,hhmm(m)),p:{n:hm12f(bedEff()??toMin(SLP().bed))}}});
- // only on days with a workout (rest days used to slip through)
- L=L.filter(x=>x.t!=='workout'||(S.sch||{})[x.k.split('|')[1]]!=null);
- // workout reminders arrive before your usual training time, not at a fixed 8am
- if(S.trainAt&&S.trainAt!=='varies')L=L.map(x=>{if(x.t!=='workout')return x;const d=x.k.split('|')[1],st=trainStart(d)??TRB[S.trainAt][1],m=S.trainAt==='morning'?Math.max(6*60+30,st-30):st-90;return{...x,at:at(d,hhmm(m))}});
- if(on&&u.batch){// they log meals in one go in the evening: one nudge then, instead of one per meal
-  const days=new Set();L=L.filter(x=>{if(x.t==='meal'&&x.at.getHours()<17){days.add(x.k.split('|')[1]);return false}return true});
-  days.forEach(d=>L.push({k:'mealb|'+d,t:'mealb',at:at(d,hhmm((u.logHour??20)*60))}))}
- if(on&&u.logHour!=null)L=L.map(x=>x.t==='log'?{...x,at:at(x.k.split('|')[1],hhmm(Math.max(u.logHour,18)*60+30))}:x);
- if(P.caf){for(let i=0;i<2;i++){const d=addDays(t,i);cafPlan(d).filter(p=>!p.skip&&!p.done).forEach(p=>L.push({k:'caf|'+d+'|'+p.k+'|'+p.t,t:p.k==='pre'?'cafp':'cafw',at:at(d,hhmm(p.t)),p:{n:p.mg+' mg'}}));const c=cutoffFor(100);L.push({k:'cafl|'+d+'|'+c,t:'cafl',at:at(d,hhmm(c-30)),p:{n:hm12(c)}})}}
- return L.filter(x=>x.at.getTime()>now+60e3).sort((a,b)=>a.at-b.at).slice(0,40)}}
+// reminders for bedtime easing, training-time workouts, evening loggers and caffeine: now part of src/lib/reminders.js (2.0 Phase 2)
 {const _rs=remSig;remSig=function(){return _rs.apply(this,arguments)+JSON.stringify([S.cafp||0,S.trainAt||'',S.trainT||'',(S.slp||{}).step,(S.slp||{}).ease,S.adapt,usage().batch,usage().logHour,(cafLog(realToday())||[]).length])}}
 NT.push(['caf','Caffeine','Your first-coffee window, pre-workout dose and a last call, if you use the Caffeine widget.',false]);
 {const _ns=notifSheet;notifSheet=function(){{const w=NT.find(x=>x[0]==='workout');if(w)w[2]=S.trainAt&&S.trainAt!=='varies'?`Before your usual ${TRB[S.trainAt][0].toLowerCase()} session, on days with a planned workout.`:'The morning of a planned workout, at 8am.'}const all=NT.slice();if(!S.lay||!S.lay.some(l=>l.id==='caf')){const k=NT.findIndex(x=>x[0]==='caf');if(k>=0&&!npGet().caf)NT.splice(k,1)}
@@ -6972,7 +7113,7 @@ try{const g=SETG.find(x=>x[0]==='Your plan and goals');if(g&&!g[1].includes('cys
 window.addEventListener('click',e=>{const el=e.target.closest('[data-a=cyset]');if(!el)return;e.stopImmediatePropagation();e.preventDefault();const c=CYC();if(!c.on){c.on=1;NM.cyc='Cycle';if(!S.lay.some(l=>l.id==='cyc'))S.lay.push({id:'cyc',w:1,h:1});save()}sheet(null);render();setTimeout(()=>fsOpen('cyc'),80)},true);
 {const _h=home;home=function(){let h=_h.apply(this,arguments);try{if(S.setup&&S.setup.sex==='f'&&!S.cyc?.on&&!S.cyc?.asked&&S.user){h=h.replace(/(<div class="grid)/,`<div class="card cyoffer"><h2>Track your cycle?</h2><p class="sm" style="margin:0 0 10px">See your next period, log symptoms, and get training tips that fit. Everything stays on your phone.</p><div class="row2"><button class="btn on" data-a="cyon">Turn it on</button><button class="btn" data-a="cyno">No thanks</button></div></div>$1`)}}catch(_){}return h}}
 // discreet heads-up two days before
-{const _rp=remPlan;remPlan=function(){const L=_rp.apply(this,arguments);try{const P=npGet();if(cycOn()&&CYC().rem!==false){const n=cycNow();if(n&&n.ph!=='period'&&n.toNext>=2){const d=addDays(n.next,-2),x=at(d,'09:00');if(x.getTime()>Date.now())L.push({k:'cyc|'+d,t:'cyc',at:x,p:{}})}}}catch(_){}return L}}
+// reminders for the period heads-up: now part of src/lib/reminders.js (2.0 Phase 2)
 {const _rs=remSig;remSig=function(){let n=null;try{n=cycOn()?cycNow():null}catch(_){}return _rs.apply(this,arguments)+JSON.stringify([n&&n.next,S.cyc&&S.cyc.rem])}}
 {const R=RELEASES.find(r=>r.v===APP_VER);if(R)R.items.push({i:'<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16"/>',h:'Cycle tracking',p:'Optional, in Settings. Log your period and symptoms, see your next period forecast and how your cycles run, with training tips for each phase. It stays on your phone.'})}
 
@@ -9697,7 +9838,7 @@ function cyPhaseOf(d){return SWL.cycle.phaseOf(CYC(),d,realToday(),pmsLen())}
 const CYLG=`<div class="cylg"><span><i style="background:#ff6f91"></i>Period</span><span><i style="box-shadow:inset 0 0 0 1.5px #ff6f91"></i>Period forecast</span><span><i class="lgt" style="background:rgba(127,214,160,.5)"></i>After period (follicular)</span><span><i class="lgt" style="background:rgba(127,208,255,.6)"></i>Ovulation (estimate)</span><span><i class="lgt" style="background:rgba(255,192,98,.45)"></i>Second half (luteal)</span><span><i class="lgt" style="background:rgba(255,138,92,.75)"></i>Before your period (PMS)</span></div>`;
 
 /* ---------- 3. a heads-up before PMS ---------- */
-{const _rp=remPlan;remPlan=function(){const L=_rp.apply(this,arguments);try{const c=CYC();if(cycOn()&&c.pmsr!==false){const n=cycNow();if(n&&n.ph!=='period'&&n.ph!=='late'){const d=addDays(n.next,-pmsLen()),x=at(d,'09:00');if(d>realToday()&&x.getTime()>Date.now())L.push({k:'pms|'+d,t:'pms',at:x,p:{}})}}}catch(_){}return L}}
+// reminders for the PMS heads-up: now part of src/lib/reminders.js (2.0 Phase 2)
 {const _rs=remSig;remSig=function(){let v='';try{v=JSON.stringify([S.cyc&&S.cyc.pmsr,cycOn()?pmsLen():0])}catch(_){}return _rs.apply(this,arguments)+v}}
 window.addEventListener('click',e=>{const el=e.target.closest('[data-a=cypmsr]');if(!el)return;e.stopImmediatePropagation();e.preventDefault();const c=CYC();c.pmsr=c.pmsr===false;save();fsr();try{remSync&&remSync()}catch(_){}},true);
 
@@ -10325,7 +10466,7 @@ window.addEventListener('click',e=>{if(!e.target.closest('[data-a=sesave]')||!SE
 // the list: a small tag; the button says what it does
 {const _v=suppV;suppV=function(){let h=_v.apply(this,arguments);try{SUP().list.forEach(x=>{if(x.med)h=h.replace(new RegExp(`(data-a="sped" data-i="${x.id}"><b>)([^<]*)(</b>)`),`$1$2<span class="medt">Medicine</span>$3`)});h=h.replace('>Add a supplement<','>Add a supplement or medicine<')}catch(_){}return h}}
 // lock screen: never a medicine's name
-{const _rp=remPlan;remPlan=function(){const L=_rp.apply(this,arguments);try{const meds=new Set(SUP().list.filter(x=>x.med).map(x=>x.n));if(meds.size)L.forEach(x=>{if(x.t==='supp'&&x.p&&x.p.n){const ns=String(x.k||'').split('|').slice(3).join('|').split(',').filter(Boolean);if(!ns.length)ns.push(...x.p.n.split(', '));const hasMed=ns.some(n=>meds.has(n)),keep=ns.filter(n=>!meds.has(n));x.p.n=(keep.length?keep.slice(0,3).join(', ')+(hasMed?' and your medicine':''):'your medicine')}})}catch(_){}return L}}
+// reminders for medicines never named on the lock screen: now part of src/lib/reminders.js (2.0 Phase 2)
 // the doctor report: medicines and how often they were taken
 {const _h=rpHTML;rpHTML=function(o){let h=_h.apply(this,arguments);try{const t=realToday(),from=addDays(t,-Math.round(o.m*30.44)),M=SUP().list.filter(x=>x.med);if(!M.length)return h;
   const row=x=>{let due=0,tk=0;for(let d=from;d<=t;d=addDays(d,1)){if(supDue(d).some(y=>y.id===x.id)){due++;if(((S.supl||{})[d]||[]).includes(x.id))tk++}}return`<tr><td>${esc(x.n)}</td><td>${esc(x.dose||'')}</td><td>${esc(hm12(toMin(supTime(x))))}${x.days&&x.days.length&&x.days.length<7?' · '+esc(daysTxt(x)):''}</td><td class="rpn">${due?Math.round(tk/due*100)+'%':'—'}</td><td class="rpn">${tk} of ${due}</td></tr>`};
@@ -11710,8 +11851,7 @@ window.addEventListener('click',e=>{const el=e.target.closest('[data-a^=fst]');i
 document.addEventListener('change',e=>{if(e.target.matches&&e.target.matches('[data-fsts]')){FST().start=e.target.value||'12:00';save();try{remSync&&remSync()}catch(_){}render();fstSheet()}});
 {const _r=render;render=function(){const r=_r.apply(this,arguments);try{if(tab==='diet'&&!$('#app .fstc')){const a=$('#app>.mpdc')||$('#app>.fpc');if(a)a.insertAdjacentHTML('afterend',fstCard())}}catch(_){}return r}}
 setInterval(()=>{try{const b=$('#app [data-fstl]');if(b&&FST().on){const N=fstNow();if(N.left<=0)render();else b.textContent=fdur(N.left)}}catch(_){}},30000);
-{const _rp=remPlan;remPlan=function(){const L=_rp.apply(this,arguments);try{const F=FST();if(F.on&&F.rem){const now=Date.now();if(F.long){const end=F.long.st+F.long.h*36e5;if(end>now)L.push({k:'fastl|'+end,t:'fastl',at:new Date(end),p:{h:F.long.h}})}
-  else for(let i=0;i<2;i++){const d=addDays(realToday(),i),x=at(d,F.start);if(x.getTime()>now)L.push({k:'fast|'+d,t:'fast',at:x,p:{plan:F.plan}})}}}catch(_){}return L}}
+// reminders for fasting reminders: now part of src/lib/reminders.js (2.0 Phase 2)
 {const _rs=remSig;remSig=function(){let v='';try{v=JSON.stringify(S.fast||{})}catch(_){}return _rs.apply(this,arguments)+v}}
 
 /* ---------- 2. strength standards ---------- */

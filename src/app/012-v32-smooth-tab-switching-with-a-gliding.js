@@ -31,16 +31,25 @@ function notifSheet(){const st=pushState(),P=npGet(),col={on:'var(--G)',off:'var
 {const _ss=settingsSheet;settingsSheet=function(){_ss.apply(this,arguments);const b=$('#sheet .setl [data-a=pushask]');if(b){b.dataset.a='npopen';const st=pushState(),n=NT.filter(x=>npGet()[x[0]]).length;const sm=b.querySelector('small');if(sm&&st==='on')sm.textContent=`On, ${n} of ${NT.length} types. Tap to choose.`;else if(sm&&st==='off')sm.textContent='Off. Tap to choose what you get.'}}}
 /* personal reminders: work out what's due over the next week and ask the server to schedule it */
 const REM_URL='/.netlify/functions/remind';
-function at(d,hm){const [h,m]=(hm||'08:00').split(':').map(Number),x=new Date(d+'T00:00:00');x.setHours(h||0,m||0,0,0);return x}
-function remPlan(){const P=npGet(),t=realToday(),now=Date.now(),L=[];try{ensureSched()}catch(_){}const p=activePlan();
- for(let i=0;i<7;i++){const d=addDays(t,i);
-  if(P.workout&&p&&S.sch&&S.sch[d]!==undefined){const dy=p.days[S.sch[d]%p.days.length];L.push({k:'workout|'+d,t:'workout',at:at(d,'08:00'),p:{n:dy&&dy.name}})}
-  if(P.meal)(S.eat||[]).forEach(x=>L.push({k:'meal|'+d+'|'+x.n+'|'+x.t,t:'meal',at:at(d,x.t),p:{n:x.n}}));
-  if(P.log&&i>0||P.log&&!((S.meals||{})[d]||[]).length)L.push({k:'log|'+d,t:'log',at:at(d,S.eodT||'21:00')});
-  if(P.week&&new Date(d+'T12:00').getDay()===0)L.push({k:'week|'+d,t:'week',at:at(d,'10:00')})}
- if(P.miss)L.push({k:'miss',t:'miss',at:at(addDays(t,3),'18:00')});
- if(P.wrap){const nx=addDays(t.slice(0,7)+'-28',7).slice(0,7)+'-01';L.push({k:'wrap|'+nx,t:'wrap',at:at(nx,'10:00'),p:{m:MON[+t.slice(5,7)-1]}})}
- return L.filter(x=>x.at.getTime()>now+60e3)}
+// what fires when now lives in src/lib/reminders.js (2.0 Phase 2); remCtx gathers the facts it needs, asking for each
+// only when that reminder type is on (some lookups set up defaults in your data)
+const at=SWL.reminders.at;
+function remCtx(){const P=npGet(),t=realToday(),now=Date.now();try{ensureSched()}catch(_){}const p=activePlan();
+ const days=[];for(let i=0;i<7;i++){const d=addDays(t,i),sch=S.sch?S.sch[d]:undefined,x={d,sch,dayName:p&&sch!==undefined?(p.days[sch%p.days.length]||{}).name:undefined,logged:((S.meals||{})[d]||[]).length};
+  if(P.water&&i<2)x.water={on:watOn(d),goal:watGoal(d)};
+  if(P.supp&&i<3)x.sup={due:supDue(d).map(s=>({id:s.id,n:s.n,t:supTime(s)})),taken:i===0?supTaken(d):[]};
+  if(P.caf&&i<2)x.caf=cafPlan(d);
+  if(S.trainAt&&S.trainAt!=='varies'&&sch!=null)x.trainStart=trainStart(d);
+  days.push(x)}
+ const ctx={P,today:t,now,eat:S.eat||[],eodT:S.eodT,wkEnd:S.wkEnd,hasPlan:!!p,days,trainAt:S.trainAt,adapt:S.adapt!==false,usage:usage()};
+ if(P.water)ctx.water=WAT();
+ if(P.bed){const sl=SLP();ctx.sleep={bed:sl.bed,lead:sl.lead,eff:sl.bed?bedEff():null}}
+ if(P.caf)ctx.cafCutoff=cutoffFor(100);
+ try{if(cycOn()){const c=CYC(),n=cycNow();ctx.cycle={heads:c.rem!==false,pms:c.pmsr!==false,now:n&&{ph:n.ph,toNext:n.toNext,next:n.next},pmsLen:pmsLen()}}}catch(_){}
+ try{ctx.meds=SUP().list.filter(x=>x.med).map(x=>x.n)}catch(_){}
+ try{ctx.fast=FST()}catch(_){}
+ return ctx}
+function remPlan(){return SWL.reminders.plan(remCtx())}
 let REMBUSY=false;
 async function remSync(force){if(!OS_ON||REMBUSY||pushState()!=='on'||!S.uid)return;const day=realToday();if(!force&&S.remDay===day&&S.remSig===remSig())return;REMBUSY=true;
  try{S.remIds=S.remIds||{};const want=remPlan(),wk=new Set(want.map(x=>x.k)),cancel=[],keep={};

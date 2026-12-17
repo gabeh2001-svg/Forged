@@ -90,7 +90,31 @@ const NUTRI_RUN=String(function(){
   const days=Array.from({length:7},(_,i)=>addDays(r,-i)),rr=x=>JSON.parse(JSON.stringify(x,(k,v)=>typeof v==='number'?Math.round(v*1e6)/1e6:v));
   out[sex]={sup:sups.map(x=>supMi(x)),days:days.map(d=>rr(dayMi(d))),range:rr(miRange(days)),watch:days.map(d=>watchList(d)),sweet:days.map(d=>sweetToday(d).n),pct:MNK.map(k=>[k,rni(k),miPct(k,rni(k)*.5)]),rows:rr(mnRows(miRange(days).per))}}
  return out});
+
+const REMIND_RUN=String(function(){
+ let s=67;const rnd=()=>(s=(s*16807)%2147483647)/2147483647,pick=a=>a[Math.floor(rnd()*a.length)];const r=realToday(),out={};
+ for(let sc=0;sc<8;sc++){
+  S.np={};NT.forEach(([k])=>S.np[k]=sc===0?true:rnd()<.6);
+  S.eat=rnd()<.7?[{n:'Breakfast',t:'08:00'},{n:'Lunch',t:'12:30'},{n:'Dinner',t:pick(['18:30','19:00'])}]:[];
+  S.eodT=pick([undefined,'21:00','22:15']);S.wkEnd=pick([undefined,0,5,6]);
+  S.wat={glass:250,btl:{n:'Bottle',ml:750},ev:pick([1,2,3]),from:pick(['08:00','09:00']),to:pick(['20:00','21:00']),goal:rnd()<.3?2000:undefined};
+  S.water={};S.water[r]=pick([0,500,2500]);
+  S.sup={t:'08:00',list:[{id:'a',n:'Vitamin D',t:'08:00'},{id:'b',n:'Omega 3',t:'20:00'},{id:'c',n:'Sertraline',med:1},{id:'e',n:'Iron',days:[1,3,5]}].filter(()=>rnd()<.8)};S.supl={};S.supl[r]=rnd()<.5?['a']:[];
+  S.slp={goal:480,lead:pick([15,30,45]),bed:rnd()<.7?pick(['22:30','23:15','00:30']):undefined,ease:rnd()<.5?false:undefined};
+  S.trainAt=pick([undefined,'varies','morning','afternoon','evening']);S.trainT=rnd()<.3?'06:15':undefined;
+  S.logH=rnd()<.5?Array.from({length:12},()=>pick([19,20,21,8,13])):[];S.adapt=rnd()<.2?false:undefined;
+  S.meals={};if(rnd()<.5)S.meals[r]=[{n:'x',k:100}];
+  S.fast=rnd()<.4?{on:1,plan:'16:8',start:pick(['12:00','10:30']),rem:1,long:rnd()<.3?{st:Date.now()-5*36e5,h:24}:null}:{on:0,plan:'16:8',start:'12:00',rem:1,long:null};
+  S.cyc=rnd()<.5?{on:true,p:[{s:addDays(r,-40),e:addDays(r,-36)},{s:addDays(r,-12-Math.floor(rnd()*14)),e:undefined}],d:{},rem:rnd()<.8?undefined:false,pmsr:undefined}:undefined;PMSL=null;
+  try{ensureSched()}catch(_){}
+  out['s'+sc]=remPlan().map(x=>[x.k,x.t,x.at.toISOString(),x.p||null])}
+ return out});
 export const AREAS={
+ reminders:[
+  {name:'winter morning',clock:'2026-12-17T07:10:00Z',run:REMIND_RUN},
+  {name:'late evening',clock:'2026-12-17T23:30:00Z',run:REMIND_RUN},
+  {name:'before clocks go forward',clock:'2026-03-27T20:00:00Z',run:REMIND_RUN},
+  {name:'before clocks go back',clock:'2026-10-23T20:00:00Z',run:REMIND_RUN}],
  product:[{name:'scores',clock:'2026-12-17T10:30:00Z',run:PRODUCT_RUN}],
  nutrition:[{name:'winter',clock:'2026-12-17T10:30:00Z',run:NUTRI_RUN},{name:'clocks go forward',clock:'2026-03-29T09:00:00Z',run:NUTRI_RUN}],
  cycle:[

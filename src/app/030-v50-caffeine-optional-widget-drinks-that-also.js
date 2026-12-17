@@ -225,19 +225,7 @@ useTick();document.addEventListener('visibilitychange',()=>{if(!document.hidden)
 function usage(){const L=S.logH||[],eve=L.filter(h=>h>=17),cnt={};eve.forEach(h=>cnt[h]=(cnt[h]||0)+1);const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0];
  const days=new Set(Object.keys(S.useD||{}).map(k=>k.split('|')[0])).size,mid=Object.keys(S.useD||{}).filter(k=>{const h=+k.split('|')[1];return h>=11&&h<17}).length;
  return{n:L.length,days,batch:L.length>=10&&eve.length/L.length>=.7,logHour:top&&top[1]>=4?+top[0]:null,midday:days?mid/days:0}}
-{const _rp=remPlan;remPlan=function(){let L=_rp.apply(this,arguments);const P=npGet(),t=realToday(),now=Date.now(),u=usage(),on=S.adapt!==false;
- // the bedtime reminder follows the eased-in time
- L=L.map(x=>{if(x.t!=='bed')return x;const m=(bedEff()??toMin(SLP().bed))-SLP().lead,d=x.k.split('|')[1],dd=(((m%1440)+1440)%1440)<12*60?addDays(d,1):d;return{...x,k:'bed|'+d+'|'+m,at:at(dd,hhmm(m)),p:{n:hm12f(bedEff()??toMin(SLP().bed))}}});
- // only on days with a workout (rest days used to slip through)
- L=L.filter(x=>x.t!=='workout'||(S.sch||{})[x.k.split('|')[1]]!=null);
- // workout reminders arrive before your usual training time, not at a fixed 8am
- if(S.trainAt&&S.trainAt!=='varies')L=L.map(x=>{if(x.t!=='workout')return x;const d=x.k.split('|')[1],st=trainStart(d)??TRB[S.trainAt][1],m=S.trainAt==='morning'?Math.max(6*60+30,st-30):st-90;return{...x,at:at(d,hhmm(m))}});
- if(on&&u.batch){// they log meals in one go in the evening: one nudge then, instead of one per meal
-  const days=new Set();L=L.filter(x=>{if(x.t==='meal'&&x.at.getHours()<17){days.add(x.k.split('|')[1]);return false}return true});
-  days.forEach(d=>L.push({k:'mealb|'+d,t:'mealb',at:at(d,hhmm((u.logHour??20)*60))}))}
- if(on&&u.logHour!=null)L=L.map(x=>x.t==='log'?{...x,at:at(x.k.split('|')[1],hhmm(Math.max(u.logHour,18)*60+30))}:x);
- if(P.caf){for(let i=0;i<2;i++){const d=addDays(t,i);cafPlan(d).filter(p=>!p.skip&&!p.done).forEach(p=>L.push({k:'caf|'+d+'|'+p.k+'|'+p.t,t:p.k==='pre'?'cafp':'cafw',at:at(d,hhmm(p.t)),p:{n:p.mg+' mg'}}));const c=cutoffFor(100);L.push({k:'cafl|'+d+'|'+c,t:'cafl',at:at(d,hhmm(c-30)),p:{n:hm12(c)}})}}
- return L.filter(x=>x.at.getTime()>now+60e3).sort((a,b)=>a.at-b.at).slice(0,40)}}
+// reminders for bedtime easing, training-time workouts, evening loggers and caffeine: now part of src/lib/reminders.js (2.0 Phase 2)
 {const _rs=remSig;remSig=function(){return _rs.apply(this,arguments)+JSON.stringify([S.cafp||0,S.trainAt||'',S.trainT||'',(S.slp||{}).step,(S.slp||{}).ease,S.adapt,usage().batch,usage().logHour,(cafLog(realToday())||[]).length])}}
 NT.push(['caf','Caffeine','Your first-coffee window, pre-workout dose and a last call, if you use the Caffeine widget.',false]);
 {const _ns=notifSheet;notifSheet=function(){{const w=NT.find(x=>x[0]==='workout');if(w)w[2]=S.trainAt&&S.trainAt!=='varies'?`Before your usual ${TRB[S.trainAt][0].toLowerCase()} session, on days with a planned workout.`:'The morning of a planned workout, at 8am.'}const all=NT.slice();if(!S.lay||!S.lay.some(l=>l.id==='caf')){const k=NT.findIndex(x=>x[0]==='caf');if(k>=0&&!npGet().caf)NT.splice(k,1)}
