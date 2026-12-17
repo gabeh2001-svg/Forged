@@ -222,16 +222,166 @@ input[type=range]{padding:0;height:30px}
 <body><div id="app"></div><div id="ov"><div><div class="ringw"><svg class="ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="6"/><circle cx="50" cy="50" r="45" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-dasharray="70 220"/></svg><svg class="arm" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="armg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset="1" stop-color="#fff" stop-opacity=".07"/></linearGradient></defs><path fill="url(#armg)" stroke="#fff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" d="M18 56 C26 48 44 48 54 56 L58 38 C56 34 57 22 64 20 C70 18 76 22 76 28 C76 33 73 36 70 37 L68 64 C68 70 64 73 58 73 L18 73"><animate attributeName="d" dur="1.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.45;.75;1" keySplines=".4 0 .2 1;0 0 1 1;.4 0 .2 1" values="M18 56 C26 48 44 48 54 56 L58 38 C56 34 57 22 64 20 C70 18 76 22 76 28 C76 33 73 36 70 37 L68 64 C68 70 64 73 58 73 L18 73;M18 56 C24 37 47 35 54 56 L58 38 C56 34 57 22 64 20 C70 18 76 22 76 28 C76 33 73 36 70 37 L68 64 C68 70 64 73 58 73 L18 73;M18 56 C24 37 47 35 54 56 L58 38 C56 34 57 22 64 20 C70 18 76 22 76 28 C76 33 73 36 70 37 L68 64 C68 70 64 73 58 73 L18 73;M18 56 C26 48 44 48 54 56 L58 38 C56 34 57 22 64 20 C70 18 76 22 76 28 C76 33 73 36 70 37 L68 64 C68 70 64 73 58 73 L18 73"/></path><path d="M63 27 C66 25.5 70 25.5 73 27.5" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".7"/><path fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="30" stroke-dashoffset="30" d="M27 55 C32 52 37 53 42 51 C46 49.5 48 51 51 50"><animate attributeName="d" dur="1.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.45;.75;1" keySplines=".4 0 .2 1;0 0 1 1;.4 0 .2 1" values="M27 55 C32 52 37 53 42 51 C46 49.5 48 51 51 50;M26 53 C31 46 37 47 42 44 C46 42 48 44 51 43;M26 53 C31 46 37 47 42 44 C46 42 48 44 51 43;M27 55 C32 52 37 53 42 51 C46 49.5 48 51 51 50"/><animate attributeName="stroke-dashoffset" dur="1.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.45;.75;1" keySplines=".4 0 .2 1;0 0 1 1;.4 0 .2 1" values="30;0;0;30"/></path><path fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="8" stroke-dashoffset="8" d="M37 52.5 C38 54 40 55 42 55"><animate attributeName="d" dur="1.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.45;.75;1" keySplines=".4 0 .2 1;0 0 1 1;.4 0 .2 1" values="M37 52.5 C38 54 40 55 42 55;M37 46 C38 48.5 40 50 42 50.5;M37 46 C38 48.5 40 50 42 50.5;M37 52.5 C38 54 40 55 42 55"/><animate attributeName="stroke-dashoffset" dur="1.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;.75;1" keySplines=".4 0 .2 1;0 0 1 1;.4 0 .2 1" values="8;0;0;8"/></path></svg></div><div id="q"></div></div></div>
 <script>/* v145: copy of this phone's Swell storage before any code below can change it, for the before-update snapshot */window.__LS0=(function(){var o={};try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);o[k]=localStorage.getItem(k)}}catch(e){}return o})();</script>
 <script>
+/* ===== src/lib and src/store.js, bundled (2.0 Phase 2) ===== */
+var SWL = (() => {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+
+  // src/lib/index.js
+  var index_exports = {};
+  __export(index_exports, {
+    KEY: () => KEY,
+    createStore: () => createStore,
+    memoryStorage: () => memoryStorage
+  });
+
+  // src/store.js
+  var KEY = "forge.v1";
+  function memoryStorage() {
+    const m = /* @__PURE__ */ new Map();
+    return { get length() {
+      return m.size;
+    }, key: (i) => {
+      var _a;
+      return (_a = [...m.keys()][i]) != null ? _a : null;
+    }, getItem: (k) => m.has(k) ? m.get(k) : null, setItem: (k, v) => {
+      m.set(k, String(v));
+    }, removeItem: (k) => {
+      m.delete(k);
+    }, clear: () => m.clear() };
+  }
+  function createStore(ls) {
+    if (!ls) ls = memoryStorage();
+    const st = { hold: false, lastError: null };
+    st.load = () => {
+      try {
+        return JSON.parse(ls.getItem(KEY)) || {};
+      } catch (_) {
+        return {};
+      }
+    };
+    st.save = (S) => {
+      if (st.hold) return false;
+      try {
+        ls.setItem(KEY, JSON.stringify(S));
+        st.lastError = null;
+        return true;
+      } catch (e) {
+        st.lastError = e;
+        return false;
+      }
+    };
+    st.sync = (S) => {
+      if (st.hold) return { r: "held", n: 0 };
+      let j;
+      try {
+        j = JSON.stringify(S);
+      } catch (_) {
+        return { r: "same", n: 0 };
+      }
+      let cur = null;
+      try {
+        cur = ls.getItem(KEY);
+      } catch (_) {
+      }
+      if (cur === j) return { r: "same", n: j.length };
+      try {
+        ls.setItem(KEY, j);
+        return { r: "saved", n: j.length };
+      } catch (e) {
+        st.lastError = e;
+        return { r: "full", n: j.length };
+      }
+    };
+    st.get = (k) => {
+      try {
+        return ls.getItem(k);
+      } catch (_) {
+        return null;
+      }
+    };
+    st.set = (k, v) => {
+      try {
+        ls.setItem(k, String(v));
+        return true;
+      } catch (_) {
+        return false;
+      }
+    };
+    st.getJSON = (k, d = null) => {
+      try {
+        const v = ls.getItem(k);
+        return v == null ? d : JSON.parse(v);
+      } catch (_) {
+        return d;
+      }
+    };
+    st.setJSON = (k, v) => {
+      try {
+        ls.setItem(k, JSON.stringify(v));
+        return true;
+      } catch (_) {
+        return false;
+      }
+    };
+    st.all = () => {
+      const o = {};
+      try {
+        for (let i = 0; i < ls.length; i++) {
+          const k = ls.key(i);
+          o[k] = ls.getItem(k);
+        }
+      } catch (_) {
+      }
+      return o;
+    };
+    st.replaceAll = (o) => {
+      const before = st.all();
+      try {
+        ls.clear();
+        for (const k in o) ls.setItem(k, o[k]);
+      } catch (e) {
+        try {
+          ls.clear();
+          for (const k in before) ls.setItem(k, before[k]);
+        } catch (_) {
+        }
+        throw e;
+      }
+    };
+    st.putRecord = (S) => {
+      ls.setItem(KEY, JSON.stringify(S));
+    };
+    return st;
+  }
+  return __toCommonJS(index_exports);
+})();
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const KEY='forge.v1';
-let S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+// all reading and saving goes through the store (src/store.js, 2.0 Phase 2)
+const STORE=SWL.createStore((()=>{try{return localStorage}catch(_){return null}})()),KEY=SWL.KEY;
+let S=STORE.load();
 /* preview only (the Claude preview, not the live site or a local file): start inside the app with a demo profile */
 const PREVIEW=location.protocol!=='file:'&&!/netlify\.app$|^localhost$|^127\./.test(location.hostname);
 if(PREVIEW&&!S.user)S={user:'Gabriel',seenA2HS:1,tourDone:1,npAsked:1,seenVer:'2026.10.26',p:'#7f0000',s:'#000000',active:'demo',setup:{done:true,freq:4,h:180,w:80,age:25,sex:'m',act:1.55,k:2800,p:200,f:80,c:300},plans:[{id:'demo',name:'Push Pull Legs',perWeek:3,cur:0,days:[{name:'Push',ex:[{n:'Bench press',eq:'Barbell',s:3,t:'Reps',v:8},{n:'Shoulder press',eq:'Dumbbell',s:3,t:'Reps',v:10},{n:'Tricep pushdown',eq:'Cable',s:3,t:'Reps',v:12}]},{name:'Pull',ex:[{n:'Lat pulldown',eq:'Cable',s:3,t:'Reps',v:10},{n:'Barbell row',eq:'Barbell',s:3,t:'Reps',v:8},{n:'Bicep curl',eq:'Dumbbell',s:3,t:'Reps',v:12}]},{name:'Legs',ex:[{n:'Squat',eq:'Barbell',s:3,t:'Reps',v:6},{n:'Leg press',eq:'Machine',s:3,t:'Reps',v:10},{n:'Calf raise',eq:'Machine',s:3,t:'Reps',v:15}]}]}]};
 Object.assign(S,{plans:S.plans||[],checks:S.checks||{},macros:S.macros||{},wins:S.wins||{},bg:S.bg||0,setup:S.setup||{}});
 let WKO=6,WKL='MTWTFSS';function wkSet(){const e=S.wkEnd==null?0:+S.wkEnd,st=(e+1)%7;WKO=(7-st)%7;WKL=[0,1,2,3,4,5,6].map(k=>'SMTWTFS'[(st+k)%7]).join('')}wkSet();
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const save=()=>{STORE.save(S)};
 const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
 const realToday=()=>iso(new Date());let VD=null;const today=()=>VD||realToday();
 const addDays=(s,n)=>{const d=new Date(s+'T12:00');d.setDate(d.getDate()+n);return iso(d)};
@@ -1563,7 +1713,7 @@ setInterval(()=>{if((S.saved||[]).some(x=>!Object.getOwnPropertyDescriptor(x,'im
 function storeWarn(kind){const t=realToday();if(S.swarn===t+kind)return;S.swarn=t+kind;
  toast(kind==='full'?'Swell couldn’t save your latest changes because this phone’s storage for the app is full. Back up your data from Settings, then delete old saved meals.':kind==='near'?'Swell’s storage on this phone is nearly full. Back up your data from Settings to stay safe.':'A meal photo couldn’t be saved because storage is full.')}
 let NOSAVE=false;
-function storeCheck(){if(NOSAVE)return;try{const j=JSON.stringify(S),cur=localStorage.getItem(KEY);if(cur!==j){try{localStorage.setItem(KEY,j)}catch(e){storeWarn('full');return}}if(j.length>1.8e6)storeWarn('near')}catch(_){}
+function storeCheck(){if(NOSAVE)return;try{const r=STORE.sync(S);if(r.r==='full'){storeWarn('full');return}if(r.n>1.8e6)storeWarn('near')}catch(_){}
  try{navigator.storage&&navigator.storage.estimate&&navigator.storage.estimate().then(e=>{if(e.quota&&e.usage/e.quota>.85)storeWarn('near')})}catch(_){}}
 setInterval(storeCheck,20000);document.addEventListener('visibilitychange',()=>{if(document.hidden)storeCheck()});
 /* --- reports --- */
@@ -1639,7 +1789,7 @@ let RST=null;
 function restorePick(){let i=$('#rsfi');if(!i){i=document.createElement('input');i.type='file';i.id='rsfi';i.accept='application/json,.json';i.style.cssText='position:fixed;left:-9999px;top:0;opacity:0';document.body.appendChild(i)}i.value='';i.click()}
 document.addEventListener('change',e=>{if(e.target.id!=='rsfi'||!e.target.files||!e.target.files[0])return;const fr=new FileReader();fr.onload=()=>{try{const d=JSON.parse(fr.result);if(d.app!=='swell'||!d.S||!d.S.user)throw 0;RST=d;
   const dt=new Date(d.at);sheet(`<h2>Restore this backup?</h2><p class="sm">Backup of ${esc(d.S.full||d.S.user)} from ${dt.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}. This replaces everything Swell has saved on this phone.</p><button class="btn big on" data-a="rsgo">Restore backup</button><button class="btn big" data-a="shx">Cancel</button>`)}catch(_){toast('That file isn’t a Swell backup. Choose a file named “Swell backup”.')}};fr.readAsText(e.target.files[0])});
-async function restoreGo(){const d=RST;if(!d)return;NOSAVE=true;try{for(const k in d.imgs||{})await idbPut(k,d.imgs[k])}catch(_){}try{localStorage.setItem(KEY,JSON.stringify(d.S))}catch(_){NOSAVE=false;toast('There isn’t enough room on this phone to restore. Free up some space and try again.');return}Object.keys(S).forEach(k=>delete S[k]);Object.assign(S,JSON.parse(JSON.stringify(d.S)));try{sessionStorage.setItem('ptr','1')}catch(_){}location.reload()}
+async function restoreGo(){const d=RST;if(!d)return;NOSAVE=true;STORE.hold=true;try{for(const k in d.imgs||{})await idbPut(k,d.imgs[k])}catch(_){}try{STORE.putRecord(d.S)}catch(_){NOSAVE=false;STORE.hold=false;toast('There isn’t enough room on this phone to restore. Free up some space and try again.');return}Object.keys(S).forEach(k=>delete S[k]);Object.assign(S,JSON.parse(JSON.stringify(d.S)));try{sessionStorage.setItem('ptr','1')}catch(_){}location.reload()}
 /* --- where reports live: a Reports pill beside Settings, plus report lists at the bottom of Diet and Workout --- */
 const agoTxt=d=>{if(!d)return'Never backed up';const n=Math.round((new Date(realToday())-new Date(d))/864e5);return n<=0?'Backed up today':n===1?'Backed up yesterday':`Last backed up ${n} days ago`};
 {const _ss=settingsSheet;settingsSheet=function(){_ss.apply(this,arguments);const L=$('#sheet .setl');if(!L)return;const I=p=>ico(p);
@@ -3996,7 +4146,7 @@ document.addEventListener('scroll',()=>btGo(),{capture:true,passive:true});
 function splash(){if(document.getElementById('splash'))return;
  // shows when Swell was fully closed (a fresh launch), or the first time it's opened on a new day.
  // Not while sleep mode is on: then End sleep is the first thing you should see.
- let last=null,day=null;try{last=localStorage.getItem('swDay');day=realToday();localStorage.setItem('swDay',day)}catch(_){}
+ let last=null,day=null;try{last=STORE.get('swDay');day=realToday();STORE.set('swDay',day)}catch(_){}
  const fresh=performance.now()<8000,newDay=!!(last&&day&&last!==day);if(!fresh&&!newDay)return;
  try{const z=S.slp;if(z&&z.on&&Date.now()-z.on<20*36e5)return}catch(_){}
  const d=document.createElement('div');d.id='splash';d.className='sw';d.setAttribute('aria-label','Swell');d.setAttribute('role','img');
@@ -4010,7 +4160,7 @@ function splash(){if(document.getElementById('splash'))return;
  setTimeout(()=>{(document.fonts&&document.fonts.load?Promise.race([document.fonts.load('italic 700 80px "Fraunces"'),new Promise(r=>setTimeout(r,1000))]):Promise.resolve()).then(go,go)},0);
 }
 // coming back to Swell after midnight counts as a new day
-document.addEventListener('visibilitychange',()=>{try{if(document.hidden){localStorage.setItem('swDay',realToday());return}if(localStorage.getItem('swDay')!==realToday())splash()}catch(_){}});
+document.addEventListener('visibilitychange',()=>{try{if(document.hidden){STORE.set('swDay',realToday());return}if(STORE.get('swDay')!==realToday())splash()}catch(_){}});
 function spRun2(d,finish,rm){
  // Just the written logo: the letters arrive, fill halfway with water that keeps a gentle wave, hold, then lift away as Home rises in.
  // The word is ordinary page text, not SVG: iPhone only repaints moving SVG text inside the letters' normal height, which chopped
@@ -6368,9 +6518,9 @@ window.addEventListener('click',e=>{const el=e.target.closest('[data-a^=eo]');if
 const RES_KEY='swRes',RES_MAX=2*36e5;
 function resSave(){try{const o=$('#fs'),snap={t:Date.now(),d:realToday(),tab,fs:FS||null,fpt:typeof FPT!=='undefined'?FPT:null,y:scrollY,fy:o?o.scrollTop:0,
   dsc:DSC&&DSC.text&&!DSC.st?DSC.text:null,m:M&&(M.n||M.k)?{n:M.n,k:M.k,p:M.p,f:M.f,c:M.c}:null};
- try{if(AW)snap.aw=JSON.parse(JSON.stringify(AW))}catch(_){}localStorage.setItem(RES_KEY,JSON.stringify(snap))}catch(_){}}
+ try{if(AW)snap.aw=JSON.parse(JSON.stringify(AW))}catch(_){}STORE.setJSON(RES_KEY,snap)}catch(_){}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)resSave()});addEventListener('pagehide',resSave);
-const RES=(()=>{try{const s=JSON.parse(localStorage.getItem(RES_KEY)||'null');if(s&&Date.now()-s.t<RES_MAX&&s.d===realToday())return s}catch(_){}return null})();
+const RES=(()=>{try{const s=STORE.getJSON(RES_KEY);if(s&&Date.now()-s.t<RES_MAX&&s.d===realToday())return s}catch(_){}return null})();
 // a quick relaunch skips the intro
 {const _s=splash;splash=function(){if(RES&&performance.now()<8000)return;return _s.apply(this,arguments)}}
 if(RES&&S.user&&S.setup&&S.setup.done){try{
@@ -11665,7 +11815,7 @@ const VERSION='2.0',DATA_VER=1;
 // ---- copies of the data, kept in IndexedDB (roomier than LocalStorage), newest three only
 const SNDB=()=>SNDB.p||(SNDB.p=new Promise((res,rej)=>{try{const r=indexedDB.open('swell-safety',1);r.onupgradeneeded=()=>r.result.createObjectStore('snap',{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}));
 const sndo=(mode,fn)=>SNDB().then(db=>new Promise((res,rej)=>{const t=db.transaction('snap',mode),st=t.objectStore('snap');let out;const rq=fn(st);if(rq)rq.onsuccess=()=>out=rq.result;t.oncomplete=()=>res(out);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)}));
-const lsAll=()=>{const o={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);o[k]=localStorage.getItem(k)}}catch(_){}return o};
+const lsAll=()=>STORE.all();
 async function snapPut(why,data){const id=Date.now(),rec={id,at:new Date().toISOString(),why,ver:VERSION,size:JSON.stringify(data).length,data};
  await sndo('readwrite',st=>st.put(rec));const all=await sndo('readonly',st=>st.getAllKeys());const old=(all||[]).sort((a,b)=>b-a).slice(3);for(const k of old)await sndo('readwrite',st=>st.delete(k));
  snapMeta();return id}
@@ -11722,7 +11872,7 @@ async function putSheet(){await snapMeta();const L=SNAPS;
  sheet(`<div class="snl"><h2>Put back my data</h2><p class="sm">Swell keeps a copy of your data on this phone before each update. Putting one back replaces what’s here now, and keeps a copy of today’s data first.</p>${L.length?L.map(x=>`<div class="opt"><span><b>${esc(x.why)}</b><small>${snapWhen(x.at)} · ${kb(x.size)}</small></span><button class="btn" data-a="snput" data-i="${x.id}">Put back</button></div>`).join(''):'<p class="sm">No copies yet. One is made before the next update.</p>'}</div>`)}
 async function snapRestore(id){const rec=await sndo('readonly',st=>st.get(id));if(!rec||!rec.data)return toast('That copy couldn’t be read. Nothing has changed.');
  try{await snapNow('Before putting back an older copy')}catch(_){}
- NOSAVE=true;try{localStorage.clear();for(const k in rec.data)localStorage.setItem(k,rec.data[k])}catch(e){NOSAVE=false;toast('There isn’t enough room on this phone to put it back. Free up some space and try again.');return}
+ NOSAVE=true;STORE.hold=true;try{STORE.replaceAll(rec.data)}catch(e){NOSAVE=false;STORE.hold=false;toast('There isn’t enough room on this phone to put it back. Free up some space and try again.');return}
  try{sessionStorage.setItem('ptr','1')}catch(_){}location.reload()}
 window.addEventListener('click',e=>{const el=e.target.closest&&e.target.closest('[data-a=aboutsw],[data-a=datakeep],[data-a=dataput],[data-a=snput]');if(!el)return;e.stopImmediatePropagation();e.preventDefault();const a=el.dataset.a;
  if(a==='aboutsw')return aboutSheet();if(a==='datakeep')return keepSheet();if(a==='dataput')return putSheet();

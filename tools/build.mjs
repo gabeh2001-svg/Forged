@@ -14,13 +14,18 @@ let esbuild=null;for(const p of ['esbuild','/opt/npm-tools/node_modules/esbuild'
 const root=path.resolve(path.dirname(new URL(import.meta.url).pathname),'..');
 const rd=f=>fs.readFileSync(path.join(root,f),'utf8');
 const files=fs.readdirSync(path.join(root,'src/app')).filter(f=>/^\d{3}-.*\.js$/.test(f)).sort();
-const js=files.map(f=>rd('src/app/'+f)).join('');
+// 2.0 Phase 2: src/lib and src/store.js are real modules, bundled into one object (SWL) that comes first in the script
+let lib='';if(esbuild){lib=esbuild.buildSync({entryPoints:[path.join(root,'src/lib/index.js')],bundle:true,format:'iife',globalName:'SWL',write:false,target:'es2019',legalComments:'none',charset:'utf8'}).outputFiles[0].text}
+else{console.error('Build failed: esbuild is needed to bundle src/lib');process.exit(1)}
+lib='/* ===== src/lib and src/store.js, bundled (2.0 Phase 2) ===== */\n'+lib;
+const libLines=lib.split('\n').length-1;
+const js=lib+files.map(f=>rd('src/app/'+f)).join('');
 const out=rd('src/shell/before.html')+js+rd('src/shell/after.html');
 const fail=m=>{console.error('Build failed: '+m);process.exit(1)};
 
 // 1. syntax
 if(esbuild){try{esbuild.transformSync(js,{loader:'js',logLevel:'silent'})}catch(e){const m=(e.errors||[])[0];
- if(m&&m.location){let line=m.location.line,acc=0;for(const f of files){const n=rd('src/app/'+f).split('\n').length-1;if(line<=acc+n){fail(`${m.text} in src/app/${f}, line ${line-acc}`)}acc+=n}}fail(e.message)}}
+ if(m&&m.location){let line=m.location.line-libLines,acc=0;if(line<=0)fail(`${m.text} in the bundled src/lib`);for(const f of files){const n=rd('src/app/'+f).split('\n').length-1;if(line<=acc+n){fail(`${m.text} in src/app/${f}, line ${line-acc}`)}acc+=n}}fail(e.message)}}
 else console.warn('esbuild not found: syntax not checked');
 
 // 2. the version must match in index.html, sw.js and version.json
@@ -32,7 +37,7 @@ const dec={};files.forEach(f=>{for(const m of rd('src/app/'+f).matchAll(/^functi
 const dup=Object.entries(dec).filter(([,v])=>v.length>1);
 
 const gz=zlib.gzipSync(out).length;
-if(process.argv.includes('--check')){const cur=rd('index.html');if(cur!==out)fail('index.html is out of date. Run: node tools/build.mjs');console.log(`OK: index.html matches the sources (${files.length} files, version ${vIdx})`);}
+if(process.argv.includes('--check')){const cur=rd('index.html');if(cur!==out)fail('index.html is out of date. Run: node tools/build.mjs');console.log(`OK: index.html matches the sources (${files.length} files and src/lib, version ${vIdx})`);}
 else{fs.writeFileSync(path.join(root,'index.html'),out);console.log(`Built index.html from ${files.length} files, version ${vIdx}`)}
 console.log(`Size: ${(out.length/1e6).toFixed(2)} MB, ${(gz/1e3).toFixed(0)} KB compressed`);
 if(dup.length)console.log(`Note: ${dup.length} functions are declared more than once (to remove in later phases): ${dup.slice(0,8).map(([k])=>k).join(', ')}${dup.length>8?'…':''}`);

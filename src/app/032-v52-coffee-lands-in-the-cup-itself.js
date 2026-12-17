@@ -38,7 +38,7 @@ document.addEventListener('scroll',()=>btGo(),{capture:true,passive:true});
 function splash(){if(document.getElementById('splash'))return;
  // shows when Swell was fully closed (a fresh launch), or the first time it's opened on a new day.
  // Not while sleep mode is on: then End sleep is the first thing you should see.
- let last=null,day=null;try{last=localStorage.getItem('swDay');day=realToday();localStorage.setItem('swDay',day)}catch(_){}
+ let last=null,day=null;try{last=STORE.get('swDay');day=realToday();STORE.set('swDay',day)}catch(_){}
  const fresh=performance.now()<8000,newDay=!!(last&&day&&last!==day);if(!fresh&&!newDay)return;
  try{const z=S.slp;if(z&&z.on&&Date.now()-z.on<20*36e5)return}catch(_){}
  const d=document.createElement('div');d.id='splash';d.className='sw';d.setAttribute('aria-label','Swell');d.setAttribute('role','img');
@@ -52,7 +52,7 @@ function splash(){if(document.getElementById('splash'))return;
  setTimeout(()=>{(document.fonts&&document.fonts.load?Promise.race([document.fonts.load('italic 700 80px "Fraunces"'),new Promise(r=>setTimeout(r,1000))]):Promise.resolve()).then(go,go)},0);
 }
 // coming back to Swell after midnight counts as a new day
-document.addEventListener('visibilitychange',()=>{try{if(document.hidden){localStorage.setItem('swDay',realToday());return}if(localStorage.getItem('swDay')!==realToday())splash()}catch(_){}});
+document.addEventListener('visibilitychange',()=>{try{if(document.hidden){STORE.set('swDay',realToday());return}if(STORE.get('swDay')!==realToday())splash()}catch(_){}});
 function spRun2(d,finish,rm){
  // Just the written logo: the letters arrive, fill halfway with water that keeps a gentle wave, hold, then lift away as Home rises in.
  // The word is ordinary page text, not SVG: iPhone only repaints moving SVG text inside the letters' normal height, which chopped

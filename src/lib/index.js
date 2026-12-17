@@ -1,0 +1,3 @@
+// Everything in src/lib (pure logic, no screen code) and the store, bundled by tools/build.mjs into one object, SWL,
+// at the top of the app script. Unit tests import these files directly with Node.
+export {createStore,memoryStorage,KEY} from '../store.js';

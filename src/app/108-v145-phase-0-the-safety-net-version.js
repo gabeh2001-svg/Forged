@@ -19,7 +19,7 @@ const VERSION='2.0',DATA_VER=1;
 // ---- copies of the data, kept in IndexedDB (roomier than LocalStorage), newest three only
 const SNDB=()=>SNDB.p||(SNDB.p=new Promise((res,rej)=>{try{const r=indexedDB.open('swell-safety',1);r.onupgradeneeded=()=>r.result.createObjectStore('snap',{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}));
 const sndo=(mode,fn)=>SNDB().then(db=>new Promise((res,rej)=>{const t=db.transaction('snap',mode),st=t.objectStore('snap');let out;const rq=fn(st);if(rq)rq.onsuccess=()=>out=rq.result;t.oncomplete=()=>res(out);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)}));
-const lsAll=()=>{const o={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);o[k]=localStorage.getItem(k)}}catch(_){}return o};
+const lsAll=()=>STORE.all();
 async function snapPut(why,data){const id=Date.now(),rec={id,at:new Date().toISOString(),why,ver:VERSION,size:JSON.stringify(data).length,data};
  await sndo('readwrite',st=>st.put(rec));const all=await sndo('readonly',st=>st.getAllKeys());const old=(all||[]).sort((a,b)=>b-a).slice(3);for(const k of old)await sndo('readwrite',st=>st.delete(k));
  snapMeta();return id}
@@ -76,7 +76,7 @@ async function putSheet(){await snapMeta();const L=SNAPS;
  sheet(`<div class="snl"><h2>Put back my data</h2><p class="sm">Swell keeps a copy of your data on this phone before each update. Putting one back replaces what’s here now, and keeps a copy of today’s data first.</p>${L.length?L.map(x=>`<div class="opt"><span><b>${esc(x.why)}</b><small>${snapWhen(x.at)} · ${kb(x.size)}</small></span><button class="btn" data-a="snput" data-i="${x.id}">Put back</button></div>`).join(''):'<p class="sm">No copies yet. One is made before the next update.</p>'}</div>`)}
 async function snapRestore(id){const rec=await sndo('readonly',st=>st.get(id));if(!rec||!rec.data)return toast('That copy couldn’t be read. Nothing has changed.');
  try{await snapNow('Before putting back an older copy')}catch(_){}
- NOSAVE=true;try{localStorage.clear();for(const k in rec.data)localStorage.setItem(k,rec.data[k])}catch(e){NOSAVE=false;toast('There isn’t enough room on this phone to put it back. Free up some space and try again.');return}
+ NOSAVE=true;STORE.hold=true;try{STORE.replaceAll(rec.data)}catch(e){NOSAVE=false;STORE.hold=false;toast('There isn’t enough room on this phone to put it back. Free up some space and try again.');return}
  try{sessionStorage.setItem('ptr','1')}catch(_){}location.reload()}
 window.addEventListener('click',e=>{const el=e.target.closest&&e.target.closest('[data-a=aboutsw],[data-a=datakeep],[data-a=dataput],[data-a=snput]');if(!el)return;e.stopImmediatePropagation();e.preventDefault();const a=el.dataset.a;
  if(a==='aboutsw')return aboutSheet();if(a==='datakeep')return keepSheet();if(a==='dataput')return putSheet();

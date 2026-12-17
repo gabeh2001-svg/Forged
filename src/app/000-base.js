@@ -1,13 +1,14 @@
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const KEY='forge.v1';
-let S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+// all reading and saving goes through the store (src/store.js, 2.0 Phase 2)
+const STORE=SWL.createStore((()=>{try{return localStorage}catch(_){return null}})()),KEY=SWL.KEY;
+let S=STORE.load();
 /* preview only (the Claude preview, not the live site or a local file): start inside the app with a demo profile */
 const PREVIEW=location.protocol!=='file:'&&!/netlify\.app$|^localhost$|^127\./.test(location.hostname);
 if(PREVIEW&&!S.user)S={user:'Gabriel',seenA2HS:1,tourDone:1,npAsked:1,seenVer:'2026.10.26',p:'#7f0000',s:'#000000',active:'demo',setup:{done:true,freq:4,h:180,w:80,age:25,sex:'m',act:1.55,k:2800,p:200,f:80,c:300},plans:[{id:'demo',name:'Push Pull Legs',perWeek:3,cur:0,days:[{name:'Push',ex:[{n:'Bench press',eq:'Barbell',s:3,t:'Reps',v:8},{n:'Shoulder press',eq:'Dumbbell',s:3,t:'Reps',v:10},{n:'Tricep pushdown',eq:'Cable',s:3,t:'Reps',v:12}]},{name:'Pull',ex:[{n:'Lat pulldown',eq:'Cable',s:3,t:'Reps',v:10},{n:'Barbell row',eq:'Barbell',s:3,t:'Reps',v:8},{n:'Bicep curl',eq:'Dumbbell',s:3,t:'Reps',v:12}]},{name:'Legs',ex:[{n:'Squat',eq:'Barbell',s:3,t:'Reps',v:6},{n:'Leg press',eq:'Machine',s:3,t:'Reps',v:10},{n:'Calf raise',eq:'Machine',s:3,t:'Reps',v:15}]}]}]};
 Object.assign(S,{plans:S.plans||[],checks:S.checks||{},macros:S.macros||{},wins:S.wins||{},bg:S.bg||0,setup:S.setup||{}});
 let WKO=6,WKL='MTWTFSS';function wkSet(){const e=S.wkEnd==null?0:+S.wkEnd,st=(e+1)%7;WKO=(7-st)%7;WKL=[0,1,2,3,4,5,6].map(k=>'SMTWTFS'[(st+k)%7]).join('')}wkSet();
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const save=()=>{STORE.save(S)};
 const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
 const realToday=()=>iso(new Date());let VD=null;const today=()=>VD||realToday();
 const addDays=(s,n)=>{const d=new Date(s+'T12:00');d.setDate(d.getDate()+n);return iso(d)};

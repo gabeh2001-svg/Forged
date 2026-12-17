@@ -16,9 +16,9 @@
 const RES_KEY='swRes',RES_MAX=2*36e5;
 function resSave(){try{const o=$('#fs'),snap={t:Date.now(),d:realToday(),tab,fs:FS||null,fpt:typeof FPT!=='undefined'?FPT:null,y:scrollY,fy:o?o.scrollTop:0,
   dsc:DSC&&DSC.text&&!DSC.st?DSC.text:null,m:M&&(M.n||M.k)?{n:M.n,k:M.k,p:M.p,f:M.f,c:M.c}:null};
- try{if(AW)snap.aw=JSON.parse(JSON.stringify(AW))}catch(_){}localStorage.setItem(RES_KEY,JSON.stringify(snap))}catch(_){}}
+ try{if(AW)snap.aw=JSON.parse(JSON.stringify(AW))}catch(_){}STORE.setJSON(RES_KEY,snap)}catch(_){}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)resSave()});addEventListener('pagehide',resSave);
-const RES=(()=>{try{const s=JSON.parse(localStorage.getItem(RES_KEY)||'null');if(s&&Date.now()-s.t<RES_MAX&&s.d===realToday())return s}catch(_){}return null})();
+const RES=(()=>{try{const s=STORE.getJSON(RES_KEY);if(s&&Date.now()-s.t<RES_MAX&&s.d===realToday())return s}catch(_){}return null})();
 // a quick relaunch skips the intro
 {const _s=splash;splash=function(){if(RES&&performance.now()<8000)return;return _s.apply(this,arguments)}}
 if(RES&&S.user&&S.setup&&S.setup.done){try{
