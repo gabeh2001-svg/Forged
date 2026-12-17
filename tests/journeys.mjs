@@ -72,6 +72,14 @@ J.recovery=async({p})=>{const r=await p.evaluate(()=>{const t=realToday(),y=addD
  ok(await p.evaluate(()=>/class="wfit"/.test(wHero())),'the workout card doesn’t build the recovery warning');
  await p.evaluate(()=>{const A=muAdvice(),b=document.createElement('button');b.dataset.a='muswap';b.dataset.i=A.alt.i;document.querySelector('#app').appendChild(b);b.click();b.remove()});await wait(500);ok(await p.evaluate(()=>dayWork(realToday()).name)==='Lower','swapping didn’t make today Lower')};
 
+// the recovery body (v146): drawn with WebGL from the real model, a tap on a muscle zooms to it, "Whole body" comes back
+J.body=async({p})=>{await p.evaluate(()=>{tab='plan';render()});await wait(400);await p.evaluate(()=>document.querySelector('.mucard .m3').scrollIntoView({block:'center'}));await wait(3000);
+ const st=await p.evaluate(()=>({gl:document.querySelector('.m3').classList.contains('gl'),mesh:!!(M3&&M3.P),n:M3&&M3.nV}));ok(st.gl,'the body didn’t start WebGL (it fell back to the simple figure)');ok(st.mesh&&st.n>10000,'the body model didn’t load');
+ const pt=await p.evaluate(()=>{const I=M3S.inst,c=M3.info.chest[1].c,q=m3Proj(I.v)(c[0],c[1],c[2]+1),r=I.c.getBoundingClientRect();return{x:r.left+q[0],y:r.top+q[1]}});
+ await p.mouse.click(pt.x,pt.y);await wait(1500);ok(await p.evaluate(()=>M3S.sel==='chest'),'tapping the chest didn’t zoom to it');
+ ok(await p.evaluate(()=>!!document.querySelector('.mucard .muxpn')),'no readout after zooming');
+ await p.evaluate(()=>document.querySelector('.mucard .muxbk').click());await wait(800);ok(await p.evaluate(()=>!M3S.sel),'Whole body didn’t come back')};
+
 // ---- runner
 const want=process.argv.slice(2);let pass=0,failN=0;const t0=Date.now();
 for(const [name,fn] of Object.entries(J)){if(want.length&&!want.includes(name))continue;const a=await open({seed:seedUser()});

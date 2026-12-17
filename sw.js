@@ -10,7 +10,7 @@ const VERSION='2.0';
 const CACHE='swell-'+VERSION;
 const DATA='swell-data';
 const CORE=['./','manifest.json','swell-icon-180.png','swell-icon-512.png'];
-const isData=p=>/\/(food|ocr|lib)\//.test(p);
+const isData=p=>/\/(food|ocr|lib|body)\//.test(p);
 // a redirected response can't be served for a page in Safari, so store a plain copy instead
 const plain=async r=>{if(!r||!r.redirected)return r;const b=await r.blob();return new Response(b,{status:r.status,statusText:r.statusText,headers:r.headers})};
 self.addEventListener('install',e=>{e.waitUntil((async()=>{const c=await caches.open(CACHE);

@@ -28,7 +28,7 @@
 .m3 .muxln,.m3 .muxpn,.m3 .muxbk,.m3 .muxlb{z-index:2}
 .m3 .muxlb{transition:opacity .25s}.m3.drag .muxlb,.m3.drag .muxln{opacity:0}
 .m3 .muxln{transition:opacity .25s}
-.m3hint{position:absolute;left:50%;bottom:2px;transform:translateX(-50%);font-size:11.5px;color:rgba(243,241,236,.45);pointer-events:none;white-space:nowrap;transition:opacity .4s;z-index:2}
+.m3hint{position:absolute;left:50%;bottom:2px;transform:translateX(-50%);font-size:11.5px;color:rgba(243,241,236,.62);pointer-events:none;white-space:nowrap;transition:opacity .4s;z-index:2}
 .m3.zm .m3hint,.m3.drag .m3hint{opacity:0}
 .m3.zm~.muxrd{opacity:0}
 canvas.m3s{display:block;width:100%;height:100%}

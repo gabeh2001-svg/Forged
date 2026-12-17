@@ -8,6 +8,8 @@ Last updated 17/12/2026. Live: 12 Dec release (v144). Pending: version 2.0 (Phas
 
 - Phase 1 (build step and tests) on `pending`: source split into `src/` (110 files) and built back into a byte-identical index.html; esbuild syntax check; unit tests, 9 journeys, slow-network test, every-screen check over 4 layouts and 8 looks (360 screens), `tools/check.sh`. No change in behaviour, so no publish is needed for it on its own.
 
+- New recovery body (v146) on `pending`: `body/body-1.json` (431 KB, built by `tools/mkbody.py` from MakeHuman CC0 files) drawn with WebGL in `src/app/110-v146-...js`; the v140 canvas figure stays as the fallback. New `body` journey.
+
 ## Next
 - Publish Phase 0 when Gabe says "send it" (the new billing cycle starts 22/12).
 - Before Phase 1: testers send backups (Settings > Back up my data).
@@ -24,5 +26,6 @@ See CLAUDE.md, "Version 2.0 overhaul (decided 17/12/2026)".
 - With no goal set, opening the Goal page throws an error (gopen reads goal.due).
 - The first move from the live version to 2.0 still takes two opens (the live version has no Update line). From 2.0 on, one open and one tap, or one cold open.
 - The move to 2.0 clears the old offline copy, so the food table and OCR download once more the first time they're used.
+- The body's muscle areas come from simple rules on the model's skeleton, so edges are approximate (good enough for a heat map, not an anatomy atlas).
 - WebKit (iPhone-like) tests aren't possible until Playwright's browser download is allowed.
 - The What's new pop-up after this update lists the 12 Dec items too for anyone who missed it (about 52 items).

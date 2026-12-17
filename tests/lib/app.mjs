@@ -13,7 +13,7 @@ export function seedUser(o={}){return Object.assign({user:'Test',full:'Test User
  plans:[{id:'p1',name:'Upper Lower',days:[{name:'Upper',ex:[{n:'Bench press',s:3,r:'8',w:40},{n:'Lat pulldown',s:3,r:'10',w:35},{n:'Shoulder press',s:3,r:'10',w:20}]},{name:'Lower',ex:[{n:'Squat',s:3,r:'8',w:50},{n:'Romanian deadlift',s:3,r:'10',w:40},{n:'Calf raise',s:3,r:'12',w:30}]}]}],active:'p1',
  log:{},water:{},cyc:{on:false,asked:1}},o)}
 export async function open({viewport={width:390,height:844},seed=seedUser(),preview=false,offline=false,latency=0,ctx:given}={}){
- const browser=given?null:await pw.chromium.launch({executablePath:fs.existsSync('/opt/pw-browsers/chromium-1243/chrome-linux/chrome')?'/opt/pw-browsers/chromium-1243/chrome-linux/chrome':undefined});
+ const browser=given?null:await pw.chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'],executablePath:fs.existsSync('/opt/pw-browsers/chromium-1243/chrome-linux/chrome')?'/opt/pw-browsers/chromium-1243/chrome-linux/chrome':undefined});
  const ctx=given||await browser.newContext({viewport,serviceWorkers:'block'});
  const host=preview?'http://preview.test':'http://localhost:8199';const errs=[];
  await ctx.route('**/*',async r=>{const u=new URL(r.request().url());if(offline&&u.hostname!=='localhost'&&u.hostname!=='preview.test')return r.abort();
@@ -25,5 +25,5 @@ export async function open({viewport={width:390,height:844},seed=seedUser(),prev
  const p=await ctx.newPage();p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error'&&!/Failed to load resource|ERR_|net::/.test(m.text()))errs.push('console: '+m.text())});
  await p.goto(host+'/');await p.waitForTimeout(1800);
  // clear anything that pops up on open (what's new, questions, offers) so journeys start on a calm Home
- await p.evaluate(()=>{document.querySelectorAll('#wn,#req,#splash').forEach(e=>e.remove());try{sheet(null)}catch(_){}});await p.waitForTimeout(300);
+ await p.evaluate(()=>{document.querySelectorAll('#wn,#req,#splash').forEach(e=>e.remove());document.body.classList.remove('spon');try{sheet(null)}catch(_){}});await p.waitForTimeout(300);
  return {browser,ctx,p,errs,host,async close(){if(browser)await browser.close()}}}
