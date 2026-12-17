@@ -1,0 +1,5 @@
+# Version 2.0: the update check and the offline worker must never be served from a stale HTTP cache
+/version.json
+  Cache-Control: no-store
+/sw.js
+  Cache-Control: no-cache

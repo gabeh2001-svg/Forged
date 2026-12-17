@@ -1,0 +1,14 @@
+# Swell changelog
+
+## 2.0 (pending, Phase 0 of the overhaul)
+- Updates reach everyone the next time they open Swell. A small "A new version is ready · Update" line appears, never during a workout, a log, a Calm session or a scan.
+- Swell keeps a copy of your data on the phone before each update. Settings > Your data > Put back my data restores it.
+- Settings shows the version (About Swell) and whether the phone has agreed to keep Swell's data.
+
+## 12 Dec 2026 (v125 to v144)
+- 3D recovery body (male, female and neutral), recovery warnings and session swaps, Calm breathing sessions, meal prep days, fasting, strength levels, achievements.
+- Guided workouts: End and Resume, Up next, finishing lines, holds per set, sets to failure.
+- One scan page with scores, swaps and prices; redrawn widgets and Goal; folding sections and page set-up; widget offers; mood removed; no tick after taps.
+
+## 27 Oct 2026
+- Guided workouts with last time's numbers, personal bests and warm-ups; weight-trend goals, recipes, fibre; cardio calories; log sessions afterwards; new icon and guide; smoother Home, calendar and pop-ups.
