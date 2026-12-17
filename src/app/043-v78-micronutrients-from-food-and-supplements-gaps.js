@@ -13,55 +13,22 @@
 // - Coverage: many foods have no nutrient figures, so Swell says how many meals the view is based on.
 // - Supplements count when ticked, read from their name and dose (for example "Vitamin D 25 µg"); a multivitamin is
 //   counted at 100% of the label reference values for vitamins (EU 1169/2011 Annex XIII), which is typical.
-const MN={
- kp:['Potassium','mg',3500,null,'Keeps your heart rhythm, muscles and nerves working, and helps control blood pressure.','Low levels can bring tiredness, weakness and cramps.','Potatoes, bananas, beans and lentils, spinach, yoghurt.'],
- ca:['Calcium','mg',700,1500,'Builds and keeps bones and teeth strong, and helps muscles contract.','Low intake over years weakens bones.','Milk, yoghurt, cheese, fortified plant milks, tofu set with calcium, sardines.'],
- mg:['Magnesium','mg',[300,270],400,'Turns food into energy and helps muscles and nerves work.','Low levels can bring cramps, tiredness and poor sleep.','Nuts, seeds, wholegrains, beans, dark leafy greens, dark chocolate.'],
- fe:['Iron','mg',[8.7,14.8],17,'Makes the haemoglobin that carries oxygen in your blood.','Low iron brings tiredness, breathlessness and pale skin. Heavy periods raise needs.','Red meat, beans and lentils, fortified cereals, tofu, dark leafy greens (with vitamin C to absorb it).'],
- zn:['Zinc','mg',[9.5,7],25,'Supports the immune system, wound healing and how you taste and smell.','Low zinc can slow healing and dull appetite.','Meat, shellfish, cheese, beans, nuts and seeds, wholegrains.'],
- se:['Selenium','µg',[75,60],450,'Protects cells from damage and helps the thyroid and immune system.','Low intake is common in the UK because of soil levels.','Brazil nuts (one or two is plenty), fish, eggs, meat.'],
- io:['Iodine','µg',140,940,'Makes thyroid hormones, which control how fast your body uses energy.','Low iodine can affect the thyroid. Plant milks often have none.','Milk, yoghurt, fish, eggs, iodine-fortified plant milks.'],
- va:['Vitamin A','µg',[700,600],1500,'Keeps your eyes, skin and immune system healthy.','Low intake affects night vision and immunity.','Carrots, sweet potato, spinach, eggs, cheese.'],
- vd:['Vitamin D','µg',10,100,'Helps you absorb calcium for bones, teeth and muscles.','Hard to get from food. The NHS advises 10 µg a day from October to March in the UK.','Oily fish, eggs, fortified cereals and spreads, or a supplement.'],
- ve:['Vitamin E','mg',[13,11],540,'Protects cells from damage and supports skin and eyes.','Rarely low.','Nuts, seeds, plant oils, avocado.'],
- vk:['Vitamin K','µg',70,null,'Helps blood clot and keeps bones healthy.','Rarely low in adults.','Leafy greens, broccoli, cabbage, vegetable oils.'],
- b1:['Thiamin (B1)','mg',[1,.8],null,'Helps release energy from food and keeps nerves healthy.','Low intake brings tiredness and irritability.','Wholegrains, pork, peas, beans, fortified cereals.'],
- b2:['Riboflavin (B2)','mg',[1.3,1.1],null,'Releases energy from food and keeps skin and eyes healthy.','Low intake can cause sore lips and mouth.','Milk, eggs, mushrooms, fortified cereals.'],
- b3:['Niacin (B3)','mg',[17,13],null,'Releases energy from food and keeps skin and nerves healthy.','Rarely low.','Meat, fish, wheat flour, eggs, peanuts.'],
- b6:['Vitamin B6','mg',[1.4,1.2],10,'Helps the body use protein and make red blood cells.','Low intake can cause tiredness and a sore tongue.','Poultry, fish, potatoes, bananas, chickpeas.'],
- b9:['Folate','µg',200,1000,'Helps make healthy red blood cells. Vital before and in early pregnancy (400 µg folic acid advised).','Low folate can cause a type of anaemia and tiredness.','Leafy greens, broccoli, chickpeas, peas, fortified cereals.'],
- b12:['Vitamin B12','µg',1.5,2000,'Keeps nerves healthy and helps make red blood cells.','Low B12 brings tiredness and tingling. Vegans need fortified foods or a supplement.','Meat, fish, milk, cheese, eggs, fortified plant milks and yeast extract.'],
- vc:['Vitamin C','mg',40,1000,'Protects cells, helps wounds heal and helps you absorb iron.','Low intake slows healing and can bring bleeding gums.','Kiwis, peppers, oranges, strawberries, broccoli, potatoes.']};
-const MNK=Object.keys(MN);
-// one or two foods that cover the gap well, for the shopping nudge (item for the list, what to say)
+// the nutrient table and maths now live in src/lib/nutrition.js (2.0 Phase 2)
+const MN=SWL.nutrition.MN,MNK=SWL.nutrition.MNK;
 const MNTIP={kp:['Bananas','a couple of bananas'],ca:['Greek yoghurt','some yoghurt or milk'],mg:['Almonds','a handful of almonds'],fe:['Red lentils','lentils or lean red meat'],zn:['Pumpkin seeds','pumpkin seeds or beef mince'],
  se:['Brazil nuts','a couple of Brazil nuts'],io:['Milk','milk or yoghurt'],va:['Carrots','carrots or sweet potato'],vd:['Salmon fillets','oily fish, or a vitamin D supplement'],ve:['Sunflower seeds','sunflower seeds or almonds'],
  vk:['Spinach','spinach or broccoli'],b1:['Peas','peas or wholemeal bread'],b2:['Mushrooms','mushrooms or eggs'],b3:['Chicken breast','chicken or tuna'],b6:['Chickpeas','chickpeas or bananas'],b9:['Broccoli','broccoli or chickpeas'],b12:['Eggs','eggs, fish or fortified plant milk'],vc:['Kiwis','kiwis, peppers or oranges']};
 const male=()=>S.setup&&S.setup.sex==='m';
-const rni=k=>{const v=MN[k][2];return Array.isArray(v)?v[male()?0:1]:v};
-// supplements, read from the name and dose
-const SUPRX=[['vd',/vitamin\s*d|\bd3\b|cholecalciferol/,10],['vc',/vitamin\s*c|ascorb/,null],['b12',/b\s*-?12|cobalamin/,null],['b9',/folic|folate/,400],['fe',/\biron\b|ferrous/,14],['zn',/\bzinc\b/,null],['mg',/magnesium/,null],['ca',/calcium/,null],['io',/iodine|kelp/,null],['se',/selenium/,null],['kp',/potassium/,null],['b6',/\bb\s*-?6\b|pyridoxine/,null],['ve',/vitamin\s*e\b/,null],['va',/vitamin\s*a\b/,null],['vk',/vitamin\s*k/,null]];
-const MULTI={va:800,vd:5,ve:12,vk:75,vc:80,b1:1.1,b2:1.4,b3:16,b6:1.4,b9:200,b12:2.5,fe:14,zn:10,se:55,io:150};
-function supMi(x){const s=`${x.n||''} ${x.dose||''}`.toLowerCase(),o={};if(/multi ?vit|a-?z|centrum|wellman|wellwoman|perfectil/.test(s)){Object.assign(o,MULTI)}
- SUPRX.forEach(([k,re,def])=>{if(!re.test(s))return;const unit=MN[k][1];let v=null;const m=s.match(/(\d+(?:\.\d+)?)\s*(mg|µg|ug|mcg|iu)\b/);
-  if(m){let n=+m[1],u=m[2];if(u==='iu')n=k==='vd'?n/40:k==='ve'?n*.67:k==='va'?n*.3:n;else if((u==='mg')!==(unit==='mg'))n=u==='mg'?n*1000:n/1000;v=n}else v=def;if(v!=null)o[k]=v});
- const n=s.match(/(\d+)\s*(tablets?|capsules?|softgels?|gummies)/);const f=n?Math.min(4,+n[1]):1;for(const k in o)o[k]*=f;return o}
-function dayMi(d){const L=(S.meals||{})[d]||[],o={},sup={};let have=0,n=0;L.forEach(x=>{n++;if(x.mi&&Object.keys(x.mi).length){have++;miAdd(o,x.mi)}});
- const tk=supTaken(d);(SUP().list||[]).forEach(x=>{if(tk.includes(x.id))miAdd(sup,supMi(x))});miAdd(o,sup);return{o,sup,have,n}}
-function miRange(days){const R={},S2={};let have=0,n=0,dn=0;days.forEach(d=>{const r=dayMi(d);if(r.have||Object.keys(r.sup).length){dn++;miAdd(R,r.o);miAdd(S2,r.sup)}have+=r.have;n+=r.n});
- const per={};MNK.forEach(k=>per[k]=dn?(R[k]||0)/dn:0);return{per,sup:S2,dn,have,n,na:dn?(R.na||0)/dn:0}}
-const miPct=(k,v)=>Math.round(v/rni(k)*100);
+const rni=k=>SWL.nutrition.rni(k,male());
+const SUPRX=SWL.nutrition.SUPRX,MULTI=SWL.nutrition.MULTI,supMi=SWL.nutrition.supplement;
+function dayMi(d){return SWL.nutrition.day({meals:(S.meals||{})[d]||[],sups:SUP().list||[],taken:supTaken(d)})}
+function miRange(days){return SWL.nutrition.range(days.map(dayMi))}
+const miPct=(k,v)=>SWL.nutrition.pct(k,v,male());
 // what to watch today
-function watchList(d){const L=(S.meals||{})[d]||[],r=dayMi(d),out=[];let sug=0,sf=0,anyS=false,anyF=false;L.forEach(x=>{if(x.sug!=null){sug+=+x.sug;anyS=true}if(x.sf!=null){sf+=+x.sf;anyF=true}});
- const na=r.o.na||0;if(na>2400)out.push(['Salt',`About ${(na*2.5/1000).toFixed(1)} g of salt today, over the 6 g a day guide. Ready meals, bread, cheese and sauces are the usual sources.`]);
- if(anyS&&sug>90)out.push(['Sugar',`${Math.round(sug)} g of sugars today, over the 90 g label reference.`]);
- const sfl=male()?30:20;if(anyF&&sf>sfl)out.push(['Saturated fat',`${Math.round(sf)} g today, over the ${sfl} g guide. Butter, cheese, fatty meat and pastry are common sources.`]);
- MNK.forEach(k=>{const ul=MN[k][3];if(ul&&(r.o[k]||0)>ul)out.push([MN[k][0],`${Math.round(r.o[k])} ${MN[k][1]} today, above the ${ul} ${MN[k][1]} safe upper level${(r.sup[k]||0)>ul*.5?', mostly from supplements. Check the doses':''}.`])});
- const sw=sweetToday(d);if(sw.n){const kg=bodyKg()||70,cans=Math.round(40*kg/250);out.push(['Sweeteners',`${sw.n} sweetened drink${sw.n===1?'':'s'} today. They’re considered safe in normal amounts: for your weight, the aspartame limit is about ${cans} cans a day. The WHO suggests not relying on sweeteners to manage weight.`])}
- return out}
+function watchList(d){return SWL.nutrition.watch({meals:(S.meals||{})[d]||[],day:dayMi(d),male:male(),sweet:sweetToday(d).n,kg:bodyKg()})}
 // sweetened drinks: from scanned additives (E950 to E969 and steviol glycosides) or the name
-const SWRE=/\b(diet|zero|sugar[- ]?free|no added sugar|max)\b|sucralose|aspartame|acesulfame|stevia/i;
-function sweetToday(d){let n=0;((S.meals||{})[d]||[]).forEach(x=>{if(x.sw||x.drink&&SWRE.test(x.n||''))n++});((S.drk||{})[d]||[]).forEach(x=>{if(x.sw)n++});((S.cafl||{})[d]||[]).forEach(x=>{if(x.scan&&x.sw&&!x.inMeal)n++});return{n}}
+const SWRE=SWL.nutrition.SWRE;
+function sweetToday(d){return{n:SWL.nutrition.sweetCount({meals:(S.meals||{})[d]||[],drk:(S.drk||{})[d]||[],cafl:(S.cafl||{})[d]||[]})}}
 // scanned products: additives tell us about sweeteners; trivial drinks are remembered for this even though they stay out of the food log
 {const _bp=bcProd;bcProd=function(j){const p=_bp.apply(this,arguments),P=j.product||{},n=P.nutriments||{},ad=(P.additives_tags||[]).join(' '),nm=`${P.product_name||''} ${P.product_name_en||''}`;
  p.sw=/en:e9(5\d|6[0-9])\b/.test(ad)||SWRE.test(nm)?1:0;const v=x=>x==null||x===''||isNaN(+x)?null:+x;p.sf100=v(n['saturated-fat_100g']);return p}}
@@ -73,7 +40,7 @@ function sweetToday(d){let n=0;((S.meals||{})[d]||[]).forEach(x=>{if(x.sw||x.dri
 window.addEventListener('click',e=>{const el=e.target.closest('[data-a=addm]');if(!el||!MX||MX.sf==null)return;const before=((S.meals||{})[today()]||[]).length,sf=MX.sf,k=MX.k;setTimeout(()=>{const L=(S.meals||{})[today()]||[];if(L.length!==before+1)return;const x=L[L.length-1];if(x.sf==null)x.sf=Math.round(sf*(k>0?(+x.k||0)/k:1)*10)/10;save()},0)},true);
 // the Diet card
 let MNV='d';
-function mnRows(per){return MNK.map(k=>[k,per[k]||0]).sort((a,b)=>miPct(a[0],a[1])-miPct(b[0],b[1]))}
+function mnRows(per){return SWL.nutrition.rows(per,male())}
 function mnCard(){const t=today(),wk=[...Array(7)].map((_,i)=>addDays(t,-i)).filter(d=>d<=realToday()),R=MNV==='w'?miRange(wk):miRange([t]);
  const rows=mnRows(R.per),low=rows.filter(([k,v])=>miPct(k,v)<67),cov=rows.length-low.length,W=MNV==='d'?watchList(t):[];
  const tip=low.length&&R.dn?low.find(([k])=>MNTIP[k]):null;

@@ -7,3 +7,5 @@ export * as streaks from './streaks.js';
 export * as cycle from './cycle.js';
 export * as metabolism from './metabolism.js';
 export * as units from './units.js';
+export * as nutrition from './nutrition.js';
+export * as product from './product.js';

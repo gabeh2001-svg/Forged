@@ -68,7 +68,7 @@ function nestRing(m,g){const R=[22,17,12,7];let s='<svg viewBox="0 0 50 50" aria
 {const _m=feMac;feMac=function(it){const m=_m.apply(this,arguments),r=FE.rows&&FE.rows[it.c&&it.c[it.pick]];m.sug=r&&r[7]>=0?Math.round(r[7]*it.g/100*10)/10:null;return m}}
 const MK=['na','kp','ca','mg','fe','zn','se','io','va','vd','ve','vk','b1','b2','b3','b6','b9','b12','vc'];
 function rowMi(ri,g){const r=FE.rows&&FE.rows[ri];if(!r)return null;const o={};MK.forEach((k,j)=>{const v=r[9+j];if(v!=null&&v>=0)o[k]=v*g/100});return o}
-const miAdd=(a,b,f=1)=>{if(!b)return a;for(const k in b)a[k]=(a[k]||0)+b[k]*f;return a};
+const miAdd=SWL.nutrition.add; // src/lib/nutrition.js
 const miRound=o=>{const r={};for(const k in o){const v=o[k];if(v>0)r[k]=v>=10?Math.round(v):Math.round(v*100)/100}return r};
 function itSug(it){if(it.off)return it.off.sug!=null?it.off.sug*it.g/100:null;const m=feMac(it);return m.sug}
 function itMi(it){const ri=it.off?it.off.ri:it.c&&it.c[it.pick];if(ri==null)return null;if(it.off&&it.off.mix)return it.off.mix.reduce((a,[r,g])=>miAdd(a,rowMi(r,g*it.g/it.off.mg)),{});return rowMi(ri,it.g)}

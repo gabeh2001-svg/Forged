@@ -251,6 +251,8 @@ var SWL = (() => {
     dates: () => dates_exports,
     memoryStorage: () => memoryStorage,
     metabolism: () => metabolism_exports,
+    nutrition: () => nutrition_exports,
+    product: () => product_exports,
     recovery: () => recovery_exports,
     streaks: () => streaks_exports,
     units: () => units_exports
@@ -488,9 +490,9 @@ var SWL = (() => {
     });
     return { m: out, wk };
   }
-  function fit(day, M) {
+  function fit(day2, M) {
     const w = {};
-    (day && day.ex || []).forEach((e) => {
+    (day2 && day2.ex || []).forEach((e) => {
       const m = of(e);
       if (!m) return;
       const s = +e.s || 3;
@@ -506,7 +508,7 @@ var SWL = (() => {
       fresh += w[k] * (1 - lv);
     });
     const prim = /* @__PURE__ */ new Set();
-    (day.ex || []).forEach((e) => {
+    (day2.ex || []).forEach((e) => {
       const m = of(e);
       if (m) m.p.forEach((k) => prim.add(k));
     });
@@ -684,12 +686,12 @@ var SWL = (() => {
   function now(c, d, pmsL = pmsLen(c)) {
     const st = stats(c), P = st.P.filter((x) => x.s <= d);
     if (!P.length) return null;
-    const cur = P[P.length - 1], day = dd(cur.s, d) + 1, next = addDays(cur.s, st.len * Math.max(1, Math.ceil(day / st.len))), ov = addDays(next, -14);
-    const inP = cur.e ? d <= cur.e : day <= Math.max(st.pl, 1), ongoing = !cur.e && day <= 10, ovd = dd(d, ov), toNext = dd(d, next);
-    let ph = inP || ongoing && day <= st.pl ? "period" : Math.abs(ovd) <= 1 ? "ovulation" : ovd > 1 ? "follicular" : "luteal";
-    if (day > st.len + 3) ph = "late";
+    const cur = P[P.length - 1], day2 = dd(cur.s, d) + 1, next = addDays(cur.s, st.len * Math.max(1, Math.ceil(day2 / st.len))), ov = addDays(next, -14);
+    const inP = cur.e ? d <= cur.e : day2 <= Math.max(st.pl, 1), ongoing = !cur.e && day2 <= 10, ovd = dd(d, ov), toNext = dd(d, next);
+    let ph = inP || ongoing && day2 <= st.pl ? "period" : Math.abs(ovd) <= 1 ? "ovulation" : ovd > 1 ? "follicular" : "luteal";
+    if (day2 > st.len + 3) ph = "late";
     if (ph === "luteal") ph = toNext >= 0 && toNext <= pmsL ? "pms" : "luteal";
-    return { day, next, ov, ph, cur, st, toNext, ongoing: !cur.e };
+    return { day: day2, next, ov, ph, cur, st, toNext, ongoing: !cur.e };
   }
   function phaseOf(c, d, today, pmsL = pmsLen(c)) {
     const st = stats(c), n = now(c, today, pmsL), len = st.len || 28, pl = st.pl || 5, S0 = st.P.map((x) => x.s);
@@ -706,9 +708,9 @@ var SWL = (() => {
     }
     if (!s) return null;
     if (!nx) nx = addDays(s, len);
-    const day = dd(s, d) + 1, toN = dd(d, nx);
+    const day2 = dd(s, d) + 1, toN = dd(d, nx);
     if (dd(s, nx) > 45) return null;
-    if (day <= pl) return "period";
+    if (day2 <= pl) return "period";
     if (Math.abs(toN - 14) <= 1) return "o";
     if (toN <= pmsL) return "pms";
     if (toN < 14) return "l";
@@ -871,6 +873,518 @@ var SWL = (() => {
     const gt = String(goalType || ""), adj = /lose/i.test(gt) ? -400 : /gain|muscle/i.test(gt) ? 250 : 0, k = Math.max(1200, r10(tdee + adj)), f = Math.round(k * 0.27 / 9);
     return { k, f, c: Math.max(0, Math.round((k - (+p || 0) * 4 - f * 9) / 4)) };
   }
+
+  // src/lib/nutrition.js
+  var nutrition_exports = {};
+  __export(nutrition_exports, {
+    MN: () => MN,
+    MNK: () => MNK,
+    MULTI: () => MULTI,
+    SUPRX: () => SUPRX,
+    SWRE: () => SWRE,
+    add: () => add,
+    day: () => day,
+    pct: () => pct,
+    range: () => range,
+    rni: () => rni,
+    rows: () => rows,
+    supplement: () => supplement,
+    sweetCount: () => sweetCount,
+    watch: () => watch
+  });
+  var MN = {
+    kp: ["Potassium", "mg", 3500, null, "Keeps your heart rhythm, muscles and nerves working, and helps control blood pressure.", "Low levels can bring tiredness, weakness and cramps.", "Potatoes, bananas, beans and lentils, spinach, yoghurt."],
+    ca: ["Calcium", "mg", 700, 1500, "Builds and keeps bones and teeth strong, and helps muscles contract.", "Low intake over years weakens bones.", "Milk, yoghurt, cheese, fortified plant milks, tofu set with calcium, sardines."],
+    mg: ["Magnesium", "mg", [300, 270], 400, "Turns food into energy and helps muscles and nerves work.", "Low levels can bring cramps, tiredness and poor sleep.", "Nuts, seeds, wholegrains, beans, dark leafy greens, dark chocolate."],
+    fe: ["Iron", "mg", [8.7, 14.8], 17, "Makes the haemoglobin that carries oxygen in your blood.", "Low iron brings tiredness, breathlessness and pale skin. Heavy periods raise needs.", "Red meat, beans and lentils, fortified cereals, tofu, dark leafy greens (with vitamin C to absorb it)."],
+    zn: ["Zinc", "mg", [9.5, 7], 25, "Supports the immune system, wound healing and how you taste and smell.", "Low zinc can slow healing and dull appetite.", "Meat, shellfish, cheese, beans, nuts and seeds, wholegrains."],
+    se: ["Selenium", "µg", [75, 60], 450, "Protects cells from damage and helps the thyroid and immune system.", "Low intake is common in the UK because of soil levels.", "Brazil nuts (one or two is plenty), fish, eggs, meat."],
+    io: ["Iodine", "µg", 140, 940, "Makes thyroid hormones, which control how fast your body uses energy.", "Low iodine can affect the thyroid. Plant milks often have none.", "Milk, yoghurt, fish, eggs, iodine-fortified plant milks."],
+    va: ["Vitamin A", "µg", [700, 600], 1500, "Keeps your eyes, skin and immune system healthy.", "Low intake affects night vision and immunity.", "Carrots, sweet potato, spinach, eggs, cheese."],
+    vd: ["Vitamin D", "µg", 10, 100, "Helps you absorb calcium for bones, teeth and muscles.", "Hard to get from food. The NHS advises 10 µg a day from October to March in the UK.", "Oily fish, eggs, fortified cereals and spreads, or a supplement."],
+    ve: ["Vitamin E", "mg", [13, 11], 540, "Protects cells from damage and supports skin and eyes.", "Rarely low.", "Nuts, seeds, plant oils, avocado."],
+    vk: ["Vitamin K", "µg", 70, null, "Helps blood clot and keeps bones healthy.", "Rarely low in adults.", "Leafy greens, broccoli, cabbage, vegetable oils."],
+    b1: ["Thiamin (B1)", "mg", [1, 0.8], null, "Helps release energy from food and keeps nerves healthy.", "Low intake brings tiredness and irritability.", "Wholegrains, pork, peas, beans, fortified cereals."],
+    b2: ["Riboflavin (B2)", "mg", [1.3, 1.1], null, "Releases energy from food and keeps skin and eyes healthy.", "Low intake can cause sore lips and mouth.", "Milk, eggs, mushrooms, fortified cereals."],
+    b3: ["Niacin (B3)", "mg", [17, 13], null, "Releases energy from food and keeps skin and nerves healthy.", "Rarely low.", "Meat, fish, wheat flour, eggs, peanuts."],
+    b6: ["Vitamin B6", "mg", [1.4, 1.2], 10, "Helps the body use protein and make red blood cells.", "Low intake can cause tiredness and a sore tongue.", "Poultry, fish, potatoes, bananas, chickpeas."],
+    b9: ["Folate", "µg", 200, 1e3, "Helps make healthy red blood cells. Vital before and in early pregnancy (400 µg folic acid advised).", "Low folate can cause a type of anaemia and tiredness.", "Leafy greens, broccoli, chickpeas, peas, fortified cereals."],
+    b12: ["Vitamin B12", "µg", 1.5, 2e3, "Keeps nerves healthy and helps make red blood cells.", "Low B12 brings tiredness and tingling. Vegans need fortified foods or a supplement.", "Meat, fish, milk, cheese, eggs, fortified plant milks and yeast extract."],
+    vc: ["Vitamin C", "mg", 40, 1e3, "Protects cells, helps wounds heal and helps you absorb iron.", "Low intake slows healing and can bring bleeding gums.", "Kiwis, peppers, oranges, strawberries, broccoli, potatoes."]
+  };
+  var MNK = Object.keys(MN);
+  var SUPRX = [["vd", /vitamin\s*d|\bd3\b|cholecalciferol/, 10], ["vc", /vitamin\s*c|ascorb/, null], ["b12", /b\s*-?12|cobalamin/, null], ["b9", /folic|folate/, 400], ["fe", /\biron\b|ferrous/, 14], ["zn", /\bzinc\b/, null], ["mg", /magnesium/, null], ["ca", /calcium/, null], ["io", /iodine|kelp/, null], ["se", /selenium/, null], ["kp", /potassium/, null], ["b6", /\bb\s*-?6\b|pyridoxine/, null], ["ve", /vitamin\s*e\b/, null], ["va", /vitamin\s*a\b/, null], ["vk", /vitamin\s*k/, null]];
+  var MULTI = { va: 800, vd: 5, ve: 12, vk: 75, vc: 80, b1: 1.1, b2: 1.4, b3: 16, b6: 1.4, b9: 200, b12: 2.5, fe: 14, zn: 10, se: 55, io: 150 };
+  var add = (a, b, f = 1) => {
+    if (!b) return a;
+    for (const k in b) a[k] = (a[k] || 0) + b[k] * f;
+    return a;
+  };
+  var rni = (k, male) => {
+    const v = MN[k][2];
+    return Array.isArray(v) ? v[male ? 0 : 1] : v;
+  };
+  var pct = (k, v, male) => Math.round(v / rni(k, male) * 100);
+  function supplement(x) {
+    const s = `${x.n || ""} ${x.dose || ""}`.toLowerCase(), o = {};
+    if (/multi ?vit|a-?z|centrum|wellman|wellwoman|perfectil/.test(s)) {
+      Object.assign(o, MULTI);
+    }
+    SUPRX.forEach(([k, re, def]) => {
+      if (!re.test(s)) return;
+      const unit = MN[k][1];
+      let v = null;
+      const m = s.match(/(\d+(?:\.\d+)?)\s*(mg|µg|ug|mcg|iu)\b/);
+      if (m) {
+        let n2 = +m[1], u = m[2];
+        if (u === "iu") n2 = k === "vd" ? n2 / 40 : k === "ve" ? n2 * 0.67 : k === "va" ? n2 * 0.3 : n2;
+        else if (u === "mg" !== (unit === "mg")) n2 = u === "mg" ? n2 * 1e3 : n2 / 1e3;
+        v = n2;
+      } else v = def;
+      if (v != null) o[k] = v;
+    });
+    const n = s.match(/(\d+)\s*(tablets?|capsules?|softgels?|gummies)/);
+    const f = n ? Math.min(4, +n[1]) : 1;
+    for (const k in o) o[k] *= f;
+    return o;
+  }
+  function day({ meals = [], sups = [], taken = [] }) {
+    const o = {}, sup = {};
+    let have = 0, n = 0;
+    meals.forEach((x) => {
+      n++;
+      if (x.mi && Object.keys(x.mi).length) {
+        have++;
+        add(o, x.mi);
+      }
+    });
+    sups.forEach((x) => {
+      if (taken.includes(x.id)) add(sup, supplement(x));
+    });
+    add(o, sup);
+    return { o, sup, have, n };
+  }
+  function range(days) {
+    const R = {}, S2 = {};
+    let have = 0, n = 0, dn = 0;
+    days.forEach((r) => {
+      if (r.have || Object.keys(r.sup).length) {
+        dn++;
+        add(R, r.o);
+        add(S2, r.sup);
+      }
+      have += r.have;
+      n += r.n;
+    });
+    const per = {};
+    MNK.forEach((k) => per[k] = dn ? (R[k] || 0) / dn : 0);
+    return { per, sup: S2, dn, have, n, na: dn ? (R.na || 0) / dn : 0 };
+  }
+  var SWRE = /\b(diet|zero|sugar[- ]?free|no added sugar|max)\b|sucralose|aspartame|acesulfame|stevia/i;
+  function sweetCount({ meals = [], drk = [], cafl = [] }) {
+    let n = 0;
+    meals.forEach((x) => {
+      if (x.sw || x.drink && SWRE.test(x.n || "")) n++;
+    });
+    drk.forEach((x) => {
+      if (x.sw) n++;
+    });
+    cafl.forEach((x) => {
+      if (x.scan && x.sw && !x.inMeal) n++;
+    });
+    return n;
+  }
+  function watch({ meals = [], day: r, male, sweet = 0, kg }) {
+    const out = [];
+    let sug = 0, sf = 0, anyS = false, anyF = false;
+    meals.forEach((x) => {
+      if (x.sug != null) {
+        sug += +x.sug;
+        anyS = true;
+      }
+      if (x.sf != null) {
+        sf += +x.sf;
+        anyF = true;
+      }
+    });
+    const na = r.o.na || 0;
+    if (na > 2400) out.push(["Salt", `About ${(na * 2.5 / 1e3).toFixed(1)} g of salt today, over the 6 g a day guide. Ready meals, bread, cheese and sauces are the usual sources.`]);
+    if (anyS && sug > 90) out.push(["Sugar", `${Math.round(sug)} g of sugars today, over the 90 g label reference.`]);
+    const sfl = male ? 30 : 20;
+    if (anyF && sf > sfl) out.push(["Saturated fat", `${Math.round(sf)} g today, over the ${sfl} g guide. Butter, cheese, fatty meat and pastry are common sources.`]);
+    MNK.forEach((k) => {
+      const ul = MN[k][3];
+      if (ul && (r.o[k] || 0) > ul) out.push([MN[k][0], `${Math.round(r.o[k])} ${MN[k][1]} today, above the ${ul} ${MN[k][1]} safe upper level${(r.sup[k] || 0) > ul * 0.5 ? ", mostly from supplements. Check the doses" : ""}.`]);
+    });
+    if (sweet) {
+      const cans = Math.round(40 * (kg || 70) / 250);
+      out.push(["Sweeteners", `${sweet} sweetened drink${sweet === 1 ? "" : "s"} today. They’re considered safe in normal amounts: for your weight, the aspartame limit is about ${cans} cans a day. The WHO suggests not relying on sweeteners to manage weight.`]);
+    }
+    return out;
+  }
+  var rows = (per, male) => MNK.map((k) => [k, per[k] || 0]).sort((a, b) => pct(a[0], a[1], male) - pct(b[0], b[1], male));
+
+  // src/lib/product.js
+  var product_exports = {};
+  __export(product_exports, {
+    ADD: () => ADD,
+    ADDC: () => ADDC,
+    ADDN: () => ADDN,
+    NSP: () => NSP,
+    PROTRE: () => PROTRE,
+    RTBAND: () => RTBAND,
+    SDOSE: () => SDOSE,
+    SUPRE: () => SUPRE,
+    SUPUL: () => SUPUL,
+    fromOFF: () => rtFrom,
+    nsCalc: () => nsCalc,
+    nsTo100: () => nsTo100,
+    rtAddRow: () => rtAddRow,
+    rtFrom: () => rtFrom,
+    rtN: () => rtN,
+    rtProtein: () => rtProtein,
+    rtScore: () => rtScore,
+    rtSupp: () => rtSupp,
+    score: () => rtScore,
+    supDoses: () => supDoses
+  });
+  var ADD = {
+    e102: ["Tartrazine", 2, "An azo colour. In the Southampton study a mix of colours like this was linked to hyperactivity in some children, so UK packs must carry a warning."],
+    e104: ["Quinoline yellow", 2, "One of the six “Southampton” colours that need a warning on UK packs."],
+    e110: ["Sunset yellow", 2, "One of the six “Southampton” colours that need a warning on UK packs."],
+    e122: ["Carmoisine", 2, "One of the six “Southampton” colours that need a warning on UK packs."],
+    e124: ["Ponceau 4R", 2, "One of the six “Southampton” colours that need a warning on UK packs."],
+    e129: ["Allura red", 2, "One of the six “Southampton” colours that need a warning on UK packs."],
+    e127: ["Erythrosine", 2, "A red colour with limited approved uses; it affects the thyroid at high doses in animal studies."],
+    e133: ["Brilliant blue", 1, "A synthetic colour; considered safe at current intakes, with an acceptable daily intake set by EFSA."],
+    e150c: ["Ammonia caramel", 2, "Can contain 4-MEI, which IARC lists as possibly carcinogenic."],
+    e150d: ["Sulphite ammonia caramel", 2, "Can contain 4-MEI, which IARC lists as possibly carcinogenic. Common in cola."],
+    e171: ["Titanium dioxide", 3, "Banned in food in the EU since 2022 because EFSA could not rule out damage to DNA. Still allowed in Great Britain."],
+    e200: ["Sorbic acid", 0, ""],
+    e202: ["Potassium sorbate", 0, ""],
+    e210: ["Benzoic acid", 2, "Can form small amounts of benzene with vitamin C in drinks; some people are sensitive to it."],
+    e211: ["Sodium benzoate", 2, "Can form small amounts of benzene with vitamin C in drinks; linked with hyperactivity in the Southampton study."],
+    e212: ["Potassium benzoate", 2, "Same concerns as sodium benzoate."],
+    e220: ["Sulphur dioxide", 2, "Can trigger asthma in sensitive people; it’s an allergen that must be labelled."],
+    e223: ["Sodium metabisulphite", 2, "A sulphite: can trigger asthma in sensitive people."],
+    e224: ["Potassium metabisulphite", 2, "A sulphite: can trigger asthma in sensitive people."],
+    e228: ["Potassium bisulphite", 2, "A sulphite: can trigger asthma in sensitive people."],
+    e249: ["Potassium nitrite", 3, "Nitrites in processed meat form nitrosamines. IARC classes processed meat as carcinogenic, and NutriNet-Santé linked nitrites to higher cancer and diabetes risk."],
+    e250: ["Sodium nitrite", 3, "Nitrites in processed meat form nitrosamines. IARC classes processed meat as carcinogenic, and NutriNet-Santé linked nitrites to higher cancer and diabetes risk."],
+    e251: ["Sodium nitrate", 3, "Turns into nitrite in cured meat; same concerns as nitrites."],
+    e252: ["Potassium nitrate", 3, "Turns into nitrite in cured meat; same concerns as nitrites."],
+    e300: ["Vitamin C", 0, ""],
+    e301: ["Sodium ascorbate", 0, ""],
+    e306: ["Vitamin E", 0, ""],
+    e307: ["Alpha-tocopherol", 0, ""],
+    e320: ["BHA", 3, "IARC lists it as possibly carcinogenic, and it may disrupt hormones."],
+    e321: ["BHT", 2, "Under review; some animal studies show effects on the liver and thyroid."],
+    e322: ["Lecithins", 0, ""],
+    e330: ["Citric acid", 0, ""],
+    e331: ["Sodium citrates", 0, ""],
+    e332: ["Potassium citrates", 0, ""],
+    e334: ["Tartaric acid", 0, ""],
+    e338: ["Phosphoric acid", 2, "High phosphate intake from additives is linked with heart and kidney strain; common in cola."],
+    e339: ["Sodium phosphates", 2, "Added phosphates are absorbed far more than natural ones; high intakes are linked with heart and kidney problems."],
+    e340: ["Potassium phosphates", 2, "Added phosphates are absorbed far more than natural ones."],
+    e341: ["Calcium phosphates", 1, "Added phosphate; fine in normal amounts."],
+    e450: ["Diphosphates", 2, "Added phosphates are absorbed far more than natural ones."],
+    e451: ["Triphosphates", 2, "Added phosphates are absorbed far more than natural ones."],
+    e452: ["Polyphosphates", 2, "Added phosphates are absorbed far more than natural ones."],
+    e407: ["Carrageenan", 2, "A seaweed thickener; studies in animals and cells suggest it can inflame the gut."],
+    e407a: ["Processed seaweed", 2, "Similar concerns to carrageenan."],
+    e410: ["Locust bean gum", 0, ""],
+    e412: ["Guar gum", 0, ""],
+    e414: ["Gum arabic", 0, ""],
+    e415: ["Xanthan gum", 0, ""],
+    e440: ["Pectin", 0, ""],
+    e460: ["Cellulose", 0, ""],
+    e433: ["Polysorbate 80", 2, "An emulsifier that changed gut bacteria and caused inflammation in mice; NutriNet-Santé linked emulsifiers with heart disease."],
+    e466: ["Carboxymethylcellulose", 2, "An emulsifier that changed gut bacteria in mice and in a small human trial (Chassaing 2022)."],
+    e471: ["Mono- and diglycerides", 1, "The most common emulsifier; NutriNet-Santé linked higher intakes with heart disease. Fine now and then."],
+    e472e: ["DATEM", 1, "An emulsifier in bread; linked with heart disease in NutriNet-Santé at high intakes."],
+    e476: ["PGPR", 1, "An emulsifier in chocolate; safe in normal amounts."],
+    e481: ["Sodium stearoyl lactylate", 1, "An emulsifier; safe in normal amounts."],
+    e621: ["Monosodium glutamate", 1, "Safe for most people; adds sodium."],
+    e627: ["Disodium guanylate", 1, "A flavour enhancer; usually used with MSG."],
+    e631: ["Disodium inosinate", 1, "A flavour enhancer; usually used with MSG."],
+    e635: ["Disodium ribonucleotides", 1, "A flavour enhancer."],
+    e950: ["Acesulfame K", 2, "A sweetener; NutriNet-Santé linked higher intakes with cancer and heart disease (Debras 2022)."],
+    e951: ["Aspartame", 2, "IARC listed it as possibly carcinogenic in 2023; not suitable for people with PKU."],
+    e952: ["Cyclamate", 2, "A sweetener banned in the USA; allowed in the UK within limits."],
+    e954: ["Saccharin", 1, "An older sweetener; considered safe within limits."],
+    e955: ["Sucralose", 2, "A sweetener that may change gut bacteria; one breakdown product damaged DNA in lab tests (2023)."],
+    e960: ["Steviol glycosides", 0, ""],
+    e967: ["Xylitol", 1, "A sugar alcohol; large amounts upset the stomach."],
+    e965: ["Maltitol", 1, "A sugar alcohol; large amounts upset the stomach."],
+    e968: ["Erythritol", 1, "A sugar alcohol; a 2023 study linked high blood levels with clotting risk."],
+    e420: ["Sorbitol", 1, "A sugar alcohol; large amounts upset the stomach."],
+    e1442: ["Hydroxypropyl distarch phosphate", 1, "A modified starch; fine in normal amounts."],
+    e1422: ["Acetylated distarch adipate", 1, "A modified starch; fine in normal amounts."],
+    e160a: ["Beta-carotene", 0, ""],
+    e160c: ["Paprika extract", 0, ""],
+    e162: ["Beetroot red", 0, ""],
+    e100: ["Curcumin", 0, ""],
+    e120: ["Carmine", 1, "A natural red from insects; not vegetarian, and a rare allergen."],
+    e500: ["Sodium carbonates", 0, ""],
+    e503: ["Ammonium carbonates", 0, ""],
+    e290: ["Carbon dioxide", 0, ""],
+    e270: ["Lactic acid", 0, ""],
+    e296: ["Malic acid", 0, ""],
+    e551: ["Silicon dioxide", 1, "An anti-caking agent; EFSA asked for more data on nanoparticles."],
+    e570: ["Stearic acid", 0, ""],
+    e470b: ["Magnesium stearate", 0, ""]
+  };
+  var ADDN = { 0: "Risk-free", 1: "Limited risk", 2: "Moderate risk", 3: "High risk" };
+  var ADDC = { 0: "#3FB37F", 1: "#A6CF5A", 2: "#F2B84B", 3: "#E5674F" };
+  var RTBAND = (s) => s >= 75 ? ["Excellent", "#2FA36B"] : s >= 50 ? ["Good", "#8CC152"] : s >= 25 ? ["Poor", "#F0A23B"] : ["Bad", "#E5674F"];
+  var NSP = (v, th) => {
+    let p = 0;
+    for (const t of th) if (v > t) p++;
+    return p;
+  };
+  function nsCalc(R) {
+    if (R.kind === "drink") {
+      if (R.water) return { s: -1, g: "a" };
+      const N2 = NSP(R.kj, [30, 90, 150, 210, 240, 270, 300, 330, 360]) + NSP(R.sug, [0.5, 2, 3.5, 5, 6, 7, 8, 9, 10, 11]) + NSP(R.sf, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]) + NSP(R.salt, [0.2, 0.4, 0.6, 0.8, 1, 1.2, 1.4, 1.6, 1.8, 2, 2.2, 2.4, 2.6, 2.8, 3, 3.2, 3.4, 3.6, 3.8, 4]) + (R.sw ? 4 : 0);
+      const Pp2 = NSP(R.prot, [1.2, 1.5, 1.8, 2.1, 2.4, 2.7, 3]), F2 = NSP(R.fib, [3, 4.1, 5.2, 6.3, 7.4]), V2 = R.fv > 80 ? 6 : R.fv > 60 ? 4 : R.fv > 40 ? 2 : 0, s2 = N2 - Pp2 - F2 - V2;
+      return { s: s2, g: s2 <= 2 ? "b" : s2 <= 6 ? "c" : s2 <= 9 ? "d" : "e" };
+    }
+    const N = NSP(R.kj, [335, 670, 1005, 1340, 1675, 2010, 2345, 2680, 3015, 3350]) + NSP(R.sug, [3.4, 6.8, 10, 14, 17, 20, 24, 27, 31, 34, 37, 41, 44, 48, 51]) + NSP(R.sf, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]) + NSP(R.salt, [0.2, 0.4, 0.6, 0.8, 1, 1.2, 1.4, 1.6, 1.8, 2, 2.2, 2.4, 2.6, 2.8, 3, 3.2, 3.4, 3.6, 3.8, 4]);
+    const Pp = NSP(R.prot, [2.4, 4.8, 7.2, 9.6, 12, 14, 17]), F = NSP(R.fib, [3, 4.1, 5.2, 6.3, 7.4]), V = R.fv > 80 ? 5 : R.fv > 60 ? 2 : R.fv > 40 ? 1 : 0, s = N - (N >= 11 && !R.cheese ? 0 : Pp) - F - V;
+    return { s, g: s <= 0 ? "a" : s <= 2 ? "b" : s <= 10 ? "c" : s <= 18 ? "d" : "e" };
+  }
+  function nsTo100(s, g, drink) {
+    const B = drink ? { a: [-99, -1, 100, 100], b: [-15, 2, 99, 75], c: [3, 6, 64, 45], d: [7, 9, 44, 25], e: [10, 30, 22, 0] } : { a: [-15, 0, 100, 80], b: [1, 2, 76, 68], c: [3, 10, 64, 45], d: [11, 18, 40, 22], e: [19, 40, 20, 0] };
+    const b = B[g] || B.c, t = Math.max(0, Math.min(1, (s - b[0]) / Math.max(1, b[1] - b[0])));
+    return Math.round(b[2] + (b[3] - b[2]) * t);
+  }
+  var PROTRE = /\b(whey|casein|protein powder|isolate|pea protein|soy protein|vegan protein|mass gainer|clear whey|egg white protein|collagen powder)\b/i;
+  var SUPRE = /\b(vitamin|multivit|capsule|tablet|softgel|gummies|magnesium|zinc|iron|omega|fish oil|creatine|ashwagandha|probiotic|supplement|b12|d3|collagen|electrolyte|pre[- ]?workout)\b/i;
+  function rtFrom(P) {
+    var _a, _b, _c, _d;
+    const n = P.nutriments || {}, v = (x) => x == null || x === "" || isNaN(+x) ? null : +x, cat = P.categories_tags || [], nm = [P.product_name_en, P.product_name, P.generic_name].filter(Boolean).join(" "), ing = (P.ingredients_text_en || P.ingredients_text || "").slice(0, 4e3);
+    const add2 = (P.additives_tags || []).map((x) => x.replace(/^en:/, "").toLowerCase());
+    const kcal = (_a = v(n["energy-kcal_100g"])) != null ? _a : v(n.energy_100g) != null ? kjToKcal(v(n.energy_100g)) : null;
+    const drink = cat.some((c) => /en:beverages|en:drinks|en:waters|en:sodas|en:juices/.test(c)) && !cat.some((c) => /milks|yogurts|plant-milks|en:dairies/.test(c)), water = cat.some((c) => /en:(mineral|spring)-waters|en:waters$/.test(c)) && !(kcal > 0);
+    let kind = drink ? "drink" : "food";
+    const sup = cat.some((c) => /dietary-supplements|food-supplements|vitamins|en:supplements/.test(c)) || SUPRE.test(nm) && !/drink|bar\b|yogh?urt|cereal/i.test(nm);
+    if (PROTRE.test(nm) && (v(n.proteins_100g) || 0) > 40 || cat.some((c) => /protein-powders|whey/.test(c))) kind = "protein";
+    else if (sup) kind = "supp";
+    return {
+      n: (P.product_name_en || P.product_name || "").trim() || "Unnamed product",
+      b: (P.brands || "").split(",")[0].trim(),
+      img: P.image_front_small_url || "",
+      cat,
+      kind,
+      drink: kind === "drink",
+      water,
+      kcal,
+      kj: kcal != null ? kcalToKj(kcal) : null,
+      sug: v(n.sugars_100g),
+      sf: v(n["saturated-fat_100g"]),
+      salt: (_b = v(n.salt_100g)) != null ? _b : v(n.sodium_100g) != null ? v(n.sodium_100g) * 2.5 : null,
+      fib: v(n.fiber_100g),
+      prot: v(n.proteins_100g),
+      fat: v(n.fat_100g),
+      carb: v(n.carbohydrates_100g),
+      fv: (_d = (_c = v(n["fruits-vegetables-legumes-estimate-from-ingredients_100g"])) != null ? _c : v(n["fruits-vegetables-nuts-estimate-from-ingredients_100g"])) != null ? _d : 0,
+      ns: v(P.nutriscore_score),
+      srv: v(P.serving_quantity),
+      ng: (P.nutriscore_grade || "").toLowerCase(),
+      nova: v(P.nova_group),
+      add: add2,
+      lab: (P.labels_tags || []).join(" "),
+      ing,
+      nm,
+      sw: add2.some((a) => /^e9(5\d|6\d)$/.test(a)),
+      cheese: cat.some((c) => /cheeses/.test(c)),
+      cv: cat.some((c) => /cheeses/.test(c))
+    };
+  }
+  function rtScore(R) {
+    var _a, _b, _c, _d, _e, _f;
+    const neg = [], pos = [], miss = [], out = { R, neg, pos, miss, adds: [], note: "" };
+    const adds = [...new Set(R.add)].map((c) => {
+      const a = ADD[c];
+      return a ? { c, n: a[0], r: a[1], w: a[2] } : { c, n: c.toUpperCase(), r: -1, w: "" };
+    }).sort((a, b) => b.r - a.r);
+    out.adds = adds;
+    const hi = adds.some((a) => a.r === 3), pen = adds.reduce((t, a) => t + (a.r === 3 ? 100 : a.r === 2 ? 25 : a.r === 1 ? 8 : 0), 0), A = Math.max(0, 100 - pen);
+    const org = /organic|bio\b|soil-association/.test(R.lab) ? 100 : 0, tested = /informed-sport|informed-choice|nsf|bscg|batch-tested/i.test(R.lab + " " + R.nm + " " + R.ing);
+    if (R.kind === "protein") return rtProtein(R, out, A, hi, tested);
+    if (R.kind === "supp") return rtSupp(R, out, A, hi, tested);
+    ["sug", "sf", "salt", "kcal"].forEach((k) => {
+      if (R[k] == null && !(R.water && k !== "kcal")) miss.push(k);
+    });
+    const R2 = { ...R, sug: (_a = R.sug) != null ? _a : 0, sf: (_b = R.sf) != null ? _b : R.fat != null ? R.fat * 0.35 : 0, salt: (_c = R.salt) != null ? _c : 0, fib: (_d = R.fib) != null ? _d : 0, prot: (_e = R.prot) != null ? _e : 0, kj: (_f = R.kj) != null ? _f : 0 };
+    let ns = R.ns != null && R.ng && !miss.length && !R.edited ? { s: R.ns, g: R.ng } : nsCalc(R2);
+    const Nu = nsTo100(ns.s, ns.g, R.drink);
+    let sc = Math.round(Nu * 0.6 + A * 0.3 + org * 0.1);
+    if (hi) sc = Math.min(sc, 49);
+    if (miss.includes("sug") || miss.includes("salt")) sc = Math.min(sc, 60);
+    if (R.water) sc = Math.max(sc, 95);
+    const L = R.drink ? { fat: [1.5, 8.75], sf: [0.75, 2.5], sug: [2.5, 11.25], salt: [0.3, 0.75], kcal: [20, 60] } : { fat: [3, 17.5], sf: [1.5, 5], sug: [5, 22.5], salt: [0.3, 1.5], kcal: [160, 360] };
+    const u = R.drink ? "100 ml" : "100 g";
+    const PRI = { sug: [90, "sugar"], sf: [20, "saturated fat"], salt: [6, "salt"] };
+    const row = (k, name, val, unit, lim, words, why) => {
+      if (val == null) return;
+      let lv = val <= lim[0] ? 0 : val <= lim[1] ? 1 : 2, sub = words[lv], vs = `${rtN(val)} ${unit}`;
+      if (lv < 2 && PRI[k] && R.srv > 0) {
+        const per = val * R.srv / 100;
+        if (per > PRI[k][0] * 0.3) {
+          lv = 2;
+          sub = `High in ${PRI[k][1]} per serving`;
+          vs = `${rtN(per)} ${unit} a serving`;
+          why = why + ` One serving has ${rtN(per)} g, more than 30% of a day’s reference intake.`;
+        }
+      }
+      const item = { k, name, v: vs, lv, sub, why, pos: lim[1] * 1.6, val, lim };
+      (lv === 0 ? pos : neg).push(item);
+    };
+    row("kcal", "Calories", R.kcal, "kcal", L.kcal, ["Low in calories", "Moderate calories", "High in calories"], `Per ${u}. Energy dense foods make it easy to eat more than you mean to.`);
+    row("sug", "Sugar", R.sug, "g", L.sug, ["Low in sugar", "Some sugar", "High in sugar"], `Per ${u}. UK packs go amber above ${L.sug[0]} g and red above ${L.sug[1]} g. Adults should have no more than 30 g of free sugars a day.`);
+    row("sf", "Saturated fat", R.sf, "g", L.sf, ["Low in saturated fat", "Some saturated fat", "High in saturated fat"], `Per ${u}. Red above ${L.sf[1]} g. Too much raises LDL cholesterol; the UK limit is 30 g a day for men and 20 g for women.`);
+    row("salt", "Salt", R.salt, "g", L.salt, ["Low in salt", "Some salt", "High in salt"], `Per ${u}. Red above ${L.salt[1]} g. Adults should have less than 6 g of salt a day.`);
+    if (R.prot != null && R.kcal > 0) {
+      const sh = R.prot * 4 / R.kcal;
+      if (sh >= 0.2) pos.push({ k: "prot", name: "Protein", v: `${rtN(R.prot)} g`, lv: 0, sub: "High in protein", why: "At least 20% of its calories come from protein, which is the UK and EU bar for “high protein”." });
+      else if (sh >= 0.12) pos.push({ k: "prot", name: "Protein", v: `${rtN(R.prot)} g`, lv: 0, sub: "A source of protein", why: "At least 12% of its calories come from protein." });
+    }
+    if (R.fib != null && R.fib >= 3) pos.push({ k: "fib", name: "Fibre", v: `${rtN(R.fib)} g`, lv: 0, sub: R.fib >= 6 ? "High in fibre" : "A source of fibre", why: "Most UK adults get about 20 g of the 30 g a day advised. Fibre keeps you full and your gut healthy." });
+    if (R.fv >= 40) pos.push({ k: "fv", name: "Fruit, veg and pulses", v: `${Math.round(R.fv)}%`, lv: 0, sub: "Lots of plants in it", why: "More fruit, vegetables and pulses improves the Nutri-Score." });
+    if (R.fat != null && R.kcal > 0 && !R.drink && R.fat * 9 / R.kcal > 0.35 && !neg.some((x) => x.k === "sf" && x.lv === 2)) neg.push({ k: "fsh", name: "Fat", v: `${Math.round(R.fat * 9 / R.kcal * 100)}% of calories`, lv: 1, sub: "Mostly fat", why: "UK guidance is for fat to be no more than about 35% of your calories over the day." });
+    if (R.sw) neg.push({ k: "sw", name: "Sweeteners", v: "", lv: 1, sub: "Contains sweeteners", why: "Sweeteners keep the taste for sweetness going; WHO advises against using them for weight control (2023)." });
+    if (R.nova === 4) neg.push({ k: "nova", name: "Ultra-processed", v: "", lv: 1, sub: "Made with industrial ingredients", why: "NOVA group 4. Diets high in ultra-processed food are linked with eating more and with poorer health, though not every product is the same." });
+    if (org) pos.push({ k: "org", name: "Organic", v: "", lv: 0, sub: "Certified organic", why: "Worth 10% of the score, as in Yuka." });
+    if (R.lbl) pos.push({ k: "add", name: "Additives", v: "", lv: 1, sub: "Not checked from a label", why: "Scan the barcode to check additives too." });
+    else adds.filter((a) => a.r >= 2).length ? neg.push({ k: "add", name: "Additives", v: `${adds.filter((a) => a.r >= 1).length}`, lv: hi ? 2 : 1, sub: hi ? "Contains a high-risk additive" : "Additives to limit", why: "See the list below." }) : adds.length ? pos.push({ k: "add", name: "Additives", v: "", lv: 0, sub: "No risky additives", why: "Any additives here are low risk." }) : pos.push({ k: "add", name: "Additives", v: "", lv: 0, sub: "No additives", why: "" });
+    out.score = sc;
+    out.parts = { Nu, A, org, ns };
+    if (miss.length) out.note = "Some values are missing from the pack data, so this is a partial score. Add them below.";
+    return out;
+  }
+  function rtProtein(R, out, A, hi, tested) {
+    const { neg, pos } = out;
+    let s = 10;
+    const p = R.prot, ing = (R.ing || "").toLowerCase();
+    if (p != null) {
+      const pts = p >= 80 ? 30 : p >= 70 ? 24 : p >= 60 ? 15 : 5;
+      s += pts;
+      (p >= 70 ? pos : neg).push({ k: "prot", name: "Protein", v: `${rtN(p)} g per 100 g`, lv: p >= 70 ? 0 : 1, sub: p >= 80 ? "Very high in protein, like an isolate" : p >= 70 ? "High in protein" : "Less protein than most powders", why: "Good whey concentrates are around 75 to 80 g per 100 g and isolates 85 to 90 g. Lower usually means more filler or sugar." });
+    } else out.miss.push("prot");
+    if (p != null && R.kcal > 0) {
+      const sh = p * 4 / R.kcal;
+      s += sh >= 0.8 ? 15 : sh >= 0.7 ? 10 : 3;
+      if (sh < 0.7) neg.push({ k: "psh", name: "Protein share", v: `${Math.round(sh * 100)}% of calories`, lv: 1, sub: "A lot of calories from carbs and fat", why: "In a good powder, at least 70% of the calories come from protein." });
+    }
+    const sug = R.sug;
+    if (sug != null) {
+      s += sug <= 5 ? 15 : sug <= 10 ? 10 : sug <= 20 ? 4 : 0;
+      (sug <= 5 ? pos : neg).push({ k: "sug", name: "Sugar", v: `${rtN(sug)} g per 100 g`, lv: sug <= 5 ? 0 : sug <= 20 ? 1 : 2, sub: sug <= 5 ? "Low in sugar" : "Sugar added", why: "Most powders need very little sugar; a lot of it is a sign of a gainer or a dessert-style mix." });
+    } else out.miss.push("sug");
+    const spike = ["glycine", "taurine", "l-glutamine", "glutamine", "l-arginine", "arginine", "creatine", "l-leucine"].filter((x) => new RegExp("\\b" + x + "\\b").test(ing) && !/bcaa|leucine/.test(R.nm.toLowerCase()));
+    if (spike.length) {
+      s -= Math.min(25, spike.length * 12);
+      neg.push({ k: "spk", name: "Added amino acids", v: spike.slice(0, 3).join(", "), lv: 2, sub: "Possible amino spiking", why: "Protein is measured by nitrogen, so cheap free amino acids like glycine and taurine can make the protein figure look higher than the real protein. Check the amino acid profile, or pick a batch-tested brand." });
+    }
+    if (/proprietary|matrix\b|complex\b/.test(ing)) {
+      s -= 8;
+      neg.push({ k: "prop", name: "Proprietary blend", v: "", lv: 1, sub: "Amounts not shown", why: "You can’t see how much of each protein is in it." });
+    }
+    if (tested) {
+      s += 15;
+      pos.push({ k: "tst", name: "Batch tested", v: "", lv: 0, sub: "Informed Sport or similar", why: "Each batch is tested for banned substances, which also means someone has checked what’s in it." });
+    } else neg.push({ k: "tst", name: "Testing", v: "", lv: 1, sub: "No batch-testing mark found", why: "Look for Informed Sport or NSF Certified for Sport on the pot, especially if you compete." });
+    if (/isolate/.test(R.nm.toLowerCase() + ing)) pos.push({ k: "iso", name: "Whey isolate", v: "", lv: 0, sub: "Very little lactose", why: "Isolates are filtered further, so they’re easier on people who struggle with lactose." });
+    if (R.sw) neg.push({ k: "sw", name: "Sweeteners", v: "", lv: 1, sub: "Sweetened", why: "Normal for flavoured powders. Unflavoured ones have none." });
+    s = Math.round(s * 0.75 + A * 0.25);
+    if (hi) s = Math.min(s, 49);
+    s = Math.max(0, Math.min(100, s));
+    rtAddRow(out, hi);
+    out.score = s;
+    out.note = "Protein powders are scored on protein quality and purity, not Nutri-Score.";
+    return out;
+  }
+  function rtAddRow(out, hi) {
+    const adds = out.adds;
+    if (adds.some((a) => a.r >= 2)) out.neg.push({ k: "add", name: "Additives", v: `${adds.filter((a) => a.r >= 1).length}`, lv: hi ? 2 : 1, sub: hi ? "Contains a high-risk additive" : "Additives to limit", why: "See the list below." });
+  }
+  var SDOSE = [["vd", /vitamin\s*d3?\b|cholecalciferol|ergocalciferol/], ["vc", /vitamin\s*c\b|ascorbic/], ["b12", /b12|cobalamin/], ["b6", /\bb6\b|pyridoxine/], ["b9", /folic|folate|methylfolate/], ["mg", /magnesium/], ["zn", /\bzinc\b/], ["fe", /\biron\b|ferrous|ferric/], ["ca", /calcium/], ["se", /selenium/], ["io", /iodine|iodide/], ["va", /vitamin\s*a\b|retinol/], ["ve", /vitamin\s*e\b|tocopherol/], ["vk", /vitamin\s*k/]];
+  function supDoses(txt) {
+    const t = (txt || "").toLowerCase().replace(/mcg|ug/g, "µg"), out = {};
+    SDOSE.forEach(([k, re]) => {
+      const m = t.match(new RegExp("(?:" + re.source + ")[^0-9]{0,40}?(\\d+(?:[.,]\\d+)?)\\s*(mg|µg|iu)", "i"));
+      if (!m) return;
+      let v = +m[1].replace(",", "."), u = m[2].toLowerCase();
+      if (u === "iu") {
+        if (k === "vd") v = v / 40;
+        else if (k === "ve") v = v * 0.67;
+        else if (k === "va") v = v * 0.3;
+        u = "µg";
+        if (k === "ve") u = "mg";
+      }
+      const want = MN[k] && MN[k][1];
+      if (want === "mg" && u === "µg") v = v / 1e3;
+      if (want === "µg" && u === "mg") v = v * 1e3;
+      out[k] = v;
+    });
+    return out;
+  }
+  var SUPUL = { mg: 250 };
+  function rtSupp(R, out, A, hi, tested) {
+    const { neg, pos } = out;
+    let s = 70;
+    const t = (R.nm + " " + R.ing).toLowerCase(), D = supDoses(R.nm + " . " + R.ing);
+    Object.entries(D).forEach(([k, v]) => {
+      const M = MN[k];
+      if (!M) return;
+      const ri = Array.isArray(M[2]) ? M[2][0] : M[2], ul = SUPUL[k] || M[3], pc = Math.round(v / ri * 100);
+      if (ul && v > ul) {
+        s -= 20;
+        neg.push({ k: "d" + k, name: M[0], v: `${rtN(v)} ${M[1]} · ${pc}% RI`, lv: 2, sub: `${M[0]} above the safe limit`, why: SUPUL[k] ? `EFSA’s safe limit for ${M[0].toLowerCase()} from supplements is ${ul} ${M[1]} a day. More than that often causes diarrhoea.` : `EFSA’s safe upper limit is ${ul} ${M[1]} a day from everything you eat and take. Long term, more than that can do harm.` });
+      } else if (pc > 1e3) {
+        s -= 8;
+        neg.push({ k: "d" + k, name: M[0], v: `${rtN(v)} ${M[1]} · ${pc}% RI`, lv: 1, sub: "A very high dose", why: "Far more than you need. Unless a doctor suggested it, a lower dose does the same job." });
+      } else pos.push({ k: "d" + k, name: M[0], v: `${rtN(v)} ${M[1]} · ${pc}% RI`, lv: 0, sub: pc >= 100 ? "Covers what you need" : "A useful top-up", why: M[4] || "" });
+    });
+    if (/magnesium oxide/.test(t)) {
+      s -= 6;
+      neg.push({ k: "mgo", name: "Magnesium oxide", v: "", lv: 1, sub: "A form your body absorbs less well", why: "Citrate and glycinate are absorbed better in studies (Walker 2003). Oxide is cheap and more likely to upset your stomach." });
+    }
+    if (/ergocalciferol|vitamin d2\b/.test(t)) {
+      s -= 5;
+      neg.push({ k: "d2", name: "Vitamin D2", v: "", lv: 1, sub: "D3 works better", why: "D3 raises vitamin D levels more than D2 (Tripkovic 2012 meta-analysis)." });
+    }
+    if (/creatine/.test(t)) {
+      if (/monohydrate|creapure/.test(t)) pos.push({ k: "cr", name: "Creatine monohydrate", v: "", lv: 0, sub: "The form with the evidence", why: "Monohydrate is the most studied and works; 3 to 5 g a day is enough (ISSN position stand, Kreider 2017)." });
+      else if (/hcl|ethyl ester|buffered|kre-alkalyn/.test(t)) {
+        s -= 8;
+        neg.push({ k: "cr", name: "Creatine form", v: "", lv: 1, sub: "No better than monohydrate", why: "There’s no good evidence that HCl, ethyl ester or buffered creatine beat plain monohydrate, which is cheaper." });
+      }
+    }
+    const caf = (t.match(/caffeine[^0-9]{0,20}(\d{2,4})\s*mg/) || [])[1];
+    if (caf && +caf > 200) {
+      s -= 10;
+      neg.push({ k: "caf", name: "Caffeine", v: `${caf} mg`, lv: +caf > 300 ? 2 : 1, sub: "A big single dose", why: "EFSA says up to 200 mg at once is safe for most adults, and 400 mg over a day." });
+    }
+    if (/proprietary blend|proprietary complex/.test(t)) {
+      s -= 10;
+      neg.push({ k: "prop", name: "Proprietary blend", v: "", lv: 1, sub: "Doses hidden", why: "You can’t tell if each ingredient is at a dose that works." });
+    }
+    if (tested) {
+      s += 15;
+      pos.push({ k: "tst", name: "Batch tested", v: "", lv: 0, sub: "Informed Sport, NSF or similar", why: "An independent lab has checked each batch." });
+    } else neg.push({ k: "tst", name: "Testing", v: "", lv: 1, sub: "No independent testing mark found", why: "UK supplements aren’t checked before sale. Informed Sport or NSF marks mean a lab has tested them." });
+    if (!Object.keys(D).length && !/creatine|omega|fish oil|probiotic|protein/.test(t)) out.note = "Swell couldn’t read the doses. Check the label: you want doses near 100% of the reference intake, and none above the upper limit.";
+    rtAddRow(out, hi);
+    s = Math.round(s * 0.8 + A * 0.2);
+    if (hi) s = Math.min(s, 49);
+    out.score = Math.max(0, Math.min(100, s));
+    if (!out.note) out.note = "Supplements are scored on doses, forms, testing and additives. It says nothing about whether you need it.";
+    return out;
+  }
+  var rtN = (v) => v >= 100 ? Math.round(v) : v >= 10 ? Math.round(v * 10) / 10 : Math.round(v * 100) / 100;
   return __toCommonJS(index_exports);
 })();
 const $=s=>document.querySelector(s);
@@ -6079,7 +6593,7 @@ function nestRing(m,g){const R=[22,17,12,7];let s='<svg viewBox="0 0 50 50" aria
 {const _m=feMac;feMac=function(it){const m=_m.apply(this,arguments),r=FE.rows&&FE.rows[it.c&&it.c[it.pick]];m.sug=r&&r[7]>=0?Math.round(r[7]*it.g/100*10)/10:null;return m}}
 const MK=['na','kp','ca','mg','fe','zn','se','io','va','vd','ve','vk','b1','b2','b3','b6','b9','b12','vc'];
 function rowMi(ri,g){const r=FE.rows&&FE.rows[ri];if(!r)return null;const o={};MK.forEach((k,j)=>{const v=r[9+j];if(v!=null&&v>=0)o[k]=v*g/100});return o}
-const miAdd=(a,b,f=1)=>{if(!b)return a;for(const k in b)a[k]=(a[k]||0)+b[k]*f;return a};
+const miAdd=SWL.nutrition.add; // src/lib/nutrition.js
 const miRound=o=>{const r={};for(const k in o){const v=o[k];if(v>0)r[k]=v>=10?Math.round(v):Math.round(v*100)/100}return r};
 function itSug(it){if(it.off)return it.off.sug!=null?it.off.sug*it.g/100:null;const m=feMac(it);return m.sug}
 function itMi(it){const ri=it.off?it.off.ri:it.c&&it.c[it.pick];if(ri==null)return null;if(it.off&&it.off.mix)return it.off.mix.reduce((a,[r,g])=>miAdd(a,rowMi(r,g*it.g/it.off.mg)),{});return rowMi(ri,it.g)}
@@ -6477,55 +6991,22 @@ window.addEventListener('click',e=>{const el=e.target.closest('[data-a=cyset]');
 // - Coverage: many foods have no nutrient figures, so Swell says how many meals the view is based on.
 // - Supplements count when ticked, read from their name and dose (for example "Vitamin D 25 µg"); a multivitamin is
 //   counted at 100% of the label reference values for vitamins (EU 1169/2011 Annex XIII), which is typical.
-const MN={
- kp:['Potassium','mg',3500,null,'Keeps your heart rhythm, muscles and nerves working, and helps control blood pressure.','Low levels can bring tiredness, weakness and cramps.','Potatoes, bananas, beans and lentils, spinach, yoghurt.'],
- ca:['Calcium','mg',700,1500,'Builds and keeps bones and teeth strong, and helps muscles contract.','Low intake over years weakens bones.','Milk, yoghurt, cheese, fortified plant milks, tofu set with calcium, sardines.'],
- mg:['Magnesium','mg',[300,270],400,'Turns food into energy and helps muscles and nerves work.','Low levels can bring cramps, tiredness and poor sleep.','Nuts, seeds, wholegrains, beans, dark leafy greens, dark chocolate.'],
- fe:['Iron','mg',[8.7,14.8],17,'Makes the haemoglobin that carries oxygen in your blood.','Low iron brings tiredness, breathlessness and pale skin. Heavy periods raise needs.','Red meat, beans and lentils, fortified cereals, tofu, dark leafy greens (with vitamin C to absorb it).'],
- zn:['Zinc','mg',[9.5,7],25,'Supports the immune system, wound healing and how you taste and smell.','Low zinc can slow healing and dull appetite.','Meat, shellfish, cheese, beans, nuts and seeds, wholegrains.'],
- se:['Selenium','µg',[75,60],450,'Protects cells from damage and helps the thyroid and immune system.','Low intake is common in the UK because of soil levels.','Brazil nuts (one or two is plenty), fish, eggs, meat.'],
- io:['Iodine','µg',140,940,'Makes thyroid hormones, which control how fast your body uses energy.','Low iodine can affect the thyroid. Plant milks often have none.','Milk, yoghurt, fish, eggs, iodine-fortified plant milks.'],
- va:['Vitamin A','µg',[700,600],1500,'Keeps your eyes, skin and immune system healthy.','Low intake affects night vision and immunity.','Carrots, sweet potato, spinach, eggs, cheese.'],
- vd:['Vitamin D','µg',10,100,'Helps you absorb calcium for bones, teeth and muscles.','Hard to get from food. The NHS advises 10 µg a day from October to March in the UK.','Oily fish, eggs, fortified cereals and spreads, or a supplement.'],
- ve:['Vitamin E','mg',[13,11],540,'Protects cells from damage and supports skin and eyes.','Rarely low.','Nuts, seeds, plant oils, avocado.'],
- vk:['Vitamin K','µg',70,null,'Helps blood clot and keeps bones healthy.','Rarely low in adults.','Leafy greens, broccoli, cabbage, vegetable oils.'],
- b1:['Thiamin (B1)','mg',[1,.8],null,'Helps release energy from food and keeps nerves healthy.','Low intake brings tiredness and irritability.','Wholegrains, pork, peas, beans, fortified cereals.'],
- b2:['Riboflavin (B2)','mg',[1.3,1.1],null,'Releases energy from food and keeps skin and eyes healthy.','Low intake can cause sore lips and mouth.','Milk, eggs, mushrooms, fortified cereals.'],
- b3:['Niacin (B3)','mg',[17,13],null,'Releases energy from food and keeps skin and nerves healthy.','Rarely low.','Meat, fish, wheat flour, eggs, peanuts.'],
- b6:['Vitamin B6','mg',[1.4,1.2],10,'Helps the body use protein and make red blood cells.','Low intake can cause tiredness and a sore tongue.','Poultry, fish, potatoes, bananas, chickpeas.'],
- b9:['Folate','µg',200,1000,'Helps make healthy red blood cells. Vital before and in early pregnancy (400 µg folic acid advised).','Low folate can cause a type of anaemia and tiredness.','Leafy greens, broccoli, chickpeas, peas, fortified cereals.'],
- b12:['Vitamin B12','µg',1.5,2000,'Keeps nerves healthy and helps make red blood cells.','Low B12 brings tiredness and tingling. Vegans need fortified foods or a supplement.','Meat, fish, milk, cheese, eggs, fortified plant milks and yeast extract.'],
- vc:['Vitamin C','mg',40,1000,'Protects cells, helps wounds heal and helps you absorb iron.','Low intake slows healing and can bring bleeding gums.','Kiwis, peppers, oranges, strawberries, broccoli, potatoes.']};
-const MNK=Object.keys(MN);
-// one or two foods that cover the gap well, for the shopping nudge (item for the list, what to say)
+// the nutrient table and maths now live in src/lib/nutrition.js (2.0 Phase 2)
+const MN=SWL.nutrition.MN,MNK=SWL.nutrition.MNK;
 const MNTIP={kp:['Bananas','a couple of bananas'],ca:['Greek yoghurt','some yoghurt or milk'],mg:['Almonds','a handful of almonds'],fe:['Red lentils','lentils or lean red meat'],zn:['Pumpkin seeds','pumpkin seeds or beef mince'],
  se:['Brazil nuts','a couple of Brazil nuts'],io:['Milk','milk or yoghurt'],va:['Carrots','carrots or sweet potato'],vd:['Salmon fillets','oily fish, or a vitamin D supplement'],ve:['Sunflower seeds','sunflower seeds or almonds'],
  vk:['Spinach','spinach or broccoli'],b1:['Peas','peas or wholemeal bread'],b2:['Mushrooms','mushrooms or eggs'],b3:['Chicken breast','chicken or tuna'],b6:['Chickpeas','chickpeas or bananas'],b9:['Broccoli','broccoli or chickpeas'],b12:['Eggs','eggs, fish or fortified plant milk'],vc:['Kiwis','kiwis, peppers or oranges']};
 const male=()=>S.setup&&S.setup.sex==='m';
-const rni=k=>{const v=MN[k][2];return Array.isArray(v)?v[male()?0:1]:v};
-// supplements, read from the name and dose
-const SUPRX=[['vd',/vitamin\s*d|\bd3\b|cholecalciferol/,10],['vc',/vitamin\s*c|ascorb/,null],['b12',/b\s*-?12|cobalamin/,null],['b9',/folic|folate/,400],['fe',/\biron\b|ferrous/,14],['zn',/\bzinc\b/,null],['mg',/magnesium/,null],['ca',/calcium/,null],['io',/iodine|kelp/,null],['se',/selenium/,null],['kp',/potassium/,null],['b6',/\bb\s*-?6\b|pyridoxine/,null],['ve',/vitamin\s*e\b/,null],['va',/vitamin\s*a\b/,null],['vk',/vitamin\s*k/,null]];
-const MULTI={va:800,vd:5,ve:12,vk:75,vc:80,b1:1.1,b2:1.4,b3:16,b6:1.4,b9:200,b12:2.5,fe:14,zn:10,se:55,io:150};
-function supMi(x){const s=`${x.n||''} ${x.dose||''}`.toLowerCase(),o={};if(/multi ?vit|a-?z|centrum|wellman|wellwoman|perfectil/.test(s)){Object.assign(o,MULTI)}
- SUPRX.forEach(([k,re,def])=>{if(!re.test(s))return;const unit=MN[k][1];let v=null;const m=s.match(/(\d+(?:\.\d+)?)\s*(mg|µg|ug|mcg|iu)\b/);
-  if(m){let n=+m[1],u=m[2];if(u==='iu')n=k==='vd'?n/40:k==='ve'?n*.67:k==='va'?n*.3:n;else if((u==='mg')!==(unit==='mg'))n=u==='mg'?n*1000:n/1000;v=n}else v=def;if(v!=null)o[k]=v});
- const n=s.match(/(\d+)\s*(tablets?|capsules?|softgels?|gummies)/);const f=n?Math.min(4,+n[1]):1;for(const k in o)o[k]*=f;return o}
-function dayMi(d){const L=(S.meals||{})[d]||[],o={},sup={};let have=0,n=0;L.forEach(x=>{n++;if(x.mi&&Object.keys(x.mi).length){have++;miAdd(o,x.mi)}});
- const tk=supTaken(d);(SUP().list||[]).forEach(x=>{if(tk.includes(x.id))miAdd(sup,supMi(x))});miAdd(o,sup);return{o,sup,have,n}}
-function miRange(days){const R={},S2={};let have=0,n=0,dn=0;days.forEach(d=>{const r=dayMi(d);if(r.have||Object.keys(r.sup).length){dn++;miAdd(R,r.o);miAdd(S2,r.sup)}have+=r.have;n+=r.n});
- const per={};MNK.forEach(k=>per[k]=dn?(R[k]||0)/dn:0);return{per,sup:S2,dn,have,n,na:dn?(R.na||0)/dn:0}}
-const miPct=(k,v)=>Math.round(v/rni(k)*100);
+const rni=k=>SWL.nutrition.rni(k,male());
+const SUPRX=SWL.nutrition.SUPRX,MULTI=SWL.nutrition.MULTI,supMi=SWL.nutrition.supplement;
+function dayMi(d){return SWL.nutrition.day({meals:(S.meals||{})[d]||[],sups:SUP().list||[],taken:supTaken(d)})}
+function miRange(days){return SWL.nutrition.range(days.map(dayMi))}
+const miPct=(k,v)=>SWL.nutrition.pct(k,v,male());
 // what to watch today
-function watchList(d){const L=(S.meals||{})[d]||[],r=dayMi(d),out=[];let sug=0,sf=0,anyS=false,anyF=false;L.forEach(x=>{if(x.sug!=null){sug+=+x.sug;anyS=true}if(x.sf!=null){sf+=+x.sf;anyF=true}});
- const na=r.o.na||0;if(na>2400)out.push(['Salt',`About ${(na*2.5/1000).toFixed(1)} g of salt today, over the 6 g a day guide. Ready meals, bread, cheese and sauces are the usual sources.`]);
- if(anyS&&sug>90)out.push(['Sugar',`${Math.round(sug)} g of sugars today, over the 90 g label reference.`]);
- const sfl=male()?30:20;if(anyF&&sf>sfl)out.push(['Saturated fat',`${Math.round(sf)} g today, over the ${sfl} g guide. Butter, cheese, fatty meat and pastry are common sources.`]);
- MNK.forEach(k=>{const ul=MN[k][3];if(ul&&(r.o[k]||0)>ul)out.push([MN[k][0],`${Math.round(r.o[k])} ${MN[k][1]} today, above the ${ul} ${MN[k][1]} safe upper level${(r.sup[k]||0)>ul*.5?', mostly from supplements. Check the doses':''}.`])});
- const sw=sweetToday(d);if(sw.n){const kg=bodyKg()||70,cans=Math.round(40*kg/250);out.push(['Sweeteners',`${sw.n} sweetened drink${sw.n===1?'':'s'} today. They’re considered safe in normal amounts: for your weight, the aspartame limit is about ${cans} cans a day. The WHO suggests not relying on sweeteners to manage weight.`])}
- return out}
+function watchList(d){return SWL.nutrition.watch({meals:(S.meals||{})[d]||[],day:dayMi(d),male:male(),sweet:sweetToday(d).n,kg:bodyKg()})}
 // sweetened drinks: from scanned additives (E950 to E969 and steviol glycosides) or the name
-const SWRE=/\b(diet|zero|sugar[- ]?free|no added sugar|max)\b|sucralose|aspartame|acesulfame|stevia/i;
-function sweetToday(d){let n=0;((S.meals||{})[d]||[]).forEach(x=>{if(x.sw||x.drink&&SWRE.test(x.n||''))n++});((S.drk||{})[d]||[]).forEach(x=>{if(x.sw)n++});((S.cafl||{})[d]||[]).forEach(x=>{if(x.scan&&x.sw&&!x.inMeal)n++});return{n}}
+const SWRE=SWL.nutrition.SWRE;
+function sweetToday(d){return{n:SWL.nutrition.sweetCount({meals:(S.meals||{})[d]||[],drk:(S.drk||{})[d]||[],cafl:(S.cafl||{})[d]||[]})}}
 // scanned products: additives tell us about sweeteners; trivial drinks are remembered for this even though they stay out of the food log
 {const _bp=bcProd;bcProd=function(j){const p=_bp.apply(this,arguments),P=j.product||{},n=P.nutriments||{},ad=(P.additives_tags||[]).join(' '),nm=`${P.product_name||''} ${P.product_name_en||''}`;
  p.sw=/en:e9(5\d|6[0-9])\b/.test(ad)||SWRE.test(nm)?1:0;const v=x=>x==null||x===''||isNaN(+x)?null:+x;p.sf100=v(n['saturated-fat_100g']);return p}}
@@ -6537,7 +7018,7 @@ function sweetToday(d){let n=0;((S.meals||{})[d]||[]).forEach(x=>{if(x.sw||x.dri
 window.addEventListener('click',e=>{const el=e.target.closest('[data-a=addm]');if(!el||!MX||MX.sf==null)return;const before=((S.meals||{})[today()]||[]).length,sf=MX.sf,k=MX.k;setTimeout(()=>{const L=(S.meals||{})[today()]||[];if(L.length!==before+1)return;const x=L[L.length-1];if(x.sf==null)x.sf=Math.round(sf*(k>0?(+x.k||0)/k:1)*10)/10;save()},0)},true);
 // the Diet card
 let MNV='d';
-function mnRows(per){return MNK.map(k=>[k,per[k]||0]).sort((a,b)=>miPct(a[0],a[1])-miPct(b[0],b[1]))}
+function mnRows(per){return SWL.nutrition.rows(per,male())}
 function mnCard(){const t=today(),wk=[...Array(7)].map((_,i)=>addDays(t,-i)).filter(d=>d<=realToday()),R=MNV==='w'?miRange(wk):miRange([t]);
  const rows=mnRows(R.per),low=rows.filter(([k,v])=>miPct(k,v)<67),cov=rows.length-low.length,W=MNV==='d'?watchList(t):[];
  const tip=low.length&&R.dn?low.find(([k])=>MNTIP[k]):null;
@@ -7551,106 +8032,8 @@ function spDraw2(S2,Y,fade){const {c,q,K}=S2,x=c.getContext('2d'),cw=c.width,ch=
 .rtentry svg{width:26px;height:26px;flex:none}.rtentry b{display:block;font-size:16px;margin-bottom:2px}.rtentry small{display:block;font-size:12.5px;line-height:1.35;opacity:.72}
 @media (prefers-reduced-motion:reduce){.rtrow{animation:none;opacity:1;transform:none}#rt{animation:none}}`;document.head.appendChild(st)})();
 // additives: code -> [name, risk 0 none, 1 limited, 2 moderate, 3 high, why]
-const ADD={e102:['Tartrazine',2,'An azo colour. In the Southampton study a mix of colours like this was linked to hyperactivity in some children, so UK packs must carry a warning.'],e104:['Quinoline yellow',2,'One of the six “Southampton” colours that need a warning on UK packs.'],e110:['Sunset yellow',2,'One of the six “Southampton” colours that need a warning on UK packs.'],e122:['Carmoisine',2,'One of the six “Southampton” colours that need a warning on UK packs.'],e124:['Ponceau 4R',2,'One of the six “Southampton” colours that need a warning on UK packs.'],e129:['Allura red',2,'One of the six “Southampton” colours that need a warning on UK packs.'],
- e127:['Erythrosine',2,'A red colour with limited approved uses; it affects the thyroid at high doses in animal studies.'],e133:['Brilliant blue',1,'A synthetic colour; considered safe at current intakes, with an acceptable daily intake set by EFSA.'],e150c:['Ammonia caramel',2,'Can contain 4-MEI, which IARC lists as possibly carcinogenic.'],e150d:['Sulphite ammonia caramel',2,'Can contain 4-MEI, which IARC lists as possibly carcinogenic. Common in cola.'],e171:['Titanium dioxide',3,'Banned in food in the EU since 2022 because EFSA could not rule out damage to DNA. Still allowed in Great Britain.'],
- e200:['Sorbic acid',0,''],e202:['Potassium sorbate',0,''],e210:['Benzoic acid',2,'Can form small amounts of benzene with vitamin C in drinks; some people are sensitive to it.'],e211:['Sodium benzoate',2,'Can form small amounts of benzene with vitamin C in drinks; linked with hyperactivity in the Southampton study.'],e212:['Potassium benzoate',2,'Same concerns as sodium benzoate.'],
- e220:['Sulphur dioxide',2,'Can trigger asthma in sensitive people; it’s an allergen that must be labelled.'],e223:['Sodium metabisulphite',2,'A sulphite: can trigger asthma in sensitive people.'],e224:['Potassium metabisulphite',2,'A sulphite: can trigger asthma in sensitive people.'],e228:['Potassium bisulphite',2,'A sulphite: can trigger asthma in sensitive people.'],
- e249:['Potassium nitrite',3,'Nitrites in processed meat form nitrosamines. IARC classes processed meat as carcinogenic, and NutriNet-Santé linked nitrites to higher cancer and diabetes risk.'],e250:['Sodium nitrite',3,'Nitrites in processed meat form nitrosamines. IARC classes processed meat as carcinogenic, and NutriNet-Santé linked nitrites to higher cancer and diabetes risk.'],e251:['Sodium nitrate',3,'Turns into nitrite in cured meat; same concerns as nitrites.'],e252:['Potassium nitrate',3,'Turns into nitrite in cured meat; same concerns as nitrites.'],
- e300:['Vitamin C',0,''],e301:['Sodium ascorbate',0,''],e306:['Vitamin E',0,''],e307:['Alpha-tocopherol',0,''],e320:['BHA',3,'IARC lists it as possibly carcinogenic, and it may disrupt hormones.'],e321:['BHT',2,'Under review; some animal studies show effects on the liver and thyroid.'],e322:['Lecithins',0,''],e330:['Citric acid',0,''],e331:['Sodium citrates',0,''],e332:['Potassium citrates',0,''],e334:['Tartaric acid',0,''],
- e338:['Phosphoric acid',2,'High phosphate intake from additives is linked with heart and kidney strain; common in cola.'],e339:['Sodium phosphates',2,'Added phosphates are absorbed far more than natural ones; high intakes are linked with heart and kidney problems.'],e340:['Potassium phosphates',2,'Added phosphates are absorbed far more than natural ones.'],e341:['Calcium phosphates',1,'Added phosphate; fine in normal amounts.'],e450:['Diphosphates',2,'Added phosphates are absorbed far more than natural ones.'],e451:['Triphosphates',2,'Added phosphates are absorbed far more than natural ones.'],e452:['Polyphosphates',2,'Added phosphates are absorbed far more than natural ones.'],
- e407:['Carrageenan',2,'A seaweed thickener; studies in animals and cells suggest it can inflame the gut.'],e407a:['Processed seaweed',2,'Similar concerns to carrageenan.'],e410:['Locust bean gum',0,''],e412:['Guar gum',0,''],e414:['Gum arabic',0,''],e415:['Xanthan gum',0,''],e440:['Pectin',0,''],e460:['Cellulose',0,''],
- e433:['Polysorbate 80',2,'An emulsifier that changed gut bacteria and caused inflammation in mice; NutriNet-Santé linked emulsifiers with heart disease.'],e466:['Carboxymethylcellulose',2,'An emulsifier that changed gut bacteria in mice and in a small human trial (Chassaing 2022).'],e471:['Mono- and diglycerides',1,'The most common emulsifier; NutriNet-Santé linked higher intakes with heart disease. Fine now and then.'],e472e:['DATEM',1,'An emulsifier in bread; linked with heart disease in NutriNet-Santé at high intakes.'],e476:['PGPR',1,'An emulsifier in chocolate; safe in normal amounts.'],e481:['Sodium stearoyl lactylate',1,'An emulsifier; safe in normal amounts.'],
- e621:['Monosodium glutamate',1,'Safe for most people; adds sodium.'],e627:['Disodium guanylate',1,'A flavour enhancer; usually used with MSG.'],e631:['Disodium inosinate',1,'A flavour enhancer; usually used with MSG.'],e635:['Disodium ribonucleotides',1,'A flavour enhancer.'],
- e950:['Acesulfame K',2,'A sweetener; NutriNet-Santé linked higher intakes with cancer and heart disease (Debras 2022).'],e951:['Aspartame',2,'IARC listed it as possibly carcinogenic in 2023; not suitable for people with PKU.'],e952:['Cyclamate',2,'A sweetener banned in the USA; allowed in the UK within limits.'],e954:['Saccharin',1,'An older sweetener; considered safe within limits.'],e955:['Sucralose',2,'A sweetener that may change gut bacteria; one breakdown product damaged DNA in lab tests (2023).'],e960:['Steviol glycosides',0,''],e967:['Xylitol',1,'A sugar alcohol; large amounts upset the stomach.'],e965:['Maltitol',1,'A sugar alcohol; large amounts upset the stomach.'],e968:['Erythritol',1,'A sugar alcohol; a 2023 study linked high blood levels with clotting risk.'],e420:['Sorbitol',1,'A sugar alcohol; large amounts upset the stomach.'],e1442:['Hydroxypropyl distarch phosphate',1,'A modified starch; fine in normal amounts.'],e1422:['Acetylated distarch adipate',1,'A modified starch; fine in normal amounts.'],
- e160a:['Beta-carotene',0,''],e160c:['Paprika extract',0,''],e162:['Beetroot red',0,''],e100:['Curcumin',0,''],e120:['Carmine',1,'A natural red from insects; not vegetarian, and a rare allergen.'],e500:['Sodium carbonates',0,''],e503:['Ammonium carbonates',0,''],e290:['Carbon dioxide',0,''],e270:['Lactic acid',0,''],e296:['Malic acid',0,''],e551:['Silicon dioxide',1,'An anti-caking agent; EFSA asked for more data on nanoparticles.'],e570:['Stearic acid',0,''],e470b:['Magnesium stearate',0,'']};
-const ADDN={0:'Risk-free',1:'Limited risk',2:'Moderate risk',3:'High risk'},ADDC={0:'#3FB37F',1:'#A6CF5A',2:'#F2B84B',3:'#E5674F'};
-const RTBAND=s=>s>=75?['Excellent','#2FA36B']:s>=50?['Good','#8CC152']:s>=25?['Poor','#F0A23B']:['Bad','#E5674F'];
-// 2023 Nutri-Score
-const NSP=(v,th)=>{let p=0;for(const t of th)if(v>t)p++;return p};
-function nsCalc(R){if(R.kind==='drink'){if(R.water)return{s:-1,g:'a'};const N=NSP(R.kj,[30,90,150,210,240,270,300,330,360])+NSP(R.sug,[.5,2,3.5,5,6,7,8,9,10,11])+NSP(R.sf,[1,2,3,4,5,6,7,8,9,10])+NSP(R.salt,[.2,.4,.6,.8,1,1.2,1.4,1.6,1.8,2,2.2,2.4,2.6,2.8,3,3.2,3.4,3.6,3.8,4])+(R.sw?4:0);
-  const Pp=NSP(R.prot,[1.2,1.5,1.8,2.1,2.4,2.7,3]),F=NSP(R.fib,[3,4.1,5.2,6.3,7.4]),V=R.fv>80?6:R.fv>60?4:R.fv>40?2:0,s=N-Pp-F-V;return{s,g:s<=2?'b':s<=6?'c':s<=9?'d':'e'}}
- const N=NSP(R.kj,[335,670,1005,1340,1675,2010,2345,2680,3015,3350])+NSP(R.sug,[3.4,6.8,10,14,17,20,24,27,31,34,37,41,44,48,51])+NSP(R.sf,[1,2,3,4,5,6,7,8,9,10])+NSP(R.salt,[.2,.4,.6,.8,1,1.2,1.4,1.6,1.8,2,2.2,2.4,2.6,2.8,3,3.2,3.4,3.6,3.8,4]);
- const Pp=NSP(R.prot,[2.4,4.8,7.2,9.6,12,14,17]),F=NSP(R.fib,[3,4.1,5.2,6.3,7.4]),V=R.fv>80?5:R.fv>60?2:R.fv>40?1:0,s=N-(N>=11&&!R.cheese?0:Pp)-F-V;return{s,g:s<=0?'a':s<=2?'b':s<=10?'c':s<=18?'d':'e'}}
-// a grade and score to 0-100 inside the grade's band
-function nsTo100(s,g,drink){const B=drink?{a:[-99,-1,100,100],b:[-15,2,99,75],c:[3,6,64,45],d:[7,9,44,25],e:[10,30,22,0]}:{a:[-15,0,100,80],b:[1,2,76,68],c:[3,10,64,45],d:[11,18,40,22],e:[19,40,20,0]};const b=B[g]||B.c,t=Math.max(0,Math.min(1,(s-b[0])/Math.max(1,b[1]-b[0])));return Math.round(b[2]+(b[3]-b[2])*t)}
-// read a product from Open Food Facts into what the score needs
-const PROTRE=/\b(whey|casein|protein powder|isolate|pea protein|soy protein|vegan protein|mass gainer|clear whey|egg white protein|collagen powder)\b/i;
-const SUPRE=/\b(vitamin|multivit|capsule|tablet|softgel|gummies|magnesium|zinc|iron|omega|fish oil|creatine|ashwagandha|probiotic|supplement|b12|d3|collagen|electrolyte|pre[- ]?workout)\b/i;
-function rtFrom(P){const n=P.nutriments||{},v=x=>x==null||x===''||isNaN(+x)?null:+x,cat=P.categories_tags||[],nm=[P.product_name_en,P.product_name,P.generic_name].filter(Boolean).join(' '),ing=(P.ingredients_text_en||P.ingredients_text||'').slice(0,4000);
- const add=(P.additives_tags||[]).map(x=>x.replace(/^en:/,'').toLowerCase());
- const kcal=v(n['energy-kcal_100g'])??(v(n.energy_100g)!=null?SWL.units.kjToKcal(v(n.energy_100g)):null);
- const drink=cat.some(c=>/en:beverages|en:drinks|en:waters|en:sodas|en:juices/.test(c))&&!cat.some(c=>/milks|yogurts|plant-milks|en:dairies/.test(c)),water=cat.some(c=>/en:(mineral|spring)-waters|en:waters$/.test(c))&&!(kcal>0);
- let kind=drink?'drink':'food';const sup=cat.some(c=>/dietary-supplements|food-supplements|vitamins|en:supplements/.test(c))||SUPRE.test(nm)&&!/drink|bar\b|yogh?urt|cereal/i.test(nm);
- if(PROTRE.test(nm)&&(v(n.proteins_100g)||0)>40||cat.some(c=>/protein-powders|whey/.test(c)))kind='protein';else if(sup)kind='supp';
- return{n:(P.product_name_en||P.product_name||'').trim()||'Unnamed product',b:(P.brands||'').split(',')[0].trim(),img:P.image_front_small_url||'',cat,kind,drink:kind==='drink',water,
-  kcal,kj:kcal!=null?SWL.units.kcalToKj(kcal):null,sug:v(n.sugars_100g),sf:v(n['saturated-fat_100g']),salt:v(n.salt_100g)??(v(n.sodium_100g)!=null?v(n.sodium_100g)*2.5:null),fib:v(n.fiber_100g),prot:v(n.proteins_100g),fat:v(n.fat_100g),carb:v(n.carbohydrates_100g),
-  fv:v(n['fruits-vegetables-legumes-estimate-from-ingredients_100g'])??v(n['fruits-vegetables-nuts-estimate-from-ingredients_100g'])??0,ns:v(P.nutriscore_score),srv:v(P.serving_quantity),ng:(P.nutriscore_grade||'').toLowerCase(),nova:v(P.nova_group),
-  add,lab:(P.labels_tags||[]).join(' '),ing,nm,sw:add.some(a=>/^e9(5\d|6\d)$/.test(a)),cheese:cat.some(c=>/cheeses/.test(c)),cv:cat.some(c=>/cheeses/.test(c))}}
-// the score
-function rtScore(R){const neg=[],pos=[],miss=[],out={R,neg,pos,miss,adds:[],note:''};
- const adds=[...new Set(R.add)].map(c=>{const a=ADD[c];return a?{c,n:a[0],r:a[1],w:a[2]}:{c,n:c.toUpperCase(),r:-1,w:''}}).sort((a,b)=>b.r-a.r);out.adds=adds;
- const hi=adds.some(a=>a.r===3),pen=adds.reduce((t,a)=>t+(a.r===3?100:a.r===2?25:a.r===1?8:0),0),A=Math.max(0,100-pen);
- const org=/organic|bio\b|soil-association/.test(R.lab)?100:0,tested=/informed-sport|informed-choice|nsf|bscg|batch-tested/i.test(R.lab+' '+R.nm+' '+R.ing);
- if(R.kind==='protein')return rtProtein(R,out,A,hi,tested);
- if(R.kind==='supp')return rtSupp(R,out,A,hi,tested);
- ['sug','sf','salt','kcal'].forEach(k=>{if(R[k]==null&&!(R.water&&k!=='kcal'))miss.push(k)});
- const R2={...R,sug:R.sug??0,sf:R.sf??(R.fat!=null?R.fat*.35:0),salt:R.salt??0,fib:R.fib??0,prot:R.prot??0,kj:R.kj??0};
- let ns=R.ns!=null&&R.ng&&!miss.length&&!R.edited?{s:R.ns,g:R.ng}:nsCalc(R2);const Nu=nsTo100(ns.s,ns.g,R.drink);
- let sc=Math.round(Nu*.6+A*.3+org*.1);if(hi)sc=Math.min(sc,49);if(miss.includes('sug')||miss.includes('salt'))sc=Math.min(sc,60);if(R.water)sc=Math.max(sc,95);
- // rows, with the UK traffic-light limits
- const L=R.drink?{fat:[1.5,8.75],sf:[.75,2.5],sug:[2.5,11.25],salt:[.3,.75],kcal:[20,60]}:{fat:[3,17.5],sf:[1.5,5],sug:[5,22.5],salt:[.3,1.5],kcal:[160,360]};
- const u=R.drink?'100 ml':'100 g';
- // a portion can still be red when 100 g isn't: more than 30% of the day's reference intake in one serving (FSA 2016)
- const PRI={sug:[90,'sugar'],sf:[20,'saturated fat'],salt:[6,'salt']};
- const row=(k,name,val,unit,lim,words,why)=>{if(val==null)return;let lv=val<=lim[0]?0:val<=lim[1]?1:2,sub=words[lv],vs=`${rtN(val)} ${unit}`;
-  if(lv<2&&PRI[k]&&R.srv>0){const per=val*R.srv/100;if(per>PRI[k][0]*.3){lv=2;sub=`High in ${PRI[k][1]} per serving`;vs=`${rtN(per)} ${unit} a serving`;why=why+` One serving has ${rtN(per)} g, more than 30% of a day’s reference intake.`}}
-  const item={k,name,v:vs,lv,sub,why,pos:lim[1]*1.6,val,lim};(lv===0?pos:neg).push(item)};
- row('kcal','Calories',R.kcal,'kcal',L.kcal,['Low in calories','Moderate calories','High in calories'],`Per ${u}. Energy dense foods make it easy to eat more than you mean to.`);
- row('sug','Sugar',R.sug,'g',L.sug,['Low in sugar','Some sugar','High in sugar'],`Per ${u}. UK packs go amber above ${L.sug[0]} g and red above ${L.sug[1]} g. Adults should have no more than 30 g of free sugars a day.`);
- row('sf','Saturated fat',R.sf,'g',L.sf,['Low in saturated fat','Some saturated fat','High in saturated fat'],`Per ${u}. Red above ${L.sf[1]} g. Too much raises LDL cholesterol; the UK limit is 30 g a day for men and 20 g for women.`);
- row('salt','Salt',R.salt,'g',L.salt,['Low in salt','Some salt','High in salt'],`Per ${u}. Red above ${L.salt[1]} g. Adults should have less than 6 g of salt a day.`);
- if(R.prot!=null&&R.kcal>0){const sh=R.prot*4/R.kcal;if(sh>=.2)pos.push({k:'prot',name:'Protein',v:`${rtN(R.prot)} g`,lv:0,sub:'High in protein',why:'At least 20% of its calories come from protein, which is the UK and EU bar for “high protein”.'});else if(sh>=.12)pos.push({k:'prot',name:'Protein',v:`${rtN(R.prot)} g`,lv:0,sub:'A source of protein',why:'At least 12% of its calories come from protein.'})}
- if(R.fib!=null&&R.fib>=3)pos.push({k:'fib',name:'Fibre',v:`${rtN(R.fib)} g`,lv:0,sub:R.fib>=6?'High in fibre':'A source of fibre',why:'Most UK adults get about 20 g of the 30 g a day advised. Fibre keeps you full and your gut healthy.'});
- if(R.fv>=40)pos.push({k:'fv',name:'Fruit, veg and pulses',v:`${Math.round(R.fv)}%`,lv:0,sub:'Lots of plants in it',why:'More fruit, vegetables and pulses improves the Nutri-Score.'});
- if(R.fat!=null&&R.kcal>0&&!R.drink&&R.fat*9/R.kcal>.35&&!neg.some(x=>x.k==='sf'&&x.lv===2))neg.push({k:'fsh',name:'Fat',v:`${Math.round(R.fat*9/R.kcal*100)}% of calories`,lv:1,sub:'Mostly fat',why:'UK guidance is for fat to be no more than about 35% of your calories over the day.'});
- if(R.sw)neg.push({k:'sw',name:'Sweeteners',v:'',lv:1,sub:'Contains sweeteners',why:'Sweeteners keep the taste for sweetness going; WHO advises against using them for weight control (2023).'});
- if(R.nova===4)neg.push({k:'nova',name:'Ultra-processed',v:'',lv:1,sub:'Made with industrial ingredients',why:'NOVA group 4. Diets high in ultra-processed food are linked with eating more and with poorer health, though not every product is the same.'});
- if(org)pos.push({k:'org',name:'Organic',v:'',lv:0,sub:'Certified organic',why:'Worth 10% of the score, as in Yuka.'});
- if(R.lbl)pos.push({k:'add',name:'Additives',v:'',lv:1,sub:'Not checked from a label',why:'Scan the barcode to check additives too.'});else adds.filter(a=>a.r>=2).length?neg.push({k:'add',name:'Additives',v:`${adds.filter(a=>a.r>=1).length}`,lv:hi?2:1,sub:hi?'Contains a high-risk additive':'Additives to limit',why:'See the list below.'}):adds.length?pos.push({k:'add',name:'Additives',v:'',lv:0,sub:'No risky additives',why:'Any additives here are low risk.'}):pos.push({k:'add',name:'Additives',v:'',lv:0,sub:'No additives',why:''});
- out.score=sc;out.parts={Nu,A,org,ns};if(miss.length)out.note='Some values are missing from the pack data, so this is a partial score. Add them below.';return out}
-function rtProtein(R,out,A,hi,tested){const {neg,pos}=out;let s=10;const p=R.prot,ing=(R.ing||'').toLowerCase();
- if(p!=null){const pts=p>=80?30:p>=70?24:p>=60?15:5;s+=pts;(p>=70?pos:neg).push({k:'prot',name:'Protein',v:`${rtN(p)} g per 100 g`,lv:p>=70?0:1,sub:p>=80?'Very high in protein, like an isolate':p>=70?'High in protein':'Less protein than most powders',why:'Good whey concentrates are around 75 to 80 g per 100 g and isolates 85 to 90 g. Lower usually means more filler or sugar.'})}else out.miss.push('prot');
- if(p!=null&&R.kcal>0){const sh=p*4/R.kcal;s+=sh>=.8?15:sh>=.7?10:3;if(sh<.7)neg.push({k:'psh',name:'Protein share',v:`${Math.round(sh*100)}% of calories`,lv:1,sub:'A lot of calories from carbs and fat',why:'In a good powder, at least 70% of the calories come from protein.'})}
- const sug=R.sug;if(sug!=null){s+=sug<=5?15:sug<=10?10:sug<=20?4:0;(sug<=5?pos:neg).push({k:'sug',name:'Sugar',v:`${rtN(sug)} g per 100 g`,lv:sug<=5?0:sug<=20?1:2,sub:sug<=5?'Low in sugar':'Sugar added',why:'Most powders need very little sugar; a lot of it is a sign of a gainer or a dessert-style mix.'})}else out.miss.push('sug');
- const spike=['glycine','taurine','l-glutamine','glutamine','l-arginine','arginine','creatine','l-leucine'].filter(x=>new RegExp('\\b'+x+'\\b').test(ing)&&!/bcaa|leucine/.test(R.nm.toLowerCase()));
- if(spike.length){s-=Math.min(25,spike.length*12);neg.push({k:'spk',name:'Added amino acids',v:spike.slice(0,3).join(', '),lv:2,sub:'Possible amino spiking',why:'Protein is measured by nitrogen, so cheap free amino acids like glycine and taurine can make the protein figure look higher than the real protein. Check the amino acid profile, or pick a batch-tested brand.'})}
- if(/proprietary|matrix\b|complex\b/.test(ing)){s-=8;neg.push({k:'prop',name:'Proprietary blend',v:'',lv:1,sub:'Amounts not shown',why:'You can’t see how much of each protein is in it.'})}
- if(tested){s+=15;pos.push({k:'tst',name:'Batch tested',v:'',lv:0,sub:'Informed Sport or similar',why:'Each batch is tested for banned substances, which also means someone has checked what’s in it.'})}else neg.push({k:'tst',name:'Testing',v:'',lv:1,sub:'No batch-testing mark found',why:'Look for Informed Sport or NSF Certified for Sport on the pot, especially if you compete.'});
- if(/isolate/.test(R.nm.toLowerCase()+ing))pos.push({k:'iso',name:'Whey isolate',v:'',lv:0,sub:'Very little lactose',why:'Isolates are filtered further, so they’re easier on people who struggle with lactose.'});
- if(R.sw)neg.push({k:'sw',name:'Sweeteners',v:'',lv:1,sub:'Sweetened',why:'Normal for flavoured powders. Unflavoured ones have none.'});
- s=Math.round(s*.75+A*.25);if(hi)s=Math.min(s,49);s=Math.max(0,Math.min(100,s));
- rtAddRow(out,hi);out.score=s;out.note='Protein powders are scored on protein quality and purity, not Nutri-Score.';return out}
-function rtAddRow(out,hi){const adds=out.adds;if(adds.some(a=>a.r>=2))out.neg.push({k:'add',name:'Additives',v:`${adds.filter(a=>a.r>=1).length}`,lv:hi?2:1,sub:hi?'Contains a high-risk additive':'Additives to limit',why:'See the list below.'})}
-// supplement doses from the name and ingredients, compared with UK reference intakes and EFSA upper limits
-const SDOSE=[['vd',/vitamin\s*d3?\b|cholecalciferol|ergocalciferol/],['vc',/vitamin\s*c\b|ascorbic/],['b12',/b12|cobalamin/],['b6',/\bb6\b|pyridoxine/],['b9',/folic|folate|methylfolate/],['mg',/magnesium/],['zn',/\bzinc\b/],['fe',/\biron\b|ferrous|ferric/],['ca',/calcium/],['se',/selenium/],['io',/iodine|iodide/],['va',/vitamin\s*a\b|retinol/],['ve',/vitamin\s*e\b|tocopherol/],['vk',/vitamin\s*k/]];
-function supDoses(txt){const t=(txt||'').toLowerCase().replace(/mcg|ug/g,'µg'),out={};SDOSE.forEach(([k,re])=>{const m=t.match(new RegExp('(?:'+re.source+')[^0-9]{0,40}?(\\d+(?:[.,]\\d+)?)\\s*(mg|µg|iu)','i'));if(!m)return;let v=+m[1].replace(',','.'),u=m[2].toLowerCase();
-  if(u==='iu'){if(k==='vd')v=v/40;else if(k==='ve')v=v*.67;else if(k==='va')v=v*.3;u='µg';if(k==='ve')u='mg'}const want=MN[k]&&MN[k][1];if(want==='mg'&&u==='µg')v=v/1000;if(want==='µg'&&u==='mg')v=v*1000;out[k]=v});return out}
-// EFSA sets lower limits for some nutrients when they come from supplements (magnesium 250 mg a day)
-const SUPUL={mg:250};
-function rtSupp(R,out,A,hi,tested){const {neg,pos}=out;let s=70;const t=(R.nm+' '+R.ing).toLowerCase(),D=supDoses(R.nm+' . '+R.ing);
- Object.entries(D).forEach(([k,v])=>{const M=MN[k];if(!M)return;const ri=Array.isArray(M[2])?M[2][0]:M[2],ul=SUPUL[k]||M[3],pc=Math.round(v/ri*100);
-  if(ul&&v>ul){s-=20;neg.push({k:'d'+k,name:M[0],v:`${rtN(v)} ${M[1]} · ${pc}% RI`,lv:2,sub:`${M[0]} above the safe limit`,why:SUPUL[k]?`EFSA’s safe limit for ${M[0].toLowerCase()} from supplements is ${ul} ${M[1]} a day. More than that often causes diarrhoea.`:`EFSA’s safe upper limit is ${ul} ${M[1]} a day from everything you eat and take. Long term, more than that can do harm.`})}
-  else if(pc>1000){s-=8;neg.push({k:'d'+k,name:M[0],v:`${rtN(v)} ${M[1]} · ${pc}% RI`,lv:1,sub:'A very high dose',why:'Far more than you need. Unless a doctor suggested it, a lower dose does the same job.'})}
-  else pos.push({k:'d'+k,name:M[0],v:`${rtN(v)} ${M[1]} · ${pc}% RI`,lv:0,sub:pc>=100?'Covers what you need':'A useful top-up',why:M[4]||''})});
- if(/magnesium oxide/.test(t)){s-=6;neg.push({k:'mgo',name:'Magnesium oxide',v:'',lv:1,sub:'A form your body absorbs less well',why:'Citrate and glycinate are absorbed better in studies (Walker 2003). Oxide is cheap and more likely to upset your stomach.'})}
- if(/ergocalciferol|vitamin d2\b/.test(t)){s-=5;neg.push({k:'d2',name:'Vitamin D2',v:'',lv:1,sub:'D3 works better',why:'D3 raises vitamin D levels more than D2 (Tripkovic 2012 meta-analysis).'})}
- if(/creatine/.test(t)){if(/monohydrate|creapure/.test(t))pos.push({k:'cr',name:'Creatine monohydrate',v:'',lv:0,sub:'The form with the evidence',why:'Monohydrate is the most studied and works; 3 to 5 g a day is enough (ISSN position stand, Kreider 2017).'});else if(/hcl|ethyl ester|buffered|kre-alkalyn/.test(t)){s-=8;neg.push({k:'cr',name:'Creatine form',v:'',lv:1,sub:'No better than monohydrate',why:'There’s no good evidence that HCl, ethyl ester or buffered creatine beat plain monohydrate, which is cheaper.'})}}
- const caf=(t.match(/caffeine[^0-9]{0,20}(\d{2,4})\s*mg/)||[])[1];if(caf&&+caf>200){s-=10;neg.push({k:'caf',name:'Caffeine',v:`${caf} mg`,lv:+caf>300?2:1,sub:'A big single dose',why:'EFSA says up to 200 mg at once is safe for most adults, and 400 mg over a day.'})}
- if(/proprietary blend|proprietary complex/.test(t)){s-=10;neg.push({k:'prop',name:'Proprietary blend',v:'',lv:1,sub:'Doses hidden',why:'You can’t tell if each ingredient is at a dose that works.'})}
- if(tested){s+=15;pos.push({k:'tst',name:'Batch tested',v:'',lv:0,sub:'Informed Sport, NSF or similar',why:'An independent lab has checked each batch.'})}else neg.push({k:'tst',name:'Testing',v:'',lv:1,sub:'No independent testing mark found',why:'UK supplements aren’t checked before sale. Informed Sport or NSF marks mean a lab has tested them.'});
- if(!Object.keys(D).length&&!/creatine|omega|fish oil|probiotic|protein/.test(t))out.note='Swell couldn’t read the doses. Check the label: you want doses near 100% of the reference intake, and none above the upper limit.';
- rtAddRow(out,hi);s=Math.round(s*.8+A*.2);if(hi)s=Math.min(s,49);out.score=Math.max(0,Math.min(100,s));if(!out.note)out.note='Supplements are scored on doses, forms, testing and additives. It says nothing about whether you need it.';return out}
-const rtN=v=>v>=100?Math.round(v):v>=10?Math.round(v*10)/10:Math.round(v*100)/100;
+// the product score now lives in src/lib/product.js (2.0 Phase 2)
+const {ADD,ADDC,ADDN,NSP,PROTRE,RTBAND,SDOSE,SUPRE,SUPUL,nsCalc,nsTo100,rtAddRow,rtFrom,rtN,rtProtein,rtScore,rtSupp,supDoses}=SWL.product;
 // what to look for, by kind and category
 function rtLook(R){if(R.kind==='protein')return['At least 70 g of protein per 100 g, and at least 70% of the calories from protein','Under 5 g of sugar per 100 g','An Informed Sport or NSF mark','No free glycine, taurine or glutamine high in the ingredients','A full amino acid table on the pack'];
  if(R.kind==='supp')return['Doses near 100% of the reference intake (RI), and none above the upper limit','Vitamin D3 rather than D2; magnesium citrate or glycinate rather than oxide','An Informed Sport or NSF mark','No titanium dioxide (E171) or artificial colours','No “proprietary blend” hiding the doses'];

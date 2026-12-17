@@ -65,7 +65,34 @@ const METAB_RUN=String(function(){
   const a=adaptKcal();out.adapt.push(a);
   if(a.tdee){for(const gt of ['Lose weight','Gain muscle','Maintain']){S.goal2={type:gt};S.setup.k=2000;S.setup.p=150;S.setup.f=70;S.setup.c=200;const b=document.createElement('button');b.dataset.a='aduse';document.body.appendChild(b);b.click();b.remove();out.use.push([gt,S.setup.k,S.setup.f,S.setup.c,S.adSeen])}}}
  try{sheet(null)}catch(_){}return out});
+
+const PRODUCT_RUN=String(function(){
+ let s=41;const rnd=()=>(s=(s*16807)%2147483647)/2147483647,pick=a=>a[Math.floor(rnd()*a.length)],maybe=(v,p=.85)=>rnd()<p?v:null;
+ const adds=Object.keys(ADD),out={score:[],from:[],ns:[],doses:[]};
+ const names=['Oat bar','Cola','Diet cola','Whey isolate vanilla','Clear whey','Vitamin D3 25 µg tablets','Magnesium oxide 500mg','Creatine monohydrate','Fish oil','Mineral water','Cheddar cheese','Pre-workout caffeine 300mg','Multivitamin','Iron 14mg ferrous fumarate','Zinc 50 mg','Vitamin D 4000 IU'];
+ for(let i=0;i<70;i++){const kind=pick(['food','food','drink','protein','supp']);const nm=pick(names);
+  const R={n:nm,b:'B',img:'',cat:[],kind,drink:kind==='drink',water:kind==='drink'&&rnd()<.1,kcal:maybe(Math.round(rnd()*500)),sug:maybe(Math.round(rnd()*400)/10),sf:maybe(Math.round(rnd()*150)/10),salt:maybe(Math.round(rnd()*30)/10),fib:maybe(Math.round(rnd()*120)/10),
+   prot:maybe(Math.round(rnd()*900)/10),fat:maybe(Math.round(rnd()*400)/10),carb:maybe(Math.round(rnd()*700)/10),fv:Math.round(rnd()*100),ns:rnd()<.3?Math.round(rnd()*30-8):null,srv:rnd()<.4?Math.round(rnd()*80):null,ng:rnd()<.3?pick(['a','b','c','d','e']):'',nova:pick([1,2,3,4,null]),
+   add:Array.from({length:Math.floor(rnd()*4)},()=>pick(adds)).concat(rnd()<.1?['e999']:[]),lab:pick(['','en:organic','en:informed-sport','']),ing:pick(['','whey, glycine, taurine','sugar, oats','vitamin d3 (cholecalciferol) 25 µg, magnesium citrate 200 mg','proprietary blend','creatine hcl','zinc 50 mg, vitamin b6 30 mg']),nm,sw:rnd()<.2,cheese:nm==='Cheddar cheese',lbl:rnd()<.1?1:0,edited:rnd()<.1?1:0};
+  if(R.kcal!=null)R.kj=R.kcal*4.184;else R.kj=null;
+  const r=rtScore(R);out.score.push({score:r.score,note:r.note,parts:r.parts,neg:r.neg.map(x=>[x.k,x.lv,x.sub,x.v]),pos:r.pos.map(x=>[x.k,x.lv,x.sub,x.v]),miss:r.miss,adds:r.adds.map(a=>[a.c,a.r])});
+  out.ns.push([nsCalc({...R,sug:R.sug??0,sf:R.sf??0,salt:R.salt??0,fib:R.fib??0,prot:R.prot??0,kj:R.kj??0}),nsTo100(i%20-8,pick(['a','b','c','d','e']),R.drink)])}
+ for(let i=0;i<25;i++){const P={product_name:pick(names),brands:'Brand,Other',categories_tags:[pick(['en:beverages','en:sodas','en:mineral-waters','en:cheeses','en:protein-powders','en:dietary-supplements','en:plant-milks','en:snacks'])],nutriments:{'energy-kcal_100g':rnd()<.7?Math.round(rnd()*500):undefined,energy_100g:Math.round(rnd()*2000),sugars_100g:Math.round(rnd()*40),proteins_100g:Math.round(rnd()*90),'saturated-fat_100g':rnd()*10,sodium_100g:rnd()<.5?rnd():undefined,salt_100g:rnd()<.5?rnd()*3:undefined,fiber_100g:rnd()*10},additives_tags:['en:e951','en:E330'].slice(0,Math.floor(rnd()*3)),labels_tags:['en:organic'],ingredients_text:'water, sugar',nutriscore_score:rnd()<.5?5:undefined,nutriscore_grade:'C',nova_group:4,serving_quantity:30};
+  const R=rtFrom(P);out.from.push(R)}
+ ['Vitamin D3 25 µg','vitamin d 4000 IU','Magnesium citrate 400 mg','zinc 15mg and b12 500mcg','vitamin e 400 iu','vitamin a 3000 iu','folic acid 400 µg','iron 14mg','calcium 1,2 mg'].forEach(t=>out.doses.push([t,supDoses(t)]));
+ return out});
+const NUTRI_RUN=String(function(){
+ let s=53;const rnd=()=>(s=(s*16807)%2147483647)/2147483647,pick=a=>a[Math.floor(rnd()*a.length)];const r=realToday(),out={};
+ const sups=[{id:'a',n:'Vitamin D',dose:'25 µg'},{id:'b',n:'Multivitamin'},{id:'c',n:'Magnesium 2 capsules',dose:'375 mg'},{id:'d',n:'Iron',dose:''},{id:'e',n:'Vitamin E 400 IU'},{id:'f',n:'Zinc',dose:'50mg'},{id:'g',n:'Kelp iodine 150 mcg'}];
+ for(const sex of ['m','f']){S.setup.sex=sex;S.sup={t:'08:00',list:sups};S.supl={};S.meals={};S.drk={};S.cafl={};
+  for(let i=0;i<10;i++){const d=addDays(r,-i);S.supl[d]=sups.filter(()=>rnd()<.5).map(x=>x.id);S.meals[d]=Array.from({length:Math.floor(rnd()*5)},()=>{const m={n:pick(['Chicken salad','Diet coke','Coke zero','Porridge','Steak']),k:Math.round(rnd()*700)};if(rnd()<.7){m.mi={};MNK.concat(['na']).forEach(k=>{if(rnd()<.6)m.mi[k]=Math.round(rnd()*(k==='na'?3000:MN[k]?(Array.isArray(MN[k][2])?MN[k][2][0]:MN[k][2]):1)*100)/100})}if(rnd()<.5)m.sug=Math.round(rnd()*60);if(rnd()<.5)m.sf=Math.round(rnd()*25);if(/coke/i.test(m.n))m.drink=1;return m});
+   if(rnd()<.3)S.drk[d]=[{n:'Pepsi max',ml:330,sw:1}];if(rnd()<.3)S.cafl[d]=[{scan:1,sw:1}]}
+  const days=Array.from({length:7},(_,i)=>addDays(r,-i)),rr=x=>JSON.parse(JSON.stringify(x,(k,v)=>typeof v==='number'?Math.round(v*1e6)/1e6:v));
+  out[sex]={sup:sups.map(x=>supMi(x)),days:days.map(d=>rr(dayMi(d))),range:rr(miRange(days)),watch:days.map(d=>watchList(d)),sweet:days.map(d=>sweetToday(d).n),pct:MNK.map(k=>[k,rni(k),miPct(k,rni(k)*.5)]),rows:rr(mnRows(miRange(days).per))}}
+ return out});
 export const AREAS={
+ product:[{name:'scores',clock:'2026-12-17T10:30:00Z',run:PRODUCT_RUN}],
+ nutrition:[{name:'winter',clock:'2026-12-17T10:30:00Z',run:NUTRI_RUN},{name:'clocks go forward',clock:'2026-03-29T09:00:00Z',run:NUTRI_RUN}],
  cycle:[
   {name:'winter',clock:'2026-12-17T10:30:00Z',run:CYCLE_RUN},
   {name:'clocks go forward',clock:'2026-03-29T09:00:00Z',run:CYCLE_RUN},

@@ -1,0 +1,2380 @@
+{
+ "winter": {
+  "m": {
+   "sup": [
+    {
+     "vd": 25
+    },
+    {
+     "va": 800,
+     "vd": 5,
+     "ve": 12,
+     "vk": 75,
+     "vc": 80,
+     "b1": 1.1,
+     "b2": 1.4,
+     "b3": 16,
+     "b6": 1.4,
+     "b9": 200,
+     "b12": 2.5,
+     "fe": 14,
+     "zn": 10,
+     "se": 55,
+     "io": 150
+    },
+    {
+     "mg": 750
+    },
+    {
+     "fe": 14
+    },
+    {
+     "ve": 268
+    },
+    {
+     "zn": 50
+    },
+    {
+     "io": 150
+    }
+   ],
+   "days": [
+    {
+     "o": {
+      "kp": 3853.86,
+      "fe": 27.21,
+      "zn": 3.05,
+      "se": 77.67,
+      "io": 207.75,
+      "va": 1718.71,
+      "b1": 0.66,
+      "b2": 0.52,
+      "b6": 0.31,
+      "b9": 395.76,
+      "b12": 1.2,
+      "vc": 3.72,
+      "na": 903,
+      "mg": 905.12,
+      "vd": 38.6,
+      "ve": 276.54,
+      "vk": 52.63
+     },
+     "sup": {
+      "vd": 25,
+      "mg": 750,
+      "fe": 14,
+      "ve": 268,
+      "io": 150
+     },
+     "have": 3,
+     "n": 4
+    },
+    {
+     "o": {
+      "kp": 1701.96,
+      "mg": 396.79,
+      "fe": 10.11,
+      "zn": 8.09,
+      "se": 49.85,
+      "io": 356.76,
+      "va": 636.77,
+      "vd": 36.95,
+      "vk": 64.42,
+      "b1": 0.72,
+      "b2": 1.23,
+      "b3": 3.33,
+      "b6": 1.48,
+      "b12": 1.18,
+      "na": 2402.37,
+      "ca": 288.43,
+      "b9": 56.9,
+      "vc": 8.68
+     },
+     "sup": {
+      "vd": 25,
+      "io": 150
+     },
+     "have": 2,
+     "n": 2
+    },
+    {
+     "o": {
+      "va": 800,
+      "vd": 5,
+      "ve": 280,
+      "vk": 75,
+      "vc": 80,
+      "b1": 1.1,
+      "b2": 1.4,
+      "b3": 16,
+      "b6": 1.4,
+      "b9": 200,
+      "b12": 2.5,
+      "fe": 14,
+      "zn": 10,
+      "se": 55,
+      "io": 300,
+      "mg": 750
+     },
+     "sup": {
+      "va": 800,
+      "vd": 5,
+      "ve": 280,
+      "vk": 75,
+      "vc": 80,
+      "b1": 1.1,
+      "b2": 1.4,
+      "b3": 16,
+      "b6": 1.4,
+      "b9": 200,
+      "b12": 2.5,
+      "fe": 14,
+      "zn": 10,
+      "se": 55,
+      "io": 300,
+      "mg": 750
+     },
+     "have": 0,
+     "n": 2
+    },
+    {
+     "o": {
+      "mg": 921.35,
+      "zn": 57.62,
+      "io": 6.52,
+      "vd": 43.17,
+      "ve": 270.24,
+      "vk": 101.54,
+      "b1": 0.57,
+      "b3": 20.87,
+      "b6": 0.82,
+      "b9": 240.51,
+      "b12": 1.16,
+      "vc": 19.14,
+      "kp": 2987.37,
+      "ca": 631.96,
+      "na": 1708.35
+     },
+     "sup": {
+      "vd": 25,
+      "mg": 750,
+      "ve": 268,
+      "zn": 50
+     },
+     "have": 2,
+     "n": 3
+    },
+    {
+     "o": {
+      "kp": 4750.48,
+      "mg": 934.87,
+      "fe": 22.21,
+      "zn": 61.29,
+      "se": 30.23,
+      "io": 188.82,
+      "va": 394.86,
+      "vd": 41.35,
+      "ve": 270.89,
+      "b6": 0.54,
+      "vc": 54.18,
+      "na": 3839.22,
+      "vk": 53.14,
+      "b1": 0.34,
+      "b3": 18.62,
+      "b12": 1.24,
+      "ca": 487.42
+     },
+     "sup": {
+      "vd": 25,
+      "mg": 750,
+      "fe": 14,
+      "ve": 268,
+      "zn": 50,
+      "io": 150
+     },
+     "have": 3,
+     "n": 4
+    },
+    {
+     "o": {
+      "mg": 146.94,
+      "fe": 5.13,
+      "se": 62.05,
+      "vd": 26.78,
+      "ve": 0.32,
+      "b1": 0.33,
+      "b6": 0.61,
+      "b12": 0.83,
+      "vc": 22.83,
+      "na": 584.9,
+      "zn": 50
+     },
+     "sup": {
+      "vd": 25,
+      "zn": 50
+     },
+     "have": 1,
+     "n": 1
+    },
+    {
+     "o": {
+      "fe": 19.3,
+      "se": 90.04,
+      "io": 161.99,
+      "vd": 11.62,
+      "vk": 141.57,
+      "b1": 1.36,
+      "b2": 2.5,
+      "b3": 24.78,
+      "b9": 293.58,
+      "na": 1902.85,
+      "va": 800,
+      "ve": 280,
+      "vc": 80,
+      "b6": 1.4,
+      "b12": 2.5,
+      "zn": 60
+     },
+     "sup": {
+      "va": 800,
+      "vd": 5,
+      "ve": 280,
+      "vk": 75,
+      "vc": 80,
+      "b1": 1.1,
+      "b2": 1.4,
+      "b3": 16,
+      "b6": 1.4,
+      "b9": 200,
+      "b12": 2.5,
+      "fe": 14,
+      "zn": 60,
+      "se": 55,
+      "io": 150
+     },
+     "have": 1,
+     "n": 1
+    }
+   ],
+   "range": {
+    "per": {
+     "kp": 1899.095714,
+     "ca": 201.115714,
+     "mg": 579.295714,
+     "fe": 13.994286,
+     "zn": 35.721429,
+     "se": 52.12,
+     "io": 174.548571,
+     "va": 621.477143,
+     "vd": 29.067143,
+     "ve": 196.855714,
+     "vk": 69.757143,
+     "b1": 0.725714,
+     "b2": 0.807143,
+     "b3": 11.942857,
+     "b6": 0.937143,
+     "b9": 169.535714,
+     "b12": 1.515714,
+     "vc": 38.364286
+    },
+    "sup": {
+     "vd": 135,
+     "mg": 3000,
+     "fe": 56,
+     "ve": 1364,
+     "io": 900,
+     "va": 1600,
+     "vk": 150,
+     "vc": 160,
+     "b1": 2.2,
+     "b2": 2.8,
+     "b3": 32,
+     "b6": 2.8,
+     "b9": 400,
+     "b12": 5,
+     "zn": 220,
+     "se": 110
+    },
+    "dn": 7,
+    "have": 12,
+    "n": 17,
+    "na": 1620.098571
+   },
+   "watch": [
+    [
+     [
+      "Magnesium",
+      "905 mg today, above the 400 mg safe upper level, mostly from supplements. Check the doses."
+     ],
+     [
+      "Iron",
+      "27 mg today, above the 17 mg safe upper level, mostly from supplements. Check the doses."
+     ],
+     [
+      "Vitamin A",
+      "1719 µg today, above the 1500 µg safe upper level."
+     ],
+     [
+      "Sweeteners",
+      "3 sweetened drinks today. They’re considered safe in normal amounts: for your weight, the aspartame limit is about 12 cans a day. The WHO suggests not relying on sweeteners to manage weight."
+     ]
+    ],
+    [
+     [
+      "Salt",
+      "About 6.0 g of salt today, over the 6 g a day guide. Ready meals, bread, cheese and sauces are the usual sources."
+     ]
+    ],
+    [
+     [
+      "Magnesium",
+      "750 mg today, above the 400 mg safe upper level, mostly from supplements. Check the doses."
+     ],
+     [
+      "Sweeteners",
+      "2 sweetened drinks today. They’re considered safe in normal amounts: for your weight, the aspartame limit is about 12 cans a day. The WHO suggests not relying on sweeteners to manage weight."
+     ]
+    ],
+    [
+     [
+      "Magnesium",
+      "921 mg today, above the 400 mg safe upper level, mostly from supplements. Check the doses."
+     ],
+     [
+      "Zinc",
+      "58 mg today, above the 25 mg safe upper level, mostly from supplements. Check the doses."
+     ],
+     [
+      "Sweeteners",
+      "3 sweetened drinks today. They’re considered safe in normal amounts: for your weight, the aspartame limit is about 12 cans a day. The WHO suggests not relying on sweeteners to manage weight."
+     ]
+    ],
+    [
+     [
+      "Salt",
+      "About 9.6 g of salt today, over the 6 g a day guide. Ready meals, bread, cheese and sauces are the usual sources."
+     ],
+     [
+      "Saturated fat",
+      "40 g today, over the 30 g guide. Butter, cheese, fatty meat and pastry are common sources."
+     ],
+     [
+      "Magnesium",
+      "935 mg today, above the 400 mg safe upper level, mostly from supplements. Check the doses."
+     ],
+     [
+      "Iron",
+      "22 mg today, above the 17 mg safe upper level, mostly from supplements. Check the doses."
+     ],
+     [
+      "Zinc",
+      "61 mg today, above the 25 mg safe upper level, mostly from supplements. Check the doses."
+     ],
+     [
+      "Sweeteners",
+      "1 sweetened drink today. They’re considered safe in normal amounts: for your weight, the aspartame limit is about 12 cans a day. The WHO suggests not relying on sweeteners to manage weight."
+     ]
+    ],
+    [
+     [
+      "Zinc",
+      "50 mg today, above the 25 mg safe upper level, mostly from supplements. Check the doses."
+     ],
+     [
+      "Sweeteners",
+      "3 sweetened drinks today. They’re considered safe in normal amounts: for your weight, the aspartame limit is about 12 cans a day. The WHO suggests not relying on sweeteners to manage weight."
+     ]
+    ],
+    [
+     [
+      "Iron",
+      "19 mg today, above the 17 mg safe upper level, mostly from supplements. Check the doses."
+     ],
+     [
+      "Zinc",
+      "60 mg today, above the 25 mg safe upper level, mostly from supplements. Check the doses."
+     ],
+     [
+      "Sweeteners",
+      "1 sweetened drink today. They’re considered safe in normal amounts: for your weight, the aspartame limit is about 12 cans a day. The WHO suggests not relying on sweeteners to manage weight."
+     ]
+    ]
+   ],
+   "sweet": [
+    3,
+    0,
+    2,
+    3,
+    1,
+    3,
+    1
+   ],
+   "pct": [
+    [
+     "kp",
+     3500,
+     50
+    ],
+    [
+     "ca",
+     700,
+     50
+    ],
+    [
+     "mg",
+     300,
+     50
+    ],
+    [
+     "fe",
+     8.7,
+     50
+    ],
+    [
+     "zn",
+     9.5,
+     50
+    ],
+    [
+     "se",
+     75,
+     50
+    ],
+    [
+     "io",
+     140,
+     50
+    ],
+    [
+     "va",
+     700,
+     50
+    ],
+    [
+     "vd",
+     10,
+     50
+    ],
+    [
+     "ve",
+     13,
+     50
+    ],
+    [
+     "vk",
+     70,
+     50
+    ],
+    [
+     "b1",
+     1,
+     50
+    ],
+    [
+     "b2",
+     1.3,
+     50
+    ],
+    [
+     "b3",
+     17,
+     50
+    ],
+    [
+     "b6",
+     1.4,
+     50
+    ],
+    [
+     "b9",
+     200,
+     50
+    ],
+    [
+     "b12",
+     1.5,
+     50
+    ],
+    [
+     "vc",
+     40,
+     50
+    ]
+   ],
+   "rows": [
+    [
+     "ca",
+     201.115714
+    ],
+    [
+     "kp",
+     1899.095714
+    ],
+    [
+     "b2",
+     0.807143
+    ],
+    [
+     "b6",
+     0.937143
+    ],
+    [
+     "se",
+     52.12
+    ],
+    [
+     "b3",
+     11.942857
+    ],
+    [
+     "b1",
+     0.725714
+    ],
+    [
+     "b9",
+     169.535714
+    ],
+    [
+     "va",
+     621.477143
+    ],
+    [
+     "vc",
+     38.364286
+    ],
+    [
+     "vk",
+     69.757143
+    ],
+    [
+     "b12",
+     1.515714
+    ],
+    [
+     "io",
+     174.548571
+    ],
+    [
+     "fe",
+     13.994286
+    ],
+    [
+     "mg",
+     579.295714
+    ],
+    [
+     "vd",
+     29.067143
+    ],
+    [
+     "zn",
+     35.721429
+    ],
+    [
+     "ve",
+     196.855714
+    ]
+   ]
+  },
+  "f": {
+   "sup": [
+    {
+     "vd": 25
+    },
+    {
+     "va": 800,
+     "vd": 5,
+     "ve": 12,
+     "vk": 75,
+     "vc": 80,
+     "b1": 1.1,
+     "b2": 1.4,
+     "b3": 16,
+     "b6": 1.4,
+     "b9": 200,
+     "b12": 2.5,
+     "fe": 14,
+     "zn": 10,
+     "se": 55,
+     "io": 150
+    },
+    {
+     "mg": 750
+    },
+    {
+     "fe": 14
+    },
+    {
+     "ve": 268
+    },
+    {
+     "zn": 50
+    },
+    {
+     "io": 150
+    }
+   ],
+   "days": [
+    {
+     "o": {
+      "mg": 1000.9,
+      "fe": 13.41,
+      "zn": 53.24,
+      "se": 38.6,
+      "io": 485.75,
+      "ve": 11.45,
+      "b1": 1.24,
+      "b6": 1.9,
+      "b12": 3.59,
+      "na": 2198.14,
+      "kp": 3968.55,
+      "vd": 5.44,
+      "b9": 157.28,
+      "vc": 32.72,
+      "ca": 511.2,
+      "b2": 0.23,
+      "b3": 14.66
+     },
+     "sup": {
+      "mg": 750,
+      "zn": 50,
+      "io": 150
+     },
+     "have": 3,
+     "n": 3
+    },
+    {
+     "o": {
+      "kp": 1.03,
+      "io": 207.98,
+      "va": 1622.58,
+      "vk": 148.03,
+      "b1": 2.02,
+      "b2": 2.77,
+      "b3": 30.6,
+      "b6": 3.11,
+      "b9": 255.29,
+      "vc": 82.41,
+      "na": 2617.36,
+      "ca": 451.76,
+      "vd": 11.03,
+      "ve": 280,
+      "b12": 2.5,
+      "fe": 28,
+      "zn": 10,
+      "se": 55,
+      "mg": 750
+     },
+     "sup": {
+      "va": 800,
+      "vd": 5,
+      "ve": 280,
+      "vk": 75,
+      "vc": 80,
+      "b1": 1.1,
+      "b2": 1.4,
+      "b3": 16,
+      "b6": 1.4,
+      "b9": 200,
+      "b12": 2.5,
+      "fe": 28,
+      "zn": 10,
+      "se": 55,
+      "io": 150,
+      "mg": 750
+     },
+     "have": 2,
+     "n": 2
+    },
+    {
+     "o": {
+      "va": 800,
+      "vd": 5,
+      "ve": 12,
+      "vk": 75,
+      "vc": 80,
+      "b1": 1.1,
+      "b2": 1.4,
+      "b3": 16,
+      "b6": 1.4,
+      "b9": 200,
+      "b12": 2.5,
+      "fe": 14,
+      "zn": 60,
+      "se": 55,
+      "io": 300,
+      "mg": 750
+     },
+     "sup": {
+      "va": 800,
+      "vd": 5,
+      "ve": 12,
+      "vk": 75,
+      "vc": 80,
+      "b1": 1.1,
+      "b2": 1.4,
+      "b3": 16,
+      "b6": 1.4,
+      "b9": 200,
+      "b12": 2.5,
+      "fe": 14,
+      "zn": 60,
+      "se": 55,
+      "io": 300,
+      "mg": 750
+     },
+     "have": 0,
+     "n": 1
+    },
+    {
+     "o": {
+      "vd": 25,
+      "fe": 14,
+      "ve": 268,
+      "zn": 50,
+      "io": 150
+     },
+     "sup": {
+      "vd": 25,
+      "fe": 14,
+      "ve": 268,
+      "zn": 50,
+      "io": 150
+     },
+     "have": 0,
+     "n": 0
+    },
+    {
+     "o": {
+      "ca": 649.23,
+      "mg": 1041.81,
+      "fe": 38.65,
+      "zn": 13.51,
+      "se": 55.16,
+      "va": 1049.87,
+      "vd": 37.1,
+      "vk": 174.15,
+      "b1": 1.65,
+      "b2": 1.99,
+      "b6": 2.89,
+      "b12": 4.72,
+      "vc": 133.98,
+      "b3": 30.65,
+      "b9": 349.83,
+      "na": 1993.45,
+      "ve": 12,
+      "io": 150
+     },
+     "sup": {
+      "vd": 30,
+      "va": 800,
+      "ve": 12,
+      "vk": 75,
+      "vc": 80,
+      "b1": 1.1,
+      "b2": 1.4,
+      "b3": 16,
+      "b6": 1.4,
+      "b9": 200,
+      "b12": 2.5,
+      "fe": 28,
+      "zn": 10,
+      "se": 55,
+      "io": 150,
+      "mg": 750
+     },
+     "have": 2,
+     "n": 3
+    },
+    {
+     "o": {
+      "mg": 1092.31,
+      "fe": 23.53,
+      "se": 126.82,
+      "io": 338.61,
+      "va": 1806.04,
+      "vk": 147.38,
+      "b1": 2.17,
+      "b2": 4.53,
+      "b6": 4.94,
+      "b9": 533.94,
+      "b12": 4.18,
+      "vc": 148.53,
+      "na": 1044.97,
+      "kp": 166.79,
+      "zn": 64.11,
+      "ve": 26.28,
+      "ca": 471.71,
+      "vd": 30.52,
+      "b3": 23.01
+     },
+     "sup": {
+      "vd": 30,
+      "va": 800,
+      "ve": 12,
+      "vk": 75,
+      "vc": 80,
+      "b1": 1.1,
+      "b2": 1.4,
+      "b3": 16,
+      "b6": 1.4,
+      "b9": 200,
+      "b12": 2.5,
+      "fe": 14,
+      "zn": 60,
+      "se": 55,
+      "io": 300,
+      "mg": 750
+     },
+     "have": 3,
+     "n": 4
+    },
+    {
+     "o": {
+      "mg": 57.14,
+      "fe": 8.3,
+      "zn": 0.71,
+      "se": 43.92,
+      "io": 91.74,
+      "va": 513.34,
+      "vd": 3.13,
+      "ve": 268.56,
+      "b2": 1.04,
+      "b3": 0.81,
+      "vc": 8.7,
+      "na": 2574.57
+     },
+     "sup": {
+      "ve": 268
+     },
+     "have": 1,
+     "n": 1
+    }
+   ],
+   "range": {
+    "per": {
+     "kp": 590.91,
+     "ca": 297.7,
+     "mg": 670.308571,
+     "fe": 19.984286,
+     "zn": 35.938571,
+     "se": 53.5,
+     "io": 246.297143,
+     "va": 827.404286,
+     "vd": 16.745714,
+     "ve": 125.47,
+     "vk": 77.794286,
+     "b1": 1.168571,
+     "b2": 1.708571,
+     "b3": 16.532857,
+     "b6": 2.034286,
+     "b9": 213.762857,
+     "b12": 2.498571,
+     "vc": 69.477143
+    },
+    "sup": {
+     "mg": 3750,
+     "zn": 240,
+     "io": 1200,
+     "va": 3200,
+     "vd": 95,
+     "ve": 852,
+     "vk": 300,
+     "vc": 320,
+     "b1": 4.4,
+     "b2": 5.6,
+     "b3": 64,
+     "b6": 5.6,
+     "b9": 800,
+     "b12": 10,
+     "fe": 98,
+     "se": 220
+    },
+    "dn": 7,
+    "have": 11,
+    "n": 14,
+    "na": 1489.784286
+   },
+   "watch": [
+    [
+     [
+      "Magnesium",
+      "1001 mg today, above the 400 mg safe upper level, mostly from supplements. Check the doses."
+     ],
+     [
+      "Zinc",
+      "53 mg today, above the 25 mg safe upper level, mostly from supplements. Check the doses."
+     ],
+     [
+      "Sweeteners",
+      "2 sweetened drinks today. They’re considered safe in normal amounts: for your weight, the aspartame limit is about 12 cans a day. The WHO suggests not relying on sweeteners to manage weight."
+     ]
+    ],
+    [
+     [
+      "Salt",
+      "About 6.5 g of salt today, over the 6 g a day guide. Ready meals, bread, cheese and sauces are the usual sources."
+     ],
+     [
+      "Sugar",
+      "92 g of sugars today, over the 90 g label reference."
+     ],
+     [
+      "Magnesium",
+      "750 mg today, above the 400 mg safe upper level, mostly from supplements. Check the doses."
+     ],
+     [
+      "Iron",
+      "28 mg today, above the 17 mg safe upper level, mostly from supplements. Check the doses."
+     ],
+     [
+      "Vitamin A",
+      "1623 µg today, above the 1500 µg safe upper level, mostly from supplements. Check the doses."
+     ],
+     [
+      "Sweeteners",
+      "2 sweetened drinks today. They’re considered safe in normal amounts: for your weight, the aspartame limit is about 12 cans a day. The WHO suggests not relying on sweeteners to manage weight."
+     ]
+    ],
+    [
+     [
+      "Magnesium",
+      "750 mg today, above the 400 mg safe upper level, mostly from supplements. Check the doses."
+     ],
+     [
+      "Zinc",
+      "60 mg today, above the 25 mg safe upper level, mostly from supplements. Check the doses."
+     ],
+     [
+      "Sweeteners",
+      "3 sweetened drinks today. They’re considered safe in normal amounts: for your weight, the aspartame limit is about 12 cans a day. The WHO suggests not relying on sweeteners to manage weight."
+     ]
+    ],
+    [
+     [
+      "Zinc",
+      "50 mg today, above the 25 mg safe upper level, mostly from supplements. Check the doses."
+     ]
+    ],
+    [
+     [
+      "Saturated fat",
+      "32 g today, over the 20 g guide. Butter, cheese, fatty meat and pastry are common sources."
+     ],
+     [
+      "Magnesium",
+      "1042 mg today, above the 400 mg safe upper level, mostly from supplements. Check the doses."
+     ],
+     [
+      "Iron",
+      "39 mg today, above the 17 mg safe upper level, mostly from supplements. Check the doses."
+     ],
+     [
+      "Sweeteners",
+      "1 sweetened drink today. They’re considered safe in normal amounts: for your weight, the aspartame limit is about 12 cans a day. The WHO suggests not relying on sweeteners to manage weight."
+     ]
+    ],
+    [
+     [
+      "Magnesium",
+      "1092 mg today, above the 400 mg safe upper level, mostly from supplements. Check the doses."
+     ],
+     [
+      "Iron",
+      "24 mg today, above the 17 mg safe upper level, mostly from supplements. Check the doses."
+     ],
+     [
+      "Zinc",
+      "64 mg today, above the 25 mg safe upper level, mostly from supplements. Check the doses."
+     ],
+     [
+      "Vitamin A",
+      "1806 µg today, above the 1500 µg safe upper level, mostly from supplements. Check the doses."
+     ],
+     [
+      "Sweeteners",
+      "3 sweetened drinks today. They’re considered safe in normal amounts: for your weight, the aspartame limit is about 12 cans a day. The WHO suggests not relying on sweeteners to manage weight."
+     ]
+    ],
+    [
+     [
+      "Salt",
+      "About 6.4 g of salt today, over the 6 g a day guide. Ready meals, bread, cheese and sauces are the usual sources."
+     ],
+     [
+      "Saturated fat",
+      "22 g today, over the 20 g guide. Butter, cheese, fatty meat and pastry are common sources."
+     ],
+     [
+      "Sweeteners",
+      "1 sweetened drink today. They’re considered safe in normal amounts: for your weight, the aspartame limit is about 12 cans a day. The WHO suggests not relying on sweeteners to manage weight."
+     ]
+    ]
+   ],
+   "sweet": [
+    2,
+    2,
+    3,
+    0,
+    1,
+    3,
+    1
+   ],
+   "pct": [
+    [
+     "kp",
+     3500,
+     50
+    ],
+    [
+     "ca",
+     700,
+     50
+    ],
+    [
+     "mg",
+     270,
+     50
+    ],
+    [
+     "fe",
+     14.8,
+     50
+    ],
+    [
+     "zn",
+     7,
+     50
+    ],
+    [
+     "se",
+     60,
+     50
+    ],
+    [
+     "io",
+     140,
+     50
+    ],
+    [
+     "va",
+     600,
+     50
+    ],
+    [
+     "vd",
+     10,
+     50
+    ],
+    [
+     "ve",
+     11,
+     50
+    ],
+    [
+     "vk",
+     70,
+     50
+    ],
+    [
+     "b1",
+     0.8,
+     50
+    ],
+    [
+     "b2",
+     1.1,
+     50
+    ],
+    [
+     "b3",
+     13,
+     50
+    ],
+    [
+     "b6",
+     1.2,
+     50
+    ],
+    [
+     "b9",
+     200,
+     50
+    ],
+    [
+     "b12",
+     1.5,
+     50
+    ],
+    [
+     "vc",
+     40,
+     50
+    ]
+   ],
+   "rows": [
+    [
+     "kp",
+     590.91
+    ],
+    [
+     "ca",
+     297.7
+    ],
+    [
+     "se",
+     53.5
+    ],
+    [
+     "b9",
+     213.762857
+    ],
+    [
+     "vk",
+     77.794286
+    ],
+    [
+     "b3",
+     16.532857
+    ],
+    [
+     "fe",
+     19.984286
+    ],
+    [
+     "va",
+     827.404286
+    ],
+    [
+     "b1",
+     1.168571
+    ],
+    [
+     "b2",
+     1.708571
+    ],
+    [
+     "vd",
+     16.745714
+    ],
+    [
+     "b12",
+     2.498571
+    ],
+    [
+     "b6",
+     2.034286
+    ],
+    [
+     "vc",
+     69.477143
+    ],
+    [
+     "io",
+     246.297143
+    ],
+    [
+     "mg",
+     670.308571
+    ],
+    [
+     "zn",
+     35.938571
+    ],
+    [
+     "ve",
+     125.47
+    ]
+   ]
+  }
+ },
+ "clocks go forward": {
+  "m": {
+   "sup": [
+    {
+     "vd": 25
+    },
+    {
+     "va": 800,
+     "vd": 5,
+     "ve": 12,
+     "vk": 75,
+     "vc": 80,
+     "b1": 1.1,
+     "b2": 1.4,
+     "b3": 16,
+     "b6": 1.4,
+     "b9": 200,
+     "b12": 2.5,
+     "fe": 14,
+     "zn": 10,
+     "se": 55,
+     "io": 150
+    },
+    {
+     "mg": 750
+    },
+    {
+     "fe": 14
+    },
+    {
+     "ve": 268
+    },
+    {
+     "zn": 50
+    },
+    {
+     "io": 150
+    }
+   ],
+   "days": [
+    {
+     "o": {
+      "kp": 3853.86,
+      "fe": 27.21,
+      "zn": 3.05,
+      "se": 77.67,
+      "io": 207.75,
+      "va": 1718.71,
+      "b1": 0.66,
+      "b2": 0.52,
+      "b6": 0.31,
+      "b9": 395.76,
+      "b12": 1.2,
+      "vc": 3.72,
+      "na": 903,
+      "mg": 905.12,
+      "vd": 38.6,
+      "ve": 276.54,
+      "vk": 52.63
+     },
+     "sup": {
+      "vd": 25,
+      "mg": 750,
+      "fe": 14,
+      "ve": 268,
+      "io": 150
+     },
+     "have": 3,
+     "n": 4
+    },
+    {
+     "o": {
+      "kp": 1701.96,
+      "mg": 396.79,
+      "fe": 10.11,
+      "zn": 8.09,
+      "se": 49.85,
+      "io": 356.76,
+      "va": 636.77,
+      "vd": 36.95,
+      "vk": 64.42,
+      "b1": 0.72,
+      "b2": 1.23,
+      "b3": 3.33,
+      "b6": 1.48,
+      "b12": 1.18,
+      "na": 2402.37,
+      "ca": 288.43,
+      "b9": 56.9,
+      "vc": 8.68
+     },
+     "sup": {
+      "vd": 25,
+      "io": 150
+     },
+     "have": 2,
+     "n": 2
+    },
+    {
+     "o": {
+      "va": 800,
+      "vd": 5,
+      "ve": 280,
+      "vk": 75,
+      "vc": 80,
+      "b1": 1.1,
+      "b2": 1.4,
+      "b3": 16,
+      "b6": 1.4,
+      "b9": 200,
+      "b12": 2.5,
+      "fe": 14,
+      "zn": 10,
+      "se": 55,
+      "io": 300,
+      "mg": 750
+     },
+     "sup": {
+      "va": 800,
+      "vd": 5,
+      "ve": 280,
+      "vk": 75,
+      "vc": 80,
+      "b1": 1.1,
+      "b2": 1.4,
+      "b3": 16,
+      "b6": 1.4,
+      "b9": 200,
+      "b12": 2.5,
+      "fe": 14,
+      "zn": 10,
+      "se": 55,
+      "io": 300,
+      "mg": 750
+     },
+     "have": 0,
+     "n": 2
+    },
+    {
+     "o": {
+      "mg": 921.35,
+      "zn": 57.62,
+      "io": 6.52,
+      "vd": 43.17,
+      "ve": 270.24,
+      "vk": 101.54,
+      "b1": 0.57,
+      "b3": 20.87,
+      "b6": 0.82,
+      "b9": 240.51,
+      "b12": 1.16,
+      "vc": 19.14,
+      "kp": 2987.37,
+      "ca": 631.96,
+      "na": 1708.35
+     },
+     "sup": {
+      "vd": 25,
+      "mg": 750,
+      "ve": 268,
+      "zn": 50
+     },
+     "have": 2,
+     "n": 3
+    },
+    {
+     "o": {
+      "kp": 4750.48,
+      "mg": 934.87,
+      "fe": 22.21,
+      "zn": 61.29,
+      "se": 30.23,
+      "io": 188.82,
+      "va": 394.86,
+      "vd": 41.35,
+      "ve": 270.89,
+      "b6": 0.54,
+      "vc": 54.18,
+      "na": 3839.22,
+      "vk": 53.14,
+      "b1": 0.34,
+      "b3": 18.62,
+      "b12": 1.24,
+      "ca": 487.42
+     },
+     "sup": {
+      "vd": 25,
+      "mg": 750,
+      "fe": 14,
+      "ve": 268,
+      "zn": 50,
+      "io": 150
+     },
+     "have": 3,
+     "n": 4
+    },
+    {
+     "o": {
+      "mg": 146.94,
+      "fe": 5.13,
+      "se": 62.05,
+      "vd": 26.78,
+      "ve": 0.32,
+      "b1": 0.33,
+      "b6": 0.61,
+      "b12": 0.83,
+      "vc": 22.83,
+      "na": 584.9,
+      "zn": 50
+     },
+     "sup": {
+      "vd": 25,
+      "zn": 50
+     },
+     "have": 1,
+     "n": 1
+    },
+    {
+     "o": {
+      "fe": 19.3,
+      "se": 90.04,
+      "io": 161.99,
+      "vd": 11.62,
+      "vk": 141.57,
+      "b1": 1.36,
+      "b2": 2.5,
+      "b3": 24.78,
+      "b9": 293.58,
+      "na": 1902.85,
+      "va": 800,
+      "ve": 280,
+      "vc": 80,
+      "b6": 1.4,
+      "b12": 2.5,
+      "zn": 60
+     },
+     "sup": {
+      "va": 800,
+      "vd": 5,
+      "ve": 280,
+      "vk": 75,
+      "vc": 80,
+      "b1": 1.1,
+      "b2": 1.4,
+      "b3": 16,
+      "b6": 1.4,
+      "b9": 200,
+      "b12": 2.5,
+      "fe": 14,
+      "zn": 60,
+      "se": 55,
+      "io": 150
+     },
+     "have": 1,
+     "n": 1
+    }
+   ],
+   "range": {
+    "per": {
+     "kp": 1899.095714,
+     "ca": 201.115714,
+     "mg": 579.295714,
+     "fe": 13.994286,
+     "zn": 35.721429,
+     "se": 52.12,
+     "io": 174.548571,
+     "va": 621.477143,
+     "vd": 29.067143,
+     "ve": 196.855714,
+     "vk": 69.757143,
+     "b1": 0.725714,
+     "b2": 0.807143,
+     "b3": 11.942857,
+     "b6": 0.937143,
+     "b9": 169.535714,
+     "b12": 1.515714,
+     "vc": 38.364286
+    },
+    "sup": {
+     "vd": 135,
+     "mg": 3000,
+     "fe": 56,
+     "ve": 1364,
+     "io": 900,
+     "va": 1600,
+     "vk": 150,
+     "vc": 160,
+     "b1": 2.2,
+     "b2": 2.8,
+     "b3": 32,
+     "b6": 2.8,
+     "b9": 400,
+     "b12": 5,
+     "zn": 220,
+     "se": 110
+    },
+    "dn": 7,
+    "have": 12,
+    "n": 17,
+    "na": 1620.098571
+   },
+   "watch": [
+    [
+     [
+      "Magnesium",
+      "905 mg today, above the 400 mg safe upper level, mostly from supplements. Check the doses."
+     ],
+     [
+      "Iron",
+      "27 mg today, above the 17 mg safe upper level, mostly from supplements. Check the doses."
+     ],
+     [
+      "Vitamin A",
+      "1719 µg today, above the 1500 µg safe upper level."
+     ],
+     [
+      "Sweeteners",
+      "3 sweetened drinks today. They’re considered safe in normal amounts: for your weight, the aspartame limit is about 12 cans a day. The WHO suggests not relying on sweeteners to manage weight."
+     ]
+    ],
+    [
+     [
+      "Salt",
+      "About 6.0 g of salt today, over the 6 g a day guide. Ready meals, bread, cheese and sauces are the usual sources."
+     ]
+    ],
+    [
+     [
+      "Magnesium",
+      "750 mg today, above the 400 mg safe upper level, mostly from supplements. Check the doses."
+     ],
+     [
+      "Sweeteners",
+      "2 sweetened drinks today. They’re considered safe in normal amounts: for your weight, the aspartame limit is about 12 cans a day. The WHO suggests not relying on sweeteners to manage weight."
+     ]
+    ],
+    [
+     [
+      "Magnesium",
+      "921 mg today, above the 400 mg safe upper level, mostly from supplements. Check the doses."
+     ],
+     [
+      "Zinc",
+      "58 mg today, above the 25 mg safe upper level, mostly from supplements. Check the doses."
+     ],
+     [
+      "Sweeteners",
+      "3 sweetened drinks today. They’re considered safe in normal amounts: for your weight, the aspartame limit is about 12 cans a day. The WHO suggests not relying on sweeteners to manage weight."
+     ]
+    ],
+    [
+     [
+      "Salt",
+      "About 9.6 g of salt today, over the 6 g a day guide. Ready meals, bread, cheese and sauces are the usual sources."
+     ],
+     [
+      "Saturated fat",
+      "40 g today, over the 30 g guide. Butter, cheese, fatty meat and pastry are common sources."
+     ],
+     [
+      "Magnesium",
+      "935 mg today, above the 400 mg safe upper level, mostly from supplements. Check the doses."
+     ],
+     [
+      "Iron",
+      "22 mg today, above the 17 mg safe upper level, mostly from supplements. Check the doses."
+     ],
+     [
+      "Zinc",
+      "61 mg today, above the 25 mg safe upper level, mostly from supplements. Check the doses."
+     ],
+     [
+      "Sweeteners",
+      "1 sweetened drink today. They’re considered safe in normal amounts: for your weight, the aspartame limit is about 12 cans a day. The WHO suggests not relying on sweeteners to manage weight."
+     ]
+    ],
+    [
+     [
+      "Zinc",
+      "50 mg today, above the 25 mg safe upper level, mostly from supplements. Check the doses."
+     ],
+     [
+      "Sweeteners",
+      "3 sweetened drinks today. They’re considered safe in normal amounts: for your weight, the aspartame limit is about 12 cans a day. The WHO suggests not relying on sweeteners to manage weight."
+     ]
+    ],
+    [
+     [
+      "Iron",
+      "19 mg today, above the 17 mg safe upper level, mostly from supplements. Check the doses."
+     ],
+     [
+      "Zinc",
+      "60 mg today, above the 25 mg safe upper level, mostly from supplements. Check the doses."
+     ],
+     [
+      "Sweeteners",
+      "1 sweetened drink today. They’re considered safe in normal amounts: for your weight, the aspartame limit is about 12 cans a day. The WHO suggests not relying on sweeteners to manage weight."
+     ]
+    ]
+   ],
+   "sweet": [
+    3,
+    0,
+    2,
+    3,
+    1,
+    3,
+    1
+   ],
+   "pct": [
+    [
+     "kp",
+     3500,
+     50
+    ],
+    [
+     "ca",
+     700,
+     50
+    ],
+    [
+     "mg",
+     300,
+     50
+    ],
+    [
+     "fe",
+     8.7,
+     50
+    ],
+    [
+     "zn",
+     9.5,
+     50
+    ],
+    [
+     "se",
+     75,
+     50
+    ],
+    [
+     "io",
+     140,
+     50
+    ],
+    [
+     "va",
+     700,
+     50
+    ],
+    [
+     "vd",
+     10,
+     50
+    ],
+    [
+     "ve",
+     13,
+     50
+    ],
+    [
+     "vk",
+     70,
+     50
+    ],
+    [
+     "b1",
+     1,
+     50
+    ],
+    [
+     "b2",
+     1.3,
+     50
+    ],
+    [
+     "b3",
+     17,
+     50
+    ],
+    [
+     "b6",
+     1.4,
+     50
+    ],
+    [
+     "b9",
+     200,
+     50
+    ],
+    [
+     "b12",
+     1.5,
+     50
+    ],
+    [
+     "vc",
+     40,
+     50
+    ]
+   ],
+   "rows": [
+    [
+     "ca",
+     201.115714
+    ],
+    [
+     "kp",
+     1899.095714
+    ],
+    [
+     "b2",
+     0.807143
+    ],
+    [
+     "b6",
+     0.937143
+    ],
+    [
+     "se",
+     52.12
+    ],
+    [
+     "b3",
+     11.942857
+    ],
+    [
+     "b1",
+     0.725714
+    ],
+    [
+     "b9",
+     169.535714
+    ],
+    [
+     "va",
+     621.477143
+    ],
+    [
+     "vc",
+     38.364286
+    ],
+    [
+     "vk",
+     69.757143
+    ],
+    [
+     "b12",
+     1.515714
+    ],
+    [
+     "io",
+     174.548571
+    ],
+    [
+     "fe",
+     13.994286
+    ],
+    [
+     "mg",
+     579.295714
+    ],
+    [
+     "vd",
+     29.067143
+    ],
+    [
+     "zn",
+     35.721429
+    ],
+    [
+     "ve",
+     196.855714
+    ]
+   ]
+  },
+  "f": {
+   "sup": [
+    {
+     "vd": 25
+    },
+    {
+     "va": 800,
+     "vd": 5,
+     "ve": 12,
+     "vk": 75,
+     "vc": 80,
+     "b1": 1.1,
+     "b2": 1.4,
+     "b3": 16,
+     "b6": 1.4,
+     "b9": 200,
+     "b12": 2.5,
+     "fe": 14,
+     "zn": 10,
+     "se": 55,
+     "io": 150
+    },
+    {
+     "mg": 750
+    },
+    {
+     "fe": 14
+    },
+    {
+     "ve": 268
+    },
+    {
+     "zn": 50
+    },
+    {
+     "io": 150
+    }
+   ],
+   "days": [
+    {
+     "o": {
+      "mg": 1000.9,
+      "fe": 13.41,
+      "zn": 53.24,
+      "se": 38.6,
+      "io": 485.75,
+      "ve": 11.45,
+      "b1": 1.24,
+      "b6": 1.9,
+      "b12": 3.59,
+      "na": 2198.14,
+      "kp": 3968.55,
+      "vd": 5.44,
+      "b9": 157.28,
+      "vc": 32.72,
+      "ca": 511.2,
+      "b2": 0.23,
+      "b3": 14.66
+     },
+     "sup": {
+      "mg": 750,
+      "zn": 50,
+      "io": 150
+     },
+     "have": 3,
+     "n": 3
+    },
+    {
+     "o": {
+      "kp": 1.03,
+      "io": 207.98,
+      "va": 1622.58,
+      "vk": 148.03,
+      "b1": 2.02,
+      "b2": 2.77,
+      "b3": 30.6,
+      "b6": 3.11,
+      "b9": 255.29,
+      "vc": 82.41,
+      "na": 2617.36,
+      "ca": 451.76,
+      "vd": 11.03,
+      "ve": 280,
+      "b12": 2.5,
+      "fe": 28,
+      "zn": 10,
+      "se": 55,
+      "mg": 750
+     },
+     "sup": {
+      "va": 800,
+      "vd": 5,
+      "ve": 280,
+      "vk": 75,
+      "vc": 80,
+      "b1": 1.1,
+      "b2": 1.4,
+      "b3": 16,
+      "b6": 1.4,
+      "b9": 200,
+      "b12": 2.5,
+      "fe": 28,
+      "zn": 10,
+      "se": 55,
+      "io": 150,
+      "mg": 750
+     },
+     "have": 2,
+     "n": 2
+    },
+    {
+     "o": {
+      "va": 800,
+      "vd": 5,
+      "ve": 12,
+      "vk": 75,
+      "vc": 80,
+      "b1": 1.1,
+      "b2": 1.4,
+      "b3": 16,
+      "b6": 1.4,
+      "b9": 200,
+      "b12": 2.5,
+      "fe": 14,
+      "zn": 60,
+      "se": 55,
+      "io": 300,
+      "mg": 750
+     },
+     "sup": {
+      "va": 800,
+      "vd": 5,
+      "ve": 12,
+      "vk": 75,
+      "vc": 80,
+      "b1": 1.1,
+      "b2": 1.4,
+      "b3": 16,
+      "b6": 1.4,
+      "b9": 200,
+      "b12": 2.5,
+      "fe": 14,
+      "zn": 60,
+      "se": 55,
+      "io": 300,
+      "mg": 750
+     },
+     "have": 0,
+     "n": 1
+    },
+    {
+     "o": {
+      "vd": 25,
+      "fe": 14,
+      "ve": 268,
+      "zn": 50,
+      "io": 150
+     },
+     "sup": {
+      "vd": 25,
+      "fe": 14,
+      "ve": 268,
+      "zn": 50,
+      "io": 150
+     },
+     "have": 0,
+     "n": 0
+    },
+    {
+     "o": {
+      "ca": 649.23,
+      "mg": 1041.81,
+      "fe": 38.65,
+      "zn": 13.51,
+      "se": 55.16,
+      "va": 1049.87,
+      "vd": 37.1,
+      "vk": 174.15,
+      "b1": 1.65,
+      "b2": 1.99,
+      "b6": 2.89,
+      "b12": 4.72,
+      "vc": 133.98,
+      "b3": 30.65,
+      "b9": 349.83,
+      "na": 1993.45,
+      "ve": 12,
+      "io": 150
+     },
+     "sup": {
+      "vd": 30,
+      "va": 800,
+      "ve": 12,
+      "vk": 75,
+      "vc": 80,
+      "b1": 1.1,
+      "b2": 1.4,
+      "b3": 16,
+      "b6": 1.4,
+      "b9": 200,
+      "b12": 2.5,
+      "fe": 28,
+      "zn": 10,
+      "se": 55,
+      "io": 150,
+      "mg": 750
+     },
+     "have": 2,
+     "n": 3
+    },
+    {
+     "o": {
+      "mg": 1092.31,
+      "fe": 23.53,
+      "se": 126.82,
+      "io": 338.61,
+      "va": 1806.04,
+      "vk": 147.38,
+      "b1": 2.17,
+      "b2": 4.53,
+      "b6": 4.94,
+      "b9": 533.94,
+      "b12": 4.18,
+      "vc": 148.53,
+      "na": 1044.97,
+      "kp": 166.79,
+      "zn": 64.11,
+      "ve": 26.28,
+      "ca": 471.71,
+      "vd": 30.52,
+      "b3": 23.01
+     },
+     "sup": {
+      "vd": 30,
+      "va": 800,
+      "ve": 12,
+      "vk": 75,
+      "vc": 80,
+      "b1": 1.1,
+      "b2": 1.4,
+      "b3": 16,
+      "b6": 1.4,
+      "b9": 200,
+      "b12": 2.5,
+      "fe": 14,
+      "zn": 60,
+      "se": 55,
+      "io": 300,
+      "mg": 750
+     },
+     "have": 3,
+     "n": 4
+    },
+    {
+     "o": {
+      "mg": 57.14,
+      "fe": 8.3,
+      "zn": 0.71,
+      "se": 43.92,
+      "io": 91.74,
+      "va": 513.34,
+      "vd": 3.13,
+      "ve": 268.56,
+      "b2": 1.04,
+      "b3": 0.81,
+      "vc": 8.7,
+      "na": 2574.57
+     },
+     "sup": {
+      "ve": 268
+     },
+     "have": 1,
+     "n": 1
+    }
+   ],
+   "range": {
+    "per": {
+     "kp": 590.91,
+     "ca": 297.7,
+     "mg": 670.308571,
+     "fe": 19.984286,
+     "zn": 35.938571,
+     "se": 53.5,
+     "io": 246.297143,
+     "va": 827.404286,
+     "vd": 16.745714,
+     "ve": 125.47,
+     "vk": 77.794286,
+     "b1": 1.168571,
+     "b2": 1.708571,
+     "b3": 16.532857,
+     "b6": 2.034286,
+     "b9": 213.762857,
+     "b12": 2.498571,
+     "vc": 69.477143
+    },
+    "sup": {
+     "mg": 3750,
+     "zn": 240,
+     "io": 1200,
+     "va": 3200,
+     "vd": 95,
+     "ve": 852,
+     "vk": 300,
+     "vc": 320,
+     "b1": 4.4,
+     "b2": 5.6,
+     "b3": 64,
+     "b6": 5.6,
+     "b9": 800,
+     "b12": 10,
+     "fe": 98,
+     "se": 220
+    },
+    "dn": 7,
+    "have": 11,
+    "n": 14,
+    "na": 1489.784286
+   },
+   "watch": [
+    [
+     [
+      "Magnesium",
+      "1001 mg today, above the 400 mg safe upper level, mostly from supplements. Check the doses."
+     ],
+     [
+      "Zinc",
+      "53 mg today, above the 25 mg safe upper level, mostly from supplements. Check the doses."
+     ],
+     [
+      "Sweeteners",
+      "2 sweetened drinks today. They’re considered safe in normal amounts: for your weight, the aspartame limit is about 12 cans a day. The WHO suggests not relying on sweeteners to manage weight."
+     ]
+    ],
+    [
+     [
+      "Salt",
+      "About 6.5 g of salt today, over the 6 g a day guide. Ready meals, bread, cheese and sauces are the usual sources."
+     ],
+     [
+      "Sugar",
+      "92 g of sugars today, over the 90 g label reference."
+     ],
+     [
+      "Magnesium",
+      "750 mg today, above the 400 mg safe upper level, mostly from supplements. Check the doses."
+     ],
+     [
+      "Iron",
+      "28 mg today, above the 17 mg safe upper level, mostly from supplements. Check the doses."
+     ],
+     [
+      "Vitamin A",
+      "1623 µg today, above the 1500 µg safe upper level, mostly from supplements. Check the doses."
+     ],
+     [
+      "Sweeteners",
+      "2 sweetened drinks today. They’re considered safe in normal amounts: for your weight, the aspartame limit is about 12 cans a day. The WHO suggests not relying on sweeteners to manage weight."
+     ]
+    ],
+    [
+     [
+      "Magnesium",
+      "750 mg today, above the 400 mg safe upper level, mostly from supplements. Check the doses."
+     ],
+     [
+      "Zinc",
+      "60 mg today, above the 25 mg safe upper level, mostly from supplements. Check the doses."
+     ],
+     [
+      "Sweeteners",
+      "3 sweetened drinks today. They’re considered safe in normal amounts: for your weight, the aspartame limit is about 12 cans a day. The WHO suggests not relying on sweeteners to manage weight."
+     ]
+    ],
+    [
+     [
+      "Zinc",
+      "50 mg today, above the 25 mg safe upper level, mostly from supplements. Check the doses."
+     ]
+    ],
+    [
+     [
+      "Saturated fat",
+      "32 g today, over the 20 g guide. Butter, cheese, fatty meat and pastry are common sources."
+     ],
+     [
+      "Magnesium",
+      "1042 mg today, above the 400 mg safe upper level, mostly from supplements. Check the doses."
+     ],
+     [
+      "Iron",
+      "39 mg today, above the 17 mg safe upper level, mostly from supplements. Check the doses."
+     ],
+     [
+      "Sweeteners",
+      "1 sweetened drink today. They’re considered safe in normal amounts: for your weight, the aspartame limit is about 12 cans a day. The WHO suggests not relying on sweeteners to manage weight."
+     ]
+    ],
+    [
+     [
+      "Magnesium",
+      "1092 mg today, above the 400 mg safe upper level, mostly from supplements. Check the doses."
+     ],
+     [
+      "Iron",
+      "24 mg today, above the 17 mg safe upper level, mostly from supplements. Check the doses."
+     ],
+     [
+      "Zinc",
+      "64 mg today, above the 25 mg safe upper level, mostly from supplements. Check the doses."
+     ],
+     [
+      "Vitamin A",
+      "1806 µg today, above the 1500 µg safe upper level, mostly from supplements. Check the doses."
+     ],
+     [
+      "Sweeteners",
+      "3 sweetened drinks today. They’re considered safe in normal amounts: for your weight, the aspartame limit is about 12 cans a day. The WHO suggests not relying on sweeteners to manage weight."
+     ]
+    ],
+    [
+     [
+      "Salt",
+      "About 6.4 g of salt today, over the 6 g a day guide. Ready meals, bread, cheese and sauces are the usual sources."
+     ],
+     [
+      "Saturated fat",
+      "22 g today, over the 20 g guide. Butter, cheese, fatty meat and pastry are common sources."
+     ],
+     [
+      "Sweeteners",
+      "1 sweetened drink today. They’re considered safe in normal amounts: for your weight, the aspartame limit is about 12 cans a day. The WHO suggests not relying on sweeteners to manage weight."
+     ]
+    ]
+   ],
+   "sweet": [
+    2,
+    2,
+    3,
+    0,
+    1,
+    3,
+    1
+   ],
+   "pct": [
+    [
+     "kp",
+     3500,
+     50
+    ],
+    [
+     "ca",
+     700,
+     50
+    ],
+    [
+     "mg",
+     270,
+     50
+    ],
+    [
+     "fe",
+     14.8,
+     50
+    ],
+    [
+     "zn",
+     7,
+     50
+    ],
+    [
+     "se",
+     60,
+     50
+    ],
+    [
+     "io",
+     140,
+     50
+    ],
+    [
+     "va",
+     600,
+     50
+    ],
+    [
+     "vd",
+     10,
+     50
+    ],
+    [
+     "ve",
+     11,
+     50
+    ],
+    [
+     "vk",
+     70,
+     50
+    ],
+    [
+     "b1",
+     0.8,
+     50
+    ],
+    [
+     "b2",
+     1.1,
+     50
+    ],
+    [
+     "b3",
+     13,
+     50
+    ],
+    [
+     "b6",
+     1.2,
+     50
+    ],
+    [
+     "b9",
+     200,
+     50
+    ],
+    [
+     "b12",
+     1.5,
+     50
+    ],
+    [
+     "vc",
+     40,
+     50
+    ]
+   ],
+   "rows": [
+    [
+     "kp",
+     590.91
+    ],
+    [
+     "ca",
+     297.7
+    ],
+    [
+     "se",
+     53.5
+    ],
+    [
+     "b9",
+     213.762857
+    ],
+    [
+     "vk",
+     77.794286
+    ],
+    [
+     "b3",
+     16.532857
+    ],
+    [
+     "fe",
+     19.984286
+    ],
+    [
+     "va",
+     827.404286
+    ],
+    [
+     "b1",
+     1.168571
+    ],
+    [
+     "b2",
+     1.708571
+    ],
+    [
+     "vd",
+     16.745714
+    ],
+    [
+     "b12",
+     2.498571
+    ],
+    [
+     "b6",
+     2.034286
+    ],
+    [
+     "vc",
+     69.477143
+    ],
+    [
+     "io",
+     246.297143
+    ],
+    [
+     "mg",
+     670.308571
+    ],
+    [
+     "zn",
+     35.938571
+    ],
+    [
+     "ve",
+     125.47
+    ]
+   ]
+  }
+ }
+}

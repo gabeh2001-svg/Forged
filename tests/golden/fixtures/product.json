@@ -1,0 +1,5286 @@
+{
+ "scores": {
+  "score": [
+   {
+    "score": 38,
+    "note": "Some values are missing from the pack data, so this is a partial score. Add them below.",
+    "parts": {
+     "Nu": 18,
+     "A": 92,
+     "org": 0,
+     "ns": {
+      "s": 21,
+      "g": "e"
+     }
+    },
+    "neg": [
+     [
+      "kcal",
+      2,
+      "High in calories",
+      "490 kcal"
+     ],
+     [
+      "sf",
+      2,
+      "High in saturated fat",
+      "13.9 g"
+     ],
+     [
+      "salt",
+      2,
+      "High in salt",
+      "2.6 g"
+     ],
+     [
+      "nova",
+      1,
+      "Made with industrial ingredients",
+      ""
+     ]
+    ],
+    "pos": [
+     [
+      "fib",
+      0,
+      "High in fibre",
+      "8.7 g"
+     ],
+     [
+      "fv",
+      0,
+      "Lots of plants in it",
+      "72%"
+     ],
+     [
+      "add",
+      0,
+      "No risky additives",
+      ""
+     ]
+    ],
+    "miss": [
+     "sug"
+    ],
+    "adds": [
+     [
+      "e968",
+      1
+     ],
+     [
+      "e960",
+      0
+     ],
+     [
+      "e999",
+      -1
+     ]
+    ]
+   },
+   {
+    "score": 95,
+    "note": "Some values are missing from the pack data, so this is a partial score. Add them below.",
+    "parts": {
+     "Nu": 100,
+     "A": 92,
+     "org": 0,
+     "ns": {
+      "s": -1,
+      "g": "a"
+     }
+    },
+    "neg": [
+     [
+      "sug",
+      1,
+      "Some sugar",
+      "5.1 g"
+     ]
+    ],
+    "pos": [
+     [
+      "fib",
+      0,
+      "High in fibre",
+      "10.8 g"
+     ],
+     [
+      "fv",
+      0,
+      "Lots of plants in it",
+      "73%"
+     ],
+     [
+      "add",
+      0,
+      "No risky additives",
+      ""
+     ]
+    ],
+    "miss": [
+     "kcal"
+    ],
+    "adds": [
+     [
+      "e133",
+      1
+     ]
+    ]
+   },
+   {
+    "score": 51,
+    "note": "Supplements are scored on doses, forms, testing and additives. It says nothing about whether you need it.",
+    "neg": [
+     [
+      "db6",
+      2,
+      "Vitamin B6 above the safe limit",
+      "30 mg · 2143% RI"
+     ],
+     [
+      "dzn",
+      2,
+      "Zinc above the safe limit",
+      "50 mg · 526% RI"
+     ],
+     [
+      "add",
+      1,
+      "Additives to limit",
+      "1"
+     ]
+    ],
+    "pos": [
+     [
+      "tst",
+      0,
+      "Informed Sport, NSF or similar",
+      ""
+     ]
+    ],
+    "miss": [],
+    "adds": [
+     [
+      "e122",
+      2
+     ],
+     [
+      "e332",
+      0
+     ]
+    ]
+   },
+   {
+    "score": 59,
+    "note": "Some values are missing from the pack data, so this is a partial score. Add them below.",
+    "parts": {
+     "Nu": 48,
+     "A": 100,
+     "org": 0,
+     "ns": {
+      "s": 9,
+      "g": "c"
+     }
+    },
+    "neg": [
+     [
+      "salt",
+      1,
+      "Some salt",
+      "1.3 g"
+     ],
+     [
+      "fsh",
+      1,
+      "Mostly fat",
+      "121% of calories"
+     ],
+     [
+      "sw",
+      1,
+      "Contains sweeteners",
+      ""
+     ]
+    ],
+    "pos": [
+     [
+      "kcal",
+      0,
+      "Low in calories",
+      "156 kcal"
+     ],
+     [
+      "prot",
+      0,
+      "High in protein",
+      "46.8 g"
+     ],
+     [
+      "fib",
+      0,
+      "High in fibre",
+      "8.2 g"
+     ],
+     [
+      "add",
+      0,
+      "No additives",
+      ""
+     ]
+    ],
+    "miss": [
+     "sug",
+     "sf"
+    ],
+    "adds": []
+   },
+   {
+    "score": 39,
+    "note": "Supplements are scored on doses, forms, testing and additives. It says nothing about whether you need it.",
+    "neg": [
+     [
+      "db6",
+      2,
+      "Vitamin B6 above the safe limit",
+      "30 mg · 2143% RI"
+     ],
+     [
+      "dzn",
+      2,
+      "Zinc above the safe limit",
+      "50 mg · 526% RI"
+     ],
+     [
+      "tst",
+      1,
+      "No independent testing mark found",
+      ""
+     ],
+     [
+      "add",
+      1,
+      "Additives to limit",
+      "1"
+     ]
+    ],
+    "pos": [
+     [
+      "dfe",
+      0,
+      "Covers what you need",
+      "14 mg · 161% RI"
+     ]
+    ],
+    "miss": [],
+    "adds": [
+     [
+      "e210",
+      2
+     ],
+     [
+      "e412",
+      0
+     ],
+     [
+      "e296",
+      0
+     ]
+    ]
+   },
+   {
+    "score": 60,
+    "note": "Some values are missing from the pack data, so this is a partial score. Add them below.",
+    "parts": {
+     "Nu": 64,
+     "A": 75,
+     "org": 0,
+     "ns": {
+      "s": 3,
+      "g": "c"
+     }
+    },
+    "neg": [
+     [
+      "kcal",
+      2,
+      "High in calories",
+      "390 kcal"
+     ],
+     [
+      "sf",
+      2,
+      "High in saturated fat",
+      "5.6 g"
+     ],
+     [
+      "add",
+      1,
+      "Additives to limit",
+      "1"
+     ]
+    ],
+    "pos": [
+     [
+      "salt",
+      0,
+      "Low in salt",
+      "0.3 g"
+     ],
+     [
+      "prot",
+      0,
+      "A source of protein",
+      "15 g"
+     ],
+     [
+      "fib",
+      0,
+      "A source of fibre",
+      "4 g"
+     ]
+    ],
+    "miss": [
+     "sug"
+    ],
+    "adds": [
+     [
+      "e102",
+      2
+     ],
+     [
+      "e270",
+      0
+     ],
+     [
+      "e999",
+      -1
+     ]
+    ]
+   },
+   {
+    "score": 76,
+    "note": "Supplements are scored on doses, forms, testing and additives. It says nothing about whether you need it.",
+    "neg": [
+     [
+      "tst",
+      1,
+      "No independent testing mark found",
+      ""
+     ]
+    ],
+    "pos": [
+     [
+      "dvd",
+      0,
+      "Covers what you need",
+      "25 µg · 250% RI"
+     ],
+     [
+      "dmg",
+      0,
+      "A useful top-up",
+      "200 mg · 67% RI"
+     ]
+    ],
+    "miss": [],
+    "adds": [
+     [
+      "e301",
+      0
+     ]
+    ]
+   },
+   {
+    "score": 32,
+    "note": "",
+    "parts": {
+     "Nu": 7,
+     "A": 92,
+     "org": 0,
+     "ns": {
+      "s": 33,
+      "g": "e"
+     }
+    },
+    "neg": [
+     [
+      "sug",
+      2,
+      "High in sugar",
+      "38.9 g"
+     ],
+     [
+      "sf",
+      2,
+      "High in saturated fat",
+      "14.5 g"
+     ],
+     [
+      "salt",
+      2,
+      "High in salt",
+      "2.6 g"
+     ]
+    ],
+    "pos": [
+     [
+      "kcal",
+      0,
+      "Low in calories",
+      "84 kcal"
+     ],
+     [
+      "prot",
+      0,
+      "High in protein",
+      "63.7 g"
+     ],
+     [
+      "fv",
+      0,
+      "Lots of plants in it",
+      "42%"
+     ],
+     [
+      "add",
+      1,
+      "Not checked from a label",
+      ""
+     ]
+    ],
+    "miss": [],
+    "adds": [
+     [
+      "e420",
+      1
+     ]
+    ]
+   },
+   {
+    "score": 60,
+    "note": "Some values are missing from the pack data, so this is a partial score. Add them below.",
+    "parts": {
+     "Nu": 85,
+     "A": 75,
+     "org": 0,
+     "ns": {
+      "s": -4,
+      "g": "a"
+     }
+    },
+    "neg": [
+     [
+      "sug",
+      1,
+      "Some sugar",
+      "5.5 g"
+     ],
+     [
+      "add",
+      1,
+      "Additives to limit",
+      "1"
+     ]
+    ],
+    "pos": [
+     [
+      "fib",
+      0,
+      "A source of fibre",
+      "3.8 g"
+     ],
+     [
+      "fv",
+      0,
+      "Lots of plants in it",
+      "47%"
+     ]
+    ],
+    "miss": [
+     "sf",
+     "salt",
+     "kcal"
+    ],
+    "adds": [
+     [
+      "e104",
+      2
+     ],
+     [
+      "e412",
+      0
+     ],
+     [
+      "e460",
+      0
+     ]
+    ]
+   },
+   {
+    "score": 60,
+    "note": "Some values are missing from the pack data, so this is a partial score. Add them below.",
+    "parts": {
+     "Nu": 45,
+     "A": 100,
+     "org": 100,
+     "ns": {
+      "s": 10,
+      "g": "c"
+     }
+    },
+    "neg": [
+     [
+      "kcal",
+      2,
+      "High in calories",
+      "407 kcal"
+     ],
+     [
+      "sug",
+      2,
+      "High in sugar",
+      "22.8 g"
+     ],
+     [
+      "sf",
+      1,
+      "Some saturated fat",
+      "1.6 g"
+     ],
+     [
+      "fsh",
+      1,
+      "Mostly fat",
+      "73% of calories"
+     ],
+     [
+      "nova",
+      1,
+      "Made with industrial ingredients",
+      ""
+     ]
+    ],
+    "pos": [
+     [
+      "prot",
+      0,
+      "High in protein",
+      "24.2 g"
+     ],
+     [
+      "fv",
+      0,
+      "Lots of plants in it",
+      "67%"
+     ],
+     [
+      "org",
+      0,
+      "Certified organic",
+      ""
+     ],
+     [
+      "add",
+      0,
+      "No additives",
+      ""
+     ]
+    ],
+    "miss": [
+     "salt"
+    ],
+    "adds": []
+   },
+   {
+    "score": 38,
+    "note": "Some values are missing from the pack data, so this is a partial score. Add them below.",
+    "parts": {
+     "Nu": 14,
+     "A": 100,
+     "org": 0,
+     "ns": {
+      "s": 17,
+      "g": "e"
+     }
+    },
+    "neg": [
+     [
+      "sug",
+      2,
+      "High in sugar",
+      "22.1 g"
+     ],
+     [
+      "sf",
+      2,
+      "High in saturated fat",
+      "13.3 g"
+     ],
+     [
+      "sw",
+      1,
+      "Contains sweeteners",
+      ""
+     ]
+    ],
+    "pos": [
+     [
+      "add",
+      0,
+      "No risky additives",
+      ""
+     ]
+    ],
+    "miss": [
+     "salt",
+     "kcal"
+    ],
+    "adds": [
+     [
+      "e332",
+      0
+     ]
+    ]
+   },
+   {
+    "score": 38,
+    "note": "Some values are missing from the pack data, so this is a partial score. Add them below.",
+    "parts": {
+     "Nu": 22,
+     "A": 84,
+     "org": 0,
+     "ns": {
+      "s": 10,
+      "g": "e"
+     }
+    },
+    "neg": [
+     [
+      "kcal",
+      2,
+      "High in calories",
+      "492 kcal"
+     ],
+     [
+      "sf",
+      2,
+      "High in saturated fat",
+      "12.3 g"
+     ],
+     [
+      "salt",
+      2,
+      "High in salt",
+      "1.6 g"
+     ]
+    ],
+    "pos": [
+     [
+      "prot",
+      0,
+      "A source of protein",
+      "15.7 g"
+     ],
+     [
+      "fib",
+      0,
+      "High in fibre",
+      "10.9 g"
+     ],
+     [
+      "fv",
+      0,
+      "Lots of plants in it",
+      "61%"
+     ],
+     [
+      "add",
+      0,
+      "No risky additives",
+      ""
+     ]
+    ],
+    "miss": [
+     "sug"
+    ],
+    "adds": [
+     [
+      "e420",
+      1
+     ],
+     [
+      "e635",
+      1
+     ],
+     [
+      "e160a",
+      0
+     ],
+     [
+      "e999",
+      -1
+     ]
+    ]
+   },
+   {
+    "score": 41,
+    "note": "Protein powders are scored on protein quality and purity, not Nutri-Score.",
+    "neg": [
+     [
+      "prot",
+      1,
+      "Less protein than most powders",
+      "53.1 g per 100 g"
+     ],
+     [
+      "sug",
+      2,
+      "Sugar added",
+      "32.4 g per 100 g"
+     ],
+     [
+      "tst",
+      1,
+      "No batch-testing mark found",
+      ""
+     ],
+     [
+      "add",
+      1,
+      "Additives to limit",
+      "1"
+     ]
+    ],
+    "pos": [],
+    "miss": [],
+    "adds": [
+     [
+      "e450",
+      2
+     ]
+    ]
+   },
+   {
+    "score": 44,
+    "note": "Some values are missing from the pack data, so this is a partial score. Add them below.",
+    "parts": {
+     "Nu": 27,
+     "A": 92,
+     "org": 0,
+     "ns": {
+      "s": 16,
+      "g": "d"
+     }
+    },
+    "neg": [
+     [
+      "kcal",
+      2,
+      "High in calories",
+      "493 kcal"
+     ],
+     [
+      "sf",
+      2,
+      "High in saturated fat",
+      "10.8 g"
+     ]
+    ],
+    "pos": [
+     [
+      "fv",
+      0,
+      "Lots of plants in it",
+      "40%"
+     ],
+     [
+      "add",
+      0,
+      "No risky additives",
+      ""
+     ]
+    ],
+    "miss": [
+     "sug",
+     "salt"
+    ],
+    "adds": [
+     [
+      "e968",
+      1
+     ],
+     [
+      "e300",
+      0
+     ]
+    ]
+   },
+   {
+    "score": 47,
+    "note": "Protein powders are scored on protein quality and purity, not Nutri-Score.",
+    "neg": [
+     [
+      "prot",
+      1,
+      "Less protein than most powders",
+      "23.1 g per 100 g"
+     ],
+     [
+      "sug",
+      1,
+      "Sugar added",
+      "11.4 g per 100 g"
+     ],
+     [
+      "spk",
+      2,
+      "Possible amino spiking",
+      "creatine"
+     ],
+     [
+      "add",
+      1,
+      "Additives to limit",
+      "1"
+     ]
+    ],
+    "pos": [
+     [
+      "tst",
+      0,
+      "Informed Sport or similar",
+      ""
+     ]
+    ],
+    "miss": [],
+    "adds": [
+     [
+      "e228",
+      2
+     ]
+    ]
+   },
+   {
+    "score": 38,
+    "note": "Some values are missing from the pack data, so this is a partial score. Add them below.",
+    "parts": {
+     "Nu": 17,
+     "A": 92,
+     "org": 0,
+     "ns": {
+      "s": 22,
+      "g": "e"
+     }
+    },
+    "neg": [
+     [
+      "sug",
+      1,
+      "Some sugar",
+      "18.5 g"
+     ],
+     [
+      "sf",
+      2,
+      "High in saturated fat",
+      "11 g"
+     ],
+     [
+      "salt",
+      2,
+      "High in salt",
+      "1.8 g"
+     ]
+    ],
+    "pos": [
+     [
+      "fv",
+      0,
+      "Lots of plants in it",
+      "49%"
+     ],
+     [
+      "add",
+      0,
+      "No risky additives",
+      ""
+     ]
+    ],
+    "miss": [
+     "kcal"
+    ],
+    "adds": [
+     [
+      "e341",
+      1
+     ],
+     [
+      "e100",
+      0
+     ],
+     [
+      "e999",
+      -1
+     ]
+    ]
+   },
+   {
+    "score": 40,
+    "note": "",
+    "parts": {
+     "Nu": 17,
+     "A": 100,
+     "org": 0,
+     "ns": {
+      "s": 22,
+      "g": "e"
+     }
+    },
+    "neg": [
+     [
+      "sug",
+      2,
+      "High in sugar",
+      "29.9 g"
+     ],
+     [
+      "sf",
+      1,
+      "Some saturated fat",
+      "4.5 g"
+     ],
+     [
+      "salt",
+      2,
+      "High in salt",
+      "2.9 g"
+     ],
+     [
+      "nova",
+      1,
+      "Made with industrial ingredients",
+      ""
+     ]
+    ],
+    "pos": [
+     [
+      "kcal",
+      0,
+      "Low in calories",
+      "128 kcal"
+     ],
+     [
+      "prot",
+      0,
+      "High in protein",
+      "10.8 g"
+     ],
+     [
+      "fib",
+      0,
+      "High in fibre",
+      "10 g"
+     ],
+     [
+      "add",
+      0,
+      "No risky additives",
+      ""
+     ]
+    ],
+    "miss": [],
+    "adds": [
+     [
+      "e334",
+      0
+     ]
+    ]
+   },
+   {
+    "score": 50,
+    "note": "Protein powders are scored on protein quality and purity, not Nutri-Score.",
+    "neg": [
+     [
+      "sug",
+      1,
+      "Sugar added",
+      "10.1 g per 100 g"
+     ],
+     [
+      "tst",
+      1,
+      "No batch-testing mark found",
+      ""
+     ],
+     [
+      "sw",
+      1,
+      "Sweetened",
+      ""
+     ]
+    ],
+    "pos": [
+     [
+      "prot",
+      0,
+      "High in protein",
+      "76.1 g per 100 g"
+     ]
+    ],
+    "miss": [],
+    "adds": [
+     [
+      "e635",
+      1
+     ],
+     [
+      "e341",
+      1
+     ],
+     [
+      "e300",
+      0
+     ]
+    ]
+   },
+   {
+    "score": 80,
+    "note": "Supplements are scored on doses, forms, testing and additives. It says nothing about whether you need it.",
+    "neg": [
+     [
+      "cr",
+      1,
+      "No better than monohydrate",
+      ""
+     ]
+    ],
+    "pos": [
+     [
+      "tst",
+      0,
+      "Informed Sport, NSF or similar",
+      ""
+     ]
+    ],
+    "miss": [],
+    "adds": [
+     [
+      "e476",
+      1
+     ]
+    ]
+   },
+   {
+    "score": 41,
+    "note": "",
+    "parts": {
+     "Nu": 19,
+     "A": 100,
+     "org": 0,
+     "ns": {
+      "s": 20,
+      "g": "e"
+     }
+    },
+    "neg": [
+     [
+      "kcal",
+      1,
+      "Moderate calories",
+      "216 kcal"
+     ],
+     [
+      "sug",
+      1,
+      "Some sugar",
+      "19.4 g"
+     ],
+     [
+      "sf",
+      2,
+      "High in saturated fat",
+      "11.3 g"
+     ],
+     [
+      "salt",
+      1,
+      "Some salt",
+      "1.1 g"
+     ],
+     [
+      "sw",
+      1,
+      "Contains sweeteners",
+      ""
+     ]
+    ],
+    "pos": [
+     [
+      "prot",
+      0,
+      "High in protein",
+      "86.2 g"
+     ],
+     [
+      "fv",
+      0,
+      "Lots of plants in it",
+      "66%"
+     ],
+     [
+      "add",
+      0,
+      "No additives",
+      ""
+     ]
+    ],
+    "miss": [],
+    "adds": []
+   },
+   {
+    "score": 44,
+    "note": "",
+    "parts": {
+     "Nu": 19,
+     "A": 75,
+     "org": 100,
+     "ns": {
+      "s": 20,
+      "g": "e"
+     }
+    },
+    "neg": [
+     [
+      "sug",
+      1,
+      "Some sugar",
+      "6.8 g"
+     ],
+     [
+      "sf",
+      2,
+      "High in saturated fat",
+      "14.2 g"
+     ],
+     [
+      "salt",
+      2,
+      "High in salt",
+      "1.9 g"
+     ],
+     [
+      "sw",
+      1,
+      "Contains sweeteners",
+      ""
+     ]
+    ],
+    "pos": [
+     [
+      "kcal",
+      0,
+      "Low in calories",
+      "128 kcal"
+     ],
+     [
+      "prot",
+      0,
+      "High in protein",
+      "60 g"
+     ],
+     [
+      "fv",
+      0,
+      "Lots of plants in it",
+      "55%"
+     ],
+     [
+      "org",
+      0,
+      "Certified organic",
+      ""
+     ],
+     [
+      "add",
+      1,
+      "Not checked from a label",
+      ""
+     ]
+    ],
+    "miss": [],
+    "adds": [
+     [
+      "e122",
+      2
+     ]
+    ]
+   },
+   {
+    "score": 48,
+    "note": "Supplements are scored on doses, forms, testing and additives. It says nothing about whether you need it.",
+    "neg": [
+     [
+      "db6",
+      2,
+      "Vitamin B6 above the safe limit",
+      "30 mg · 2143% RI"
+     ],
+     [
+      "dzn",
+      2,
+      "Zinc above the safe limit",
+      "50 mg · 526% RI"
+     ],
+     [
+      "add",
+      1,
+      "Additives to limit",
+      "3"
+     ]
+    ],
+    "pos": [
+     [
+      "tst",
+      0,
+      "Informed Sport, NSF or similar",
+      ""
+     ]
+    ],
+    "miss": [],
+    "adds": [
+     [
+      "e452",
+      2
+     ],
+     [
+      "e1422",
+      1
+     ],
+     [
+      "e954",
+      1
+     ]
+    ]
+   },
+   {
+    "score": 5,
+    "note": "Protein powders are scored on protein quality and purity, not Nutri-Score.",
+    "neg": [
+     [
+      "prot",
+      1,
+      "Less protein than most powders",
+      "4.5 g per 100 g"
+     ],
+     [
+      "sug",
+      2,
+      "Sugar added",
+      "35.2 g per 100 g"
+     ],
+     [
+      "prop",
+      1,
+      "Amounts not shown",
+      ""
+     ],
+     [
+      "tst",
+      1,
+      "No batch-testing mark found",
+      ""
+     ],
+     [
+      "add",
+      2,
+      "Contains a high-risk additive",
+      "2"
+     ]
+    ],
+    "pos": [],
+    "miss": [],
+    "adds": [
+     [
+      "e252",
+      3
+     ],
+     [
+      "e407",
+      2
+     ],
+     [
+      "e415",
+      0
+     ]
+    ]
+   },
+   {
+    "score": 60,
+    "note": "Some values are missing from the pack data, so this is a partial score. Add them below.",
+    "parts": {
+     "Nu": 76,
+     "A": 92,
+     "org": 0,
+     "ns": {
+      "s": 1,
+      "g": "b"
+     }
+    },
+    "neg": [
+     [
+      "kcal",
+      1,
+      "Moderate calories",
+      "271 kcal"
+     ],
+     [
+      "sf",
+      2,
+      "High in saturated fat",
+      "9.1 g"
+     ]
+    ],
+    "pos": [
+     [
+      "sug",
+      0,
+      "Low in sugar",
+      "4.8 g"
+     ],
+     [
+      "prot",
+      0,
+      "High in protein",
+      "41.9 g"
+     ],
+     [
+      "fib",
+      0,
+      "High in fibre",
+      "8.4 g"
+     ],
+     [
+      "add",
+      0,
+      "No risky additives",
+      ""
+     ]
+    ],
+    "miss": [
+     "salt"
+    ],
+    "adds": [
+     [
+      "e481",
+      1
+     ],
+     [
+      "e999",
+      -1
+     ]
+    ]
+   },
+   {
+    "score": 22,
+    "note": "Protein powders are scored on protein quality and purity, not Nutri-Score.",
+    "neg": [
+     [
+      "prot",
+      1,
+      "Less protein than most powders",
+      "54.2 g per 100 g"
+     ],
+     [
+      "psh",
+      1,
+      "A lot of calories from carbs and fat",
+      "50% of calories"
+     ],
+     [
+      "sug",
+      1,
+      "Sugar added",
+      "18.7 g per 100 g"
+     ],
+     [
+      "spk",
+      2,
+      "Possible amino spiking",
+      "glycine, taurine"
+     ],
+     [
+      "tst",
+      1,
+      "No batch-testing mark found",
+      ""
+     ]
+    ],
+    "pos": [],
+    "miss": [],
+    "adds": [
+     [
+      "e631",
+      1
+     ]
+    ]
+   },
+   {
+    "score": 60,
+    "note": "Some values are missing from the pack data, so this is a partial score. Add them below.",
+    "parts": {
+     "Nu": 53,
+     "A": 100,
+     "org": 100,
+     "ns": {
+      "s": 7,
+      "g": "c"
+     }
+    },
+    "neg": [
+     [
+      "sf",
+      1,
+      "Some saturated fat",
+      "3.4 g"
+     ],
+     [
+      "salt",
+      2,
+      "High in salt",
+      "1.8 g"
+     ]
+    ],
+    "pos": [
+     [
+      "fib",
+      0,
+      "A source of fibre",
+      "5.3 g"
+     ],
+     [
+      "fv",
+      0,
+      "Lots of plants in it",
+      "51%"
+     ],
+     [
+      "org",
+      0,
+      "Certified organic",
+      ""
+     ],
+     [
+      "add",
+      0,
+      "No additives",
+      ""
+     ]
+    ],
+    "miss": [
+     "sug",
+     "kcal"
+    ],
+    "adds": []
+   },
+   {
+    "score": 32,
+    "note": "Protein powders are scored on protein quality and purity, not Nutri-Score.",
+    "neg": [
+     [
+      "prot",
+      1,
+      "Less protein than most powders",
+      "47.6 g per 100 g"
+     ],
+     [
+      "psh",
+      1,
+      "A lot of calories from carbs and fat",
+      "56% of calories"
+     ],
+     [
+      "sug",
+      2,
+      "Sugar added",
+      "24.3 g per 100 g"
+     ],
+     [
+      "tst",
+      1,
+      "No batch-testing mark found",
+      ""
+     ],
+     [
+      "add",
+      1,
+      "Additives to limit",
+      "1"
+     ]
+    ],
+    "pos": [],
+    "miss": [],
+    "adds": [
+     [
+      "e340",
+      2
+     ],
+     [
+      "e290",
+      0
+     ]
+    ]
+   },
+   {
+    "score": 33,
+    "note": "Protein powders are scored on protein quality and purity, not Nutri-Score.",
+    "neg": [
+     [
+      "tst",
+      1,
+      "No batch-testing mark found",
+      ""
+     ]
+    ],
+    "pos": [],
+    "miss": [
+     "prot",
+     "sug"
+    ],
+    "adds": []
+   },
+   {
+    "score": 14,
+    "note": "",
+    "parts": {
+     "Nu": 3,
+     "A": 42,
+     "org": 0,
+     "ns": {
+      "s": 27,
+      "g": "e"
+     }
+    },
+    "neg": [
+     [
+      "kcal",
+      2,
+      "High in calories",
+      "329 kcal"
+     ],
+     [
+      "sug",
+      1,
+      "Some sugar",
+      "6.6 g"
+     ],
+     [
+      "sf",
+      2,
+      "High in saturated fat",
+      "14.8 g"
+     ],
+     [
+      "salt",
+      2,
+      "High in salt",
+      "2.2 g"
+     ],
+     [
+      "nova",
+      1,
+      "Made with industrial ingredients",
+      ""
+     ]
+    ],
+    "pos": [
+     [
+      "prot",
+      0,
+      "High in protein",
+      "39 g"
+     ],
+     [
+      "add",
+      1,
+      "Not checked from a label",
+      ""
+     ]
+    ],
+    "miss": [],
+    "adds": [
+     [
+      "e340",
+      2
+     ],
+     [
+      "e339",
+      2
+     ],
+     [
+      "e627",
+      1
+     ]
+    ]
+   },
+   {
+    "score": 45,
+    "note": "",
+    "parts": {
+     "Nu": 25,
+     "A": 100,
+     "org": 0,
+     "ns": {
+      "s": 17,
+      "g": "d"
+     }
+    },
+    "neg": [
+     [
+      "sug",
+      2,
+      "High in sugar",
+      "25.5 g"
+     ],
+     [
+      "sf",
+      2,
+      "High in saturated fat",
+      "9.5 g"
+     ]
+    ],
+    "pos": [
+     [
+      "kcal",
+      0,
+      "Low in calories",
+      "115 kcal"
+     ],
+     [
+      "salt",
+      0,
+      "Low in salt",
+      "0.1 g"
+     ],
+     [
+      "prot",
+      0,
+      "High in protein",
+      "41.8 g"
+     ],
+     [
+      "add",
+      0,
+      "No additives",
+      ""
+     ]
+    ],
+    "miss": [],
+    "adds": []
+   },
+   {
+    "score": 48,
+    "note": "",
+    "parts": {
+     "Nu": 14,
+     "A": 100,
+     "org": 100,
+     "ns": {
+      "s": 17,
+      "g": "e"
+     }
+    },
+    "neg": [
+     [
+      "kcal",
+      2,
+      "High in calories",
+      "181 kcal"
+     ],
+     [
+      "sf",
+      2,
+      "High in saturated fat",
+      "11.7 g"
+     ],
+     [
+      "salt",
+      2,
+      "High in salt",
+      "1.6 g"
+     ]
+    ],
+    "pos": [
+     [
+      "sug",
+      0,
+      "Low in sugar",
+      "0.1 g"
+     ],
+     [
+      "prot",
+      0,
+      "High in protein",
+      "18.4 g"
+     ],
+     [
+      "fib",
+      0,
+      "A source of fibre",
+      "4.9 g"
+     ],
+     [
+      "org",
+      0,
+      "Certified organic",
+      ""
+     ],
+     [
+      "add",
+      0,
+      "No risky additives",
+      ""
+     ]
+    ],
+    "miss": [],
+    "adds": [
+     [
+      "e307",
+      0
+     ]
+    ]
+   },
+   {
+    "score": 49,
+    "note": "",
+    "parts": {
+     "Nu": 15,
+     "A": 100,
+     "org": 100,
+     "ns": {
+      "s": 24,
+      "g": "e"
+     }
+    },
+    "neg": [
+     [
+      "sug",
+      1,
+      "Some sugar",
+      "22.2 g"
+     ],
+     [
+      "sf",
+      2,
+      "High in saturated fat",
+      "6.3 g"
+     ],
+     [
+      "salt",
+      2,
+      "High in salt",
+      "2.7 g"
+     ],
+     [
+      "sw",
+      1,
+      "Contains sweeteners",
+      ""
+     ]
+    ],
+    "pos": [
+     [
+      "kcal",
+      0,
+      "Low in calories",
+      "8 kcal"
+     ],
+     [
+      "prot",
+      0,
+      "High in protein",
+      "32.6 g"
+     ],
+     [
+      "fv",
+      0,
+      "Lots of plants in it",
+      "58%"
+     ],
+     [
+      "org",
+      0,
+      "Certified organic",
+      ""
+     ],
+     [
+      "add",
+      1,
+      "Not checked from a label",
+      ""
+     ]
+    ],
+    "miss": [],
+    "adds": []
+   },
+   {
+    "score": 76,
+    "note": "Supplements are scored on doses, forms, testing and additives. It says nothing about whether you need it.",
+    "neg": [
+     [
+      "tst",
+      1,
+      "No independent testing mark found",
+      ""
+     ]
+    ],
+    "pos": [
+     [
+      "dvd",
+      0,
+      "Covers what you need",
+      "25 µg · 250% RI"
+     ],
+     [
+      "dmg",
+      0,
+      "A useful top-up",
+      "200 mg · 67% RI"
+     ]
+    ],
+    "miss": [],
+    "adds": []
+   },
+   {
+    "score": 68,
+    "note": "Swell couldn’t read the doses. Check the label: you want doses near 100% of the reference intake, and none above the upper limit.",
+    "neg": [
+     [
+      "prop",
+      1,
+      "Doses hidden",
+      ""
+     ],
+     [
+      "tst",
+      1,
+      "No independent testing mark found",
+      ""
+     ]
+    ],
+    "pos": [],
+    "miss": [],
+    "adds": []
+   },
+   {
+    "score": 83,
+    "note": "Supplements are scored on doses, forms, testing and additives. It says nothing about whether you need it.",
+    "neg": [
+     [
+      "add",
+      1,
+      "Additives to limit",
+      "1"
+     ]
+    ],
+    "pos": [
+     [
+      "dvd",
+      0,
+      "Covers what you need",
+      "25 µg · 250% RI"
+     ],
+     [
+      "dmg",
+      0,
+      "A useful top-up",
+      "200 mg · 67% RI"
+     ],
+     [
+      "tst",
+      0,
+      "Informed Sport, NSF or similar",
+      ""
+     ]
+    ],
+    "miss": [],
+    "adds": [
+     [
+      "e340",
+      2
+     ],
+     [
+      "e306",
+      0
+     ],
+     [
+      "e414",
+      0
+     ]
+    ]
+   },
+   {
+    "score": 45,
+    "note": "",
+    "parts": {
+     "Nu": 25,
+     "A": 100,
+     "org": 0,
+     "ns": {
+      "s": 17,
+      "g": "d"
+     }
+    },
+    "neg": [
+     [
+      "kcal",
+      2,
+      "High in calories",
+      "473 kcal"
+     ],
+     [
+      "sug",
+      1,
+      "Some sugar",
+      "12.8 g"
+     ],
+     [
+      "sf",
+      2,
+      "High in saturated fat",
+      "11 g"
+     ],
+     [
+      "salt",
+      1,
+      "Some salt",
+      "0.9 g"
+     ]
+    ],
+    "pos": [
+     [
+      "prot",
+      0,
+      "High in protein",
+      "44.4 g"
+     ],
+     [
+      "fib",
+      0,
+      "High in fibre",
+      "10.9 g"
+     ],
+     [
+      "add",
+      0,
+      "No additives",
+      ""
+     ]
+    ],
+    "miss": [],
+    "adds": []
+   },
+   {
+    "score": 20,
+    "note": "",
+    "parts": {
+     "Nu": 0,
+     "A": 67,
+     "org": 0,
+     "ns": {
+      "s": 30,
+      "g": "e"
+     }
+    },
+    "neg": [
+     [
+      "kcal",
+      2,
+      "High in calories",
+      "153 kcal"
+     ],
+     [
+      "sug",
+      2,
+      "High in sugar",
+      "38.1 g"
+     ],
+     [
+      "sf",
+      2,
+      "High in saturated fat",
+      "7.7 g"
+     ],
+     [
+      "salt",
+      2,
+      "High in salt",
+      "2.3 g"
+     ],
+     [
+      "nova",
+      1,
+      "Made with industrial ingredients",
+      ""
+     ],
+     [
+      "add",
+      1,
+      "Additives to limit",
+      "2"
+     ]
+    ],
+    "pos": [
+     [
+      "prot",
+      0,
+      "High in protein",
+      "30.4 g"
+     ]
+    ],
+    "miss": [],
+    "adds": [
+     [
+      "e338",
+      2
+     ],
+     [
+      "e968",
+      1
+     ]
+    ]
+   },
+   {
+    "score": 45,
+    "note": "Supplements are scored on doses, forms, testing and additives. It says nothing about whether you need it.",
+    "neg": [
+     [
+      "dmg",
+      2,
+      "Magnesium above the safe limit",
+      "500 mg · 167% RI"
+     ],
+     [
+      "mgo",
+      1,
+      "A form your body absorbs less well",
+      ""
+     ],
+     [
+      "tst",
+      1,
+      "No independent testing mark found",
+      ""
+     ],
+     [
+      "add",
+      1,
+      "Additives to limit",
+      "2"
+     ]
+    ],
+    "pos": [],
+    "miss": [],
+    "adds": [
+     [
+      "e450",
+      2
+     ],
+     [
+      "e210",
+      2
+     ]
+    ]
+   },
+   {
+    "score": 58,
+    "note": "",
+    "parts": {
+     "Nu": 30,
+     "A": 100,
+     "org": 100,
+     "ns": {
+      "s": 15,
+      "g": "d"
+     }
+    },
+    "neg": [
+     [
+      "kcal",
+      2,
+      "High in calories",
+      "390 kcal"
+     ],
+     [
+      "sug",
+      1,
+      "Some sugar",
+      "11.3 g"
+     ],
+     [
+      "sf",
+      2,
+      "High in saturated fat",
+      "13.5 g"
+     ],
+     [
+      "salt",
+      1,
+      "Some salt",
+      "0.8 g"
+     ],
+     [
+      "nova",
+      1,
+      "Made with industrial ingredients",
+      ""
+     ]
+    ],
+    "pos": [
+     [
+      "prot",
+      0,
+      "High in protein",
+      "55.3 g"
+     ],
+     [
+      "fib",
+      0,
+      "High in fibre",
+      "9 g"
+     ],
+     [
+      "org",
+      0,
+      "Certified organic",
+      ""
+     ],
+     [
+      "add",
+      0,
+      "No risky additives",
+      ""
+     ]
+    ],
+    "miss": [],
+    "adds": [
+     [
+      "e160c",
+      0
+     ]
+    ]
+   },
+   {
+    "score": 66,
+    "note": "Supplements are scored on doses, forms, testing and additives. It says nothing about whether you need it.",
+    "neg": [
+     [
+      "dmg",
+      2,
+      "Magnesium above the safe limit",
+      "500 mg · 167% RI"
+     ],
+     [
+      "mgo",
+      1,
+      "A form your body absorbs less well",
+      ""
+     ]
+    ],
+    "pos": [
+     [
+      "tst",
+      0,
+      "Informed Sport, NSF or similar",
+      ""
+     ]
+    ],
+    "miss": [],
+    "adds": [
+     [
+      "e471",
+      1
+     ],
+     [
+      "e503",
+      0
+     ]
+    ]
+   },
+   {
+    "score": 24,
+    "note": "Some values are missing from the pack data, so this is a partial score. Add them below.",
+    "parts": {
+     "Nu": 27,
+     "A": 25,
+     "org": 0,
+     "ns": {
+      "s": 16,
+      "g": "d"
+     }
+    },
+    "neg": [
+     [
+      "sug",
+      2,
+      "High in sugar",
+      "25 g"
+     ],
+     [
+      "fsh",
+      1,
+      "Mostly fat",
+      "420% of calories"
+     ],
+     [
+      "add",
+      1,
+      "Additives to limit",
+      "3"
+     ]
+    ],
+    "pos": [
+     [
+      "kcal",
+      0,
+      "Low in calories",
+      "85 kcal"
+     ],
+     [
+      "salt",
+      0,
+      "Low in salt",
+      "0.1 g"
+     ],
+     [
+      "prot",
+      0,
+      "High in protein",
+      "85.1 g"
+     ],
+     [
+      "fib",
+      0,
+      "A source of fibre",
+      "4.5 g"
+     ]
+    ],
+    "miss": [
+     "sf"
+    ],
+    "adds": [
+     [
+      "e450",
+      2
+     ],
+     [
+      "e452",
+      2
+     ],
+     [
+      "e407a",
+      2
+     ]
+    ]
+   },
+   {
+    "score": 30,
+    "note": "Protein powders are scored on protein quality and purity, not Nutri-Score.",
+    "neg": [
+     [
+      "prot",
+      1,
+      "Less protein than most powders",
+      "48 g per 100 g"
+     ],
+     [
+      "sug",
+      2,
+      "Sugar added",
+      "20.9 g per 100 g"
+     ],
+     [
+      "tst",
+      1,
+      "No batch-testing mark found",
+      ""
+     ],
+     [
+      "add",
+      1,
+      "Additives to limit",
+      "1"
+     ]
+    ],
+    "pos": [],
+    "miss": [],
+    "adds": [
+     [
+      "e407a",
+      2
+     ],
+     [
+      "e202",
+      0
+     ]
+    ]
+   },
+   {
+    "score": 69,
+    "note": "Supplements are scored on doses, forms, testing and additives. It says nothing about whether you need it.",
+    "neg": [
+     [
+      "tst",
+      1,
+      "No independent testing mark found",
+      ""
+     ],
+     [
+      "add",
+      1,
+      "Additives to limit",
+      "2"
+     ]
+    ],
+    "pos": [
+     [
+      "dvd",
+      0,
+      "Covers what you need",
+      "25 µg · 250% RI"
+     ],
+     [
+      "dmg",
+      0,
+      "A useful top-up",
+      "200 mg · 67% RI"
+     ]
+    ],
+    "miss": [],
+    "adds": [
+     [
+      "e451",
+      2
+     ],
+     [
+      "e967",
+      1
+     ]
+    ]
+   },
+   {
+    "score": 58,
+    "note": "Some values are missing from the pack data, so this is a partial score. Add them below.",
+    "parts": {
+     "Nu": 30,
+     "A": 100,
+     "org": 100,
+     "ns": {
+      "s": 15,
+      "g": "d"
+     }
+    },
+    "neg": [
+     [
+      "kcal",
+      1,
+      "Moderate calories",
+      "222 kcal"
+     ],
+     [
+      "sug",
+      2,
+      "High in sugar",
+      "38.8 g"
+     ],
+     [
+      "salt",
+      1,
+      "Some salt",
+      "1.5 g"
+     ]
+    ],
+    "pos": [
+     [
+      "fib",
+      0,
+      "High in fibre",
+      "10.6 g"
+     ],
+     [
+      "org",
+      0,
+      "Certified organic",
+      ""
+     ],
+     [
+      "add",
+      0,
+      "No additives",
+      ""
+     ]
+    ],
+    "miss": [
+     "sf"
+    ],
+    "adds": []
+   },
+   {
+    "score": 29,
+    "note": "",
+    "parts": {
+     "Nu": 11,
+     "A": 75,
+     "org": 0,
+     "ns": {
+      "s": 20,
+      "g": "e"
+     }
+    },
+    "neg": [
+     [
+      "kcal",
+      2,
+      "High in calories",
+      "311 kcal"
+     ],
+     [
+      "sf",
+      2,
+      "High in saturated fat",
+      "6.9 g"
+     ],
+     [
+      "salt",
+      2,
+      "High in salt",
+      "1 g"
+     ],
+     [
+      "add",
+      1,
+      "Additives to limit",
+      "1"
+     ]
+    ],
+    "pos": [
+     [
+      "sug",
+      0,
+      "Low in sugar",
+      "0.9 g"
+     ],
+     [
+      "fv",
+      0,
+      "Lots of plants in it",
+      "40%"
+     ]
+    ],
+    "miss": [],
+    "adds": [
+     [
+      "e223",
+      2
+     ],
+     [
+      "e415",
+      0
+     ]
+    ]
+   },
+   {
+    "score": 71,
+    "note": "Supplements are scored on doses, forms, testing and additives. It says nothing about whether you need it.",
+    "neg": [
+     [
+      "tst",
+      1,
+      "No independent testing mark found",
+      ""
+     ],
+     [
+      "add",
+      1,
+      "Additives to limit",
+      "1"
+     ]
+    ],
+    "pos": [
+     [
+      "dvd",
+      0,
+      "Covers what you need",
+      "25 µg · 250% RI"
+     ]
+    ],
+    "miss": [],
+    "adds": [
+     [
+      "e211",
+      2
+     ],
+     [
+      "e500",
+      0
+     ]
+    ]
+   },
+   {
+    "score": 66,
+    "note": "Swell couldn’t read the doses. Check the label: you want doses near 100% of the reference intake, and none above the upper limit.",
+    "neg": [
+     [
+      "caf",
+      1,
+      "A big single dose",
+      "300 mg"
+     ],
+     [
+      "tst",
+      1,
+      "No independent testing mark found",
+      ""
+     ]
+    ],
+    "pos": [],
+    "miss": [],
+    "adds": [
+     [
+      "e621",
+      1
+     ]
+    ]
+   },
+   {
+    "score": 46,
+    "note": "Protein powders are scored on protein quality and purity, not Nutri-Score.",
+    "neg": [
+     [
+      "prot",
+      1,
+      "Less protein than most powders",
+      "16.2 g per 100 g"
+     ],
+     [
+      "sug",
+      2,
+      "Sugar added",
+      "24.6 g per 100 g"
+     ]
+    ],
+    "pos": [
+     [
+      "tst",
+      0,
+      "Informed Sport or similar",
+      ""
+     ]
+    ],
+    "miss": [],
+    "adds": [
+     [
+      "e120",
+      1
+     ],
+     [
+      "e999",
+      -1
+     ]
+    ]
+   },
+   {
+    "score": 41,
+    "note": "",
+    "parts": {
+     "Nu": 18,
+     "A": 100,
+     "org": 0,
+     "ns": {
+      "s": 21,
+      "g": "e"
+     }
+    },
+    "neg": [
+     [
+      "kcal",
+      1,
+      "Moderate calories",
+      "204 kcal"
+     ],
+     [
+      "sug",
+      2,
+      "High in sugar",
+      "35.3 g"
+     ],
+     [
+      "sf",
+      2,
+      "High in saturated fat",
+      "13.4 g"
+     ],
+     [
+      "salt",
+      1,
+      "Some salt",
+      "1.4 g"
+     ]
+    ],
+    "pos": [
+     [
+      "prot",
+      0,
+      "High in protein",
+      "47.2 g"
+     ],
+     [
+      "fib",
+      0,
+      "High in fibre",
+      "9.1 g"
+     ],
+     [
+      "fv",
+      0,
+      "Lots of plants in it",
+      "77%"
+     ],
+     [
+      "add",
+      0,
+      "No additives",
+      ""
+     ]
+    ],
+    "miss": [],
+    "adds": []
+   },
+   {
+    "score": 58,
+    "note": "Protein powders are scored on protein quality and purity, not Nutri-Score.",
+    "neg": [
+     [
+      "sug",
+      2,
+      "Sugar added",
+      "20.3 g per 100 g"
+     ],
+     [
+      "prop",
+      1,
+      "Amounts not shown",
+      ""
+     ],
+     [
+      "tst",
+      1,
+      "No batch-testing mark found",
+      ""
+     ]
+    ],
+    "pos": [
+     [
+      "prot",
+      0,
+      "Very high in protein, like an isolate",
+      "83.1 g per 100 g"
+     ]
+    ],
+    "miss": [],
+    "adds": [
+     [
+      "e120",
+      1
+     ],
+     [
+      "e200",
+      0
+     ]
+    ]
+   },
+   {
+    "score": 41,
+    "note": "Some values are missing from the pack data, so this is a partial score. Add them below.",
+    "parts": {
+     "Nu": 30,
+     "A": 42,
+     "org": 100,
+     "ns": {
+      "s": 15,
+      "g": "d"
+     }
+    },
+    "neg": [
+     [
+      "sug",
+      2,
+      "High in sugar",
+      "38.8 g"
+     ],
+     [
+      "sf",
+      2,
+      "High in saturated fat",
+      "11.2 g"
+     ],
+     [
+      "salt",
+      1,
+      "Some salt",
+      "1 g"
+     ],
+     [
+      "add",
+      1,
+      "Additives to limit",
+      "3"
+     ]
+    ],
+    "pos": [
+     [
+      "fib",
+      0,
+      "High in fibre",
+      "10.4 g"
+     ],
+     [
+      "fv",
+      0,
+      "Lots of plants in it",
+      "92%"
+     ],
+     [
+      "org",
+      0,
+      "Certified organic",
+      ""
+     ]
+    ],
+    "miss": [
+     "kcal"
+    ],
+    "adds": [
+     [
+      "e150d",
+      2
+     ],
+     [
+      "e129",
+      2
+     ],
+     [
+      "e954",
+      1
+     ]
+    ]
+   },
+   {
+    "score": 39,
+    "note": "Some values are missing from the pack data, so this is a partial score. Add them below.",
+    "parts": {
+     "Nu": 27,
+     "A": 75,
+     "org": 0,
+     "ns": {
+      "s": 16,
+      "g": "d"
+     }
+    },
+    "neg": [
+     [
+      "kcal",
+      1,
+      "Moderate calories",
+      "213 kcal"
+     ],
+     [
+      "sug",
+      2,
+      "High in sugar",
+      "36 g"
+     ],
+     [
+      "sf",
+      2,
+      "High in saturated fat",
+      "8.1 g"
+     ],
+     [
+      "add",
+      1,
+      "Additives to limit",
+      "1"
+     ]
+    ],
+    "pos": [
+     [
+      "fib",
+      0,
+      "A source of fibre",
+      "5.1 g"
+     ],
+     [
+      "fv",
+      0,
+      "Lots of plants in it",
+      "74%"
+     ]
+    ],
+    "miss": [
+     "salt"
+    ],
+    "adds": [
+     [
+      "e150c",
+      2
+     ],
+     [
+      "e331",
+      0
+     ]
+    ]
+   },
+   {
+    "score": 27,
+    "note": "",
+    "parts": {
+     "Nu": 45,
+     "A": 0,
+     "org": 0,
+     "ns": {
+      "s": 14,
+      "g": "c"
+     }
+    },
+    "neg": [
+     [
+      "kcal",
+      2,
+      "High in calories",
+      "361 kcal"
+     ],
+     [
+      "sf",
+      2,
+      "High in saturated fat",
+      "11.2 g"
+     ],
+     [
+      "salt",
+      2,
+      "High in salt",
+      "2.2 g"
+     ],
+     [
+      "nova",
+      1,
+      "Made with industrial ingredients",
+      ""
+     ],
+     [
+      "add",
+      2,
+      "Contains a high-risk additive",
+      "1"
+     ]
+    ],
+    "pos": [
+     [
+      "sug",
+      0,
+      "Low in sugar",
+      "3.8 g"
+     ],
+     [
+      "prot",
+      0,
+      "A source of protein",
+      "18 g"
+     ],
+     [
+      "fv",
+      0,
+      "Lots of plants in it",
+      "46%"
+     ]
+    ],
+    "miss": [],
+    "adds": [
+     [
+      "e251",
+      3
+     ],
+     [
+      "e470b",
+      0
+     ]
+    ]
+   },
+   {
+    "score": 39,
+    "note": "Some values are missing from the pack data, so this is a partial score. Add them below.",
+    "parts": {
+     "Nu": 19,
+     "A": 92,
+     "org": 0,
+     "ns": {
+      "s": 20,
+      "g": "e"
+     }
+    },
+    "neg": [
+     [
+      "kcal",
+      2,
+      "High in calories",
+      "422 kcal"
+     ],
+     [
+      "sug",
+      2,
+      "High in sugar",
+      "26.3 g"
+     ],
+     [
+      "salt",
+      2,
+      "High in salt",
+      "2.3 g"
+     ]
+    ],
+    "pos": [
+     [
+      "prot",
+      0,
+      "High in protein",
+      "50 g"
+     ],
+     [
+      "fib",
+      0,
+      "High in fibre",
+      "10.1 g"
+     ],
+     [
+      "fv",
+      0,
+      "Lots of plants in it",
+      "56%"
+     ],
+     [
+      "add",
+      0,
+      "No risky additives",
+      ""
+     ]
+    ],
+    "miss": [
+     "sf"
+    ],
+    "adds": [
+     [
+      "e954",
+      1
+     ]
+    ]
+   },
+   {
+    "score": 88,
+    "note": "Swell couldn’t read the doses. Check the label: you want doses near 100% of the reference intake, and none above the upper limit.",
+    "neg": [],
+    "pos": [
+     [
+      "tst",
+      0,
+      "Informed Sport, NSF or similar",
+      ""
+     ]
+    ],
+    "miss": [],
+    "adds": [
+     [
+      "e503",
+      0
+     ]
+    ]
+   },
+   {
+    "score": 52,
+    "note": "Protein powders are scored on protein quality and purity, not Nutri-Score.",
+    "neg": [
+     [
+      "prop",
+      1,
+      "Amounts not shown",
+      ""
+     ],
+     [
+      "tst",
+      1,
+      "No batch-testing mark found",
+      ""
+     ]
+    ],
+    "pos": [
+     [
+      "prot",
+      0,
+      "High in protein",
+      "71.4 g per 100 g"
+     ]
+    ],
+    "miss": [
+     "sug"
+    ],
+    "adds": [
+     [
+      "e162",
+      0
+     ]
+    ]
+   },
+   {
+    "score": 51,
+    "note": "Protein powders are scored on protein quality and purity, not Nutri-Score.",
+    "neg": [
+     [
+      "prot",
+      1,
+      "Less protein than most powders",
+      "41.5 g per 100 g"
+     ],
+     [
+      "sug",
+      1,
+      "Sugar added",
+      "14.7 g per 100 g"
+     ],
+     [
+      "tst",
+      1,
+      "No batch-testing mark found",
+      ""
+     ]
+    ],
+    "pos": [],
+    "miss": [],
+    "adds": []
+   },
+   {
+    "score": 40,
+    "note": "",
+    "parts": {
+     "Nu": 0,
+     "A": 100,
+     "org": 100,
+     "ns": {
+      "s": 31,
+      "g": "e"
+     }
+    },
+    "neg": [
+     [
+      "kcal",
+      2,
+      "High in calories",
+      "114 kcal"
+     ],
+     [
+      "sug",
+      2,
+      "High in sugar",
+      "30 g"
+     ],
+     [
+      "sf",
+      1,
+      "Some saturated fat",
+      "1.1 g"
+     ],
+     [
+      "salt",
+      2,
+      "High in salt",
+      "2.9 g"
+     ]
+    ],
+    "pos": [
+     [
+      "fib",
+      0,
+      "A source of fibre",
+      "5.9 g"
+     ],
+     [
+      "org",
+      0,
+      "Certified organic",
+      ""
+     ],
+     [
+      "add",
+      0,
+      "No risky additives",
+      ""
+     ]
+    ],
+    "miss": [],
+    "adds": [
+     [
+      "e410",
+      0
+     ]
+    ]
+   },
+   {
+    "score": 42,
+    "note": "",
+    "parts": {
+     "Nu": 20,
+     "A": 100,
+     "org": 0,
+     "ns": {
+      "s": 19,
+      "g": "e"
+     }
+    },
+    "neg": [
+     [
+      "sug",
+      1,
+      "Some sugar",
+      "17.1 g"
+     ],
+     [
+      "sf",
+      2,
+      "High in saturated fat",
+      "12.2 g"
+     ],
+     [
+      "salt",
+      2,
+      "High in salt",
+      "2.8 g"
+     ],
+     [
+      "nova",
+      1,
+      "Made with industrial ingredients",
+      ""
+     ]
+    ],
+    "pos": [
+     [
+      "kcal",
+      0,
+      "Low in calories",
+      "128 kcal"
+     ],
+     [
+      "prot",
+      0,
+      "High in protein",
+      "35.1 g"
+     ],
+     [
+      "fib",
+      0,
+      "High in fibre",
+      "8.8 g"
+     ],
+     [
+      "fv",
+      0,
+      "Lots of plants in it",
+      "86%"
+     ],
+     [
+      "add",
+      1,
+      "Not checked from a label",
+      ""
+     ]
+    ],
+    "miss": [],
+    "adds": [
+     [
+      "e296",
+      0
+     ],
+     [
+      "e470b",
+      0
+     ]
+    ]
+   },
+   {
+    "score": 54,
+    "note": "Some values are missing from the pack data, so this is a partial score. Add them below.",
+    "parts": {
+     "Nu": 56,
+     "A": 67,
+     "org": 0,
+     "ns": {
+      "s": 6,
+      "g": "c"
+     }
+    },
+    "neg": [
+     [
+      "sug",
+      1,
+      "Some sugar",
+      "10.4 g"
+     ],
+     [
+      "salt",
+      2,
+      "High in salt",
+      "2 g"
+     ],
+     [
+      "sw",
+      1,
+      "Contains sweeteners",
+      ""
+     ],
+     [
+      "add",
+      1,
+      "Additives to limit",
+      "2"
+     ]
+    ],
+    "pos": [
+     [
+      "sf",
+      0,
+      "Low in saturated fat",
+      "0 g"
+     ],
+     [
+      "fib",
+      0,
+      "High in fibre",
+      "10.4 g"
+     ],
+     [
+      "fv",
+      0,
+      "Lots of plants in it",
+      "43%"
+     ]
+    ],
+    "miss": [
+     "kcal"
+    ],
+    "adds": [
+     [
+      "e407a",
+      2
+     ],
+     [
+      "e481",
+      1
+     ]
+    ]
+   },
+   {
+    "score": 69,
+    "note": "",
+    "parts": {
+     "Nu": 48,
+     "A": 100,
+     "org": 100,
+     "ns": {
+      "s": 9,
+      "g": "c"
+     }
+    },
+    "neg": [
+     [
+      "sug",
+      1,
+      "Some sugar",
+      "17.7 g"
+     ],
+     [
+      "salt",
+      1,
+      "Some salt",
+      "0.8 g"
+     ]
+    ],
+    "pos": [
+     [
+      "kcal",
+      0,
+      "Low in calories",
+      "91 kcal"
+     ],
+     [
+      "sf",
+      0,
+      "Low in saturated fat",
+      "1 g"
+     ],
+     [
+      "fib",
+      0,
+      "A source of fibre",
+      "3 g"
+     ],
+     [
+      "org",
+      0,
+      "Certified organic",
+      ""
+     ],
+     [
+      "add",
+      0,
+      "No additives",
+      ""
+     ]
+    ],
+    "miss": [],
+    "adds": []
+   },
+   {
+    "score": 43,
+    "note": "Some values are missing from the pack data, so this is a partial score. Add them below.",
+    "parts": {
+     "Nu": 21,
+     "A": 100,
+     "org": 0,
+     "ns": {
+      "s": 11,
+      "g": "e"
+     }
+    },
+    "neg": [
+     [
+      "sug",
+      2,
+      "High in sugar",
+      "33.1 g"
+     ],
+     [
+      "sf",
+      2,
+      "High in saturated fat",
+      "9.4 g"
+     ]
+    ],
+    "pos": [
+     [
+      "kcal",
+      0,
+      "Low in calories",
+      "20 kcal"
+     ],
+     [
+      "prot",
+      0,
+      "High in protein",
+      "8.7 g"
+     ],
+     [
+      "fv",
+      0,
+      "Lots of plants in it",
+      "56%"
+     ],
+     [
+      "add",
+      1,
+      "Not checked from a label",
+      ""
+     ]
+    ],
+    "miss": [
+     "salt"
+    ],
+    "adds": []
+   },
+   {
+    "score": 75,
+    "note": "Supplements are scored on doses, forms, testing and additives. It says nothing about whether you need it.",
+    "neg": [
+     [
+      "prop",
+      1,
+      "Doses hidden",
+      ""
+     ]
+    ],
+    "pos": [
+     [
+      "dvd",
+      0,
+      "Covers what you need",
+      "100 µg · 1000% RI"
+     ],
+     [
+      "tst",
+      0,
+      "Informed Sport, NSF or similar",
+      ""
+     ]
+    ],
+    "miss": [],
+    "adds": [
+     [
+      "e968",
+      1
+     ],
+     [
+      "e621",
+      1
+     ],
+     [
+      "e631",
+      1
+     ]
+    ]
+   },
+   {
+    "score": 48,
+    "note": "Swell couldn’t read the doses. Check the label: you want doses near 100% of the reference intake, and none above the upper limit.",
+    "neg": [
+     [
+      "prop",
+      1,
+      "Doses hidden",
+      ""
+     ],
+     [
+      "tst",
+      1,
+      "No independent testing mark found",
+      ""
+     ],
+     [
+      "add",
+      2,
+      "Contains a high-risk additive",
+      "1"
+     ]
+    ],
+    "pos": [],
+    "miss": [],
+    "adds": [
+     [
+      "e251",
+      3
+     ],
+     [
+      "e296",
+      0
+     ],
+     [
+      "e200",
+      0
+     ]
+    ]
+   },
+   {
+    "score": 7,
+    "note": "",
+    "parts": {
+     "Nu": 12,
+     "A": 0,
+     "org": 0,
+     "ns": {
+      "s": 19,
+      "g": "e"
+     }
+    },
+    "neg": [
+     [
+      "kcal",
+      2,
+      "High in calories",
+      "490 kcal"
+     ],
+     [
+      "sug",
+      2,
+      "High in sugar",
+      "28.4 g"
+     ],
+     [
+      "sf",
+      2,
+      "High in saturated fat",
+      "3.3 g"
+     ],
+     [
+      "salt",
+      2,
+      "High in salt",
+      "1.3 g"
+     ],
+     [
+      "add",
+      2,
+      "Contains a high-risk additive",
+      "3"
+     ]
+    ],
+    "pos": [
+     [
+      "prot",
+      0,
+      "High in protein",
+      "34.4 g"
+     ],
+     [
+      "fib",
+      0,
+      "A source of fibre",
+      "5 g"
+     ],
+     [
+      "fv",
+      0,
+      "Lots of plants in it",
+      "40%"
+     ]
+    ],
+    "miss": [],
+    "adds": [
+     [
+      "e171",
+      3
+     ],
+     [
+      "e950",
+      2
+     ],
+     [
+      "e223",
+      2
+     ]
+    ]
+   },
+   {
+    "score": 47,
+    "note": "Some values are missing from the pack data, so this is a partial score. Add them below.",
+    "parts": {
+     "Nu": 12,
+     "A": 100,
+     "org": 100,
+     "ns": {
+      "s": 19,
+      "g": "e"
+     }
+    },
+    "neg": [
+     [
+      "kcal",
+      2,
+      "High in calories",
+      "350 kcal"
+     ],
+     [
+      "sug",
+      2,
+      "High in sugar",
+      "17.1 g"
+     ],
+     [
+      "salt",
+      2,
+      "High in salt",
+      "3 g"
+     ]
+    ],
+    "pos": [
+     [
+      "prot",
+      0,
+      "High in protein",
+      "60.7 g"
+     ],
+     [
+      "fib",
+      0,
+      "High in fibre",
+      "10 g"
+     ],
+     [
+      "fv",
+      0,
+      "Lots of plants in it",
+      "87%"
+     ],
+     [
+      "org",
+      0,
+      "Certified organic",
+      ""
+     ],
+     [
+      "add",
+      0,
+      "No risky additives",
+      ""
+     ]
+    ],
+    "miss": [
+     "sf"
+    ],
+    "adds": [
+     [
+      "e160c",
+      0
+     ]
+    ]
+   },
+   {
+    "score": 90,
+    "note": "",
+    "parts": {
+     "Nu": 100,
+     "A": 100,
+     "org": 0,
+     "ns": {
+      "s": 10,
+      "g": "a"
+     }
+    },
+    "neg": [
+     [
+      "kcal",
+      2,
+      "High in calories",
+      "385 kcal"
+     ],
+     [
+      "sf",
+      2,
+      "High in saturated fat",
+      "6 g"
+     ],
+     [
+      "salt",
+      2,
+      "High in salt",
+      "1.2 g"
+     ]
+    ],
+    "pos": [
+     [
+      "sug",
+      0,
+      "Low in sugar",
+      "0.2 g"
+     ],
+     [
+      "prot",
+      0,
+      "A source of protein",
+      "13.5 g"
+     ],
+     [
+      "fib",
+      0,
+      "High in fibre",
+      "10.3 g"
+     ],
+     [
+      "fv",
+      0,
+      "Lots of plants in it",
+      "60%"
+     ],
+     [
+      "add",
+      0,
+      "No risky additives",
+      ""
+     ]
+    ],
+    "miss": [],
+    "adds": [
+     [
+      "e470b",
+      0
+     ]
+    ]
+   },
+   {
+    "score": 29,
+    "note": "Some values are missing from the pack data, so this is a partial score. Add them below.",
+    "parts": {
+     "Nu": 48,
+     "A": 0,
+     "org": 0,
+     "ns": {
+      "s": 9,
+      "g": "c"
+     }
+    },
+    "neg": [
+     [
+      "kcal",
+      1,
+      "Moderate calories",
+      "186 kcal"
+     ],
+     [
+      "sug",
+      2,
+      "High in sugar",
+      "33.7 g"
+     ],
+     [
+      "fsh",
+      1,
+      "Mostly fat",
+      "165% of calories"
+     ],
+     [
+      "add",
+      2,
+      "Contains a high-risk additive",
+      "2"
+     ]
+    ],
+    "pos": [
+     [
+      "sf",
+      0,
+      "Low in saturated fat",
+      "0.6 g"
+     ],
+     [
+      "fib",
+      0,
+      "A source of fibre",
+      "3.5 g"
+     ],
+     [
+      "fv",
+      0,
+      "Lots of plants in it",
+      "41%"
+     ]
+    ],
+    "miss": [
+     "salt"
+    ],
+    "adds": [
+     [
+      "e251",
+      3
+     ],
+     [
+      "e124",
+      2
+     ]
+    ]
+   },
+   {
+    "score": 44,
+    "note": "Protein powders are scored on protein quality and purity, not Nutri-Score.",
+    "neg": [
+     [
+      "prot",
+      1,
+      "Less protein than most powders",
+      "16.3 g per 100 g"
+     ],
+     [
+      "psh",
+      1,
+      "A lot of calories from carbs and fat",
+      "41% of calories"
+     ],
+     [
+      "sug",
+      1,
+      "Sugar added",
+      "5.7 g per 100 g"
+     ],
+     [
+      "tst",
+      1,
+      "No batch-testing mark found",
+      ""
+     ]
+    ],
+    "pos": [],
+    "miss": [],
+    "adds": [
+     [
+      "e551",
+      1
+     ],
+     [
+      "e570",
+      0
+     ]
+    ]
+   },
+   {
+    "score": 37,
+    "note": "",
+    "parts": {
+     "Nu": 11,
+     "A": 100,
+     "org": 0,
+     "ns": {
+      "s": 28,
+      "g": "e"
+     }
+    },
+    "neg": [
+     [
+      "kcal",
+      2,
+      "High in calories",
+      "404 kcal"
+     ],
+     [
+      "sug",
+      2,
+      "High in sugar",
+      "26 g"
+     ],
+     [
+      "sf",
+      2,
+      "High in saturated fat",
+      "6.2 g"
+     ],
+     [
+      "salt",
+      2,
+      "High in salt",
+      "2.3 g"
+     ]
+    ],
+    "pos": [
+     [
+      "prot",
+      0,
+      "High in protein",
+      "44.9 g"
+     ],
+     [
+      "fib",
+      0,
+      "A source of fibre",
+      "3.6 g"
+     ],
+     [
+      "fv",
+      0,
+      "Lots of plants in it",
+      "40%"
+     ],
+     [
+      "add",
+      0,
+      "No additives",
+      ""
+     ]
+    ],
+    "miss": [],
+    "adds": []
+   }
+  ],
+  "from": [
+   {
+    "n": "Cola",
+    "b": "Brand",
+    "img": "",
+    "cat": [
+     "en:mineral-waters"
+    ],
+    "kind": "food",
+    "drink": false,
+    "water": false,
+    "kcal": 286,
+    "kj": 1196.624,
+    "sug": 15,
+    "sf": 6.702297174698812,
+    "salt": 2.9378161048227067,
+    "fib": 6.25091251742603,
+    "prot": 90,
+    "fat": null,
+    "carb": null,
+    "fv": 0,
+    "ns": null,
+    "srv": 30,
+    "ng": "c",
+    "nova": 4,
+    "add": [
+     "e951",
+     "e330"
+    ],
+    "lab": "en:organic",
+    "ing": "water, sugar",
+    "nm": "Cola",
+    "sw": true,
+    "cheese": false,
+    "cv": false
+   },
+   {
+    "n": "Clear whey",
+    "b": "Brand",
+    "img": "",
+    "cat": [
+     "en:beverages"
+    ],
+    "kind": "protein",
+    "drink": false,
+    "water": false,
+    "kcal": 299,
+    "kj": 1251.016,
+    "sug": 7,
+    "sf": 0.6376452048484447,
+    "salt": null,
+    "fib": 8.19542866581838,
+    "prot": 81,
+    "fat": null,
+    "carb": null,
+    "fv": 0,
+    "ns": 5,
+    "srv": 30,
+    "ng": "c",
+    "nova": 4,
+    "add": [],
+    "lab": "en:organic",
+    "ing": "water, sugar",
+    "nm": "Clear whey",
+    "sw": false,
+    "cheese": false,
+    "cv": false
+   },
+   {
+    "n": "Clear whey",
+    "b": "Brand",
+    "img": "",
+    "cat": [
+     "en:snacks"
+    ],
+    "kind": "protein",
+    "drink": false,
+    "water": false,
+    "kcal": 377,
+    "kj": 1577.3680000000002,
+    "sug": 24,
+    "sf": 9.450212688860582,
+    "salt": 2.8335451482951384,
+    "fib": 4.6443579879795935,
+    "prot": 65,
+    "fat": null,
+    "carb": null,
+    "fv": 0,
+    "ns": null,
+    "srv": 30,
+    "ng": "c",
+    "nova": 4,
+    "add": [
+     "e951",
+     "e330"
+    ],
+    "lab": "en:organic",
+    "ing": "water, sugar",
+    "nm": "Clear whey",
+    "sw": true,
+    "cheese": false,
+    "cv": false
+   },
+   {
+    "n": "Iron 14mg ferrous fumarate",
+    "b": "Brand",
+    "img": "",
+    "cat": [
+     "en:protein-powders"
+    ],
+    "kind": "protein",
+    "drink": false,
+    "water": false,
+    "kcal": 341.7782026768642,
+    "kj": 1430,
+    "sug": 4,
+    "sf": 9.373330636589476,
+    "salt": null,
+    "fib": 1.7150500331609742,
+    "prot": 5,
+    "fat": null,
+    "carb": null,
+    "fv": 0,
+    "ns": null,
+    "srv": 30,
+    "ng": "c",
+    "nova": 4,
+    "add": [
+     "e951"
+    ],
+    "lab": "en:organic",
+    "ing": "water, sugar",
+    "nm": "Iron 14mg ferrous fumarate",
+    "sw": true,
+    "cheese": false,
+    "cv": false
+   },
+   {
+    "n": "Diet cola",
+    "b": "Brand",
+    "img": "",
+    "cat": [
+     "en:mineral-waters"
+    ],
+    "kind": "food",
+    "drink": false,
+    "water": false,
+    "kcal": 364.96175908221795,
+    "kj": 1527,
+    "sug": 11,
+    "sf": 5.21564719510062,
+    "salt": 0.5616798925035074,
+    "fib": 7.179844354828747,
+    "prot": 60,
+    "fat": null,
+    "carb": null,
+    "fv": 0,
+    "ns": 5,
+    "srv": 30,
+    "ng": "c",
+    "nova": 4,
+    "add": [],
+    "lab": "en:organic",
+    "ing": "water, sugar",
+    "nm": "Diet cola",
+    "sw": false,
+    "cheese": false,
+    "cv": false
+   },
+   {
+    "n": "Cheddar cheese",
+    "b": "Brand",
+    "img": "",
+    "cat": [
+     "en:mineral-waters"
+    ],
+    "kind": "food",
+    "drink": false,
+    "water": false,
+    "kcal": 342,
+    "kj": 1430.928,
+    "sug": 26,
+    "sf": 3.7630375259383757,
+    "salt": 1.8496933839515286,
+    "fib": 5.989013577806304,
+    "prot": 49,
+    "fat": null,
+    "carb": null,
+    "fv": 0,
+    "ns": 5,
+    "srv": 30,
+    "ng": "c",
+    "nova": 4,
+    "add": [
+     "e951",
+     "e330"
+    ],
+    "lab": "en:organic",
+    "ing": "water, sugar",
+    "nm": "Cheddar cheese",
+    "sw": true,
+    "cheese": false,
+    "cv": false
+   },
+   {
+    "n": "Zinc 50 mg",
+    "b": "Brand",
+    "img": "",
+    "cat": [
+     "en:beverages"
+    ],
+    "kind": "supp",
+    "drink": false,
+    "water": false,
+    "kcal": 122,
+    "kj": 510.44800000000004,
+    "sug": 11,
+    "sf": 3.085818911476908,
+    "salt": 1.9786931089957678,
+    "fib": 2.9836096395662097,
+    "prot": 71,
+    "fat": null,
+    "carb": null,
+    "fv": 0,
+    "ns": null,
+    "srv": 30,
+    "ng": "c",
+    "nova": 4,
+    "add": [
+     "e951"
+    ],
+    "lab": "en:organic",
+    "ing": "water, sugar",
+    "nm": "Zinc 50 mg",
+    "sw": true,
+    "cheese": false,
+    "cv": false
+   },
+   {
+    "n": "Vitamin D 4000 IU",
+    "b": "Brand",
+    "img": "",
+    "cat": [
+     "en:sodas"
+    ],
+    "kind": "supp",
+    "drink": false,
+    "water": false,
+    "kcal": 189,
+    "kj": 790.7760000000001,
+    "sug": 11,
+    "sf": 7.473194975160618,
+    "salt": 1.7345756957002805,
+    "fib": 6.712392115365896,
+    "prot": 27,
+    "fat": null,
+    "carb": null,
+    "fv": 0,
+    "ns": 5,
+    "srv": 30,
+    "ng": "c",
+    "nova": 4,
+    "add": [
+     "e951"
+    ],
+    "lab": "en:organic",
+    "ing": "water, sugar",
+    "nm": "Vitamin D 4000 IU",
+    "sw": true,
+    "cheese": false,
+    "cv": false
+   },
+   {
+    "n": "Mineral water",
+    "b": "Brand",
+    "img": "",
+    "cat": [
+     "en:cheeses"
+    ],
+    "kind": "food",
+    "drink": false,
+    "water": false,
+    "kcal": 236,
+    "kj": 987.4240000000001,
+    "sug": 35,
+    "sf": 1.5567056422851542,
+    "salt": 2.9224737281550066,
+    "fib": 6.719830337315718,
+    "prot": 76,
+    "fat": null,
+    "carb": null,
+    "fv": 0,
+    "ns": null,
+    "srv": 30,
+    "ng": "c",
+    "nova": 4,
+    "add": [],
+    "lab": "en:organic",
+    "ing": "water, sugar",
+    "nm": "Mineral water",
+    "sw": false,
+    "cheese": true,
+    "cv": true
+   },
+   {
+    "n": "Pre-workout caffeine 300mg",
+    "b": "Brand",
+    "img": "",
+    "cat": [
+     "en:mineral-waters"
+    ],
+    "kind": "supp",
+    "drink": false,
+    "water": false,
+    "kcal": 25.5736137667304,
+    "kj": 107,
+    "sug": 20,
+    "sf": 2.3818136669610688,
+    "salt": 1.7433087321665643,
+    "fib": 5.966205078161417,
+    "prot": 65,
+    "fat": null,
+    "carb": null,
+    "fv": 0,
+    "ns": null,
+    "srv": 30,
+    "ng": "c",
+    "nova": 4,
+    "add": [
+     "e951"
+    ],
+    "lab": "en:organic",
+    "ing": "water, sugar",
+    "nm": "Pre-workout caffeine 300mg",
+    "sw": true,
+    "cheese": false,
+    "cv": false
+   },
+   {
+    "n": "Fish oil",
+    "b": "Brand",
+    "img": "",
+    "cat": [
+     "en:cheeses"
+    ],
+    "kind": "supp",
+    "drink": false,
+    "water": false,
+    "kcal": 421.36711281070745,
+    "kj": 1763,
+    "sug": 24,
+    "sf": 2.112364662863484,
+    "salt": 2.4212089941935657,
+    "fib": 4.198551370854746,
+    "prot": 14,
+    "fat": null,
+    "carb": null,
+    "fv": 0,
+    "ns": 5,
+    "srv": 30,
+    "ng": "c",
+    "nova": 4,
+    "add": [
+     "e951"
+    ],
+    "lab": "en:organic",
+    "ing": "water, sugar",
+    "nm": "Fish oil",
+    "sw": true,
+    "cheese": true,
+    "cv": true
+   },
+   {
+    "n": "Iron 14mg ferrous fumarate",
+    "b": "Brand",
+    "img": "",
+    "cat": [
+     "en:protein-powders"
+    ],
+    "kind": "protein",
+    "drink": false,
+    "water": false,
+    "kcal": 32,
+    "kj": 133.888,
+    "sug": 9,
+    "sf": 4.7532902493855405,
+    "salt": null,
+    "fib": 0.155635480841452,
+    "prot": 75,
+    "fat": null,
+    "carb": null,
+    "fv": 0,
+    "ns": 5,
+    "srv": 30,
+    "ng": "c",
+    "nova": 4,
+    "add": [
+     "e951"
+    ],
+    "lab": "en:organic",
+    "ing": "water, sugar",
+    "nm": "Iron 14mg ferrous fumarate",
+    "sw": true,
+    "cheese": false,
+    "cv": false
+   },
+   {
+    "n": "Magnesium oxide 500mg",
+    "b": "Brand",
+    "img": "",
+    "cat": [
+     "en:snacks"
+    ],
+    "kind": "supp",
+    "drink": false,
+    "water": false,
+    "kcal": 371,
+    "kj": 1552.2640000000001,
+    "sug": 10,
+    "sf": 6.003309533001534,
+    "salt": null,
+    "fib": 1.9665342299111812,
+    "prot": 31,
+    "fat": null,
+    "carb": null,
+    "fv": 0,
+    "ns": null,
+    "srv": 30,
+    "ng": "c",
+    "nova": 4,
+    "add": [],
+    "lab": "en:organic",
+    "ing": "water, sugar",
+    "nm": "Magnesium oxide 500mg",
+    "sw": false,
+    "cheese": false,
+    "cv": false
+   },
+   {
+    "n": "Diet cola",
+    "b": "Brand",
+    "img": "",
+    "cat": [
+     "en:plant-milks"
+    ],
+    "kind": "food",
+    "drink": false,
+    "water": false,
+    "kcal": 84,
+    "kj": 351.456,
+    "sug": 15,
+    "sf": 2.3169987286985845,
+    "salt": 0.7054540320324963,
+    "fib": 3.4257334859230246,
+    "prot": 85,
+    "fat": null,
+    "carb": null,
+    "fv": 0,
+    "ns": null,
+    "srv": 30,
+    "ng": "c",
+    "nova": 4,
+    "add": [
+     "e951"
+    ],
+    "lab": "en:organic",
+    "ing": "water, sugar",
+    "nm": "Diet cola",
+    "sw": true,
+    "cheese": false,
+    "cv": false
+   },
+   {
+    "n": "Cola",
+    "b": "Brand",
+    "img": "",
+    "cat": [
+     "en:beverages"
+    ],
+    "kind": "drink",
+    "drink": true,
+    "water": false,
+    "kcal": 497,
+    "kj": 2079.448,
+    "sug": 1,
+    "sf": 3.928715621088034,
+    "salt": 2.8064213040314714,
+    "fib": 5.076189523132606,
+    "prot": 84,
+    "fat": null,
+    "carb": null,
+    "fv": 0,
+    "ns": null,
+    "srv": 30,
+    "ng": "c",
+    "nova": 4,
+    "add": [
+     "e951"
+    ],
+    "lab": "en:organic",
+    "ing": "water, sugar",
+    "nm": "Cola",
+    "sw": true,
+    "cheese": false,
+    "cv": false
+   },
+   {
+    "n": "Oat bar",
+    "b": "Brand",
+    "img": "",
+    "cat": [
+     "en:plant-milks"
+    ],
+    "kind": "food",
+    "drink": false,
+    "water": false,
+    "kcal": 129,
+    "kj": 539.736,
+    "sug": 13,
+    "sf": 8.862494946859076,
+    "salt": 0.5897682158228793,
+    "fib": 0.7813444504427465,
+    "prot": 84,
+    "fat": null,
+    "carb": null,
+    "fv": 0,
+    "ns": null,
+    "srv": 30,
+    "ng": "c",
+    "nova": 4,
+    "add": [],
+    "lab": "en:organic",
+    "ing": "water, sugar",
+    "nm": "Oat bar",
+    "sw": false,
+    "cheese": false,
+    "cv": false
+   },
+   {
+    "n": "Vitamin D 4000 IU",
+    "b": "Brand",
+    "img": "",
+    "cat": [
+     "en:beverages"
+    ],
+    "kind": "supp",
+    "drink": false,
+    "water": false,
+    "kcal": 396,
+    "kj": 1656.864,
+    "sug": 12,
+    "sf": 4.646562503020541,
+    "salt": 2.65520632390641,
+    "fib": 3.508952983426374,
+    "prot": 41,
+    "fat": null,
+    "carb": null,
+    "fv": 0,
+    "ns": null,
+    "srv": 30,
+    "ng": "c",
+    "nova": 4,
+    "add": [
+     "e951"
+    ],
+    "lab": "en:organic",
+    "ing": "water, sugar",
+    "nm": "Vitamin D 4000 IU",
+    "sw": true,
+    "cheese": false,
+    "cv": false
+   },
+   {
+    "n": "Creatine monohydrate",
+    "b": "Brand",
+    "img": "",
+    "cat": [
+     "en:dietary-supplements"
+    ],
+    "kind": "supp",
+    "drink": false,
+    "water": false,
+    "kcal": 286,
+    "kj": 1196.624,
+    "sug": 31,
+    "sf": 7.441469737068504,
+    "salt": null,
+    "fib": 2.081497265995246,
+    "prot": 46,
+    "fat": null,
+    "carb": null,
+    "fv": 0,
+    "ns": null,
+    "srv": 30,
+    "ng": "c",
+    "nova": 4,
+    "add": [
+     "e951"
+    ],
+    "lab": "en:organic",
+    "ing": "water, sugar",
+    "nm": "Creatine monohydrate",
+    "sw": true,
+    "cheese": false,
+    "cv": false
+   },
+   {
+    "n": "Oat bar",
+    "b": "Brand",
+    "img": "",
+    "cat": [
+     "en:sodas"
+    ],
+    "kind": "drink",
+    "drink": true,
+    "water": false,
+    "kcal": 339.8661567877629,
+    "kj": 1422,
+    "sug": 27,
+    "sf": 8.41872351170458,
+    "salt": 0.3926746386069221,
+    "fib": 8.94217022179727,
+    "prot": 61,
+    "fat": null,
+    "carb": null,
+    "fv": 0,
+    "ns": 5,
+    "srv": 30,
+    "ng": "c",
+    "nova": 4,
+    "add": [],
+    "lab": "en:organic",
+    "ing": "water, sugar",
+    "nm": "Oat bar",
+    "sw": false,
+    "cheese": false,
+    "cv": false
+   },
+   {
+    "n": "Vitamin D3 25 µg tablets",
+    "b": "Brand",
+    "img": "",
+    "cat": [
+     "en:plant-milks"
+    ],
+    "kind": "supp",
+    "drink": false,
+    "water": false,
+    "kcal": 222,
+    "kj": 928.8480000000001,
+    "sug": 36,
+    "sf": 9.4883738409208,
+    "salt": 0.8297974270907218,
+    "fib": 9.348044022614157,
+    "prot": 29,
+    "fat": null,
+    "carb": null,
+    "fv": 0,
+    "ns": 5,
+    "srv": 30,
+    "ng": "c",
+    "nova": 4,
+    "add": [],
+    "lab": "en:organic",
+    "ing": "water, sugar",
+    "nm": "Vitamin D3 25 µg tablets",
+    "sw": false,
+    "cheese": false,
+    "cv": false
+   },
+   {
+    "n": "Mineral water",
+    "b": "Brand",
+    "img": "",
+    "cat": [
+     "en:cheeses"
+    ],
+    "kind": "food",
+    "drink": false,
+    "water": false,
+    "kcal": 29,
+    "kj": 121.336,
+    "sug": 24,
+    "sf": 7.583184362195052,
+    "salt": 0.2309884015615044,
+    "fib": 4.988791795907911,
+    "prot": 31,
+    "fat": null,
+    "carb": null,
+    "fv": 0,
+    "ns": 5,
+    "srv": 30,
+    "ng": "c",
+    "nova": 4,
+    "add": [
+     "e951"
+    ],
+    "lab": "en:organic",
+    "ing": "water, sugar",
+    "nm": "Mineral water",
+    "sw": true,
+    "cheese": true,
+    "cv": true
+   },
+   {
+    "n": "Diet cola",
+    "b": "Brand",
+    "img": "",
+    "cat": [
+     "en:beverages"
+    ],
+    "kind": "drink",
+    "drink": true,
+    "water": false,
+    "kcal": 305,
+    "kj": 1276.1200000000001,
+    "sug": 39,
+    "sf": 5.096190485682427,
+    "salt": 2.649853935302167,
+    "fib": 3.650302078412055,
+    "prot": 39,
+    "fat": null,
+    "carb": null,
+    "fv": 0,
+    "ns": null,
+    "srv": 30,
+    "ng": "c",
+    "nova": 4,
+    "add": [],
+    "lab": "en:organic",
+    "ing": "water, sugar",
+    "nm": "Diet cola",
+    "sw": false,
+    "cheese": false,
+    "cv": false
+   },
+   {
+    "n": "Magnesium oxide 500mg",
+    "b": "Brand",
+    "img": "",
+    "cat": [
+     "en:sodas"
+    ],
+    "kind": "supp",
+    "drink": false,
+    "water": false,
+    "kcal": 174,
+    "kj": 728.0160000000001,
+    "sug": 40,
+    "sf": 1.029751785579022,
+    "salt": 0.012504079850625283,
+    "fib": 0.5202334981971577,
+    "prot": 38,
+    "fat": null,
+    "carb": null,
+    "fv": 0,
+    "ns": null,
+    "srv": 30,
+    "ng": "c",
+    "nova": 4,
+    "add": [
+     "e951"
+    ],
+    "lab": "en:organic",
+    "ing": "water, sugar",
+    "nm": "Magnesium oxide 500mg",
+    "sw": true,
+    "cheese": false,
+    "cv": false
+   },
+   {
+    "n": "Magnesium oxide 500mg",
+    "b": "Brand",
+    "img": "",
+    "cat": [
+     "en:cheeses"
+    ],
+    "kind": "supp",
+    "drink": false,
+    "water": false,
+    "kcal": 246,
+    "kj": 1029.2640000000001,
+    "sug": 8,
+    "sf": 5.066318318744338,
+    "salt": null,
+    "fib": 9.75173775560769,
+    "prot": 18,
+    "fat": null,
+    "carb": null,
+    "fv": 0,
+    "ns": 5,
+    "srv": 30,
+    "ng": "c",
+    "nova": 4,
+    "add": [
+     "e951",
+     "e330"
+    ],
+    "lab": "en:organic",
+    "ing": "water, sugar",
+    "nm": "Magnesium oxide 500mg",
+    "sw": true,
+    "cheese": true,
+    "cv": true
+   },
+   {
+    "n": "Cola",
+    "b": "Brand",
+    "img": "",
+    "cat": [
+     "en:dietary-supplements"
+    ],
+    "kind": "supp",
+    "drink": false,
+    "water": false,
+    "kcal": 204.34990439770553,
+    "kj": 855,
+    "sug": 21,
+    "sf": 8.766069779529268,
+    "salt": 0.9309763232855948,
+    "fib": 4.932811481381213,
+    "prot": 81,
+    "fat": null,
+    "carb": null,
+    "fv": 0,
+    "ns": 5,
+    "srv": 30,
+    "ng": "c",
+    "nova": 4,
+    "add": [
+     "e951"
+    ],
+    "lab": "en:organic",
+    "ing": "water, sugar",
+    "nm": "Cola",
+    "sw": true,
+    "cheese": false,
+    "cv": false
+   }
+  ],
+  "ns": [
+   [
+    {
+     "s": 21,
+     "g": "e"
+    },
+    91
+   ],
+   [
+    {
+     "s": -1,
+     "g": "a"
+    },
+    44
+   ],
+   [
+    {
+     "s": 25,
+     "g": "e"
+    },
+    88
+   ],
+   [
+    {
+     "s": -5,
+     "g": "a"
+    },
+    87
+   ],
+   [
+    {
+     "s": 16,
+     "g": "d"
+    },
+    20
+   ],
+   [
+    {
+     "s": 3,
+     "g": "c"
+    },
+    20
+   ],
+   [
+    {
+     "s": 31,
+     "g": "e"
+    },
+    83
+   ],
+   [
+    {
+     "s": 33,
+     "g": "e"
+    },
+    20
+   ],
+   [
+    {
+     "s": -8,
+     "g": "a"
+    },
+    76
+   ],
+   [
+    {
+     "s": 10,
+     "g": "c"
+    },
+    80
+   ],
+   [
+    {
+     "s": 17,
+     "g": "e"
+    },
+    44
+   ],
+   [
+    {
+     "s": 10,
+     "g": "e"
+    },
+    100
+   ],
+   [
+    {
+     "s": 18,
+     "g": "d"
+    },
+    40
+   ],
+   [
+    {
+     "s": 16,
+     "g": "d"
+    },
+    59
+   ],
+   [
+    {
+     "s": 9,
+     "g": "c"
+    },
+    20
+   ],
+   [
+    {
+     "s": 22,
+     "g": "e"
+    },
+    80
+   ],
+   [
+    {
+     "s": 22,
+     "g": "e"
+    },
+    50
+   ],
+   [
+    {
+     "s": 14,
+     "g": "d"
+    },
+    40
+   ],
+   [
+    {
+     "s": 12,
+     "g": "d"
+    },
+    80
+   ],
+   [
+    {
+     "s": 20,
+     "g": "e"
+    },
+    20
+   ],
+   [
+    {
+     "s": 20,
+     "g": "e"
+    },
+    64
+   ],
+   [
+    {
+     "s": 6,
+     "g": "c"
+    },
+    20
+   ],
+   [
+    {
+     "s": 24,
+     "g": "e"
+    },
+    88
+   ],
+   [
+    {
+     "s": 1,
+     "g": "b"
+    },
+    40
+   ],
+   [
+    {
+     "s": 6,
+     "g": "c"
+    },
+    40
+   ],
+   [
+    {
+     "s": 7,
+     "g": "c"
+    },
+    84
+   ],
+   [
+    {
+     "s": 21,
+     "g": "e"
+    },
+    76
+   ],
+   [
+    {
+     "s": -7,
+     "g": "a"
+    },
+    76
+   ],
+   [
+    {
+     "s": 27,
+     "g": "e"
+    },
+    78
+   ],
+   [
+    {
+     "s": 17,
+     "g": "d"
+    },
+    76
+   ],
+   [
+    {
+     "s": 17,
+     "g": "e"
+    },
+    44
+   ],
+   [
+    {
+     "s": 24,
+     "g": "e"
+    },
+    80
+   ],
+   [
+    {
+     "s": 33,
+     "g": "e"
+    },
+    80
+   ],
+   [
+    {
+     "s": 19,
+     "g": "e"
+    },
+    40
+   ],
+   [
+    {
+     "s": 16,
+     "g": "d"
+    },
+    80
+   ],
+   [
+    {
+     "s": 17,
+     "g": "d"
+    },
+    68
+   ],
+   [
+    {
+     "s": 30,
+     "g": "e"
+    },
+    45
+   ],
+   [
+    {
+     "s": 22,
+     "g": "e"
+    },
+    40
+   ],
+   [
+    {
+     "s": 15,
+     "g": "d"
+    },
+    20
+   ],
+   [
+    {
+     "s": 1,
+     "g": "b"
+    },
+    68
+   ],
+   [
+    {
+     "s": -1,
+     "g": "a"
+    },
+    76
+   ],
+   [
+    {
+     "s": 10,
+     "g": "c"
+    },
+    20
+   ],
+   [
+    {
+     "s": 12,
+     "g": "d"
+    },
+    76
+   ],
+   [
+    {
+     "s": 15,
+     "g": "d"
+    },
+    40
+   ],
+   [
+    {
+     "s": 20,
+     "g": "e"
+    },
+    100
+   ],
+   [
+    {
+     "s": 12,
+     "g": "d"
+    },
+    64
+   ],
+   [
+    {
+     "s": 13,
+     "g": "d"
+    },
+    64
+   ],
+   [
+    {
+     "s": 20,
+     "g": "e"
+    },
+    40
+   ],
+   [
+    {
+     "s": 21,
+     "g": "e"
+    },
+    40
+   ],
+   [
+    {
+     "s": 25,
+     "g": "e"
+    },
+    64
+   ],
+   [
+    {
+     "s": 15,
+     "g": "d"
+    },
+    64
+   ],
+   [
+    {
+     "s": 16,
+     "g": "d"
+    },
+    68
+   ],
+   [
+    {
+     "s": 24,
+     "g": "e"
+    },
+    80
+   ],
+   [
+    {
+     "s": 17,
+     "g": "d"
+    },
+    68
+   ],
+   [
+    {
+     "s": 12,
+     "g": "d"
+    },
+    40
+   ],
+   [
+    {
+     "s": 19,
+     "g": "e"
+    },
+    40
+   ],
+   [
+    {
+     "s": 8,
+     "g": "c"
+    },
+    20
+   ],
+   [
+    {
+     "s": 31,
+     "g": "e"
+    },
+    22
+   ],
+   [
+    {
+     "s": 19,
+     "g": "e"
+    },
+    40
+   ],
+   [
+    {
+     "s": 6,
+     "g": "c"
+    },
+    68
+   ],
+   [
+    {
+     "s": 9,
+     "g": "c"
+    },
+    40
+   ],
+   [
+    {
+     "s": 11,
+     "g": "e"
+    },
+    64
+   ],
+   [
+    {
+     "s": 27,
+     "g": "e"
+    },
+    40
+   ],
+   [
+    {
+     "s": 22,
+     "g": "e"
+    },
+    40
+   ],
+   [
+    {
+     "s": 19,
+     "g": "e"
+    },
+    100
+   ],
+   [
+    {
+     "s": 15,
+     "g": "e"
+    },
+    64
+   ],
+   [
+    {
+     "s": 5,
+     "g": "c"
+    },
+    81
+   ],
+   [
+    {
+     "s": 9,
+     "g": "c"
+    },
+    40
+   ],
+   [
+    {
+     "s": 1,
+     "g": "b"
+    },
+    80
+   ],
+   [
+    {
+     "s": 28,
+     "g": "e"
+    },
+    64
+   ]
+  ],
+  "doses": [
+   [
+    "Vitamin D3 25 µg",
+    {
+     "vd": 25
+    }
+   ],
+   [
+    "vitamin d 4000 IU",
+    {
+     "vd": 100
+    }
+   ],
+   [
+    "Magnesium citrate 400 mg",
+    {
+     "mg": 400
+    }
+   ],
+   [
+    "zinc 15mg and b12 500mcg",
+    {
+     "b12": 500,
+     "zn": 15
+    }
+   ],
+   [
+    "vitamin e 400 iu",
+    {
+     "ve": 268
+    }
+   ],
+   [
+    "vitamin a 3000 iu",
+    {
+     "va": 900
+    }
+   ],
+   [
+    "folic acid 400 µg",
+    {
+     "b9": 400
+    }
+   ],
+   [
+    "iron 14mg",
+    {
+     "fe": 14
+    }
+   ],
+   [
+    "calcium 1,2 mg",
+    {
+     "ca": 1.2
+    }
+   ]
+  ]
+ }
+}
