@@ -1,0 +1,38 @@
+// Builds index.html from the source files. Phase 1 of the 2.0 overhaul: the code is split into files with no change
+// in behaviour, and this joins them back into the one page Netlify and the Claude preview both serve.
+//   node tools/build.mjs          build index.html
+//   node tools/build.mjs --check  fail if index.html isn't what the sources build (run before every commit)
+// The app files share one script scope (each block can use what earlier blocks defined), so they are joined in
+// order rather than bundled as modules. esbuild checks the joined script for syntax errors.
+import fs from 'fs';
+import path from 'path';
+import zlib from 'zlib';
+import {createRequire} from 'module';
+const require=createRequire(import.meta.url);
+let esbuild=null;for(const p of ['esbuild','/opt/npm-tools/node_modules/esbuild']){try{esbuild=require(p);break}catch(_){}}
+
+const root=path.resolve(path.dirname(new URL(import.meta.url).pathname),'..');
+const rd=f=>fs.readFileSync(path.join(root,f),'utf8');
+const files=fs.readdirSync(path.join(root,'src/app')).filter(f=>/^\d{3}-.*\.js$/.test(f)).sort();
+const js=files.map(f=>rd('src/app/'+f)).join('');
+const out=rd('src/shell/before.html')+js+rd('src/shell/after.html');
+const fail=m=>{console.error('Build failed: '+m);process.exit(1)};
+
+// 1. syntax
+if(esbuild){try{esbuild.transformSync(js,{loader:'js',logLevel:'silent'})}catch(e){const m=(e.errors||[])[0];
+ if(m&&m.location){let line=m.location.line,acc=0;for(const f of files){const n=rd('src/app/'+f).split('\n').length-1;if(line<=acc+n){fail(`${m.text} in src/app/${f}, line ${line-acc}`)}acc+=n}}fail(e.message)}}
+else console.warn('esbuild not found: syntax not checked');
+
+// 2. the version must match in index.html, sw.js and version.json
+const vIdx=(js.match(/const VERSION='([\d.]+)'/)||[])[1],vSw=(rd('sw.js').match(/const VERSION='([\d.]+)'/)||[])[1];let vJson=null;try{vJson=JSON.parse(rd('version.json')).v}catch(_){}
+if(!vIdx||vIdx!==vSw||vIdx!==vJson)fail(`version mismatch: index ${vIdx}, sw.js ${vSw}, version.json ${vJson}`);
+
+// 3. report (not yet a failure: Phases 2 to 7 remove these): functions declared more than once
+const dec={};files.forEach(f=>{for(const m of rd('src/app/'+f).matchAll(/^function ([A-Za-z_$][\w$]*)\s*\(/gm))(dec[m[1]]=dec[m[1]]||[]).push(f)});
+const dup=Object.entries(dec).filter(([,v])=>v.length>1);
+
+const gz=zlib.gzipSync(out).length;
+if(process.argv.includes('--check')){const cur=rd('index.html');if(cur!==out)fail('index.html is out of date. Run: node tools/build.mjs');console.log(`OK: index.html matches the sources (${files.length} files, version ${vIdx})`);}
+else{fs.writeFileSync(path.join(root,'index.html'),out);console.log(`Built index.html from ${files.length} files, version ${vIdx}`)}
+console.log(`Size: ${(out.length/1e6).toFixed(2)} MB, ${(gz/1e3).toFixed(0)} KB compressed`);
+if(dup.length)console.log(`Note: ${dup.length} functions are declared more than once (to remove in later phases): ${dup.slice(0,8).map(([k])=>k).join(', ')}${dup.length>8?'…':''}`);

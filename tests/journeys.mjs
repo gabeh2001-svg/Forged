@@ -1,0 +1,81 @@
+// Journey tests: the things people actually do, end to end in headless Chromium. Written against the app as it is
+// (the existing app is the specification), so later phases can't change them without anyone noticing.
+//   node tests/journeys.mjs            run all
+//   node tests/journeys.mjs water calm run some by name
+import fs from 'fs';
+import os from 'os';
+import path from 'path';
+import {open,seedUser} from './lib/app.mjs';
+
+const J={};const ok=(c,m)=>{if(!c)throw new Error(m)};
+const act=(p,a,i,root='')=>p.evaluate(([a,i,root])=>{const b=[...document.querySelectorAll(`${root} [data-a="${a}"]`)].find(x=>i==null||x.dataset.i==String(i));if(b){b.click();return true}return false},[a,i,root]);
+const fake=(p,a,i)=>p.evaluate(([a,i])=>{const b=document.createElement('button');b.dataset.a=a;if(i!=null)b.dataset.i=i;document.querySelector('#app').appendChild(b);b.click();b.remove()},[a,i]);
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+
+J.tabs=async({p})=>{for(const t of ['home','diet','plan','timer']){await p.evaluate(t=>{tab=t;render()},t);await wait(350);const n=await p.evaluate(()=>document.querySelectorAll('#app .card,#app .wd').length);ok(n>0,`${t} shows nothing`)}};
+
+J.water=async({p})=>{const before=await p.evaluate(()=>+((S.water||{})[today()]||0));ok(await act(p,'wadd',null,'#app .wd[data-id=water]'),'no add button on the Water widget');await wait(300);
+ const after=await p.evaluate(()=>+((S.water||{})[today()]||0));ok(after>before,`water didn't go up (${before} -> ${after})`);
+ const undo=await p.evaluate(()=>{const t=document.querySelector('.toast.tu2 button');if(t){t.click();return true}return false});ok(undo,'no Undo pill after adding water');await wait(300);
+ ok(await p.evaluate(()=>+((S.water||{})[today()]||0))===before,'Undo didn’t take the water back off')};
+
+J.describe=async({p})=>{await p.evaluate(()=>{tab='diet';render()});await wait(300);
+ await p.fill('#app [data-dsc]','two eggs on toast with butter');ok(await act(p,'dscgo',null,'#app'),'no Describe button');
+ let use=false;for(let i=0;i<40&&!use;i++){await wait(250);use=await p.evaluate(()=>!!document.querySelector('[data-a=dsuse]'))}ok(use,'no estimate appeared within 10 seconds');
+ const items=await p.evaluate(()=>document.querySelectorAll('.dsr .dsi').length);ok(items>=2,`expected eggs, toast and butter, saw ${items} items`);
+ // Use fills in the Log a meal form; Add meal logs it
+ await act(p,'dsuse');await wait(500);ok(await p.evaluate(()=>M&&M.k>200&&/eggs/i.test(M.n||'')),'Use didn’t fill in the meal');
+ const s0=await p.evaluate(()=>JSON.stringify(S).length);ok(await act(p,'addm',null,'#app'),'no Add meal button');await wait(500);
+ ok(await p.evaluate(()=>JSON.stringify(S).length)>s0&&await p.evaluate(()=>JSON.stringify(S).includes('Two eggs on toast')),'the meal wasn’t logged')};
+
+J.workout=async({p})=>{await p.evaluate(()=>{W.k='p1|0'});await fake(p,'awgo');await wait(700);ok(await p.evaluate(()=>!!AW&&!!document.querySelector('#aw')),'guided workout didn’t open');
+ await act(p,'wuskip');await wait(700);ok(await p.evaluate(()=>AW.ph)==='go','not on the first exercise after skipping the warm-up');
+ await act(p,'awn');await wait(700);await act(p,'awn');await wait(700);ok(await p.evaluate(()=>AW.ph)==='set','not logging a set');
+ await act(p,'awn');await wait(700);ok(await p.evaluate(()=>AW.ph)==='rest','no rest after completing a set');
+ // leave and resume from Home
+ await act(p,'awleave');await wait(700);ok(await p.evaluate(()=>!document.querySelector('#aw')&&!!S.awp),'leaving didn’t keep the workout to resume');
+ await p.evaluate(()=>{tab='home';render()});await wait(400);ok(await act(p,'awres')||await act(p,'awhomeres')||await p.evaluate(()=>{const b=[...document.querySelectorAll('#app [data-a]')].find(x=>/resume/i.test(x.textContent));if(b){b.click();return true}return false}),'no Resume on Home');
+ await wait(800);ok(await p.evaluate(()=>!!document.querySelector('#aw')),'Resume didn’t reopen the workout');
+ // end early, with the confirm
+ await act(p,'awend');await wait(400);ok(await p.evaluate(()=>!!document.querySelector('[data-a=awendy]')),'End workout didn’t ask to confirm');
+ await act(p,'awendy');await wait(700);const w=await p.evaluate(()=>(S.wlog||[])[0]);ok(w&&w.early,'ending early wasn’t logged as ended early');ok(await p.evaluate(()=>!AW&&!S.awp),'workout still open after ending')};
+
+J.widgets=async({p})=>{await p.evaluate(()=>{tab='home';render()});await wait(300);const had=await p.evaluate(()=>S.lay.some(l=>l.id==='caf'));ok(!had,'test needs Caffeine off Home to start');
+ await fake(p,'wgal');await wait(500);ok(await p.evaluate(()=>!!document.querySelector('[data-a=wgadd][data-i=caf]')),'the widget gallery has no Caffeine to add');
+ await act(p,'wgadd','caf');await wait(500);ok(await p.evaluate(()=>S.lay.some(l=>l.id==='caf')),'adding Caffeine didn’t put it on Home');
+ await p.evaluate(()=>{try{sheet(null)}catch(_){}ED=true;render()});await wait(400);ok(await act(p,'rmw',null,'#app .wd[data-id=caf]'),'no remove button in edit mode');await wait(500);
+ ok(await p.evaluate(()=>!S.lay.some(l=>l.id==='caf')),'removing Caffeine didn’t take it off Home');await p.evaluate(()=>{ED=false;render()})};
+
+J.calm=async({p})=>{await p.evaluate(()=>{tab='timer';render()});await wait(300);ok(await act(p,'bropen',null,'#app'),'no Calm row on the Timer page');await wait(500);
+ ok(await p.evaluate(()=>!!document.querySelector('#sheet [data-a=brgo]')),'the Calm list didn’t open');await act(p,'brgo','sigh');await wait(900);
+ ok(await p.evaluate(()=>!!document.querySelector('#br')),'the breathing session didn’t start');await p.evaluate(()=>brClose());await wait(700);ok(await p.evaluate(()=>!document.querySelector('#br')),'the session didn’t close')};
+
+J.backup=async({p})=>{await p.evaluate(()=>{S.testMark='backup-check';S.water=S.water||{};S.water['2026-01-01']=1234;save()});
+ const [dl]=await Promise.all([p.waitForEvent('download',{timeout:8000}),p.evaluate(()=>backupNow())]);const f=path.join(os.tmpdir(),'swell-backup-test.json');await dl.saveAs(f);
+ const d=JSON.parse(fs.readFileSync(f,'utf8'));ok(d.app==='swell'&&d.S&&d.S.testMark==='backup-check','the backup file is missing data');
+ await p.evaluate(()=>{S.testMark='changed';S.water['2026-01-01']=0;save()});
+ const [fc]=await Promise.all([p.waitForEvent('filechooser',{timeout:5000}),p.evaluate(()=>restorePick())]);await fc.setFiles(f);await wait(500);
+ ok(await p.evaluate(()=>!!document.querySelector('[data-a=rsgo]')),'restore didn’t ask to confirm');
+ await Promise.all([p.waitForNavigation({timeout:8000}),act(p,'rsgo')]);await wait(1500);
+ const back=await p.evaluate(()=>[S.testMark,S.water['2026-01-01']]);ok(back[0]==='backup-check'&&back[1]===1234,`restore didn’t bring the data back (${back})`)};
+
+J.settings=async({p})=>{await p.evaluate(()=>settingsSheet());await wait(500);const s=await p.evaluate(()=>[...document.querySelectorAll('#sheet .setl [data-a]')].map(b=>b.dataset.a));
+ for(const k of ['bkup','rspick','datakeep','aboutsw'])ok(s.includes(k),`Settings is missing ${k}`);await act(p,'aboutsw');await wait(400);ok(await p.evaluate(()=>/2\.\d/.test((document.querySelector('#sheet .abt')||{}).textContent||'')),'About doesn’t show the version')};
+
+J.recovery=async({p})=>{const r=await p.evaluate(()=>{const t=realToday(),y=addDays(t,-1),sid=Date.now()-5*36e5;S.xh={};
+  ['Bench press','Lat pulldown','Shoulder press'].forEach(n=>{S.xh[n.toLowerCase()]=[{d:y,sid,s:[{w:40,r:8},{w:40,r:8},{w:40,r:8},{w:40,r:8}]}]});
+  S.nat=Object.keys(NAT)[0];ensureSched();const L=activePlan().days.length,cur=S.sch[t]!=null?S.sch[t]:0;S.sch[t]=cur-((cur%L+L)%L);S.sch[addDays(t,1)]=S.sch[t]+1;save();tab='home';render();
+  const A=muAdvice();return A&&{red:A.f.red,alt:A.alt&&A.alt.d.name,today:dayWork(t).name}});
+ ok(r&&r.red.length,'yesterday’s upper session didn’t leave any muscles recovering');ok(r.today==='Upper','test setup: today should be Upper');ok(r.alt==='Lower',`expected Lower as the fresher session, got ${r.alt}`);
+ // Known issue (STATUS.md): the warning is built but no Home layout shows it today (the workout widget drops it), so
+ // the swap is pressed the way the warning's button would press it. Phase 5 makes it visible and tests the button.
+ ok(await p.evaluate(()=>/class="wfit"/.test(wHero())),'the workout card doesn’t build the recovery warning');
+ await p.evaluate(()=>{const A=muAdvice(),b=document.createElement('button');b.dataset.a='muswap';b.dataset.i=A.alt.i;document.querySelector('#app').appendChild(b);b.click();b.remove()});await wait(500);ok(await p.evaluate(()=>dayWork(realToday()).name)==='Lower','swapping didn’t make today Lower')};
+
+// ---- runner
+const want=process.argv.slice(2);let pass=0,failN=0;const t0=Date.now();
+for(const [name,fn] of Object.entries(J)){if(want.length&&!want.includes(name))continue;const a=await open({seed:seedUser()});
+ try{await fn(a);ok(!a.errs.length,'errors on the page: '+a.errs.slice(0,3).join(' | '));pass++;console.log(`  pass  ${name}`)}
+ catch(e){failN++;console.log(`  FAIL  ${name}: ${e.message}`);try{fs.mkdirSync(path.join(os.tmpdir(),'swell-fail'),{recursive:true});await a.p.screenshot({path:path.join(os.tmpdir(),'swell-fail',name+'.png')})}catch(_){}}
+ await a.close()}
+console.log(`${pass} passed, ${failN} failed (${((Date.now()-t0)/1000).toFixed(0)} s)`);process.exit(failN?1:0);
