@@ -77,12 +77,12 @@ const PROTRE=/\b(whey|casein|protein powder|isolate|pea protein|soy protein|vega
 const SUPRE=/\b(vitamin|multivit|capsule|tablet|softgel|gummies|magnesium|zinc|iron|omega|fish oil|creatine|ashwagandha|probiotic|supplement|b12|d3|collagen|electrolyte|pre[- ]?workout)\b/i;
 function rtFrom(P){const n=P.nutriments||{},v=x=>x==null||x===''||isNaN(+x)?null:+x,cat=P.categories_tags||[],nm=[P.product_name_en,P.product_name,P.generic_name].filter(Boolean).join(' '),ing=(P.ingredients_text_en||P.ingredients_text||'').slice(0,4000);
  const add=(P.additives_tags||[]).map(x=>x.replace(/^en:/,'').toLowerCase());
- const kcal=v(n['energy-kcal_100g'])??(v(n.energy_100g)!=null?v(n.energy_100g)/4.184:null);
+ const kcal=v(n['energy-kcal_100g'])??(v(n.energy_100g)!=null?SWL.units.kjToKcal(v(n.energy_100g)):null);
  const drink=cat.some(c=>/en:beverages|en:drinks|en:waters|en:sodas|en:juices/.test(c))&&!cat.some(c=>/milks|yogurts|plant-milks|en:dairies/.test(c)),water=cat.some(c=>/en:(mineral|spring)-waters|en:waters$/.test(c))&&!(kcal>0);
  let kind=drink?'drink':'food';const sup=cat.some(c=>/dietary-supplements|food-supplements|vitamins|en:supplements/.test(c))||SUPRE.test(nm)&&!/drink|bar\b|yogh?urt|cereal/i.test(nm);
  if(PROTRE.test(nm)&&(v(n.proteins_100g)||0)>40||cat.some(c=>/protein-powders|whey/.test(c)))kind='protein';else if(sup)kind='supp';
  return{n:(P.product_name_en||P.product_name||'').trim()||'Unnamed product',b:(P.brands||'').split(',')[0].trim(),img:P.image_front_small_url||'',cat,kind,drink:kind==='drink',water,
-  kcal,kj:kcal!=null?kcal*4.184:null,sug:v(n.sugars_100g),sf:v(n['saturated-fat_100g']),salt:v(n.salt_100g)??(v(n.sodium_100g)!=null?v(n.sodium_100g)*2.5:null),fib:v(n.fiber_100g),prot:v(n.proteins_100g),fat:v(n.fat_100g),carb:v(n.carbohydrates_100g),
+  kcal,kj:kcal!=null?SWL.units.kcalToKj(kcal):null,sug:v(n.sugars_100g),sf:v(n['saturated-fat_100g']),salt:v(n.salt_100g)??(v(n.sodium_100g)!=null?v(n.sodium_100g)*2.5:null),fib:v(n.fiber_100g),prot:v(n.proteins_100g),fat:v(n.fat_100g),carb:v(n.carbohydrates_100g),
   fv:v(n['fruits-vegetables-legumes-estimate-from-ingredients_100g'])??v(n['fruits-vegetables-nuts-estimate-from-ingredients_100g'])??0,ns:v(P.nutriscore_score),srv:v(P.serving_quantity),ng:(P.nutriscore_grade||'').toLowerCase(),nova:v(P.nova_group),
   add,lab:(P.labels_tags||[]).join(' '),ing,nm,sw:add.some(a=>/^e9(5\d|6\d)$/.test(a)),cheese:cat.some(c=>/cheeses/.test(c)),cv:cat.some(c=>/cheeses/.test(c))}}
 // the score
@@ -207,7 +207,7 @@ window.addEventListener('click',e=>{const el=e.target.closest('#rt [data-a],[dat
  if(a==='rtgo'){bcOpen('rate');return}
  if(a==='rtmini'){const p=BPD&&BPD.p;if(p&&p.rt)rtOpen({R:p.rt,code:BPD.code,log:false});return}
  if(a==='rtlog'){const o=RTC;rtClose();if(o&&o.p){BPD=null;BC={mode:'food',code:o.code};bcDone(o.p)}return}},true);
-document.addEventListener('input',e=>{const t=e.target;if(!t.matches||!t.matches('[data-rtm]')||!RTC)return;const v=numIn(t.value);RTC.R[t.dataset.rtm]=t.value===''||isNaN(v)?null:v;if(t.dataset.rtm==='kcal')RTC.R.kj=RTC.R.kcal!=null?RTC.R.kcal*4.184:null;RTC.R.edited=1;
+document.addEventListener('input',e=>{const t=e.target;if(!t.matches||!t.matches('[data-rtm]')||!RTC)return;const v=numIn(t.value);RTC.R[t.dataset.rtm]=t.value===''||isNaN(v)?null:v;if(t.dataset.rtm==='kcal')RTC.R.kj=RTC.R.kcal!=null?SWL.units.kcalToKj(RTC.R.kcal):null;RTC.R.edited=1;
  clearTimeout(rtOpen.t);rtOpen.t=setTimeout(()=>{const k=t.dataset.rtm,val=t.value;rtOpen(RTC);const n=$(`#rt [data-rtm="${k}"]`);if(n){n.value=val;n.focus()}},700)});
 // barcode: keep what the score needs, and a "check" mode for the scanner
 {const _bp=bcProd;bcProd=function(j){const p=_bp.apply(this,arguments);try{p.rt=rtFrom(j.product||{})}catch(_){}return p}}
@@ -234,7 +234,7 @@ const RTDEMO={
  '2000000000046':{product_name:'Cola',brands:'Sample (preview)',categories_tags:['en:beverages','en:carbonated-drinks','en:sodas','en:colas'],nutriments:{'energy-kcal_100g':42,proteins_100g:0,fat_100g:0,'saturated-fat_100g':0,carbohydrates_100g:10.6,sugars_100g:10.6,salt_100g:0},additives_tags:['en:e150d','en:e338','en:e211'],nova_group:4,serving_quantity:330,serving_size:'1 can (330 ml)',ingredients_text:'Carbonated water, sugar, colour (caramel E150d), acid (phosphoric acid), natural flavourings, caffeine'}};
 // label scans: a quick score from the table you just read (calories, fat, carbs and protein, then add the rest)
 function rtLabel(){if(!SCAN||!SCAN.cols)return;const c=SCAN.cols.find(x=>x.kind==='100')||SCAN.cols[SCAN.sel]||SCAN.cols[0];if(!c)return;const f=c.kind==='100'?1:c.g>0?100/c.g:null;if(!f){toast('Swell needs the per 100 g column or the serving size to rate it.');return}
- const g=k=>c.v&&c.v[k]!=null?+c.v[k]*f:null,kcal=g('k');rtOpen({R:{n:'Scanned label',b:'From your label scan',img:'',cat:[],kind:'food',drink:false,kcal,kj:kcal!=null?kcal*4.184:null,prot:g('p'),fat:g('f'),carb:g('c'),sug:c.v&&c.v.sug!=null?+c.v.sug*f:null,sf:c.v&&c.v.sf!=null?+c.v.sf*f:null,salt:c.v&&c.v.salt!=null?+c.v.salt*f:null,fib:null,fv:0,add:[],lab:'',ing:'',nm:'',sw:false,lbl:1},code:null,log:false})}
+ const g=k=>c.v&&c.v[k]!=null?+c.v[k]*f:null,kcal=g('k');rtOpen({R:{n:'Scanned label',b:'From your label scan',img:'',cat:[],kind:'food',drink:false,kcal,kj:kcal!=null?SWL.units.kcalToKj(kcal):null,prot:g('p'),fat:g('f'),carb:g('c'),sug:c.v&&c.v.sug!=null?+c.v.sug*f:null,sf:c.v&&c.v.sf!=null?+c.v.sf*f:null,salt:c.v&&c.v.salt!=null?+c.v.salt*f:null,fib:null,fv:0,add:[],lab:'',ing:'',nm:'',sw:false,lbl:1},code:null,log:false})}
 {const _r=render;render=function(){const r=_r.apply(this,arguments);try{if(tab==='diet'&&SCAN){const bx=$('.scbox');if(bx&&!bx.parentElement.querySelector('[data-a=rtlbl]'))bx.insertAdjacentHTML('afterend',`<button class="rtentry" data-a="rtlbl" style="margin:10px 0 0">${RTIC}<span><b>Check how good it is</b><small>A score out of 100 from this label.</small></span></button>`)}}catch(_){}return r}}
 window.addEventListener('click',e=>{if(!e.target.closest('[data-a=rtlbl]'))return;e.stopImmediatePropagation();e.preventDefault();rtLabel()},true);
 {const R=RELEASES.find(r=>r.v===APP_VER);if(R)R.items.push({i:'<circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.5l2.3 2.3 4.7-5"/>',h:'Check a product',p:'Scan food, drinks, protein powder or supplements and get a score out of 100, with what’s good, what isn’t, the additives, and better choices.'})}

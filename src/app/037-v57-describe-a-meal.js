@@ -46,7 +46,7 @@ function feSplit(s){s=s.trim().toLowerCase();FEMEAL.forEach(([re,to])=>{s=s.repl
  const keep=/fish and chips|mac(aroni)? and cheese|salt and vinegar|sweet and sour|bangers and mash|beans on toast|cheese and onion|ham and cheese|bread and butter|chilli con carne|chili con carne|peanut butter and jam|cheese and tomato/g,ph=[];s=s.replace(keep,m=>{ph.push(m);return'\u0001'+(ph.length-1)+'\u0001'});
  return s.split(/\s*(?:,|\+|&|\band\b|\bwith\b|\bplus\b|\bon\b)\s*/).map(x=>x.replace(/\u0001(\d+)\u0001/g,(m,i)=>ph[+i])).filter(x=>x.trim())}
 function fePortion(q,row){const s=q.toLowerCase();let g=null,lbl='',n=1,mult=1;
- const m=s.match(/(\d+(?:\.\d+)?)\s*(kg|g|grams?|ml|l|litres?|oz)\b/);if(m){const v=+m[1],u=m[2];g=u==='kg'||u==='l'||/^litre/.test(u)?v*1000:u==='oz'?v*28.35:v;return{g:Math.round(g),base:Math.round(g),lbl:`${m[1]} ${u}`,fixed:1}}
+ const m=s.match(/(\d+(?:\.\d+)?)\s*(kg|g|grams?|ml|l|litres?|oz)\b/);if(m){const v=+m[1],u=m[2];g=u==='kg'||u==='l'||/^litre/.test(u)?v*1000:u==='oz'?v*SWL.units.G_PER_OZ:v;return{g:Math.round(g),base:Math.round(g),lbl:`${m[1]} ${u}`,fixed:1}}
  const nm=s.match(/^(\d+(?:\.\d+)?|a|an|one|two|three|four|five|six|half|couple|few|double)\b/);if(nm){n=FEWORDN[nm[1]]??+nm[1]}if(/\bhalf\b/.test(s)&&!nm)n=.5;
  const sz=feSizeOf(s);if(sz){mult=FESZM[sz];lbl=''}
  let unit=null;for(const k in FEUNIT)if(new RegExp('\\b'+k+'s?\\b').test(s)){unit=k;break}
@@ -103,7 +103,7 @@ async function dscOff(){if(!DSC)return;const q=DSC.text.trim();if(!q)return;cons
  if(qq.length>=10){DSC.off={st:'wait',wait:Math.ceil((qq[0]+60e3-now)/1000),list:[]};return dscPaint()}qq.push(now);S.offq=qq;save();DSC.off={st:'load',list:[]};dscPaint();
  try{const u=`https://world.openfoodfacts.org/cgi/search.pl?search_terms=${encodeURIComponent(q.replace(FEDROP,' '))}&search_simple=1&action=process&json=1&page_size=8&fields=product_name,product_name_en,brands,nutriments,serving_quantity&app_name=Swell`;
   const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),9000),r=await fetch(u,{signal:ctl.signal});clearTimeout(to);if(r.status===429){DSC.off={st:'wait',wait:60,list:[]};return dscPaint()}const j=await r.json();
-  const list=(j.products||[]).map(p=>{const n=p.nutriments||{},k=+n['energy-kcal_100g']||(+n.energy_100g?Math.round(n.energy_100g/4.184):0);return{n:(p.product_name_en||p.product_name||'').trim(),b:(p.brands||'').split(',')[0].trim(),k:Math.round(k),p:+n.proteins_100g||0,f:+n.fat_100g||0,c:+n.carbohydrates_100g||0,fb:n.fiber_100g!=null&&n.fiber_100g!==''&&!isNaN(+n.fiber_100g)?+n.fiber_100g:null,sq:Math.round(+p.serving_quantity||0)}}).filter(o=>o.n&&o.k);
+  const list=(j.products||[]).map(p=>{const n=p.nutriments||{},k=+n['energy-kcal_100g']||(+n.energy_100g?Math.round(SWL.units.kjToKcal(n.energy_100g)):0);return{n:(p.product_name_en||p.product_name||'').trim(),b:(p.brands||'').split(',')[0].trim(),k:Math.round(k),p:+n.proteins_100g||0,f:+n.fat_100g||0,c:+n.carbohydrates_100g||0,fb:n.fiber_100g!=null&&n.fiber_100g!==''&&!isNaN(+n.fiber_100g)?+n.fiber_100g:null,sq:Math.round(+p.serving_quantity||0)}}).filter(o=>o.n&&o.k);
   if(DSC)DSC.off={st:'ok',list}}catch(_){if(DSC)DSC.off={st:'err',list:[]}}dscPaint()}
 document.addEventListener('focusin',e=>{if(e.target.matches&&e.target.matches('[data-dsc]'))feReady().catch(()=>{})});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches&&e.target.matches('[data-dsc]')){e.preventDefault();e.target.blur();dscRun(e.target.value)}});

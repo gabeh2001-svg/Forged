@@ -133,9 +133,9 @@ function lblParse(words){
    const r=unG(q,cap);col.v[k]=r.v;col.raw[k]=q.w.t;if(!r.sure||q.c<72||F[k].c<55||F[k].guess)col.u[k]=1});
   if(F.k){const all=F.k.n,kc=all.filter(z=>z.u==='kcal'),kj=all.filter(z=>z.u==='kj'),un=all.filter(z=>!z.u);
    let q=pick(kc,ci),v=null,sure=true;
-   if(q)v=q.v;else if((q=pick(kj,ci))){v=Math.round(q.v/4.184)}else if((q=pick(un,ci))){v=q.v;
+   if(q)v=q.v;else if((q=pick(kj,ci))){v=Math.round(SWL.units.kjToKcal(q.v))}else if((q=pick(un,ci))){v=q.v;
      if(/calorie/.test(F.k.r.txt)){} else if(un.length>=2*cols.length){const ord=un.filter(z=>Math.abs(z.x-cols[ci].x)<mh*5);if(ord.length>=2){v=Math.min(...ord.map(z=>z.v));}}
-     else if(v>900&&col.kind==='100'){v=Math.round(v/4.184);sure=false}}
+     else if(v>900&&col.kind==='100'){v=Math.round(SWL.units.kjToKcal(v));sure=false}}
    if(v!=null){col.v.k=Math.round(v);col.raw.k=q.w.t;if(!sure||q.c<72)col.u.k=1}else col.u.k=1}else col.u.k=1;
   ['k','p','f','c'].forEach(k=>{if(col.v[k]==null)col.u[k]=1});
  });

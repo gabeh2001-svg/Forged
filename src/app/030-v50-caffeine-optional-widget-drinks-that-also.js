@@ -46,7 +46,7 @@ function trainSheet(){const a=S.trainAt||'';sheet(`<h2>When do you usually train
 
 /* ---------- caffeine maths ---------- */
 const CAFP=()=>{S.cafp=S.cafp||{};const c=S.cafp;c.goal=c.goal||'focus';c.sens=c.sens||'normal';return c};
-const kgNow=()=>{let w=(bmL().w&&bmL().w.v)||+(S.setup&&S.setup.w)||75;if(U()==='lb')w=w/2.2046;return Math.max(35,Math.min(200,w))};
+const kgNow=()=>{let w=(bmL().w&&bmL().w.v)||+(S.setup&&S.setup.w)||75;w=SWL.units.toKg(w,U());return Math.max(35,Math.min(200,w))};
 const cafHL=()=>({normal:5,sensitive:6.5,tolerant:4}[CAFP().sens]||5)*60;
 // daily limit: EFSA says up to 400 mg a day is fine for healthy adults (about 5.7 mg per kg); under 18s far less
 function cafLim(){const c=CAFP();if(c.lim)return +c.lim;const age=+(S.setup&&S.setup.age)||30,kg=kgNow();if(age<18)return Math.min(100,Math.round(2.5*kg/10)*10);

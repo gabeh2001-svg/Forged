@@ -482,7 +482,7 @@ document.addEventListener('change',e=>{if(e.target.id!=='bcfi'||!e.target.files[
    const r=BCD.scan(cx.getImageData(0,0,cv.width,cv.height),40,.9);if(r){code=r.code;break}}}
  if(code)bcLook(code);else toast('Swell couldn’t find a barcode in that photo. Try again closer, or type the number.')};im.src=u});
 function bcProd(j){const p=j.product||{},n=p.nutriments||{},num=v=>v==null||v===''||isNaN(+v)?null:+v;
- const k100=num(n['energy-kcal_100g'])??(num(n.energy_100g)!=null?num(n.energy_100g)/4.184:null),ks=num(n['energy-kcal_serving'])??(num(n.energy_serving)!=null?num(n.energy_serving)/4.184:null);
+ const k100=num(n['energy-kcal_100g'])??(num(n.energy_100g)!=null?SWL.units.kjToKcal(num(n.energy_100g)):null),ks=num(n['energy-kcal_serving'])??(num(n.energy_serving)!=null?SWL.units.kjToKcal(num(n.energy_serving)):null);
  return{n:(p.product_name_en||p.product_name||'').trim()||'Unnamed product',b:(p.brands||'').split(',')[0].trim(),k100,p100:num(n.proteins_100g),f100:num(n.fat_100g),c100:num(n.carbohydrates_100g),
   ks,ps:num(n.proteins_serving),fs:num(n.fat_serving),cs:num(n.carbohydrates_serving),sg:num(p.serving_quantity),ss:(p.serving_size||'').slice(0,30),at:Date.now()}}
 async function bcLook(code){if(!BC)return;code=String(code||'').replace(/\D/g,'');if(code.length===12)code='0'+code;BC.code=code;

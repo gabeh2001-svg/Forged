@@ -252,7 +252,8 @@ var SWL = (() => {
     memoryStorage: () => memoryStorage,
     metabolism: () => metabolism_exports,
     recovery: () => recovery_exports,
-    streaks: () => streaks_exports
+    streaks: () => streaks_exports,
+    units: () => units_exports
   });
 
   // src/store.js
@@ -753,7 +754,46 @@ var SWL = (() => {
     estimate: () => estimate,
     fromMaintenance: () => fromMaintenance
   });
-  var LB = 0.4536;
+
+  // src/lib/units.js
+  var units_exports = {};
+  __export(units_exports, {
+    CM_PER_INCH: () => CM_PER_INCH,
+    G_PER_OZ: () => G_PER_OZ,
+    KG_PER_LB: () => KG_PER_LB,
+    KJ_PER_KCAL: () => KJ_PER_KCAL,
+    cmToFtIn: () => cmToFtIn,
+    heightText: () => heightText,
+    inchesToCm: () => inchesToCm,
+    kcalToKj: () => kcalToKj,
+    kgToLb: () => kgToLb,
+    kjToKcal: () => kjToKcal,
+    lbToKg: () => lbToKg,
+    toKg: () => toKg
+  });
+  var KG_PER_LB = 0.4536;
+  var KJ_PER_KCAL = 4.184;
+  var CM_PER_INCH = 2.54;
+  var G_PER_OZ = 28.35;
+  var lbToKg = (lb) => lb * KG_PER_LB;
+  var kgToLb = (kg) => kg / KG_PER_LB;
+  var toKg = (w, unit) => unit === "lb" ? w * KG_PER_LB : +w;
+  var kjToKcal = (kj) => kj / KJ_PER_KCAL;
+  var kcalToKj = (kcal) => kcal * KJ_PER_KCAL;
+  var cmToFtIn = (cm) => {
+    const t = cm ? Math.round(cm / CM_PER_INCH) : 0;
+    return { total: t, ft: Math.floor(t / 12), inch: t % 12 };
+  };
+  var inchesToCm = (inches) => inches * CM_PER_INCH;
+  var heightText = (cm, hu) => {
+    if (!cm) return "not set";
+    if ((hu || "cm") === "cm") return Math.round(cm) + " cm";
+    const h = cmToFtIn(cm);
+    return `${h.ft} ft ${h.inch} in`;
+  };
+
+  // src/lib/metabolism.js
+  var LB = KG_PER_LB;
   var DAYM = [1.2, 1.3, 1.375, 1.45, 1.55, 1.6, 1.675, 1.725];
   var LIFE = [["sit", "Mostly sitting", 0], ["feet", "On my feet a fair bit", 0.075], ["phys", "Physical job", 0.15]];
   var PROT = { lose: 2.2, maintain: 1.8, recomp: 2.2, gain: 2 };
@@ -1686,10 +1726,10 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!
  {t:'timer',q:'[data-a=savt]',h:'Saved timers',p:'Save sets and rest as a timer, like an alarm. Tap one to run it, tap Edit to tweak, swipe left to delete.'})})();
 /* ---------- v17: height, required info prompt, food estimates ---------- */
 let EST=null;
-function hField(){const hu=S.setup.hu||'cm',h=+S.setup.h||0,ti=h?Math.round(h/2.54):0;
+function hField(){const hu=S.setup.hu||'cm',h=+S.setup.h||0,ti=SWL.units.cmToFtIn(h).total;
  return`<p class="sm" style="margin:12px 0 4px">Height</p><div class="chips" style="padding:0 0 6px">${[['cm','Centimetres'],['ft','Feet and inches']].map(x=>`<button class="chip ${hu===x[0]?'on':''}" data-a="hunit" data-i="${x[0]}">${x[1]}</button>`).join('')}</div>${hu==='cm'?`<label>Height (cm)<input type="number" inputmode="numeric" data-hcm value="${h?Math.round(h):''}"></label>`:`<div class="row"><label>Feet<input type="number" inputmode="numeric" data-hft value="${h?Math.floor(ti/12):''}"></label><label>Inches<input type="number" inputmode="numeric" data-hin value="${h?ti%12:''}"></label></div>`}`}
-function hTxt(){const h=+S.setup.h;if(!h)return'not set';if((S.setup.hu||'cm')==='cm')return Math.round(h)+' cm';const ti=Math.round(h/2.54);return`${Math.floor(ti/12)} ft ${ti%12} in`}
-document.addEventListener('input',e=>{const el=e.target;if(el.matches('[data-hcm]')){S.setup.h=+el.value||0;save()}else if(el.matches('[data-hft],[data-hin]')){const b=el.closest('.card,.mwc')||document,ft=+(b.querySelector('[data-hft]')||{}).value||0,inch=+(b.querySelector('[data-hin]')||{}).value||0;S.setup.h=(ft||inch)?Math.round((ft*12+inch)*2.54*10)/10:0;save()}});
+function hTxt(){return SWL.units.heightText(+S.setup.h,S.setup.hu)}
+document.addEventListener('input',e=>{const el=e.target;if(el.matches('[data-hcm]')){S.setup.h=+el.value||0;save()}else if(el.matches('[data-hft],[data-hin]')){const b=el.closest('.card,.mwc')||document,ft=+(b.querySelector('[data-hft]')||{}).value||0,inch=+(b.querySelector('[data-hin]')||{}).value||0;S.setup.h=(ft||inch)?Math.round(SWL.units.inchesToCm(ft*12+inch)*10)/10:0;save()}});
 /* things every user must have; add new ones here and existing users are asked once */
 const REQS=[{ok:()=>+S.setup.h>0,why:'height'}];
 function reqShow(){let o=$('#req');const miss=S.user&&S.setup.done?REQS.filter(r=>!r.ok()):[];if(!miss.length){o&&o.remove();return}
@@ -1697,16 +1737,7 @@ function reqShow(){let o=$('#req');const miss=S.user&&S.setup.done?REQS.filter(r
  o.innerHTML=`<div class="mwb"></div><div class="card mwc" role="dialog" aria-label="One more thing"><h2>One more thing</h2><p class="sm">Swell now uses your ${miss.map(r=>r.why).join(' and ')} to work out food estimates for you. Add it to carry on.</p><div id="hbox">${hField()}</div><p class="err" id="reqerr" hidden>Enter your height to carry on.</p><button class="btn big on" data-a="reqsave">Save and continue</button><button class="btn big" data-a="reqest">Save and generate estimated macros</button><p class="sm" style="text-align:center;margin:6px 0 0">Works out your daily calories and macros on your phone using the Mifflin-St Jeor equation.</p></div>`}
 const ACT=[['Mostly sitting, little exercise',1.2],['Light: 1 to 3 workouts a week',1.375],['Moderate: 3 to 5 workouts a week',1.55],['Very active: 6 to 7 workouts a week',1.725],['Athlete or physical job plus training',1.9]];
 // calcEst: see src/lib/metabolism.js (2.0 Phase 2); the app's handle on it is in the v24 block
-function estForm(){const E=EST,u=U(),r=calcEst(E),opt=(a,v)=>a.map(x=>`<option value="${x[0]}" ${String(x[0])===String(v)?'selected':''}>${x[1]}</option>`).join(''),rl=x=>u==='lb'?`${r1(x/0.4536)} lb`:`${x} kg`;
- const rates=E.goal==='lose'?[.25,.5,.75]:[.25,.5];
- return`<h2>Work out my food goals</h2><p class="sm">A rough daily target from your weight, height, age and goal. It’s worked out on your phone using a standard formula.</p>
- <div class="row"><label>Weight (${u})<input type="number" step="0.1" data-b="EST.w" data-est value="${esc(E.w)}"></label><label>Age<input type="number" data-b="EST.age" data-est value="${esc(E.age)}"></label></div>
- <p class="sm" style="margin:8px 0 4px">Height: <b style="color:#fff">${hTxt()}</b>${+S.setup.h?'':' (add it below)'}</p>${+S.setup.h?'':`<div id="hbox">${hField()}</div>`}
- <p class="sm" style="margin:10px 0 4px">Sex (the formula differs slightly)</p><div class="chips" style="padding:0 0 4px">${['Male','Female'].map(x=>`<button class="chip ${E.sex===x?'on':''}" data-a="estset" data-k="sex" data-i="${x}">${x}</button>`).join('')}</div>
- <label>How active are you?<select data-b="EST.act" data-est>${opt(ACT.map((a,i)=>[i+1,a[0]]),E.act)}</select></label>
- <p class="sm" style="margin:10px 0 4px">Goal</p><div class="chips" style="padding:0 0 4px;flex-wrap:wrap">${[['lose','Lose weight'],['maintain','Maintain'],['gain','Gain / build']].map(x=>`<button class="chip ${E.goal===x[0]?'on':''}" data-a="estset" data-k="goal" data-i="${x[0]}">${x[1]}</button>`).join('')}</div>
- ${E.goal!=='maintain'?`<label>How fast?<select data-b="EST.rate" data-est>${opt(rates.map(x=>[x,`About ${rl(x)} a week${x===rates[rates.length-1]&&E.goal==='lose'?' (fastest)':x===.25?' (steady)':''}`]),E.rate)}</select></label>`:''}
- <div id="estres">${estRes(r)}</div><button class="btn big" data-a="shx">${E.req?'Skip for now':'Cancel'}</button>`}
+// estForm: the v24 block's version is the one in use
 function estRes(r){if(EST&&!EST.goal)return`<p class="sm" style="margin-top:12px">Choose your goal to see your estimate.</p>`;if(!r){const m=[];if(!(+EST.w>0))m.push('weight');if(!(+S.setup.h>0))m.push('height');if(!(+EST.age>0))m.push('age');if(!EST.sex)m.push('sex');return`<p class="sm" style="margin-top:12px">Add your ${m.join(', ').replace(/, ([^,]*)$/,' and $1')} to see your estimate.</p>`}
  return`<div class="est4"><div><b>${r.k}</b><span>kcal</span></div><div><b>${r.p}g</b><span>Protein</span></div><div><b>${r.f}g</b><span>Fat</span></div><div><b>${r.c}g</b><span>Carbs</span></div></div><p class="sm">Your body uses about ${r.tdee} kcal a day at this activity level.${r.floored?' This is the lowest daily target Swell will suggest, so aim for a slower pace or more activity instead.':''} This is an estimate (the Mifflin-St Jeor formula). Check your progress after 2 to 3 weeks and adjust.</p><button class="btn big on" data-a="estuse">Use these goals</button>`}
 function estOpen(){const L=bmL(),g=S.goal2?S.goal2.type:'',f=+S.setup.freq||3;EST={w:L.w?L.w.v:(S.setup.w||''),age:S.setup.age||'',sex:S.setup.sex||'',act:S.setup.act||(f>=6?4:f>=3?3:2),goal:/Lose/.test(g)?'lose':/Gain/.test(g)?'gain':'maintain',rate:/Lose/.test(g)?.5:.25};sheet(estForm())}
@@ -2034,7 +2065,7 @@ const DAYM=SWL.metabolism.DAYM,LIFE=SWL.metabolism.LIFE,PROT=SWL.metabolism.PROT
 const metCtx=()=>({unit:U(),h:+S.setup.h,bmrM:S.setup.bmrM,est:(S.setup||{}).est});
 // the estimate includes a measured BMR (v120) and the burn from sign-up answers (v122)
 function calcEst(E){return SWL.metabolism.estimate(E,metCtx())}
-function estForm(){const E=EST,u=U(),r=calcEst(E),opt=(a,v)=>a.map(x=>`<option value="${x[0]}" ${String(x[0])===String(v)?'selected':''}>${x[1]}</option>`).join(''),rl=x=>u==='lb'?`${r1(x/0.4536)} lb`:`${x} kg`;
+function estForm(){const E=EST,u=U(),r=calcEst(E),opt=(a,v)=>a.map(x=>`<option value="${x[0]}" ${String(x[0])===String(v)?'selected':''}>${x[1]}</option>`).join(''),rl=x=>u==='lb'?`${r1(SWL.units.kgToLb(x))} lb`:`${x} kg`;
  const rates=E.goal==='lose'?[.25,.5,.75]:[.25,.5];
  return`<h2>Work out my food goals</h2><p class="sm">A daily target from your weight, height, age, training and goal, worked out on your phone with the Mifflin-St Jeor formula.</p>
  <div class="row"><label>Weight (${u})<input type="number" step="0.1" data-b="EST.w" data-est value="${esc(E.w)}"></label><label>Age<input type="number" data-b="EST.age" data-est value="${esc(E.age)}"></label></div>
@@ -2681,9 +2712,9 @@ function lblParse(words){
    const r=unG(q,cap);col.v[k]=r.v;col.raw[k]=q.w.t;if(!r.sure||q.c<72||F[k].c<55||F[k].guess)col.u[k]=1});
   if(F.k){const all=F.k.n,kc=all.filter(z=>z.u==='kcal'),kj=all.filter(z=>z.u==='kj'),un=all.filter(z=>!z.u);
    let q=pick(kc,ci),v=null,sure=true;
-   if(q)v=q.v;else if((q=pick(kj,ci))){v=Math.round(q.v/4.184)}else if((q=pick(un,ci))){v=q.v;
+   if(q)v=q.v;else if((q=pick(kj,ci))){v=Math.round(SWL.units.kjToKcal(q.v))}else if((q=pick(un,ci))){v=q.v;
      if(/calorie/.test(F.k.r.txt)){} else if(un.length>=2*cols.length){const ord=un.filter(z=>Math.abs(z.x-cols[ci].x)<mh*5);if(ord.length>=2){v=Math.min(...ord.map(z=>z.v));}}
-     else if(v>900&&col.kind==='100'){v=Math.round(v/4.184);sure=false}}
+     else if(v>900&&col.kind==='100'){v=Math.round(SWL.units.kjToKcal(v));sure=false}}
    if(v!=null){col.v.k=Math.round(v);col.raw.k=q.w.t;if(!sure||q.c<72)col.u.k=1}else col.u.k=1}else col.u.k=1;
   ['k','p','f','c'].forEach(k=>{if(col.v[k]==null)col.u[k]=1});
  });
@@ -3768,7 +3799,7 @@ document.addEventListener('change',e=>{if(e.target.id!=='bcfi'||!e.target.files[
    const r=BCD.scan(cx.getImageData(0,0,cv.width,cv.height),40,.9);if(r){code=r.code;break}}}
  if(code)bcLook(code);else toast('Swell couldn’t find a barcode in that photo. Try again closer, or type the number.')};im.src=u});
 function bcProd(j){const p=j.product||{},n=p.nutriments||{},num=v=>v==null||v===''||isNaN(+v)?null:+v;
- const k100=num(n['energy-kcal_100g'])??(num(n.energy_100g)!=null?num(n.energy_100g)/4.184:null),ks=num(n['energy-kcal_serving'])??(num(n.energy_serving)!=null?num(n.energy_serving)/4.184:null);
+ const k100=num(n['energy-kcal_100g'])??(num(n.energy_100g)!=null?SWL.units.kjToKcal(num(n.energy_100g)):null),ks=num(n['energy-kcal_serving'])??(num(n.energy_serving)!=null?SWL.units.kjToKcal(num(n.energy_serving)):null);
  return{n:(p.product_name_en||p.product_name||'').trim()||'Unnamed product',b:(p.brands||'').split(',')[0].trim(),k100,p100:num(n.proteins_100g),f100:num(n.fat_100g),c100:num(n.carbohydrates_100g),
   ks,ps:num(n.proteins_serving),fs:num(n.fat_serving),cs:num(n.carbohydrates_serving),sg:num(p.serving_quantity),ss:(p.serving_size||'').slice(0,30),at:Date.now()}}
 async function bcLook(code){if(!BC)return;code=String(code||'').replace(/\D/g,'');if(code.length===12)code='0'+code;BC.code=code;
@@ -4196,7 +4227,7 @@ function trainSheet(){const a=S.trainAt||'';sheet(`<h2>When do you usually train
 
 /* ---------- caffeine maths ---------- */
 const CAFP=()=>{S.cafp=S.cafp||{};const c=S.cafp;c.goal=c.goal||'focus';c.sens=c.sens||'normal';return c};
-const kgNow=()=>{let w=(bmL().w&&bmL().w.v)||+(S.setup&&S.setup.w)||75;if(U()==='lb')w=w/2.2046;return Math.max(35,Math.min(200,w))};
+const kgNow=()=>{let w=(bmL().w&&bmL().w.v)||+(S.setup&&S.setup.w)||75;w=SWL.units.toKg(w,U());return Math.max(35,Math.min(200,w))};
 const cafHL=()=>({normal:5,sensitive:6.5,tolerant:4}[CAFP().sens]||5)*60;
 // daily limit: EFSA says up to 400 mg a day is fine for healthy adults (about 5.7 mg per kg); under 18s far less
 function cafLim(){const c=CAFP();if(c.lim)return +c.lim;const age=+(S.setup&&S.setup.age)||30,kg=kgNow();if(age<18)return Math.min(100,Math.round(2.5*kg/10)*10);
@@ -4911,7 +4942,7 @@ function feSplit(s){s=s.trim().toLowerCase();FEMEAL.forEach(([re,to])=>{s=s.repl
  const keep=/fish and chips|mac(aroni)? and cheese|salt and vinegar|sweet and sour|bangers and mash|beans on toast|cheese and onion|ham and cheese|bread and butter|chilli con carne|chili con carne|peanut butter and jam|cheese and tomato/g,ph=[];s=s.replace(keep,m=>{ph.push(m);return'\u0001'+(ph.length-1)+'\u0001'});
  return s.split(/\s*(?:,|\+|&|\band\b|\bwith\b|\bplus\b|\bon\b)\s*/).map(x=>x.replace(/\u0001(\d+)\u0001/g,(m,i)=>ph[+i])).filter(x=>x.trim())}
 function fePortion(q,row){const s=q.toLowerCase();let g=null,lbl='',n=1,mult=1;
- const m=s.match(/(\d+(?:\.\d+)?)\s*(kg|g|grams?|ml|l|litres?|oz)\b/);if(m){const v=+m[1],u=m[2];g=u==='kg'||u==='l'||/^litre/.test(u)?v*1000:u==='oz'?v*28.35:v;return{g:Math.round(g),base:Math.round(g),lbl:`${m[1]} ${u}`,fixed:1}}
+ const m=s.match(/(\d+(?:\.\d+)?)\s*(kg|g|grams?|ml|l|litres?|oz)\b/);if(m){const v=+m[1],u=m[2];g=u==='kg'||u==='l'||/^litre/.test(u)?v*1000:u==='oz'?v*SWL.units.G_PER_OZ:v;return{g:Math.round(g),base:Math.round(g),lbl:`${m[1]} ${u}`,fixed:1}}
  const nm=s.match(/^(\d+(?:\.\d+)?|a|an|one|two|three|four|five|six|half|couple|few|double)\b/);if(nm){n=FEWORDN[nm[1]]??+nm[1]}if(/\bhalf\b/.test(s)&&!nm)n=.5;
  const sz=feSizeOf(s);if(sz){mult=FESZM[sz];lbl=''}
  let unit=null;for(const k in FEUNIT)if(new RegExp('\\b'+k+'s?\\b').test(s)){unit=k;break}
@@ -4968,7 +4999,7 @@ async function dscOff(){if(!DSC)return;const q=DSC.text.trim();if(!q)return;cons
  if(qq.length>=10){DSC.off={st:'wait',wait:Math.ceil((qq[0]+60e3-now)/1000),list:[]};return dscPaint()}qq.push(now);S.offq=qq;save();DSC.off={st:'load',list:[]};dscPaint();
  try{const u=`https://world.openfoodfacts.org/cgi/search.pl?search_terms=${encodeURIComponent(q.replace(FEDROP,' '))}&search_simple=1&action=process&json=1&page_size=8&fields=product_name,product_name_en,brands,nutriments,serving_quantity&app_name=Swell`;
   const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),9000),r=await fetch(u,{signal:ctl.signal});clearTimeout(to);if(r.status===429){DSC.off={st:'wait',wait:60,list:[]};return dscPaint()}const j=await r.json();
-  const list=(j.products||[]).map(p=>{const n=p.nutriments||{},k=+n['energy-kcal_100g']||(+n.energy_100g?Math.round(n.energy_100g/4.184):0);return{n:(p.product_name_en||p.product_name||'').trim(),b:(p.brands||'').split(',')[0].trim(),k:Math.round(k),p:+n.proteins_100g||0,f:+n.fat_100g||0,c:+n.carbohydrates_100g||0,fb:n.fiber_100g!=null&&n.fiber_100g!==''&&!isNaN(+n.fiber_100g)?+n.fiber_100g:null,sq:Math.round(+p.serving_quantity||0)}}).filter(o=>o.n&&o.k);
+  const list=(j.products||[]).map(p=>{const n=p.nutriments||{},k=+n['energy-kcal_100g']||(+n.energy_100g?Math.round(SWL.units.kjToKcal(n.energy_100g)):0);return{n:(p.product_name_en||p.product_name||'').trim(),b:(p.brands||'').split(',')[0].trim(),k:Math.round(k),p:+n.proteins_100g||0,f:+n.fat_100g||0,c:+n.carbohydrates_100g||0,fb:n.fiber_100g!=null&&n.fiber_100g!==''&&!isNaN(+n.fiber_100g)?+n.fiber_100g:null,sq:Math.round(+p.serving_quantity||0)}}).filter(o=>o.n&&o.k);
   if(DSC)DSC.off={st:'ok',list}}catch(_){if(DSC)DSC.off={st:'err',list:[]}}dscPaint()}
 document.addEventListener('focusin',e=>{if(e.target.matches&&e.target.matches('[data-dsc]'))feReady().catch(()=>{})});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches&&e.target.matches('[data-dsc]')){e.preventDefault();e.target.blur();dscRun(e.target.value)}});
@@ -5664,7 +5695,7 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color])
 CARDIO.splice(CARDIO.indexOf('Other'),0,'Horse riding','Walk');
 const RIDE=[['Mixed','A bit of everything',5.5],['Walk','Mostly walking',3.8],['Trot','Mostly trotting',5.8],['Canter','Cantering or galloping',7.3]];
 const CMET={Treadmill:8,'Exercise bike':6.8,Rower:7,'Cross trainer':5,'Stair climber':9,'Ski erg':6.8,'Outdoor run':9,'Outdoor cycle':7.5,Swim:6,Skipping:11.8,Walk:3.5,Other:5};
-function bodyKg(){try{const B=S.bm||{},ds=Object.keys(B).filter(d=>B[d]&&+B[d].w>0).sort(),u=U(),w=ds.length?+B[ds[ds.length-1]].w:(+S.setup.w||0);if(!w)return 0;return u==='lb'?w/2.2046:w}catch(_){return 0}}
+function bodyKg(){try{const B=S.bm||{},ds=Object.keys(B).filter(d=>B[d]&&+B[d].w>0).sort(),u=U(),w=ds.length?+B[ds[ds.length-1]].w:(+S.setup.w||0);if(!w)return 0;return SWL.units.toKg(w,u)}catch(_){return 0}}
 function cMet(e){const a=e.act||'Other';if(a==='Horse riding'){const r=RIDE.find(x=>x[0]===e.int)||RIDE[0];return r[2]}
  const min=+e.v||0,km=+e.dist||0;if(km>0&&min>0&&/Treadmill|Outdoor run|Walk/.test(a)){const mpm=km*1000/min,kph=km/(min/60);return Math.max(2,(kph<8?0.1*mpm+3.5:0.2*mpm+3.5)/3.5)}
  if(km>0&&min>0&&a==='Outdoor cycle'){const kph=km/(min/60);return kph<16?6:kph<19?6.8:kph<22?8:kph<25?10:12}
@@ -6772,7 +6803,7 @@ function usUk(line){let s=line,conv=false;const q='((?:\\d+\\s+)?\\d+\\/\\d+|\\d
  s=s.replace(new RegExp(q+'\\s*(?:oz|ounces?)\\b','gi'),(m,n)=>{conv=true;return`${Math.round(numOf(n)*28.35)} g`});
  s=s.replace(new RegExp(q+'\\s*(?:lbs?|pounds?)\\b','gi'),(m,n)=>{conv=true;return`${Math.round(numOf(n)*453.6/5)*5} g`});
  s=s.replace(new RegExp(q+'\\s*quarts?\\b','gi'),(m,n)=>{conv=true;return`${Math.round(numOf(n)*946/10)*10} ml`});
- s=s.replace(/\b(\d+)\s*-?\s*inch(es)?\b|\b(\d+)"/gi,(m,a,_,b)=>{conv=true;return`${Math.round(+(a||b)*2.54)} cm`});
+ s=s.replace(/\b(\d+)\s*-?\s*inch(es)?\b|\b(\d+)"/gi,(m,a,_,b)=>{conv=true;return`${Math.round(SWL.units.inchesToCm(+(a||b)))} cm`});
  s=s.replace(/\bTbsp\b|\btbs\b|\bT\b(?=\s)/g,'tbsp').replace(/\bTsp\b|\bt\b(?=\s)/g,'tsp');
  USUK.forEach(([re,to])=>{const n=s.replace(re,to);if(n!==s){s=n}});return{s,conv}}
 const JUNK=/^(advertisement|jump to|print( recipe)?|pin( it)?|save|rate this|share|nutrition( facts| information)?|calories|protein|carbs|carbohydrates|fat|sugar|fibre|fiber|sodium|serving size|prep time|cook time|total time|course|cuisine|keyword|author|notes?:?$|video|watch)\b/i;
@@ -7547,12 +7578,12 @@ const PROTRE=/\b(whey|casein|protein powder|isolate|pea protein|soy protein|vega
 const SUPRE=/\b(vitamin|multivit|capsule|tablet|softgel|gummies|magnesium|zinc|iron|omega|fish oil|creatine|ashwagandha|probiotic|supplement|b12|d3|collagen|electrolyte|pre[- ]?workout)\b/i;
 function rtFrom(P){const n=P.nutriments||{},v=x=>x==null||x===''||isNaN(+x)?null:+x,cat=P.categories_tags||[],nm=[P.product_name_en,P.product_name,P.generic_name].filter(Boolean).join(' '),ing=(P.ingredients_text_en||P.ingredients_text||'').slice(0,4000);
  const add=(P.additives_tags||[]).map(x=>x.replace(/^en:/,'').toLowerCase());
- const kcal=v(n['energy-kcal_100g'])??(v(n.energy_100g)!=null?v(n.energy_100g)/4.184:null);
+ const kcal=v(n['energy-kcal_100g'])??(v(n.energy_100g)!=null?SWL.units.kjToKcal(v(n.energy_100g)):null);
  const drink=cat.some(c=>/en:beverages|en:drinks|en:waters|en:sodas|en:juices/.test(c))&&!cat.some(c=>/milks|yogurts|plant-milks|en:dairies/.test(c)),water=cat.some(c=>/en:(mineral|spring)-waters|en:waters$/.test(c))&&!(kcal>0);
  let kind=drink?'drink':'food';const sup=cat.some(c=>/dietary-supplements|food-supplements|vitamins|en:supplements/.test(c))||SUPRE.test(nm)&&!/drink|bar\b|yogh?urt|cereal/i.test(nm);
  if(PROTRE.test(nm)&&(v(n.proteins_100g)||0)>40||cat.some(c=>/protein-powders|whey/.test(c)))kind='protein';else if(sup)kind='supp';
  return{n:(P.product_name_en||P.product_name||'').trim()||'Unnamed product',b:(P.brands||'').split(',')[0].trim(),img:P.image_front_small_url||'',cat,kind,drink:kind==='drink',water,
-  kcal,kj:kcal!=null?kcal*4.184:null,sug:v(n.sugars_100g),sf:v(n['saturated-fat_100g']),salt:v(n.salt_100g)??(v(n.sodium_100g)!=null?v(n.sodium_100g)*2.5:null),fib:v(n.fiber_100g),prot:v(n.proteins_100g),fat:v(n.fat_100g),carb:v(n.carbohydrates_100g),
+  kcal,kj:kcal!=null?SWL.units.kcalToKj(kcal):null,sug:v(n.sugars_100g),sf:v(n['saturated-fat_100g']),salt:v(n.salt_100g)??(v(n.sodium_100g)!=null?v(n.sodium_100g)*2.5:null),fib:v(n.fiber_100g),prot:v(n.proteins_100g),fat:v(n.fat_100g),carb:v(n.carbohydrates_100g),
   fv:v(n['fruits-vegetables-legumes-estimate-from-ingredients_100g'])??v(n['fruits-vegetables-nuts-estimate-from-ingredients_100g'])??0,ns:v(P.nutriscore_score),srv:v(P.serving_quantity),ng:(P.nutriscore_grade||'').toLowerCase(),nova:v(P.nova_group),
   add,lab:(P.labels_tags||[]).join(' '),ing,nm,sw:add.some(a=>/^e9(5\d|6\d)$/.test(a)),cheese:cat.some(c=>/cheeses/.test(c)),cv:cat.some(c=>/cheeses/.test(c))}}
 // the score
@@ -7677,7 +7708,7 @@ window.addEventListener('click',e=>{const el=e.target.closest('#rt [data-a],[dat
  if(a==='rtgo'){bcOpen('rate');return}
  if(a==='rtmini'){const p=BPD&&BPD.p;if(p&&p.rt)rtOpen({R:p.rt,code:BPD.code,log:false});return}
  if(a==='rtlog'){const o=RTC;rtClose();if(o&&o.p){BPD=null;BC={mode:'food',code:o.code};bcDone(o.p)}return}},true);
-document.addEventListener('input',e=>{const t=e.target;if(!t.matches||!t.matches('[data-rtm]')||!RTC)return;const v=numIn(t.value);RTC.R[t.dataset.rtm]=t.value===''||isNaN(v)?null:v;if(t.dataset.rtm==='kcal')RTC.R.kj=RTC.R.kcal!=null?RTC.R.kcal*4.184:null;RTC.R.edited=1;
+document.addEventListener('input',e=>{const t=e.target;if(!t.matches||!t.matches('[data-rtm]')||!RTC)return;const v=numIn(t.value);RTC.R[t.dataset.rtm]=t.value===''||isNaN(v)?null:v;if(t.dataset.rtm==='kcal')RTC.R.kj=RTC.R.kcal!=null?SWL.units.kcalToKj(RTC.R.kcal):null;RTC.R.edited=1;
  clearTimeout(rtOpen.t);rtOpen.t=setTimeout(()=>{const k=t.dataset.rtm,val=t.value;rtOpen(RTC);const n=$(`#rt [data-rtm="${k}"]`);if(n){n.value=val;n.focus()}},700)});
 // barcode: keep what the score needs, and a "check" mode for the scanner
 {const _bp=bcProd;bcProd=function(j){const p=_bp.apply(this,arguments);try{p.rt=rtFrom(j.product||{})}catch(_){}return p}}
@@ -7704,7 +7735,7 @@ const RTDEMO={
  '2000000000046':{product_name:'Cola',brands:'Sample (preview)',categories_tags:['en:beverages','en:carbonated-drinks','en:sodas','en:colas'],nutriments:{'energy-kcal_100g':42,proteins_100g:0,fat_100g:0,'saturated-fat_100g':0,carbohydrates_100g:10.6,sugars_100g:10.6,salt_100g:0},additives_tags:['en:e150d','en:e338','en:e211'],nova_group:4,serving_quantity:330,serving_size:'1 can (330 ml)',ingredients_text:'Carbonated water, sugar, colour (caramel E150d), acid (phosphoric acid), natural flavourings, caffeine'}};
 // label scans: a quick score from the table you just read (calories, fat, carbs and protein, then add the rest)
 function rtLabel(){if(!SCAN||!SCAN.cols)return;const c=SCAN.cols.find(x=>x.kind==='100')||SCAN.cols[SCAN.sel]||SCAN.cols[0];if(!c)return;const f=c.kind==='100'?1:c.g>0?100/c.g:null;if(!f){toast('Swell needs the per 100 g column or the serving size to rate it.');return}
- const g=k=>c.v&&c.v[k]!=null?+c.v[k]*f:null,kcal=g('k');rtOpen({R:{n:'Scanned label',b:'From your label scan',img:'',cat:[],kind:'food',drink:false,kcal,kj:kcal!=null?kcal*4.184:null,prot:g('p'),fat:g('f'),carb:g('c'),sug:c.v&&c.v.sug!=null?+c.v.sug*f:null,sf:c.v&&c.v.sf!=null?+c.v.sf*f:null,salt:c.v&&c.v.salt!=null?+c.v.salt*f:null,fib:null,fv:0,add:[],lab:'',ing:'',nm:'',sw:false,lbl:1},code:null,log:false})}
+ const g=k=>c.v&&c.v[k]!=null?+c.v[k]*f:null,kcal=g('k');rtOpen({R:{n:'Scanned label',b:'From your label scan',img:'',cat:[],kind:'food',drink:false,kcal,kj:kcal!=null?SWL.units.kcalToKj(kcal):null,prot:g('p'),fat:g('f'),carb:g('c'),sug:c.v&&c.v.sug!=null?+c.v.sug*f:null,sf:c.v&&c.v.sf!=null?+c.v.sf*f:null,salt:c.v&&c.v.salt!=null?+c.v.salt*f:null,fib:null,fv:0,add:[],lab:'',ing:'',nm:'',sw:false,lbl:1},code:null,log:false})}
 {const _r=render;render=function(){const r=_r.apply(this,arguments);try{if(tab==='diet'&&SCAN){const bx=$('.scbox');if(bx&&!bx.parentElement.querySelector('[data-a=rtlbl]'))bx.insertAdjacentHTML('afterend',`<button class="rtentry" data-a="rtlbl" style="margin:10px 0 0">${RTIC}<span><b>Check how good it is</b><small>A score out of 100 from this label.</small></span></button>`)}}catch(_){}return r}}
 window.addEventListener('click',e=>{if(!e.target.closest('[data-a=rtlbl]'))return;e.stopImmediatePropagation();e.preventDefault();rtLabel()},true);
 {const R=RELEASES.find(r=>r.v===APP_VER);if(R)R.items.push({i:'<circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.5l2.3 2.3 4.7-5"/>',h:'Check a product',p:'Scan food, drinks, protein powder or supplements and get a score out of 100, with what’s good, what isn’t, the additives, and better choices.'})}
@@ -8122,7 +8153,7 @@ function fpdTarget(x,y){const t=document.elementFromPoint(x,y);return t&&(t.clos
 // a score straight under a label scan, worked out on the phone
 function rtLabelR(){if(!SCAN||!SCAN.cols)return null;const c=SCAN.cols.find(x=>x.kind==='100')||SCAN.cols[SCAN.sel]||SCAN.cols[0];if(!c)return null;const f=c.kind==='100'?1:c.g>0?100/c.g:null;if(!f)return null;
  const g=k=>c.v&&c.v[k]!=null?+c.v[k]*f:null,kcal=g('k');if(kcal==null)return null;
- return{n:'Scanned label',b:'From your label scan',img:'',cat:[],kind:'food',drink:false,kcal,kj:kcal*4.184,prot:g('p'),fat:g('f'),carb:g('c'),sug:g('sug'),sf:g('sf'),salt:g('salt'),fib:null,fv:0,add:[],lab:'',ing:'',nm:'',sw:false,lbl:1}}
+ return{n:'Scanned label',b:'From your label scan',img:'',cat:[],kind:'food',drink:false,kcal,kj:SWL.units.kcalToKj(kcal),prot:g('p'),fat:g('f'),carb:g('c'),sug:g('sug'),sf:g('sf'),salt:g('salt'),fib:null,fv:0,add:[],lab:'',ing:'',nm:'',sw:false,lbl:1}}
 {const _r=render;render=function(){const r=_r.apply(this,arguments);try{if(tab==='diet'&&SCAN){const old=$('#app [data-a=rtlbl].rtentry');old&&old.remove();const bx=$('.scbox');const R=rtLabelR();
  if(bx&&R&&!$('#app .rtlb')){const O=rtScore({...R}),[bn,bc]=RTBAND(O.score),why=(O.neg[0]||O.pos[0]||{}).sub||'';bx.insertAdjacentHTML('afterend',`<button class="rtlb" data-a="rtlbl">${rtRing(O.score,bc,0)}<span><b>${bn}${O.miss.length?' · partial':''}</b><small>${esc(why)}${navigator.onLine===false?'. Better choices when you’re online.':''}</small></span><span>See why</span></button>`)}}}catch(_){}return r}}
 // offline: say why there are no better choices yet
@@ -9193,7 +9224,7 @@ function rpHTML(o){const D=rpData(o),c=D.c,g=S.setup||{},u=U(),fl={h:'Heavy',m:'
   ['Bleeding between periods',imbN?`${imbN} day${imbN===1?'':'s'} logged`:'None logged','None',D.cyc.length?imbN===0:null,'Present'],
   ['Days with heavy flow per period',D.heavy.length?`${(D.heavy.reduce((a,b)=>a+b,0)/D.heavy.length).toFixed(1)} on average`:'Not logged','Patient-defined',null,''],
   ['Longest gap without a period',D.gaps.length||D.since!=null?`${Math.max(...D.gaps,D.since||0)} days`:'—','Under 90 days',D.gaps.length||D.since!=null?!gap90:null,'90 days or more']];
- const age=+g.age||null,hc=c.hc==='y'?'Yes':c.hc==='n'?'No':'Not recorded',bmi=(()=>{const w=Object.entries(S.bm||{}).filter(x=>+x[1].w).sort().pop(),h=+g.h;if(!w||!h)return null;const kg=u==='lb'?w[1].w*.4536:+w[1].w;return(kg/((h/100)**2)).toFixed(1)})();
+ const age=+g.age||null,hc=c.hc==='y'?'Yes':c.hc==='n'?'No':'Not recorded',bmi=(()=>{const w=Object.entries(S.bm||{}).filter(x=>+x[1].w).sort().pop(),h=+g.h;if(!w||!h)return null;const kg=SWL.units.toKg(w[1].w,u);return(kg/((h/100)**2)).toFixed(1)})();
  const supL=((S.sup&&S.sup.list)||[]).map(x=>x.n+(x.dose?` (${x.dose})`:'')).join(', ');
  // page 1
  let h=`<div class="rp"><div class="rppg"><div class="rphd"><div><h1>Menstrual cycle report</h1><p class="rpmut" style="margin:2px 0 0">${rpF(D.from)} to ${rpF(D.t)} · recorded day by day in the Swell app</p></div><div class="rpwho"><b>${esc(S.user||'')}</b><br>${age?`Age ${age}<br>`:''}Made ${rpF(D.t)}</div></div>
@@ -9781,7 +9812,7 @@ let OB={i:0,u:null,sex:'',age:'',w:'',h:'',ft:'',inch:'',goal:'',act:2,man:0,k:'
 const OBN=4;
 function obEst(){const u=U(),sx=OB.sex==='f'?'Female':OB.sex==='m'?'Male':'';if(!sx||!(+OB.w>0)||!(+OB.age>0)||!(+S.setup.h>0))return null;
  const g=OB.goal||'maintain',goal=g==='muscle'?'gain':g,rate=g==='muscle'?.25:g==='gain'?.5:.5;const days=[0,2,4,6,5][(+OB.act||2)-1],life=+OB.act===5?(LIFE.find(l=>/phys|active|feet|manual/i.test(l[0]+l[1]))||LIFE[LIFE.length-1])[0]:LIFE[0][0];try{return calcEst({w:OB.w,age:OB.age,sex:sx,act:OB.act,days,life,goal,rate})}catch(_){return null}}
-function obH(){const u=U(),hu=u==='lb'?'ft':'cm';if(hu==='cm')S.setup.h=+OB.h||S.setup.h||0;else{const t=(+OB.ft||0)*12+(+OB.inch||0);if(t)S.setup.h=Math.round(t*2.54)}S.setup.hu=hu}
+function obH(){const u=U(),hu=u==='lb'?'ft':'cm';if(hu==='cm')S.setup.h=+OB.h||S.setup.h||0;else{const t=(+OB.ft||0)*12+(+OB.inch||0);if(t)S.setup.h=Math.round(SWL.units.inchesToCm(t))}S.setup.hu=hu}
 function obStep(){const u=U(),ch=(a,v,l,on)=>`<button class="chip ${on?'on':''}" data-a="${a}" data-i="${v}">${l}</button>`,prog=`<div class="obp">${[...Array(OBN)].map((_,i)=>`<i class="${i<=OB.i?'on':''}"></i>`).join('')}</div>`;
  const skip=`<button class="skip" data-a="obskip">Skip for now</button>`,next=l=>`<button class="btn big on" data-a="obnext">${l||'Next'}</button>`;
  if(OB.i===0){const seg=`<span class="obseg">${['kg','lb'].map(v=>`<button class="${u===v?'on':''}" data-a="obu" data-i="${v}">${v==='kg'?'kg / cm':'lb / ft'}</button>`).join('')}</span>`;
@@ -9885,7 +9916,7 @@ window.addEventListener('click',e=>{const el=e.target.closest('[data-a^=cu]');if
 function adaptKcal(){const cyc=typeof cycOn==='function'&&cycOn();return SWL.metabolism.adapt({today:realToday(),macros:S.macros||{},bm:S.bm||{},unit:U(),cycleLen:cyc?(cycStats().len||28):null})}
 const AD_OF=()=>{try{return calcEst({...EST})}catch(_){return null}};
 function adaptBox(){const a=adaptKcal();if(!a.tdee){const p=Math.min(1,(a.days/a.need)*.6+(Math.min(a.wts,4)/4)*.4);return`<div class="adb"><span class="sm">Your real maintenance</span><p class="sm" style="margin:4px 0 0;color:inherit">Formulas are a starting point and can be out by 10% or more. Log your food most days and weigh in at least once a week, and after about two weeks Swell works out what actually holds your weight steady.</p><div class="pg2"><i style="width:${Math.round(p*100)}%"></i></div><span class="sm">${a.days} of ${a.need} days logged · ${Math.min(a.wts,4)} of 4 weigh-ins</span></div>`}
- const g=+S.setup.k||0,diff=a.tdee-g;return`<div class="adb"><span class="sm">From your own logs (last ${a.win} days)</span><b class="k">${a.tdee.toLocaleString('en-GB')} kcal</b><p class="sm" style="margin:0;color:inherit">keeps your weight steady. You’ve eaten about ${a.avg.toLocaleString('en-GB')} a day and your weight moved ${a.kgwk>0?'+':''}${U()==='lb'?Math.round(a.kgwk/.4536*10)/10+' lb':a.kgwk+' kg'} a week.${typeof cycOn==='function'&&cycOn()?' This covers a full cycle, so period water weight evens out.':''}</p>
+ const g=+S.setup.k||0,diff=a.tdee-g;return`<div class="adb"><span class="sm">From your own logs (last ${a.win} days)</span><b class="k">${a.tdee.toLocaleString('en-GB')} kcal</b><p class="sm" style="margin:0;color:inherit">keeps your weight steady. You’ve eaten about ${a.avg.toLocaleString('en-GB')} a day and your weight moved ${a.kgwk>0?'+':''}${U()==='lb'?Math.round(SWL.units.kgToLb(a.kgwk)*10)/10+' lb':a.kgwk+' kg'} a week.${typeof cycOn==='function'&&cycOn()?' This covers a full cycle, so period water weight evens out.':''}</p>
  ${Math.abs(diff)>=100?`<button class="btn on" data-a="aduse">Base my target on this</button><p class="sm" style="margin:6px 2px 0">${(()=>{const gt=String((S.goal2&&S.goal2.type)||(typeof EST!=='undefined'&&EST&&EST.goal)||'');return/lose/i.test(gt)?'As you’re losing weight, your target will be 400 kcal under this (about 0.4 kg a week).':/gain|muscle/i.test(gt)?'As you’re building, your target will be 250 kcal over this.':'Your target becomes this number.'})()}</p>`:'<p class="sm" style="margin:8px 0 0">Your target already matches. Nothing to change.</p>'}</div>`}
 {const _e=estForm;estForm=function(){let h=_e.apply(this,arguments);try{h=h.replace(/(<h2>Work out my food goals<\/h2>)/,'$1'+adaptBox());
   const own=+S.setup.bmrM||'';const fld=`<label style="display:block;margin-top:12px">Know your BMR? (optional)<input type="number" inputmode="numeric" data-bmrm="1" value="${own}" placeholder="e.g. 1350, from a metabolic test or smart scale"></label><p class="sm" style="margin:4px 2px 0">Replaces the formula’s starting point. A test is most accurate; smart scales estimate it too.</p>`;

@@ -581,7 +581,7 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color])
 CARDIO.splice(CARDIO.indexOf('Other'),0,'Horse riding','Walk');
 const RIDE=[['Mixed','A bit of everything',5.5],['Walk','Mostly walking',3.8],['Trot','Mostly trotting',5.8],['Canter','Cantering or galloping',7.3]];
 const CMET={Treadmill:8,'Exercise bike':6.8,Rower:7,'Cross trainer':5,'Stair climber':9,'Ski erg':6.8,'Outdoor run':9,'Outdoor cycle':7.5,Swim:6,Skipping:11.8,Walk:3.5,Other:5};
-function bodyKg(){try{const B=S.bm||{},ds=Object.keys(B).filter(d=>B[d]&&+B[d].w>0).sort(),u=U(),w=ds.length?+B[ds[ds.length-1]].w:(+S.setup.w||0);if(!w)return 0;return u==='lb'?w/2.2046:w}catch(_){return 0}}
+function bodyKg(){try{const B=S.bm||{},ds=Object.keys(B).filter(d=>B[d]&&+B[d].w>0).sort(),u=U(),w=ds.length?+B[ds[ds.length-1]].w:(+S.setup.w||0);if(!w)return 0;return SWL.units.toKg(w,u)}catch(_){return 0}}
 function cMet(e){const a=e.act||'Other';if(a==='Horse riding'){const r=RIDE.find(x=>x[0]===e.int)||RIDE[0];return r[2]}
  const min=+e.v||0,km=+e.dist||0;if(km>0&&min>0&&/Treadmill|Outdoor run|Walk/.test(a)){const mpm=km*1000/min,kph=km/(min/60);return Math.max(2,(kph<8?0.1*mpm+3.5:0.2*mpm+3.5)/3.5)}
  if(km>0&&min>0&&a==='Outdoor cycle'){const kph=km/(min/60);return kph<16?6:kph<19?6.8:kph<22?8:kph<25?10:12}

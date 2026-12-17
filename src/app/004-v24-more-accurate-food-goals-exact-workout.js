@@ -7,7 +7,7 @@ const DAYM=SWL.metabolism.DAYM,LIFE=SWL.metabolism.LIFE,PROT=SWL.metabolism.PROT
 const metCtx=()=>({unit:U(),h:+S.setup.h,bmrM:S.setup.bmrM,est:(S.setup||{}).est});
 // the estimate includes a measured BMR (v120) and the burn from sign-up answers (v122)
 function calcEst(E){return SWL.metabolism.estimate(E,metCtx())}
-function estForm(){const E=EST,u=U(),r=calcEst(E),opt=(a,v)=>a.map(x=>`<option value="${x[0]}" ${String(x[0])===String(v)?'selected':''}>${x[1]}</option>`).join(''),rl=x=>u==='lb'?`${r1(x/0.4536)} lb`:`${x} kg`;
+function estForm(){const E=EST,u=U(),r=calcEst(E),opt=(a,v)=>a.map(x=>`<option value="${x[0]}" ${String(x[0])===String(v)?'selected':''}>${x[1]}</option>`).join(''),rl=x=>u==='lb'?`${r1(SWL.units.kgToLb(x))} lb`:`${x} kg`;
  const rates=E.goal==='lose'?[.25,.5,.75]:[.25,.5];
  return`<h2>Work out my food goals</h2><p class="sm">A daily target from your weight, height, age, training and goal, worked out on your phone with the Mifflin-St Jeor formula.</p>
  <div class="row"><label>Weight (${u})<input type="number" step="0.1" data-b="EST.w" data-est value="${esc(E.w)}"></label><label>Age<input type="number" data-b="EST.age" data-est value="${esc(E.age)}"></label></div>

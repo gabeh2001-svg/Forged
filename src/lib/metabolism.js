@@ -13,7 +13,8 @@
 // - Learning maintenance: intake minus the energy in weight change (about 7,700 kcal per kg, Hall 2008), with a trend
 //   line through weigh-ins so water swings don't count; at least 14 logged days, 4 weigh-ins over 14 days.
 import {addDays,dayGap} from './dates.js';
-export const LB=0.4536;
+import {KG_PER_LB} from './units.js';
+export const LB=KG_PER_LB;
 export const DAYM=[1.2,1.3,1.375,1.45,1.55,1.6,1.675,1.725];
 export const LIFE=[['sit','Mostly sitting',0],['feet','On my feet a fair bit',.075],['phys','Physical job',.15]];
 export const PROT={lose:2.2,maintain:1.8,recomp:2.2,gain:2.0};

@@ -224,7 +224,7 @@ function usUk(line){let s=line,conv=false;const q='((?:\\d+\\s+)?\\d+\\/\\d+|\\d
  s=s.replace(new RegExp(q+'\\s*(?:oz|ounces?)\\b','gi'),(m,n)=>{conv=true;return`${Math.round(numOf(n)*28.35)} g`});
  s=s.replace(new RegExp(q+'\\s*(?:lbs?|pounds?)\\b','gi'),(m,n)=>{conv=true;return`${Math.round(numOf(n)*453.6/5)*5} g`});
  s=s.replace(new RegExp(q+'\\s*quarts?\\b','gi'),(m,n)=>{conv=true;return`${Math.round(numOf(n)*946/10)*10} ml`});
- s=s.replace(/\b(\d+)\s*-?\s*inch(es)?\b|\b(\d+)"/gi,(m,a,_,b)=>{conv=true;return`${Math.round(+(a||b)*2.54)} cm`});
+ s=s.replace(/\b(\d+)\s*-?\s*inch(es)?\b|\b(\d+)"/gi,(m,a,_,b)=>{conv=true;return`${Math.round(SWL.units.inchesToCm(+(a||b)))} cm`});
  s=s.replace(/\bTbsp\b|\btbs\b|\bT\b(?=\s)/g,'tbsp').replace(/\bTsp\b|\bt\b(?=\s)/g,'tsp');
  USUK.forEach(([re,to])=>{const n=s.replace(re,to);if(n!==s){s=n}});return{s,conv}}
 const JUNK=/^(advertisement|jump to|print( recipe)?|pin( it)?|save|rate this|share|nutrition( facts| information)?|calories|protein|carbs|carbohydrates|fat|sugar|fibre|fiber|sodium|serving size|prep time|cook time|total time|course|cuisine|keyword|author|notes?:?$|video|watch)\b/i;

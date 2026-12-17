@@ -43,7 +43,7 @@ let OB={i:0,u:null,sex:'',age:'',w:'',h:'',ft:'',inch:'',goal:'',act:2,man:0,k:'
 const OBN=4;
 function obEst(){const u=U(),sx=OB.sex==='f'?'Female':OB.sex==='m'?'Male':'';if(!sx||!(+OB.w>0)||!(+OB.age>0)||!(+S.setup.h>0))return null;
  const g=OB.goal||'maintain',goal=g==='muscle'?'gain':g,rate=g==='muscle'?.25:g==='gain'?.5:.5;const days=[0,2,4,6,5][(+OB.act||2)-1],life=+OB.act===5?(LIFE.find(l=>/phys|active|feet|manual/i.test(l[0]+l[1]))||LIFE[LIFE.length-1])[0]:LIFE[0][0];try{return calcEst({w:OB.w,age:OB.age,sex:sx,act:OB.act,days,life,goal,rate})}catch(_){return null}}
-function obH(){const u=U(),hu=u==='lb'?'ft':'cm';if(hu==='cm')S.setup.h=+OB.h||S.setup.h||0;else{const t=(+OB.ft||0)*12+(+OB.inch||0);if(t)S.setup.h=Math.round(t*2.54)}S.setup.hu=hu}
+function obH(){const u=U(),hu=u==='lb'?'ft':'cm';if(hu==='cm')S.setup.h=+OB.h||S.setup.h||0;else{const t=(+OB.ft||0)*12+(+OB.inch||0);if(t)S.setup.h=Math.round(SWL.units.inchesToCm(t))}S.setup.hu=hu}
 function obStep(){const u=U(),ch=(a,v,l,on)=>`<button class="chip ${on?'on':''}" data-a="${a}" data-i="${v}">${l}</button>`,prog=`<div class="obp">${[...Array(OBN)].map((_,i)=>`<i class="${i<=OB.i?'on':''}"></i>`).join('')}</div>`;
  const skip=`<button class="skip" data-a="obskip">Skip for now</button>`,next=l=>`<button class="btn big on" data-a="obnext">${l||'Next'}</button>`;
  if(OB.i===0){const seg=`<span class="obseg">${['kg','lb'].map(v=>`<button class="${u===v?'on':''}" data-a="obu" data-i="${v}">${v==='kg'?'kg / cm':'lb / ft'}</button>`).join('')}</span>`;

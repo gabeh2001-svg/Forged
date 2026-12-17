@@ -104,7 +104,7 @@ function rpHTML(o){const D=rpData(o),c=D.c,g=S.setup||{},u=U(),fl={h:'Heavy',m:'
   ['Bleeding between periods',imbN?`${imbN} day${imbN===1?'':'s'} logged`:'None logged','None',D.cyc.length?imbN===0:null,'Present'],
   ['Days with heavy flow per period',D.heavy.length?`${(D.heavy.reduce((a,b)=>a+b,0)/D.heavy.length).toFixed(1)} on average`:'Not logged','Patient-defined',null,''],
   ['Longest gap without a period',D.gaps.length||D.since!=null?`${Math.max(...D.gaps,D.since||0)} days`:'—','Under 90 days',D.gaps.length||D.since!=null?!gap90:null,'90 days or more']];
- const age=+g.age||null,hc=c.hc==='y'?'Yes':c.hc==='n'?'No':'Not recorded',bmi=(()=>{const w=Object.entries(S.bm||{}).filter(x=>+x[1].w).sort().pop(),h=+g.h;if(!w||!h)return null;const kg=u==='lb'?w[1].w*.4536:+w[1].w;return(kg/((h/100)**2)).toFixed(1)})();
+ const age=+g.age||null,hc=c.hc==='y'?'Yes':c.hc==='n'?'No':'Not recorded',bmi=(()=>{const w=Object.entries(S.bm||{}).filter(x=>+x[1].w).sort().pop(),h=+g.h;if(!w||!h)return null;const kg=SWL.units.toKg(w[1].w,u);return(kg/((h/100)**2)).toFixed(1)})();
  const supL=((S.sup&&S.sup.list)||[]).map(x=>x.n+(x.dose?` (${x.dose})`:'')).join(', ');
  // page 1
  let h=`<div class="rp"><div class="rppg"><div class="rphd"><div><h1>Menstrual cycle report</h1><p class="rpmut" style="margin:2px 0 0">${rpF(D.from)} to ${rpF(D.t)} · recorded day by day in the Swell app</p></div><div class="rpwho"><b>${esc(S.user||'')}</b><br>${age?`Age ${age}<br>`:''}Made ${rpF(D.t)}</div></div>
