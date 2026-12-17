@@ -2,3 +2,5 @@
 // at the top of the app script. Unit tests import these files directly with Node.
 export {createStore,memoryStorage,KEY} from '../store.js';
 export * as recovery from './recovery.js';
+export * as dates from './dates.js';
+export * as streaks from './streaks.js';

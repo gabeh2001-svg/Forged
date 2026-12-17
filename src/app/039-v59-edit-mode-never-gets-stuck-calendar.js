@@ -663,7 +663,7 @@ window.addEventListener('click',e=>{const el=e.target.closest('[data-a=clopen],[
  const c=CL,min=+c.min;if(!(min>0))return;const ex={eq:'Cardio',act:c.act,v:min,dist:+c.dist||0,laps:+c.laps||0,pool:+c.pool||25,eff:c.eff,int:c.int};const k=cKcal(ex)||0,d=today();
  ((S.clog=S.clog||{})[d]=S.clog[d]||[]).push({act:c.act,min,dist:ex.dist||undefined,laps:ex.laps||undefined,pool:ex.laps?ex.pool:undefined,eff:c.act==='Horse riding'?(c.int||'Mixed'):(c.eff||'Moderate'),k});
  (S.burn=S.burn||{})[d]=(+S.burn[d]||0)+k;CL=null;save();sheet(null);render();try{fxBurst(null,innerWidth/2,innerHeight/2)}catch(_){}toast(k?`Logged. About ${k} kcal burned.`:'Logged.')},true);
-{const _s=showed;showed=function(d){return _s.apply(this,arguments)||!!((S.clog||{})[d]||[]).length}}
+// cardio days count towards the streak: now part of showed() in src/lib/streaks.js
 // Workout tab: a small card to log one, and today's logged sessions
 function clCard(){const d=today(),L=(S.clog||{})[d]||[];
  return`<div class="card"><h2>Did a workout without your phone?</h2>${L.map((x,i)=>`<div class="clr"><span><b>${esc(x.act)}</b>, ${x.min} min${x.laps?`, ${x.laps} laps`:x.dist?`, ${x.dist} km`:''}<br><small>${esc(x.eff||'')}${x.k?` · about ${x.k} kcal`:''}</small></span><button class="glink" data-a="cldel" data-i="${i}">Remove</button></div>`).join('')}<button class="btn" data-a="clopen" style="width:100%;margin-top:${L.length?10:0}px">Log a session</button></div>`}

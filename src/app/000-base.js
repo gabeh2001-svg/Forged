@@ -9,9 +9,9 @@ if(PREVIEW&&!S.user)S={user:'Gabriel',seenA2HS:1,tourDone:1,npAsked:1,seenVer:'2
 Object.assign(S,{plans:S.plans||[],checks:S.checks||{},macros:S.macros||{},wins:S.wins||{},bg:S.bg||0,setup:S.setup||{}});
 let WKO=6,WKL='MTWTFSS';function wkSet(){const e=S.wkEnd==null?0:+S.wkEnd,st=(e+1)%7;WKO=(7-st)%7;WKL=[0,1,2,3,4,5,6].map(k=>'SMTWTFS'[(st+k)%7]).join('')}wkSet();
 const save=()=>{STORE.save(S)};
-const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const iso=SWL.dates.iso;
 const realToday=()=>iso(new Date());let VD=null;const today=()=>VD||realToday();
-const addDays=(s,n)=>{const d=new Date(s+'T12:00');d.setDate(d.getDate()+n);return iso(d)};
+const addDays=SWL.dates.addDays;
 const BG=[['#ff7a59','#7b4dff','#00c2ff'],['#11998e','#38ef7d','#0f4c81'],['#f093fb','#f5576c','#4facfe'],['#fc4a1a','#f7b733','#8e2de2'],['#0f2027','#2c5364','#7f5af0']];
 const applyBg=()=>{if(window.applyLights&&applyLights())return;const r=document.documentElement.style;r.setProperty('--g1',S.p||'#2f6bff');r.setProperty('--g2',S.s||'#4a4e69');const a=Number(S.gi??75),p=S.p||'#2f6bff',s=S.s||'#4a4e69';document.body.style.background=`radial-gradient(120% 70% at 0% 0%,color-mix(in srgb,${p} ${a}%,transparent),transparent 60%),radial-gradient(120% 70% at 100% 100%,color-mix(in srgb,${s} ${Math.min(100,a+4)}%,transparent),transparent 60%),#080b13`;document.body.style.backgroundAttachment='fixed'};
 let tab='home',ob=S.seenA2HS?'who':'a2hs',st=0,D=null,X={eq:'Bar',t:'Target Reps',bar:20},gx=false;
@@ -25,15 +25,12 @@ function load(e){const w=+e.w;if(!w)return'';
 const tgt=e=>e.t==='Time Under Tension'?`${e.s} × ${e.v||'?'}s`:e.t==='Rep Range'?`${e.s} × ${e.v||'?'} reps`:`${e.s} × ${e.v||'?'} reps`;
 
 /* ---------- RAG ---------- */
-const RULES={k:(v,g)=>{const d=Math.abs(v-g);return d<=100?0:d<=250?1:2},
- p:(v,g)=>v>=g?0:g-v<=25?1:2,
- f:(v,g)=>{const o=v-g;return o<=5?0:o<=15?1:2},
- c:(v,g)=>{const d=Math.abs(v-g);return d<=15?0:d<=30?1:2}};
+const RULES=SWL.streaks.RULES; // the rules now live in src/lib/streaks.js (2.0 Phase 2)
 const LBL={k:['Calories','kcal'],p:['Protein','g'],f:['Fat','g'],c:['Carbs','g']};
-function ragState(){const m=S.macros[today()]||{};return SZ.map(k=>{const v=m[k],g=S.setup[k];return(v===undefined||v===''||!g)?-1:RULES[k](+v,+g)})}
+function ragState(){return SWL.streaks.rag(S.macros[today()]||{},S.setup)}
 function activePlan(){return S.plans.find(p=>p.id===S.active)}
 function evalDay(){const p=activePlan(),t=today();if(S.wins[t])return;
- if(S.done===t&&ragState().every(x=>x===0)){S.wins[t]=1;save();boom('day')}}
+ if(SWL.streaks.won(S,t)){S.wins[t]=1;save();boom('day')}}
 
 /* ---------- celebrations ---------- */
 function boom(kind){if(!window.confetti)return;
@@ -42,10 +39,10 @@ function boom(kind){if(!window.confetti)return;
  if(kind==='month'){let n=0;const t=setInterval(()=>{confetti({particleCount:220,startVelocity:55,spread:360,scalar:1.4,origin:{x:Math.random(),y:Math.random()*.7}});if(++n>7)clearInterval(t)},300)}}
 function periodic(){if(!S.setup.done)return;const t=new Date(),thr=+S.setup.thr||80;
  const mon=iso(new Date(t.getFullYear(),t.getMonth(),t.getDate()-((t.getDay()+WKO)%7)));
- if(S.lastW&&S.lastW!==mon){let w=0;for(let i=0;i<7;i++)if(S.wins[addDays(S.lastW,i)])w++;if(w/7*100>=thr)setTimeout(()=>boom('week'),600)}
+ if(S.lastW&&S.lastW!==mon&&SWL.streaks.weekWon(S.wins,S.lastW,thr))setTimeout(()=>boom('week'),600);
  S.lastW=mon;
  const ym=iso(t).slice(0,7);
- if(S.lastM&&S.lastM!==ym){const[y,m]=S.lastM.split('-').map(Number),dim=new Date(y,m,0).getDate();const w=Object.keys(S.wins).filter(k=>k.startsWith(S.lastM)).length;if(w/dim*100>=thr)setTimeout(()=>boom('month'),1200)}
+ if(S.lastM&&S.lastM!==ym&&SWL.streaks.monthWon(S.wins,S.lastM,thr))setTimeout(()=>boom('month'),1200);
  S.lastM=ym;save()}
 
 /* ---------- views ---------- */
@@ -226,7 +223,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!
 let N={},TR=null;
 PRE.splice(1,0,['Purple Gyal','#c4b5fd','#6d28d9']);delete NM.cal;
 Object.assign(IC,{pause:'<path d="M8 5v14M16 5v14"/>',play:'<path d="M8 5l11 7-11 7z"/>',bolt:'<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>'});
-const dayRag=d=>{const m=S.macros[d];if(!m)return -1;const s=SZ.map(k=>m[k]===undefined||m[k]===''||!S.setup[k]?-1:RULES[k](+m[k],+S.setup[k]));return s.includes(-1)?-1:Math.max(...s)};
+const dayRag=d=>SWL.streaks.dayRag(S.macros[d],S.setup);
 const wkSt=d=>(S.fd||{})[d]?0:((S.checks[d]||[]).some(Boolean)?1:-1);
 const dt=s=>s<0?'':`<i class="dd ${['g','a','r'][s]}"></i>`;
 function cal(l){const k=today(),n=new Date(k+'T12:00'),y=n.getFullYear(),mo=n.getMonth(),pad=v=>String(v).padStart(2,'0'),cell=ds=>`<span class="cd ${ds===k?'now':''}">${+ds.slice(8)}<b>${dt(dayRag(ds))}${dt(wkSt(ds))}</b></span>`;

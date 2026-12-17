@@ -34,12 +34,11 @@
 .fopt button.on{border-color:rgba(143,227,255,.8);background:rgba(59,130,255,.16)}.fopt small{display:block;color:var(--dim);font-size:12.5px;margin-top:2px}`;document.head.appendChild(st)})();
 
 /* ---------- 1 and 2. a streak that bends instead of snapping ---------- */
-function showed(d){const m=(S.macros||{})[d]||{};return!!((S.fd||{})[d]||((S.meals||{})[d]||[]).length||+((S.water||{})[d]||0)>0||((S.cafl||{})[d]||[]).length||((S.supl||{})[d]||[]).length||((S.checks||{})[d]||[]).length||(S.wins||{})[d]||SZ.some(k=>+m[k]>0)||(S.bm||{})[d])}
-const dGap=(a,b)=>Math.round((new Date(a+'T12:00')-new Date(b+'T12:00'))/864e5);
-function stk2(){const r=realToday(),rest=new Set();let d=showed(r)?r:addDays(r,-1),n=0,last=null;
- for(let i=0;i<1200;i++){if(showed(d))n++;else{if(n===0&&!showed(addDays(d,-1)))break;if(last&&dGap(last,d)<7)break;if(!showed(addDays(d,-1)))break;rest.add(d);last=d}d=addDays(d,-1)}
- return{n,rest}}
-function stkSheet(){const K=stk2(),r=realToday(),t=showed(r),mon=addDays(r,-((new Date(r+'T12:00').getDay()+WKO)%7));let w=0;for(let i=0;i<7;i++)if((S.wins||{})[addDays(mon,i)])w++;
+// showing up and the streak now live in src/lib/streaks.js (2.0 Phase 2); cardio (v59's addition) is included there
+function showed(d){return SWL.streaks.showed(S,d)}
+const dGap=SWL.dates.dayGap;
+function stk2(){return SWL.streaks.streak(realToday(),showed)}
+function stkSheet(){const K=stk2(),r=realToday(),t=showed(r),mon=addDays(r,-((new Date(r+'T12:00').getDay()+WKO)%7));const w=SWL.streaks.weekWins(S.wins||{},mon);
  sheet(`<h2>${K.n?`${K.n} day${K.n===1?'':'s'} in a row`:'Start a streak today'}</h2><p class="sm">${t?'Today already counts.':K.n?'Log anything today to keep it going.':'Log anything today and it starts.'} A day counts when you log something: a meal, a glass of water, a coffee, a supplement or a workout.</p>
  <p class="sm">Miss a day and it’s covered as a rest day, once a week, so one off day never undoes your progress. Rest days show with a dashed outline in your week.</p>
  <p class="sm">Ticks are winning days, when every goal was hit. ${w?`You have ${w} this week.`:'They’re a bonus, not the bar.'}</p><button class="btn big" data-a="shx">Got it</button>`)}

@@ -1,0 +1,24 @@
+// src/lib/dates.js and src/lib/streaks.js
+import test from 'node:test';
+import assert from 'node:assert';
+import * as D from '../../src/lib/dates.js';
+import * as K from '../../src/lib/streaks.js';
+test('dates step one day at a time across the clocks changing and month ends',()=>{assert.equal(D.addDays('2026-03-28',1),'2026-03-29');assert.equal(D.addDays('2026-03-29',1),'2026-03-30');
+ assert.equal(D.addDays('2026-10-25',1),'2026-10-26');assert.equal(D.addDays('2026-03-01',-1),'2026-02-28');assert.equal(D.addDays('2028-03-01',-1),'2028-02-29');assert.equal(D.addDays('2026-12-31',1),'2027-01-01');
+ assert.equal(D.dayGap('2026-03-30','2026-03-28'),2);assert.equal(D.daysInMonth('2026-02'),28);assert.equal(D.iso(new Date(2026,11,17,23,59)),'2026-12-17')});
+const G={k:2000,p:150,f:70,c:200};
+test('food rules: calories within 100, protein at or over, fat no more than 5 over, carbs within 15',()=>{assert.deepEqual(K.rag({k:2100,p:150,f:75,c:215},G),[0,0,0,0]);
+ assert.deepEqual(K.rag({k:2101,p:149,f:76,c:216},G),[1,1,1,1]);assert.deepEqual(K.rag({k:2251,p:124,f:86,c:231},G),[2,2,2,2]);assert.deepEqual(K.rag({k:1500,p:300,f:0,c:200},G),[2,0,0,0]);
+ assert.deepEqual(K.rag({k:'',p:150},G),[-1,0,-1,-1]);assert.deepEqual(K.rag({k:2000},{k:0}),[-1,-1,-1,-1])});
+test('a day is only rated when every macro is logged',()=>{assert.equal(K.dayRag(undefined,G),-1);assert.equal(K.dayRag({k:2000,p:150,f:70},G),-1);assert.equal(K.dayRag({k:2000,p:130,f:70,c:200},G),1)});
+test('a winning day needs the workout finished that day and every macro green',()=>{const S={done:'2026-12-17',setup:G,macros:{'2026-12-17':{k:2000,p:150,f:70,c:200}}};assert.ok(K.won(S,'2026-12-17'));
+ assert.ok(!K.won({...S,done:'2026-12-16'},'2026-12-17'));assert.ok(!K.won({...S,macros:{'2026-12-17':{k:2000,p:149,f:70,c:200}}},'2026-12-17'))});
+test('anything logged counts as showing up, including cardio; zero water does not',()=>{const d='2026-12-17';assert.ok(!K.showed({},d));assert.ok(!K.showed({water:{[d]:0}},d));
+ for(const S of [{fd:{[d]:1}},{meals:{[d]:[{}]}},{water:{[d]:250}},{cafl:{[d]:[{}]}},{supl:{[d]:[{}]}},{checks:{[d]:[1]}},{wins:{[d]:1}},{macros:{[d]:{p:10}}},{bm:{[d]:1}},{clog:{[d]:[{}]}}])assert.ok(K.showed(S,d),JSON.stringify(S))});
+const run=(t,days)=>{const set=new Set(days.map(i=>D.addDays(t,-i)));return K.streak(t,d=>set.has(d))};
+const t='2026-12-17';
+test('a streak counts back from today, or from yesterday if today has nothing yet',()=>{assert.equal(run(t,[0,1,2]).n,3);assert.equal(run(t,[1,2]).n,2);assert.equal(run(t,[]).n,0);assert.equal(run(t,[2,3]).n,2,'today not yet logged and yesterday covered as rest');assert.equal(run(t,[3,4]).n,0)});
+test('one missed day is covered as a rest day; two in a row end it',()=>{const a=run(t,[0,1,3,4]);assert.equal(a.n,4);assert.deepEqual([...a.rest],[D.addDays(t,-2)]);assert.equal(run(t,[0,1,4,5]).n,2)});
+test('rest days at most once a week',()=>{assert.equal(run(t,[0,2,4,5]).n,2);const b=run(t,[0,1,2,3,4,5,6,8,9,10,11,12,13,14,16,17]);assert.equal(b.n,16);assert.equal(b.rest.size,2)});
+test('winning weeks and months by threshold',()=>{const w={};for(let i=0;i<6;i++)w[D.addDays('2026-12-14',i)]=1;assert.equal(K.weekWins(w,'2026-12-14'),6);assert.ok(K.weekWon(w,'2026-12-14',80));assert.ok(!K.weekWon(w,'2026-12-14',90));
+ assert.equal(K.monthWins(w,'2026-12'),6);assert.ok(K.monthWon(w,'2026-12',19));assert.ok(!K.monthWon(w,'2026-12',20))});
