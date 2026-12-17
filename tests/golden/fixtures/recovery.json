@@ -1,0 +1,4958 @@
+{
+ "winter morning": {
+  "auto": {
+   "Bench press": {
+    "p": [
+     "chest"
+    ],
+    "s": [
+     "fdelt",
+     "tri"
+    ]
+   },
+   "Incline dumbbell press": {
+    "p": [
+     "uchest",
+     "fdelt"
+    ],
+    "s": [
+     "tri"
+    ]
+   },
+   "Close grip bench": {
+    "p": [
+     "tri",
+     "chest"
+    ],
+    "s": [
+     "fdelt"
+    ]
+   },
+   "Cable fly": {
+    "p": [
+     "chest"
+    ],
+    "s": [
+     "fdelt"
+    ]
+   },
+   "Dips": {
+    "p": [
+     "chest",
+     "tri"
+    ],
+    "s": [
+     "fdelt"
+    ]
+   },
+   "Bench dips": {
+    "p": [
+     "chest"
+    ],
+    "s": [
+     "fdelt",
+     "tri"
+    ]
+   },
+   "Face pulls": {
+    "p": [
+     "rdelt"
+    ],
+    "s": [
+     "ubk",
+     "traps"
+    ]
+   },
+   "Upright row": {
+    "p": [
+     "sdelt",
+     "traps"
+    ],
+    "s": [
+     "fdelt"
+    ]
+   },
+   "Overhead press": {
+    "p": [
+     "fdelt",
+     "sdelt"
+    ],
+    "s": [
+     "tri",
+     "traps",
+     "uchest"
+    ]
+   },
+   "Lateral raise": {
+    "p": [
+     "sdelt"
+    ],
+    "s": [
+     "traps"
+    ]
+   },
+   "Front raise": {
+    "p": [
+     "fdelt"
+    ],
+    "s": [
+     "uchest"
+    ]
+   },
+   "Shrugs": {
+    "p": [
+     "traps"
+    ],
+    "s": []
+   },
+   "Chin ups": {
+    "p": [
+     "lats",
+     "bic"
+    ],
+    "s": [
+     "ubk"
+    ]
+   },
+   "Lat pulldown": {
+    "p": [
+     "lats"
+    ],
+    "s": [
+     "bic",
+     "ubk",
+     "rdelt"
+    ]
+   },
+   "Straight arm pulldown": {
+    "p": [
+     "lats"
+    ],
+    "s": [
+     "bic",
+     "ubk",
+     "rdelt"
+    ]
+   },
+   "Barbell row": {
+    "p": [
+     "ubk",
+     "lats"
+    ],
+    "s": [
+     "bic",
+     "rdelt",
+     "lbk"
+    ]
+   },
+   "Seated cable row": {
+    "p": [
+     "ubk",
+     "lats"
+    ],
+    "s": [
+     "bic",
+     "rdelt"
+    ]
+   },
+   "Romanian deadlift": {
+    "p": [
+     "ham",
+     "glu"
+    ],
+    "s": [
+     "lbk"
+    ]
+   },
+   "Sumo deadlift": {
+    "p": [
+     "glu",
+     "quad",
+     "add"
+    ],
+    "s": [
+     "ham",
+     "lbk"
+    ]
+   },
+   "Deadlift": {
+    "p": [
+     "ham",
+     "glu",
+     "lbk"
+    ],
+    "s": [
+     "quad",
+     "traps",
+     "fore",
+     "lats"
+    ]
+   },
+   "Good morning": {
+    "p": [
+     "ham",
+     "lbk"
+    ],
+    "s": [
+     "glu"
+    ]
+   },
+   "Back extension": {
+    "p": [
+     "lbk"
+    ],
+    "s": [
+     "glu",
+     "ham"
+    ]
+   },
+   "Hip thrust": {
+    "p": [
+     "glu"
+    ],
+    "s": [
+     "ham"
+    ]
+   },
+   "Glute kickback": {
+    "p": [
+     "glu"
+    ],
+    "s": [
+     "ham"
+    ]
+   },
+   "Hip abduction": {
+    "p": [
+     "abd"
+    ],
+    "s": [
+     "glu"
+    ]
+   },
+   "Copenhagen plank": {
+    "p": [
+     "add"
+    ],
+    "s": []
+   },
+   "Leg press": {
+    "p": [
+     "quad"
+    ],
+    "s": [
+     "glu"
+    ]
+   },
+   "Bulgarian split squat": {
+    "p": [
+     "quad",
+     "glu"
+    ],
+    "s": [
+     "ham",
+     "add"
+    ]
+   },
+   "Back squat": {
+    "p": [
+     "quad",
+     "glu"
+    ],
+    "s": [
+     "add",
+     "lbk"
+    ]
+   },
+   "Nordic curl": {
+    "p": [
+     "ham"
+    ],
+    "s": [
+     "calf"
+    ]
+   },
+   "Calf raise": {
+    "p": [
+     "calf"
+    ],
+    "s": []
+   },
+   "Hammer curl": {
+    "p": [
+     "bic",
+     "fore"
+    ],
+    "s": []
+   },
+   "Farmer carry": {
+    "p": [
+     "fore"
+    ],
+    "s": [
+     "traps",
+     "lats"
+    ]
+   },
+   "Barbell curl": {
+    "p": [
+     "bic"
+    ],
+    "s": [
+     "fore"
+    ]
+   },
+   "Tricep pushdown": {
+    "p": [
+     "tri"
+    ],
+    "s": []
+   },
+   "Skull crusher": {
+    "p": [
+     "tri"
+    ],
+    "s": []
+   },
+   "Russian twist": {
+    "p": [
+     "obl"
+    ],
+    "s": [
+     "abs"
+    ]
+   },
+   "Plank": {
+    "p": [
+     "abs"
+    ],
+    "s": [
+     "hipf",
+     "obl"
+    ]
+   },
+   "Hanging leg raise": {
+    "p": [
+     "abs"
+    ],
+    "s": [
+     "hipf",
+     "obl"
+    ]
+   },
+   "Kettlebell swing": {
+    "p": [
+     "glu",
+     "ham"
+    ],
+    "s": [
+     "lbk"
+    ]
+   },
+   "Power clean": {
+    "p": [
+     "glu",
+     "quad",
+     "traps"
+    ],
+    "s": [
+     "ham",
+     "sdelt"
+    ]
+   },
+   "Burpee": {
+    "p": [
+     "quad",
+     "chest"
+    ],
+    "s": [
+     "abs",
+     "fdelt"
+    ]
+   },
+   "Sled push": {
+    "p": [
+     "quad",
+     "glu"
+    ],
+    "s": [
+     "calf"
+    ]
+   },
+   "Mystery move": null,
+   "Rowing machine": null
+  },
+  "ready": {
+   "0": "ready",
+   "1": "~1h",
+   "5": "~5h",
+   "19": "~19h",
+   "21": "tomorrow",
+   "30": "tomorrow",
+   "47": "Sat",
+   "49": "Sat",
+   "70": "Sun",
+   "100": "Mon",
+   "170": "Thu",
+   "-2": "ready",
+   "0.4": "ready"
+  },
+  "s0": {
+   "M": {
+    "m": {
+     "chest": {
+      "lv": 0.314024,
+      "ready": 1797570144000,
+      "last": 1797357600000,
+      "n": 0
+     },
+     "fdelt": {
+      "lv": 0.014599,
+      "ready": 1797505560000,
+      "last": 1797357600000,
+      "n": 0
+     },
+     "tri": {
+      "lv": 0,
+      "ready": 1797475968000,
+      "last": 1797357600000,
+      "n": 0
+     },
+     "sdelt": {
+      "lv": 0,
+      "ready": 1797277320000,
+      "last": 1797100200000,
+      "n": 0
+     },
+     "traps": {
+      "lv": 0,
+      "ready": 1797248160000,
+      "last": 1797100200000,
+      "n": 0
+     },
+     "lats": {
+      "lv": 0,
+      "ready": 1797501672000,
+      "last": 1797265800000,
+      "n": 0
+     },
+     "bic": {
+      "lv": 0,
+      "ready": 1797486004800,
+      "last": 1797301800000,
+      "n": 0
+     },
+     "ubk": {
+      "lv": 0,
+      "ready": 1797455016000,
+      "last": 1797265800000,
+      "n": 0
+     },
+     "rdelt": {
+      "lv": 0,
+      "ready": 1797423480000,
+      "last": 1797265800000,
+      "n": 0
+     },
+     "abd": {
+      "lv": 0.771689,
+      "ready": 1797625080000,
+      "last": 1797467400000,
+      "n": 0
+     },
+     "glu": {
+      "lv": 0.782986,
+      "ready": 1797633288000,
+      "last": 1797467400000,
+      "n": 0
+     },
+     "obl": {
+      "lv": 0,
+      "ready": 1797237000000,
+      "last": 1797064200000,
+      "n": 0
+     },
+     "abs": {
+      "lv": 0,
+      "ready": 1797198120000,
+      "last": 1797064200000,
+      "n": 0
+     },
+     "fore": {
+      "lv": 0,
+      "ready": 1797486004800,
+      "last": 1797301800000,
+      "n": 0
+     },
+     "quad": {
+      "lv": 0,
+      "ready": 1797120072000,
+      "last": 1796884200000,
+      "n": 0
+     },
+     "add": {
+      "lv": 0,
+      "ready": 1797359400000,
+      "last": 1797143400000,
+      "n": 0
+     }
+    },
+    "wk": {
+     "chest": 3,
+     "fdelt": 1.5,
+     "tri": 1.5,
+     "sdelt": 3,
+     "traps": 1.5,
+     "lats": 7,
+     "bic": 6.5,
+     "ubk": 5,
+     "rdelt": 3.5,
+     "abd": 5,
+     "glu": 2.5,
+     "obl": 5,
+     "abs": 2.5,
+     "fore": 3,
+     "add": 5
+    }
+   },
+   "fits": [
+    {
+     "score": 80,
+     "red": [
+      "abd"
+     ],
+     "ready": 1797625080000
+    },
+    {
+     "score": 100,
+     "red": [],
+     "ready": 0
+    },
+    {
+     "score": 95,
+     "red": [],
+     "ready": 0
+    }
+   ],
+   "best": {
+    "i": 1,
+    "f": {
+     "score": 100,
+     "red": [],
+     "ready": 0
+    }
+   },
+   "adv": null,
+   "names": "chest, shoulders, triceps and more"
+  },
+  "s1": {
+   "M": {
+    "m": {
+     "glu": {
+      "lv": 1,
+      "ready": 1797766272000,
+      "last": 1797530400000,
+      "n": 0
+     },
+     "ham": {
+      "lv": 1,
+      "ready": 1797766272000,
+      "last": 1797530400000,
+      "n": 0
+     },
+     "lbk": {
+      "lv": 1,
+      "ready": 1797719616000,
+      "last": 1797530400000,
+      "n": 0
+     },
+     "chest": {
+      "lv": 1,
+      "ready": 1797867360000,
+      "last": 1797530400000,
+      "n": 0
+     },
+     "fdelt": {
+      "lv": 1,
+      "ready": 1797748020000,
+      "last": 1797530400000,
+      "n": 0
+     },
+     "quad": {
+      "lv": 0,
+      "ready": 1797312888000,
+      "last": 1797147000000,
+      "n": 0
+     },
+     "traps": {
+      "lv": 0,
+      "ready": 1797285240000,
+      "last": 1797147000000,
+      "n": 0
+     },
+     "sdelt": {
+      "lv": 0,
+      "ready": 1797276600000,
+      "last": 1797147000000,
+      "n": 0
+     },
+     "tri": {
+      "lv": 1,
+      "ready": 1797704496000,
+      "last": 1797530400000,
+      "n": 0
+     },
+     "bic": {
+      "lv": 0.041667,
+      "ready": 1797510600000,
+      "last": 1797337800000,
+      "n": 0
+     },
+     "fore": {
+      "lv": 0,
+      "ready": 1797471720000,
+      "last": 1797337800000,
+      "n": 0
+     },
+     "uchest": {
+      "lv": 0,
+      "ready": 1797440616000,
+      "last": 1797251400000,
+      "n": 0
+     },
+     "ubk": {
+      "lv": 0,
+      "ready": 1797197054400,
+      "last": 1796981400000,
+      "n": 0
+     },
+     "lats": {
+      "lv": 0,
+      "ready": 1797197054400,
+      "last": 1796981400000,
+      "n": 0
+     },
+     "rdelt": {
+      "lv": 0,
+      "ready": 1797149880000,
+      "last": 1796981400000,
+      "n": 0
+     }
+    },
+    "wk": {
+     "glu": 9,
+     "ham": 8.5,
+     "lbk": 4,
+     "chest": 11,
+     "fdelt": 9.5,
+     "quad": 1,
+     "traps": 1,
+     "sdelt": 0.5,
+     "tri": 5,
+     "bic": 5.5,
+     "fore": 2.5,
+     "uchest": 2,
+     "ubk": 1,
+     "lats": 1,
+     "rdelt": 0.5
+    }
+   },
+   "fits": [
+    {
+     "score": 9,
+     "red": [
+      "glu",
+      "ham",
+      "chest"
+     ],
+     "ready": 1797867360000
+    },
+    {
+     "score": 32,
+     "red": [
+      "glu",
+      "ham",
+      "chest"
+     ],
+     "ready": 1797867360000
+    },
+    {
+     "score": 62,
+     "red": [
+      "chest",
+      "fdelt"
+     ],
+     "ready": 1797867360000
+    }
+   ],
+   "best": {
+    "i": 2,
+    "f": {
+     "score": 62,
+     "red": [
+      "chest",
+      "fdelt"
+     ],
+     "ready": 1797867360000
+    }
+   },
+   "adv": null,
+   "names": "glutes, hamstrings, lower back and more"
+  },
+  "s2": {
+   "M": {
+    "m": {
+     "lats": {
+      "lv": 0.923687,
+      "ready": 1797721272000,
+      "last": 1797485400000,
+      "n": 0
+     },
+     "bic": {
+      "lv": 0.857306,
+      "ready": 1797611544000,
+      "last": 1797485400000,
+      "n": 0
+     },
+     "ubk": {
+      "lv": 0.904871,
+      "ready": 1797674616000,
+      "last": 1797485400000,
+      "n": 0
+     },
+     "rdelt": {
+      "lv": 0.885845,
+      "ready": 1797643080000,
+      "last": 1797485400000,
+      "n": 0
+     },
+     "quad": {
+      "lv": 0.652778,
+      "ready": 1797611688000,
+      "last": 1797445800000,
+      "n": 0
+     },
+     "glu": {
+      "lv": 0.673746,
+      "ready": 1797611688000,
+      "last": 1797445800000,
+      "n": 0
+     },
+     "add": {
+      "lv": 0.555556,
+      "ready": 1797575400000,
+      "last": 1797445800000,
+      "n": 0
+     },
+     "lbk": {
+      "lv": 0.67963,
+      "ready": 1797601320000,
+      "last": 1797445800000,
+      "n": 0
+     },
+     "ham": {
+      "lv": 0.333333,
+      "ready": 1797589800000,
+      "last": 1797330600000,
+      "n": 0
+     },
+     "tri": {
+      "lv": 0,
+      "ready": 1797491592000,
+      "last": 1797381000000,
+      "n": 0
+     },
+     "uchest": {
+      "lv": 0.35312,
+      "ready": 1797570216000,
+      "last": 1797381000000,
+      "n": 0
+     },
+     "fdelt": {
+      "lv": 0.223744,
+      "ready": 1797538680000,
+      "last": 1797381000000,
+      "n": 0
+     },
+     "sdelt": {
+      "lv": 0,
+      "ready": 1797319800000,
+      "last": 1797103800000,
+      "n": 0
+     },
+     "traps": {
+      "lv": 0,
+      "ready": 1797271200000,
+      "last": 1797103800000,
+      "n": 0
+     },
+     "chest": {
+      "lv": 0,
+      "ready": 1797446088000,
+      "last": 1797280200000,
+      "n": 0
+     }
+    },
+    "wk": {
+     "lats": 4,
+     "bic": 2,
+     "ubk": 2,
+     "rdelt": 2,
+     "quad": 1,
+     "glu": 7.5,
+     "add": 0.5,
+     "lbk": 9.5,
+     "ham": 10,
+     "tri": 3,
+     "uchest": 2,
+     "fdelt": 2.5,
+     "sdelt": 5,
+     "traps": 2.5,
+     "chest": 1
+    }
+   },
+   "fits": [
+    {
+     "score": 45,
+     "red": [
+      "lats",
+      "glu",
+      "quad"
+     ],
+     "ready": 1797721272000
+    },
+    {
+     "score": 52,
+     "red": [
+      "lbk",
+      "glu",
+      "quad"
+     ],
+     "ready": 1797611688000
+    },
+    {
+     "score": 86,
+     "red": [],
+     "ready": 0
+    }
+   ],
+   "best": {
+    "i": 2,
+    "f": {
+     "score": 86,
+     "red": [],
+     "ready": 0
+    }
+   },
+   "adv": null,
+   "names": "lats, biceps, upper back and more"
+  },
+  "s3": {
+   "M": {
+    "m": {
+     "ham": {
+      "lv": 0.883333,
+      "ready": 1797703200000,
+      "last": 1797444000000,
+      "n": 0
+     },
+     "glu": {
+      "lv": 0.770833,
+      "ready": 1797703200000,
+      "last": 1797444000000,
+      "n": 0
+     },
+     "lbk": {
+      "lv": 0.770833,
+      "ready": 1797703200000,
+      "last": 1797444000000,
+      "n": 0
+     },
+     "quad": {
+      "lv": 0.704301,
+      "ready": 1797644880000,
+      "last": 1797444000000,
+      "n": 0
+     },
+     "traps": {
+      "lv": 0.645161,
+      "ready": 1797611400000,
+      "last": 1797444000000,
+      "n": 0
+     },
+     "fore": {
+      "lv": 0.556452,
+      "ready": 1797577920000,
+      "last": 1797444000000,
+      "n": 0
+     },
+     "lats": {
+      "lv": 0.704301,
+      "ready": 1797644880000,
+      "last": 1797444000000,
+      "n": 0
+     },
+     "obl": {
+      "lv": 0,
+      "ready": 1797049800000,
+      "last": 1796877000000,
+      "n": 0
+     },
+     "abs": {
+      "lv": 0,
+      "ready": 1797010920000,
+      "last": 1796877000000,
+      "n": 0
+     },
+     "calf": {
+      "lv": 0.38172,
+      "ready": 1797554520000,
+      "last": 1797420600000,
+      "n": 0
+     }
+    },
+    "wk": {
+     "ham": 21,
+     "glu": 14,
+     "lbk": 8,
+     "quad": 4,
+     "traps": 4,
+     "fore": 4,
+     "lats": 4,
+     "calf": 5
+    }
+   },
+   "fits": [
+    {
+     "score": 50,
+     "red": [
+      "ham",
+      "glu",
+      "lbk",
+      "quad"
+     ],
+     "ready": 1797703200000
+    },
+    {
+     "score": 36,
+     "red": [
+      "ham",
+      "glu",
+      "lats"
+     ],
+     "ready": 1797703200000
+    },
+    {
+     "score": 55,
+     "red": [
+      "ham",
+      "glu",
+      "lbk",
+      "lats"
+     ],
+     "ready": 1797703200000
+    }
+   ],
+   "best": {
+    "i": 2,
+    "f": {
+     "score": 55,
+     "red": [
+      "ham",
+      "glu",
+      "lbk",
+      "lats"
+     ],
+     "ready": 1797703200000
+    }
+   },
+   "adv": null,
+   "names": "hamstrings, glutes, lower back and more"
+  },
+  "s4": {
+   "M": {
+    "m": {
+     "quad": {
+      "lv": 0.834621,
+      "ready": 1797720307200,
+      "last": 1797444000000,
+      "n": 0
+     },
+     "glu": {
+      "lv": 0.827109,
+      "ready": 1797720307200,
+      "last": 1797444000000,
+      "n": 0
+     },
+     "calf": {
+      "lv": 0.613981,
+      "ready": 1797597878400,
+      "last": 1797444000000,
+      "n": 0
+     },
+     "chest": {
+      "lv": 0.622155,
+      "ready": 1797694560000,
+      "last": 1797366600000,
+      "n": 0
+     },
+     "fdelt": {
+      "lv": 0.35823,
+      "ready": 1797575220000,
+      "last": 1797366600000,
+      "n": 0
+     },
+     "tri": {
+      "lv": 0.162531,
+      "ready": 1797531696000,
+      "last": 1797366600000,
+      "n": 0
+     },
+     "traps": {
+      "lv": 0,
+      "ready": 1797381360000,
+      "last": 1797184800000,
+      "n": 0
+     },
+     "add": {
+      "lv": 0,
+      "ready": 1797157080000,
+      "last": 1796999400000,
+      "n": 0
+     },
+     "lbk": {
+      "lv": 0,
+      "ready": 1797188616000,
+      "last": 1796999400000,
+      "n": 0
+     },
+     "ham": {
+      "lv": 0,
+      "ready": 1797253920000,
+      "last": 1797098400000,
+      "n": 0
+     },
+     "sdelt": {
+      "lv": 0,
+      "ready": 1797228000000,
+      "last": 1797098400000,
+      "n": 0
+     }
+    },
+    "wk": {
+     "quad": 20,
+     "glu": 19.5,
+     "calf": 5,
+     "chest": 11,
+     "fdelt": 5.5,
+     "tri": 5.5,
+     "traps": 9,
+     "add": 2,
+     "lbk": 2,
+     "ham": 2.5,
+     "sdelt": 2.5
+    }
+   },
+   "fits": [
+    {
+     "score": 50,
+     "red": [
+      "quad",
+      "glu",
+      "chest"
+     ],
+     "ready": 1797720307200
+    },
+    {
+     "score": 41,
+     "red": [
+      "quad",
+      "glu"
+     ],
+     "ready": 1797720307200
+    },
+    {
+     "score": 55,
+     "red": [
+      "quad",
+      "glu"
+     ],
+     "ready": 1797720307200
+    }
+   ],
+   "best": {
+    "i": 2,
+    "f": {
+     "score": 55,
+     "red": [
+      "quad",
+      "glu"
+     ],
+     "ready": 1797720307200
+    }
+   },
+   "adv": null,
+   "names": "quads, glutes, calves and more"
+  },
+  "s5": {
+   "M": {
+    "m": {
+     "abd": {
+      "lv": 0.016667,
+      "ready": 1797507000000,
+      "last": 1797291000000,
+      "n": 0
+     },
+     "glu": {
+      "lv": 0,
+      "ready": 1797491880000,
+      "last": 1797291000000,
+      "n": 0
+     },
+     "chest": {
+      "lv": 0,
+      "ready": 1797354360000,
+      "last": 1797017400000,
+      "n": 0
+     },
+     "fdelt": {
+      "lv": 0,
+      "ready": 1797488280000,
+      "last": 1797330600000,
+      "n": 0
+     },
+     "tri": {
+      "lv": 0,
+      "ready": 1797191496000,
+      "last": 1797017400000,
+      "n": 0
+     },
+     "ubk": {
+      "lv": 0,
+      "ready": 1797437088000,
+      "last": 1797271200000,
+      "n": 0
+     },
+     "lats": {
+      "lv": 0,
+      "ready": 1797437088000,
+      "last": 1797271200000,
+      "n": 0
+     },
+     "bic": {
+      "lv": 0,
+      "ready": 1797374880000,
+      "last": 1797271200000,
+      "n": 0
+     },
+     "rdelt": {
+      "lv": 0,
+      "ready": 1797400800000,
+      "last": 1797271200000,
+      "n": 0
+     },
+     "lbk": {
+      "lv": 0,
+      "ready": 1797426720000,
+      "last": 1797271200000,
+      "n": 0
+     },
+     "quad": {
+      "lv": 0,
+      "ready": 1797452107200,
+      "last": 1797175800000,
+      "n": 0
+     },
+     "add": {
+      "lv": 0,
+      "ready": 1797368148000,
+      "last": 1797175800000,
+      "n": 0
+     },
+     "sdelt": {
+      "lv": 0.120879,
+      "ready": 1797527160000,
+      "last": 1797330600000,
+      "n": 0
+     },
+     "traps": {
+      "lv": 0.120879,
+      "ready": 1797527160000,
+      "last": 1797330600000,
+      "n": 0
+     }
+    },
+    "wk": {
+     "abd": 5,
+     "glu": 12.5,
+     "chest": 14,
+     "fdelt": 10.5,
+     "tri": 7,
+     "ubk": 5,
+     "lats": 5,
+     "bic": 2.5,
+     "rdelt": 2.5,
+     "lbk": 7.5,
+     "quad": 10,
+     "add": 5,
+     "sdelt": 7,
+     "traps": 7
+    }
+   },
+   "fits": [
+    {
+     "score": 99,
+     "red": [],
+     "ready": 0
+    },
+    {
+     "score": 100,
+     "red": [],
+     "ready": 0
+    },
+    {
+     "score": 95,
+     "red": [],
+     "ready": 0
+    }
+   ],
+   "best": {
+    "i": 1,
+    "f": {
+     "score": 100,
+     "red": [],
+     "ready": 0
+    }
+   },
+   "adv": null,
+   "names": "hip abductors, glutes, chest and more"
+  }
+ },
+ "just after midnight": {
+  "auto": {
+   "Bench press": {
+    "p": [
+     "chest"
+    ],
+    "s": [
+     "fdelt",
+     "tri"
+    ]
+   },
+   "Incline dumbbell press": {
+    "p": [
+     "uchest",
+     "fdelt"
+    ],
+    "s": [
+     "tri"
+    ]
+   },
+   "Close grip bench": {
+    "p": [
+     "tri",
+     "chest"
+    ],
+    "s": [
+     "fdelt"
+    ]
+   },
+   "Cable fly": {
+    "p": [
+     "chest"
+    ],
+    "s": [
+     "fdelt"
+    ]
+   },
+   "Dips": {
+    "p": [
+     "chest",
+     "tri"
+    ],
+    "s": [
+     "fdelt"
+    ]
+   },
+   "Bench dips": {
+    "p": [
+     "chest"
+    ],
+    "s": [
+     "fdelt",
+     "tri"
+    ]
+   },
+   "Face pulls": {
+    "p": [
+     "rdelt"
+    ],
+    "s": [
+     "ubk",
+     "traps"
+    ]
+   },
+   "Upright row": {
+    "p": [
+     "sdelt",
+     "traps"
+    ],
+    "s": [
+     "fdelt"
+    ]
+   },
+   "Overhead press": {
+    "p": [
+     "fdelt",
+     "sdelt"
+    ],
+    "s": [
+     "tri",
+     "traps",
+     "uchest"
+    ]
+   },
+   "Lateral raise": {
+    "p": [
+     "sdelt"
+    ],
+    "s": [
+     "traps"
+    ]
+   },
+   "Front raise": {
+    "p": [
+     "fdelt"
+    ],
+    "s": [
+     "uchest"
+    ]
+   },
+   "Shrugs": {
+    "p": [
+     "traps"
+    ],
+    "s": []
+   },
+   "Chin ups": {
+    "p": [
+     "lats",
+     "bic"
+    ],
+    "s": [
+     "ubk"
+    ]
+   },
+   "Lat pulldown": {
+    "p": [
+     "lats"
+    ],
+    "s": [
+     "bic",
+     "ubk",
+     "rdelt"
+    ]
+   },
+   "Straight arm pulldown": {
+    "p": [
+     "lats"
+    ],
+    "s": [
+     "bic",
+     "ubk",
+     "rdelt"
+    ]
+   },
+   "Barbell row": {
+    "p": [
+     "ubk",
+     "lats"
+    ],
+    "s": [
+     "bic",
+     "rdelt",
+     "lbk"
+    ]
+   },
+   "Seated cable row": {
+    "p": [
+     "ubk",
+     "lats"
+    ],
+    "s": [
+     "bic",
+     "rdelt"
+    ]
+   },
+   "Romanian deadlift": {
+    "p": [
+     "ham",
+     "glu"
+    ],
+    "s": [
+     "lbk"
+    ]
+   },
+   "Sumo deadlift": {
+    "p": [
+     "glu",
+     "quad",
+     "add"
+    ],
+    "s": [
+     "ham",
+     "lbk"
+    ]
+   },
+   "Deadlift": {
+    "p": [
+     "ham",
+     "glu",
+     "lbk"
+    ],
+    "s": [
+     "quad",
+     "traps",
+     "fore",
+     "lats"
+    ]
+   },
+   "Good morning": {
+    "p": [
+     "ham",
+     "lbk"
+    ],
+    "s": [
+     "glu"
+    ]
+   },
+   "Back extension": {
+    "p": [
+     "lbk"
+    ],
+    "s": [
+     "glu",
+     "ham"
+    ]
+   },
+   "Hip thrust": {
+    "p": [
+     "glu"
+    ],
+    "s": [
+     "ham"
+    ]
+   },
+   "Glute kickback": {
+    "p": [
+     "glu"
+    ],
+    "s": [
+     "ham"
+    ]
+   },
+   "Hip abduction": {
+    "p": [
+     "abd"
+    ],
+    "s": [
+     "glu"
+    ]
+   },
+   "Copenhagen plank": {
+    "p": [
+     "add"
+    ],
+    "s": []
+   },
+   "Leg press": {
+    "p": [
+     "quad"
+    ],
+    "s": [
+     "glu"
+    ]
+   },
+   "Bulgarian split squat": {
+    "p": [
+     "quad",
+     "glu"
+    ],
+    "s": [
+     "ham",
+     "add"
+    ]
+   },
+   "Back squat": {
+    "p": [
+     "quad",
+     "glu"
+    ],
+    "s": [
+     "add",
+     "lbk"
+    ]
+   },
+   "Nordic curl": {
+    "p": [
+     "ham"
+    ],
+    "s": [
+     "calf"
+    ]
+   },
+   "Calf raise": {
+    "p": [
+     "calf"
+    ],
+    "s": []
+   },
+   "Hammer curl": {
+    "p": [
+     "bic",
+     "fore"
+    ],
+    "s": []
+   },
+   "Farmer carry": {
+    "p": [
+     "fore"
+    ],
+    "s": [
+     "traps",
+     "lats"
+    ]
+   },
+   "Barbell curl": {
+    "p": [
+     "bic"
+    ],
+    "s": [
+     "fore"
+    ]
+   },
+   "Tricep pushdown": {
+    "p": [
+     "tri"
+    ],
+    "s": []
+   },
+   "Skull crusher": {
+    "p": [
+     "tri"
+    ],
+    "s": []
+   },
+   "Russian twist": {
+    "p": [
+     "obl"
+    ],
+    "s": [
+     "abs"
+    ]
+   },
+   "Plank": {
+    "p": [
+     "abs"
+    ],
+    "s": [
+     "hipf",
+     "obl"
+    ]
+   },
+   "Hanging leg raise": {
+    "p": [
+     "abs"
+    ],
+    "s": [
+     "hipf",
+     "obl"
+    ]
+   },
+   "Kettlebell swing": {
+    "p": [
+     "glu",
+     "ham"
+    ],
+    "s": [
+     "lbk"
+    ]
+   },
+   "Power clean": {
+    "p": [
+     "glu",
+     "quad",
+     "traps"
+    ],
+    "s": [
+     "ham",
+     "sdelt"
+    ]
+   },
+   "Burpee": {
+    "p": [
+     "quad",
+     "chest"
+    ],
+    "s": [
+     "abs",
+     "fdelt"
+    ]
+   },
+   "Sled push": {
+    "p": [
+     "quad",
+     "glu"
+    ],
+    "s": [
+     "calf"
+    ]
+   },
+   "Mystery move": null,
+   "Rowing machine": null
+  },
+  "ready": {
+   "0": "ready",
+   "1": "~1h",
+   "5": "~5h",
+   "19": "~19h",
+   "21": "tomorrow",
+   "30": "tomorrow",
+   "47": "tomorrow",
+   "49": "Sun",
+   "70": "Sun",
+   "100": "Tue",
+   "170": "Fri",
+   "-2": "ready",
+   "0.4": "ready"
+  },
+  "s0": {
+   "M": {
+    "m": {
+     "chest": {
+      "lv": 0.07972,
+      "ready": 1797570144000,
+      "last": 1797357600000,
+      "n": 0
+     },
+     "fdelt": {
+      "lv": 0,
+      "ready": 1797505560000,
+      "last": 1797357600000,
+      "n": 0
+     },
+     "tri": {
+      "lv": 0,
+      "ready": 1797475968000,
+      "last": 1797357600000,
+      "n": 0
+     },
+     "sdelt": {
+      "lv": 0,
+      "ready": 1797327120000,
+      "last": 1797150000000,
+      "n": 0
+     },
+     "traps": {
+      "lv": 0,
+      "ready": 1797297960000,
+      "last": 1797150000000,
+      "n": 0
+     },
+     "lats": {
+      "lv": 0,
+      "ready": 1797551472000,
+      "last": 1797315600000,
+      "n": 0
+     },
+     "bic": {
+      "lv": 0,
+      "ready": 1797535804800,
+      "last": 1797351600000,
+      "n": 0
+     },
+     "ubk": {
+      "lv": 0,
+      "ready": 1797504816000,
+      "last": 1797315600000,
+      "n": 0
+     },
+     "rdelt": {
+      "lv": 0,
+      "ready": 1797473280000,
+      "last": 1797315600000,
+      "n": 0
+     },
+     "abd": {
+      "lv": 0.771689,
+      "ready": 1797674880000,
+      "last": 1797517200000,
+      "n": 0
+     },
+     "glu": {
+      "lv": 0.782986,
+      "ready": 1797683088000,
+      "last": 1797517200000,
+      "n": 0
+     },
+     "obl": {
+      "lv": 0,
+      "ready": 1797286800000,
+      "last": 1797114000000,
+      "n": 0
+     },
+     "abs": {
+      "lv": 0,
+      "ready": 1797247920000,
+      "last": 1797114000000,
+      "n": 0
+     },
+     "fore": {
+      "lv": 0,
+      "ready": 1797535804800,
+      "last": 1797351600000,
+      "n": 0
+     },
+     "quad": {
+      "lv": 0,
+      "ready": 1797169872000,
+      "last": 1796934000000,
+      "n": 0
+     },
+     "add": {
+      "lv": 0,
+      "ready": 1797409200000,
+      "last": 1797193200000,
+      "n": 0
+     }
+    },
+    "wk": {
+     "chest": 3,
+     "fdelt": 1.5,
+     "tri": 1.5,
+     "sdelt": 3,
+     "traps": 1.5,
+     "lats": 7,
+     "bic": 6.5,
+     "ubk": 5,
+     "rdelt": 3.5,
+     "abd": 5,
+     "glu": 2.5,
+     "obl": 5,
+     "abs": 2.5,
+     "fore": 3,
+     "add": 5
+    }
+   },
+   "fits": [
+    {
+     "score": 84,
+     "red": [
+      "abd"
+     ],
+     "ready": 1797674880000
+    },
+    {
+     "score": 100,
+     "red": [],
+     "ready": 0
+    },
+    {
+     "score": 99,
+     "red": [],
+     "ready": 0
+    }
+   ],
+   "best": {
+    "i": 1,
+    "f": {
+     "score": 100,
+     "red": [],
+     "ready": 0
+    }
+   },
+   "adv": {
+    "red": [
+     "abd"
+    ],
+    "score": 84,
+    "alt": null
+   },
+   "names": "chest, shoulders, triceps and more"
+  },
+  "s1": {
+   "M": {
+    "m": {
+     "glu": {
+      "lv": 1,
+      "ready": 1797852672000,
+      "last": 1797616800000,
+      "n": 0
+     },
+     "ham": {
+      "lv": 1,
+      "ready": 1797852672000,
+      "last": 1797616800000,
+      "n": 0
+     },
+     "lbk": {
+      "lv": 1,
+      "ready": 1797806016000,
+      "last": 1797616800000,
+      "n": 0
+     },
+     "chest": {
+      "lv": 1,
+      "ready": 1797867360000,
+      "last": 1797530400000,
+      "n": 0
+     },
+     "fdelt": {
+      "lv": 1,
+      "ready": 1797748020000,
+      "last": 1797530400000,
+      "n": 0
+     },
+     "quad": {
+      "lv": 0,
+      "ready": 1797362688000,
+      "last": 1797196800000,
+      "n": 0
+     },
+     "traps": {
+      "lv": 0,
+      "ready": 1797335040000,
+      "last": 1797196800000,
+      "n": 0
+     },
+     "sdelt": {
+      "lv": 0,
+      "ready": 1797326400000,
+      "last": 1797196800000,
+      "n": 0
+     },
+     "tri": {
+      "lv": 0.869038,
+      "ready": 1797704496000,
+      "last": 1797530400000,
+      "n": 0
+     },
+     "bic": {
+      "lv": 0.041667,
+      "ready": 1797560400000,
+      "last": 1797387600000,
+      "n": 0
+     },
+     "fore": {
+      "lv": 0,
+      "ready": 1797521520000,
+      "last": 1797387600000,
+      "n": 0
+     },
+     "uchest": {
+      "lv": 0,
+      "ready": 1797490416000,
+      "last": 1797301200000,
+      "n": 0
+     },
+     "ubk": {
+      "lv": 0,
+      "ready": 1797246854400,
+      "last": 1797031200000,
+      "n": 0
+     },
+     "lats": {
+      "lv": 0,
+      "ready": 1797246854400,
+      "last": 1797031200000,
+      "n": 0
+     },
+     "rdelt": {
+      "lv": 0,
+      "ready": 1797199680000,
+      "last": 1797031200000,
+      "n": 0
+     }
+    },
+    "wk": {
+     "glu": 9,
+     "ham": 8.5,
+     "lbk": 4,
+     "chest": 11,
+     "fdelt": 9.5,
+     "quad": 1,
+     "traps": 1,
+     "sdelt": 0.5,
+     "tri": 5,
+     "bic": 5.5,
+     "fore": 2.5,
+     "uchest": 2,
+     "ubk": 1,
+     "lats": 1,
+     "rdelt": 0.5
+    }
+   },
+   "fits": [
+    {
+     "score": 9,
+     "red": [
+      "glu",
+      "ham",
+      "chest"
+     ],
+     "ready": 1797867360000
+    },
+    {
+     "score": 33,
+     "red": [
+      "glu",
+      "ham",
+      "chest"
+     ],
+     "ready": 1797867360000
+    },
+    {
+     "score": 63,
+     "red": [
+      "chest",
+      "fdelt"
+     ],
+     "ready": 1797867360000
+    }
+   ],
+   "best": {
+    "i": 2,
+    "f": {
+     "score": 63,
+     "red": [
+      "chest",
+      "fdelt"
+     ],
+     "ready": 1797867360000
+    }
+   },
+   "adv": {
+    "red": [
+     "glu",
+     "ham",
+     "chest"
+    ],
+    "score": 9,
+    "alt": null
+   },
+   "names": "glutes, hamstrings, lower back and more"
+  },
+  "s2": {
+   "M": {
+    "m": {
+     "lats": {
+      "lv": 0.923687,
+      "ready": 1797771072000,
+      "last": 1797535200000,
+      "n": 0
+     },
+     "bic": {
+      "lv": 0.857306,
+      "ready": 1797661344000,
+      "last": 1797535200000,
+      "n": 0
+     },
+     "ubk": {
+      "lv": 0.904871,
+      "ready": 1797724416000,
+      "last": 1797535200000,
+      "n": 0
+     },
+     "rdelt": {
+      "lv": 0.885845,
+      "ready": 1797692880000,
+      "last": 1797535200000,
+      "n": 0
+     },
+     "quad": {
+      "lv": 0.652778,
+      "ready": 1797661488000,
+      "last": 1797495600000,
+      "n": 0
+     },
+     "glu": {
+      "lv": 0.673746,
+      "ready": 1797661488000,
+      "last": 1797495600000,
+      "n": 0
+     },
+     "add": {
+      "lv": 0.555556,
+      "ready": 1797625200000,
+      "last": 1797495600000,
+      "n": 0
+     },
+     "lbk": {
+      "lv": 0.67963,
+      "ready": 1797651120000,
+      "last": 1797495600000,
+      "n": 0
+     },
+     "ham": {
+      "lv": 0.333333,
+      "ready": 1797639600000,
+      "last": 1797380400000,
+      "n": 0
+     },
+     "tri": {
+      "lv": 0,
+      "ready": 1797541392000,
+      "last": 1797430800000,
+      "n": 0
+     },
+     "uchest": {
+      "lv": 0.35312,
+      "ready": 1797620016000,
+      "last": 1797430800000,
+      "n": 0
+     },
+     "fdelt": {
+      "lv": 0.223744,
+      "ready": 1797588480000,
+      "last": 1797430800000,
+      "n": 0
+     },
+     "sdelt": {
+      "lv": 0,
+      "ready": 1797369600000,
+      "last": 1797153600000,
+      "n": 0
+     },
+     "traps": {
+      "lv": 0,
+      "ready": 1797321000000,
+      "last": 1797153600000,
+      "n": 0
+     },
+     "chest": {
+      "lv": 0,
+      "ready": 1797495888000,
+      "last": 1797330000000,
+      "n": 0
+     }
+    },
+    "wk": {
+     "lats": 4,
+     "bic": 2,
+     "ubk": 2,
+     "rdelt": 2,
+     "quad": 1,
+     "glu": 7.5,
+     "add": 0.5,
+     "lbk": 9.5,
+     "ham": 10,
+     "tri": 3,
+     "uchest": 2,
+     "fdelt": 2.5,
+     "sdelt": 5,
+     "traps": 2.5,
+     "chest": 1
+    }
+   },
+   "fits": [
+    {
+     "score": 45,
+     "red": [
+      "lats",
+      "glu",
+      "quad"
+     ],
+     "ready": 1797771072000
+    },
+    {
+     "score": 52,
+     "red": [
+      "lbk",
+      "glu",
+      "quad"
+     ],
+     "ready": 1797661488000
+    },
+    {
+     "score": 86,
+     "red": [],
+     "ready": 0
+    }
+   ],
+   "best": {
+    "i": 2,
+    "f": {
+     "score": 86,
+     "red": [],
+     "ready": 0
+    }
+   },
+   "adv": {
+    "red": [
+     "lats",
+     "glu",
+     "quad"
+    ],
+    "score": 45,
+    "alt": 2
+   },
+   "names": "lats, biceps, upper back and more"
+  },
+  "s3": {
+   "M": {
+    "m": {
+     "ham": {
+      "lv": 1,
+      "ready": 1797789600000,
+      "last": 1797530400000,
+      "n": 0
+     },
+     "glu": {
+      "lv": 0.912037,
+      "ready": 1797789600000,
+      "last": 1797530400000,
+      "n": 0
+     },
+     "lbk": {
+      "lv": 0.912037,
+      "ready": 1797789600000,
+      "last": 1797530400000,
+      "n": 0
+     },
+     "quad": {
+      "lv": 0.886499,
+      "ready": 1797731280000,
+      "last": 1797530400000,
+      "n": 0
+     },
+     "traps": {
+      "lv": 0.863799,
+      "ready": 1797697800000,
+      "last": 1797530400000,
+      "n": 0
+     },
+     "fore": {
+      "lv": 0.829749,
+      "ready": 1797664320000,
+      "last": 1797530400000,
+      "n": 0
+     },
+     "lats": {
+      "lv": 0.886499,
+      "ready": 1797731280000,
+      "last": 1797530400000,
+      "n": 0
+     },
+     "obl": {
+      "lv": 0,
+      "ready": 1797099600000,
+      "last": 1796926800000,
+      "n": 0
+     },
+     "abs": {
+      "lv": 0,
+      "ready": 1797060720000,
+      "last": 1796926800000,
+      "n": 0
+     },
+     "calf": {
+      "lv": 0.38172,
+      "ready": 1797604320000,
+      "last": 1797470400000,
+      "n": 0
+     }
+    },
+    "wk": {
+     "ham": 21,
+     "glu": 14,
+     "lbk": 8,
+     "quad": 4,
+     "traps": 4,
+     "fore": 4,
+     "lats": 4,
+     "calf": 5
+    }
+   },
+   "fits": [
+    {
+     "score": 39,
+     "red": [
+      "ham",
+      "glu",
+      "lbk",
+      "quad"
+     ],
+     "ready": 1797789600000
+    },
+    {
+     "score": 26,
+     "red": [
+      "ham",
+      "glu",
+      "lats"
+     ],
+     "ready": 1797789600000
+    },
+    {
+     "score": 44,
+     "red": [
+      "ham",
+      "glu",
+      "lbk",
+      "lats"
+     ],
+     "ready": 1797789600000
+    }
+   ],
+   "best": {
+    "i": 2,
+    "f": {
+     "score": 44,
+     "red": [
+      "ham",
+      "glu",
+      "lbk",
+      "lats"
+     ],
+     "ready": 1797789600000
+    }
+   },
+   "adv": {
+    "red": [
+     "ham",
+     "glu",
+     "lbk",
+     "quad"
+    ],
+    "score": 39,
+    "alt": null
+   },
+   "names": "hamstrings, glutes, lower back and more"
+  },
+  "s4": {
+   "M": {
+    "m": {
+     "quad": {
+      "lv": 0.967083,
+      "ready": 1797806707200,
+      "last": 1797530400000,
+      "n": 0
+     },
+     "glu": {
+      "lv": 0.95957,
+      "ready": 1797806707200,
+      "last": 1797530400000,
+      "n": 0
+     },
+     "calf": {
+      "lv": 0.851831,
+      "ready": 1797684278400,
+      "last": 1797530400000,
+      "n": 0
+     },
+     "chest": {
+      "lv": 0.474363,
+      "ready": 1797694560000,
+      "last": 1797416400000,
+      "n": 0
+     },
+     "fdelt": {
+      "lv": 0.203212,
+      "ready": 1797584880000,
+      "last": 1797416400000,
+      "n": 0
+     },
+     "tri": {
+      "lv": 0,
+      "ready": 1797551184000,
+      "last": 1797416400000,
+      "n": 0
+     },
+     "traps": {
+      "lv": 0,
+      "ready": 1797467760000,
+      "last": 1797271200000,
+      "n": 0
+     },
+     "add": {
+      "lv": 0,
+      "ready": 1797206880000,
+      "last": 1797049200000,
+      "n": 0
+     },
+     "lbk": {
+      "lv": 0,
+      "ready": 1797238416000,
+      "last": 1797049200000,
+      "n": 0
+     },
+     "ham": {
+      "lv": 0,
+      "ready": 1797340320000,
+      "last": 1797184800000,
+      "n": 0
+     },
+     "sdelt": {
+      "lv": 0,
+      "ready": 1797314400000,
+      "last": 1797184800000,
+      "n": 0
+     }
+    },
+    "wk": {
+     "quad": 20,
+     "glu": 19.5,
+     "calf": 5,
+     "chest": 11,
+     "fdelt": 5.5,
+     "tri": 5.5,
+     "traps": 9,
+     "add": 2,
+     "lbk": 2,
+     "ham": 2.5,
+     "sdelt": 2.5
+    }
+   },
+   "fits": [
+    {
+     "score": 51,
+     "red": [
+      "quad",
+      "glu"
+     ],
+     "ready": 1797806707200
+    },
+    {
+     "score": 35,
+     "red": [
+      "quad",
+      "glu"
+     ],
+     "ready": 1797806707200
+    },
+    {
+     "score": 48,
+     "red": [
+      "quad",
+      "glu"
+     ],
+     "ready": 1797806707200
+    }
+   ],
+   "best": {
+    "i": 2,
+    "f": {
+     "score": 48,
+     "red": [
+      "quad",
+      "glu"
+     ],
+     "ready": 1797806707200
+    }
+   },
+   "adv": {
+    "red": [
+     "quad",
+     "glu"
+    ],
+    "score": 51,
+    "alt": null
+   },
+   "names": "quads, glutes, calves and more"
+  },
+  "s5": {
+   "M": {
+    "m": {
+     "abd": {
+      "lv": 0.016667,
+      "ready": 1797556800000,
+      "last": 1797340800000,
+      "n": 0
+     },
+     "glu": {
+      "lv": 0,
+      "ready": 1797541680000,
+      "last": 1797340800000,
+      "n": 0
+     },
+     "chest": {
+      "lv": 0,
+      "ready": 1797404160000,
+      "last": 1797067200000,
+      "n": 0
+     },
+     "fdelt": {
+      "lv": 0,
+      "ready": 1797538080000,
+      "last": 1797380400000,
+      "n": 0
+     },
+     "tri": {
+      "lv": 0,
+      "ready": 1797241296000,
+      "last": 1797067200000,
+      "n": 0
+     },
+     "ubk": {
+      "lv": 0,
+      "ready": 1797523488000,
+      "last": 1797357600000,
+      "n": 0
+     },
+     "lats": {
+      "lv": 0,
+      "ready": 1797523488000,
+      "last": 1797357600000,
+      "n": 0
+     },
+     "bic": {
+      "lv": 0,
+      "ready": 1797461280000,
+      "last": 1797357600000,
+      "n": 0
+     },
+     "rdelt": {
+      "lv": 0,
+      "ready": 1797487200000,
+      "last": 1797357600000,
+      "n": 0
+     },
+     "lbk": {
+      "lv": 0,
+      "ready": 1797513120000,
+      "last": 1797357600000,
+      "n": 0
+     },
+     "quad": {
+      "lv": 0,
+      "ready": 1797501907200,
+      "last": 1797225600000,
+      "n": 0
+     },
+     "add": {
+      "lv": 0,
+      "ready": 1797417948000,
+      "last": 1797225600000,
+      "n": 0
+     },
+     "sdelt": {
+      "lv": 0.120879,
+      "ready": 1797576960000,
+      "last": 1797380400000,
+      "n": 0
+     },
+     "traps": {
+      "lv": 0.120879,
+      "ready": 1797576960000,
+      "last": 1797380400000,
+      "n": 0
+     }
+    },
+    "wk": {
+     "abd": 5,
+     "glu": 12.5,
+     "chest": 14,
+     "fdelt": 10.5,
+     "tri": 7,
+     "ubk": 5,
+     "lats": 5,
+     "bic": 2.5,
+     "rdelt": 2.5,
+     "lbk": 7.5,
+     "quad": 10,
+     "add": 5,
+     "sdelt": 7,
+     "traps": 7
+    }
+   },
+   "fits": [
+    {
+     "score": 99,
+     "red": [],
+     "ready": 0
+    },
+    {
+     "score": 100,
+     "red": [],
+     "ready": 0
+    },
+    {
+     "score": 95,
+     "red": [],
+     "ready": 0
+    }
+   ],
+   "best": {
+    "i": 1,
+    "f": {
+     "score": 100,
+     "red": [],
+     "ready": 0
+    }
+   },
+   "adv": {
+    "red": [],
+    "score": 99,
+    "alt": null
+   },
+   "names": "hip abductors, glutes, chest and more"
+  }
+ },
+ "clocks go forward": {
+  "auto": {
+   "Bench press": {
+    "p": [
+     "chest"
+    ],
+    "s": [
+     "fdelt",
+     "tri"
+    ]
+   },
+   "Incline dumbbell press": {
+    "p": [
+     "uchest",
+     "fdelt"
+    ],
+    "s": [
+     "tri"
+    ]
+   },
+   "Close grip bench": {
+    "p": [
+     "tri",
+     "chest"
+    ],
+    "s": [
+     "fdelt"
+    ]
+   },
+   "Cable fly": {
+    "p": [
+     "chest"
+    ],
+    "s": [
+     "fdelt"
+    ]
+   },
+   "Dips": {
+    "p": [
+     "chest",
+     "tri"
+    ],
+    "s": [
+     "fdelt"
+    ]
+   },
+   "Bench dips": {
+    "p": [
+     "chest"
+    ],
+    "s": [
+     "fdelt",
+     "tri"
+    ]
+   },
+   "Face pulls": {
+    "p": [
+     "rdelt"
+    ],
+    "s": [
+     "ubk",
+     "traps"
+    ]
+   },
+   "Upright row": {
+    "p": [
+     "sdelt",
+     "traps"
+    ],
+    "s": [
+     "fdelt"
+    ]
+   },
+   "Overhead press": {
+    "p": [
+     "fdelt",
+     "sdelt"
+    ],
+    "s": [
+     "tri",
+     "traps",
+     "uchest"
+    ]
+   },
+   "Lateral raise": {
+    "p": [
+     "sdelt"
+    ],
+    "s": [
+     "traps"
+    ]
+   },
+   "Front raise": {
+    "p": [
+     "fdelt"
+    ],
+    "s": [
+     "uchest"
+    ]
+   },
+   "Shrugs": {
+    "p": [
+     "traps"
+    ],
+    "s": []
+   },
+   "Chin ups": {
+    "p": [
+     "lats",
+     "bic"
+    ],
+    "s": [
+     "ubk"
+    ]
+   },
+   "Lat pulldown": {
+    "p": [
+     "lats"
+    ],
+    "s": [
+     "bic",
+     "ubk",
+     "rdelt"
+    ]
+   },
+   "Straight arm pulldown": {
+    "p": [
+     "lats"
+    ],
+    "s": [
+     "bic",
+     "ubk",
+     "rdelt"
+    ]
+   },
+   "Barbell row": {
+    "p": [
+     "ubk",
+     "lats"
+    ],
+    "s": [
+     "bic",
+     "rdelt",
+     "lbk"
+    ]
+   },
+   "Seated cable row": {
+    "p": [
+     "ubk",
+     "lats"
+    ],
+    "s": [
+     "bic",
+     "rdelt"
+    ]
+   },
+   "Romanian deadlift": {
+    "p": [
+     "ham",
+     "glu"
+    ],
+    "s": [
+     "lbk"
+    ]
+   },
+   "Sumo deadlift": {
+    "p": [
+     "glu",
+     "quad",
+     "add"
+    ],
+    "s": [
+     "ham",
+     "lbk"
+    ]
+   },
+   "Deadlift": {
+    "p": [
+     "ham",
+     "glu",
+     "lbk"
+    ],
+    "s": [
+     "quad",
+     "traps",
+     "fore",
+     "lats"
+    ]
+   },
+   "Good morning": {
+    "p": [
+     "ham",
+     "lbk"
+    ],
+    "s": [
+     "glu"
+    ]
+   },
+   "Back extension": {
+    "p": [
+     "lbk"
+    ],
+    "s": [
+     "glu",
+     "ham"
+    ]
+   },
+   "Hip thrust": {
+    "p": [
+     "glu"
+    ],
+    "s": [
+     "ham"
+    ]
+   },
+   "Glute kickback": {
+    "p": [
+     "glu"
+    ],
+    "s": [
+     "ham"
+    ]
+   },
+   "Hip abduction": {
+    "p": [
+     "abd"
+    ],
+    "s": [
+     "glu"
+    ]
+   },
+   "Copenhagen plank": {
+    "p": [
+     "add"
+    ],
+    "s": []
+   },
+   "Leg press": {
+    "p": [
+     "quad"
+    ],
+    "s": [
+     "glu"
+    ]
+   },
+   "Bulgarian split squat": {
+    "p": [
+     "quad",
+     "glu"
+    ],
+    "s": [
+     "ham",
+     "add"
+    ]
+   },
+   "Back squat": {
+    "p": [
+     "quad",
+     "glu"
+    ],
+    "s": [
+     "add",
+     "lbk"
+    ]
+   },
+   "Nordic curl": {
+    "p": [
+     "ham"
+    ],
+    "s": [
+     "calf"
+    ]
+   },
+   "Calf raise": {
+    "p": [
+     "calf"
+    ],
+    "s": []
+   },
+   "Hammer curl": {
+    "p": [
+     "bic",
+     "fore"
+    ],
+    "s": []
+   },
+   "Farmer carry": {
+    "p": [
+     "fore"
+    ],
+    "s": [
+     "traps",
+     "lats"
+    ]
+   },
+   "Barbell curl": {
+    "p": [
+     "bic"
+    ],
+    "s": [
+     "fore"
+    ]
+   },
+   "Tricep pushdown": {
+    "p": [
+     "tri"
+    ],
+    "s": []
+   },
+   "Skull crusher": {
+    "p": [
+     "tri"
+    ],
+    "s": []
+   },
+   "Russian twist": {
+    "p": [
+     "obl"
+    ],
+    "s": [
+     "abs"
+    ]
+   },
+   "Plank": {
+    "p": [
+     "abs"
+    ],
+    "s": [
+     "hipf",
+     "obl"
+    ]
+   },
+   "Hanging leg raise": {
+    "p": [
+     "abs"
+    ],
+    "s": [
+     "hipf",
+     "obl"
+    ]
+   },
+   "Kettlebell swing": {
+    "p": [
+     "glu",
+     "ham"
+    ],
+    "s": [
+     "lbk"
+    ]
+   },
+   "Power clean": {
+    "p": [
+     "glu",
+     "quad",
+     "traps"
+    ],
+    "s": [
+     "ham",
+     "sdelt"
+    ]
+   },
+   "Burpee": {
+    "p": [
+     "quad",
+     "chest"
+    ],
+    "s": [
+     "abs",
+     "fdelt"
+    ]
+   },
+   "Sled push": {
+    "p": [
+     "quad",
+     "glu"
+    ],
+    "s": [
+     "calf"
+    ]
+   },
+   "Mystery move": null,
+   "Rowing machine": null
+  },
+  "ready": {
+   "0": "ready",
+   "1": "~1h",
+   "5": "~5h",
+   "19": "~19h",
+   "21": "tomorrow",
+   "30": "tomorrow",
+   "47": "Tue",
+   "49": "Tue",
+   "70": "Wed",
+   "100": "Thu",
+   "170": "Sun",
+   "-2": "ready",
+   "0.4": "ready"
+  },
+  "s0": {
+   "M": {
+    "m": {
+     "chest": {
+      "lv": 0,
+      "ready": 1774760544000,
+      "last": 1774548000000,
+      "n": 0
+     },
+     "fdelt": {
+      "lv": 0,
+      "ready": 1774695960000,
+      "last": 1774548000000,
+      "n": 0
+     },
+     "tri": {
+      "lv": 0,
+      "ready": 1774666368000,
+      "last": 1774548000000,
+      "n": 0
+     },
+     "sdelt": {
+      "lv": 0,
+      "ready": 1774548720000,
+      "last": 1774371600000,
+      "n": 0
+     },
+     "traps": {
+      "lv": 0,
+      "ready": 1774519560000,
+      "last": 1774371600000,
+      "n": 0
+     },
+     "lats": {
+      "lv": 0,
+      "ready": 1774773072000,
+      "last": 1774537200000,
+      "n": 0
+     },
+     "bic": {
+      "lv": 0,
+      "ready": 1774757404800,
+      "last": 1774573200000,
+      "n": 0
+     },
+     "ubk": {
+      "lv": 0,
+      "ready": 1774726416000,
+      "last": 1774537200000,
+      "n": 0
+     },
+     "rdelt": {
+      "lv": 0,
+      "ready": 1774694880000,
+      "last": 1774537200000,
+      "n": 0
+     },
+     "abd": {
+      "lv": 0.771689,
+      "ready": 1774896480000,
+      "last": 1774738800000,
+      "n": 0
+     },
+     "glu": {
+      "lv": 0.782986,
+      "ready": 1774904688000,
+      "last": 1774738800000,
+      "n": 0
+     },
+     "obl": {
+      "lv": 0,
+      "ready": 1774508400000,
+      "last": 1774335600000,
+      "n": 0
+     },
+     "abs": {
+      "lv": 0,
+      "ready": 1774469520000,
+      "last": 1774335600000,
+      "n": 0
+     },
+     "fore": {
+      "lv": 0,
+      "ready": 1774757404800,
+      "last": 1774573200000,
+      "n": 0
+     },
+     "quad": {
+      "lv": 0,
+      "ready": 1774391472000,
+      "last": 1774155600000,
+      "n": 0
+     },
+     "add": {
+      "lv": 0,
+      "ready": 1774630800000,
+      "last": 1774414800000,
+      "n": 0
+     }
+    },
+    "wk": {
+     "chest": 3,
+     "fdelt": 1.5,
+     "tri": 1.5,
+     "sdelt": 3,
+     "traps": 1.5,
+     "lats": 7,
+     "bic": 6.5,
+     "ubk": 5,
+     "rdelt": 3.5,
+     "abd": 5,
+     "glu": 2.5,
+     "obl": 5,
+     "abs": 2.5,
+     "fore": 3,
+     "add": 5
+    }
+   },
+   "fits": [
+    {
+     "score": 85,
+     "red": [
+      "abd"
+     ],
+     "ready": 1774896480000
+    },
+    {
+     "score": 100,
+     "red": [],
+     "ready": 0
+    },
+    {
+     "score": 100,
+     "red": [],
+     "ready": 0
+    }
+   ],
+   "best": {
+    "i": 1,
+    "f": {
+     "score": 100,
+     "red": [],
+     "ready": 0
+    }
+   },
+   "adv": null,
+   "names": "chest, shoulders, triceps and more"
+  },
+  "s1": {
+   "M": {
+    "m": {
+     "glu": {
+      "lv": 1,
+      "ready": 1775039472000,
+      "last": 1774803600000,
+      "n": 0
+     },
+     "ham": {
+      "lv": 1,
+      "ready": 1775039472000,
+      "last": 1774803600000,
+      "n": 0
+     },
+     "lbk": {
+      "lv": 1,
+      "ready": 1774992816000,
+      "last": 1774803600000,
+      "n": 0
+     },
+     "chest": {
+      "lv": 1,
+      "ready": 1775140560000,
+      "last": 1774803600000,
+      "n": 0
+     },
+     "fdelt": {
+      "lv": 1,
+      "ready": 1775021220000,
+      "last": 1774803600000,
+      "n": 0
+     },
+     "quad": {
+      "lv": 0,
+      "ready": 1774584288000,
+      "last": 1774418400000,
+      "n": 0
+     },
+     "traps": {
+      "lv": 0,
+      "ready": 1774556640000,
+      "last": 1774418400000,
+      "n": 0
+     },
+     "sdelt": {
+      "lv": 0,
+      "ready": 1774548000000,
+      "last": 1774418400000,
+      "n": 0
+     },
+     "tri": {
+      "lv": 1,
+      "ready": 1774977696000,
+      "last": 1774803600000,
+      "n": 0
+     },
+     "bic": {
+      "lv": 0.041667,
+      "ready": 1774782000000,
+      "last": 1774609200000,
+      "n": 0
+     },
+     "fore": {
+      "lv": 0,
+      "ready": 1774743120000,
+      "last": 1774609200000,
+      "n": 0
+     },
+     "uchest": {
+      "lv": 0,
+      "ready": 1774712016000,
+      "last": 1774522800000,
+      "n": 0
+     },
+     "ubk": {
+      "lv": 0,
+      "ready": 1774468454400,
+      "last": 1774252800000,
+      "n": 0
+     },
+     "lats": {
+      "lv": 0,
+      "ready": 1774468454400,
+      "last": 1774252800000,
+      "n": 0
+     },
+     "rdelt": {
+      "lv": 0,
+      "ready": 1774421280000,
+      "last": 1774252800000,
+      "n": 0
+     }
+    },
+    "wk": {
+     "glu": 9,
+     "ham": 8.5,
+     "lbk": 4,
+     "chest": 11,
+     "fdelt": 9.5,
+     "quad": 1,
+     "traps": 1,
+     "sdelt": 0.5,
+     "tri": 5,
+     "bic": 5.5,
+     "fore": 2.5,
+     "uchest": 2,
+     "ubk": 1,
+     "lats": 1,
+     "rdelt": 0.5
+    }
+   },
+   "fits": [
+    {
+     "score": 9,
+     "red": [
+      "glu",
+      "ham",
+      "chest"
+     ],
+     "ready": 1775140560000
+    },
+    {
+     "score": 32,
+     "red": [
+      "glu",
+      "ham",
+      "chest"
+     ],
+     "ready": 1775140560000
+    },
+    {
+     "score": 62,
+     "red": [
+      "chest",
+      "fdelt"
+     ],
+     "ready": 1775140560000
+    }
+   ],
+   "best": {
+    "i": 2,
+    "f": {
+     "score": 62,
+     "red": [
+      "chest",
+      "fdelt"
+     ],
+     "ready": 1775140560000
+    }
+   },
+   "adv": null,
+   "names": "glutes, hamstrings, lower back and more"
+  },
+  "s2": {
+   "M": {
+    "m": {
+     "lats": {
+      "lv": 0.923687,
+      "ready": 1774992672000,
+      "last": 1774756800000,
+      "n": 0
+     },
+     "bic": {
+      "lv": 0.857306,
+      "ready": 1774882944000,
+      "last": 1774756800000,
+      "n": 0
+     },
+     "ubk": {
+      "lv": 0.904871,
+      "ready": 1774946016000,
+      "last": 1774756800000,
+      "n": 0
+     },
+     "rdelt": {
+      "lv": 0.885845,
+      "ready": 1774914480000,
+      "last": 1774756800000,
+      "n": 0
+     },
+     "quad": {
+      "lv": 0.652778,
+      "ready": 1774883088000,
+      "last": 1774717200000,
+      "n": 0
+     },
+     "glu": {
+      "lv": 0.673746,
+      "ready": 1774883088000,
+      "last": 1774717200000,
+      "n": 0
+     },
+     "add": {
+      "lv": 0.555556,
+      "ready": 1774846800000,
+      "last": 1774717200000,
+      "n": 0
+     },
+     "lbk": {
+      "lv": 0.67963,
+      "ready": 1774872720000,
+      "last": 1774717200000,
+      "n": 0
+     },
+     "ham": {
+      "lv": 0.333333,
+      "ready": 1774861200000,
+      "last": 1774602000000,
+      "n": 0
+     },
+     "tri": {
+      "lv": 0,
+      "ready": 1774762992000,
+      "last": 1774652400000,
+      "n": 0
+     },
+     "uchest": {
+      "lv": 0.35312,
+      "ready": 1774841616000,
+      "last": 1774652400000,
+      "n": 0
+     },
+     "fdelt": {
+      "lv": 0.223744,
+      "ready": 1774810080000,
+      "last": 1774652400000,
+      "n": 0
+     },
+     "sdelt": {
+      "lv": 0,
+      "ready": 1774591200000,
+      "last": 1774375200000,
+      "n": 0
+     },
+     "traps": {
+      "lv": 0,
+      "ready": 1774542600000,
+      "last": 1774375200000,
+      "n": 0
+     },
+     "chest": {
+      "lv": 0,
+      "ready": 1774717488000,
+      "last": 1774551600000,
+      "n": 0
+     }
+    },
+    "wk": {
+     "lats": 4,
+     "bic": 2,
+     "ubk": 2,
+     "rdelt": 2,
+     "quad": 1,
+     "glu": 7.5,
+     "add": 0.5,
+     "lbk": 9.5,
+     "ham": 10,
+     "tri": 3,
+     "uchest": 2,
+     "fdelt": 2.5,
+     "sdelt": 5,
+     "traps": 2.5,
+     "chest": 1
+    }
+   },
+   "fits": [
+    {
+     "score": 45,
+     "red": [
+      "lats",
+      "glu",
+      "quad"
+     ],
+     "ready": 1774992672000
+    },
+    {
+     "score": 52,
+     "red": [
+      "lbk",
+      "glu",
+      "quad"
+     ],
+     "ready": 1774883088000
+    },
+    {
+     "score": 86,
+     "red": [],
+     "ready": 0
+    }
+   ],
+   "best": {
+    "i": 2,
+    "f": {
+     "score": 86,
+     "red": [],
+     "ready": 0
+    }
+   },
+   "adv": null,
+   "names": "lats, biceps, upper back and more"
+  },
+  "s3": {
+   "M": {
+    "m": {
+     "ham": {
+      "lv": 0.904167,
+      "ready": 1774980000000,
+      "last": 1774720800000,
+      "n": 0
+     },
+     "glu": {
+      "lv": 0.791667,
+      "ready": 1774980000000,
+      "last": 1774720800000,
+      "n": 0
+     },
+     "lbk": {
+      "lv": 0.791667,
+      "ready": 1774980000000,
+      "last": 1774720800000,
+      "n": 0
+     },
+     "quad": {
+      "lv": 0.731183,
+      "ready": 1774921680000,
+      "last": 1774720800000,
+      "n": 0
+     },
+     "traps": {
+      "lv": 0.677419,
+      "ready": 1774888200000,
+      "last": 1774720800000,
+      "n": 0
+     },
+     "fore": {
+      "lv": 0.596774,
+      "ready": 1774854720000,
+      "last": 1774720800000,
+      "n": 0
+     },
+     "lats": {
+      "lv": 0.731183,
+      "ready": 1774921680000,
+      "last": 1774720800000,
+      "n": 0
+     },
+     "obl": {
+      "lv": 0,
+      "ready": 1774321200000,
+      "last": 1774148400000,
+      "n": 0
+     },
+     "abs": {
+      "lv": 0,
+      "ready": 1774282320000,
+      "last": 1774148400000,
+      "n": 0
+     },
+     "calf": {
+      "lv": 0.38172,
+      "ready": 1774825920000,
+      "last": 1774692000000,
+      "n": 0
+     }
+    },
+    "wk": {
+     "ham": 21,
+     "glu": 14,
+     "lbk": 8,
+     "quad": 4,
+     "traps": 4,
+     "fore": 4,
+     "lats": 4,
+     "calf": 5
+    }
+   },
+   "fits": [
+    {
+     "score": 48,
+     "red": [
+      "ham",
+      "glu",
+      "lbk",
+      "quad"
+     ],
+     "ready": 1774980000000
+    },
+    {
+     "score": 34,
+     "red": [
+      "ham",
+      "glu",
+      "lats"
+     ],
+     "ready": 1774980000000
+    },
+    {
+     "score": 53,
+     "red": [
+      "ham",
+      "glu",
+      "lbk",
+      "lats"
+     ],
+     "ready": 1774980000000
+    }
+   ],
+   "best": {
+    "i": 2,
+    "f": {
+     "score": 53,
+     "red": [
+      "ham",
+      "glu",
+      "lbk",
+      "lats"
+     ],
+     "ready": 1774980000000
+    }
+   },
+   "adv": null,
+   "names": "hamstrings, glutes, lower back and more"
+  },
+  "s4": {
+   "M": {
+    "m": {
+     "quad": {
+      "lv": 0.854165,
+      "ready": 1774997107200,
+      "last": 1774720800000,
+      "n": 0
+     },
+     "glu": {
+      "lv": 0.846653,
+      "ready": 1774997107200,
+      "last": 1774720800000,
+      "n": 0
+     },
+     "calf": {
+      "lv": 0.649074,
+      "ready": 1774874678400,
+      "last": 1774720800000,
+      "n": 0
+     },
+     "chest": {
+      "lv": 0.638181,
+      "ready": 1774971360000,
+      "last": 1774638000000,
+      "n": 0
+     },
+     "fdelt": {
+      "lv": 0.383044,
+      "ready": 1774852020000,
+      "last": 1774638000000,
+      "n": 0
+     },
+     "tri": {
+      "lv": 0.193548,
+      "ready": 1774808496000,
+      "last": 1774638000000,
+      "n": 0
+     },
+     "traps": {
+      "lv": 0,
+      "ready": 1774658160000,
+      "last": 1774461600000,
+      "n": 0
+     },
+     "add": {
+      "lv": 0,
+      "ready": 1774428480000,
+      "last": 1774270800000,
+      "n": 0
+     },
+     "lbk": {
+      "lv": 0,
+      "ready": 1774460016000,
+      "last": 1774270800000,
+      "n": 0
+     },
+     "ham": {
+      "lv": 0,
+      "ready": 1774530720000,
+      "last": 1774375200000,
+      "n": 0
+     },
+     "sdelt": {
+      "lv": 0,
+      "ready": 1774504800000,
+      "last": 1774375200000,
+      "n": 0
+     }
+    },
+    "wk": {
+     "quad": 20,
+     "glu": 19.5,
+     "calf": 5,
+     "chest": 11,
+     "fdelt": 5.5,
+     "tri": 5.5,
+     "traps": 9,
+     "add": 2,
+     "lbk": 2,
+     "ham": 2.5,
+     "sdelt": 2.5
+    }
+   },
+   "fits": [
+    {
+     "score": 48,
+     "red": [
+      "quad",
+      "glu",
+      "chest"
+     ],
+     "ready": 1774997107200
+    },
+    {
+     "score": 39,
+     "red": [
+      "quad",
+      "glu"
+     ],
+     "ready": 1774997107200
+    },
+    {
+     "score": 54,
+     "red": [
+      "quad",
+      "glu"
+     ],
+     "ready": 1774997107200
+    }
+   ],
+   "best": {
+    "i": 2,
+    "f": {
+     "score": 54,
+     "red": [
+      "quad",
+      "glu"
+     ],
+     "ready": 1774997107200
+    }
+   },
+   "adv": null,
+   "names": "quads, glutes, calves and more"
+  },
+  "s5": {
+   "M": {
+    "m": {
+     "abd": {
+      "lv": 0.016667,
+      "ready": 1774778400000,
+      "last": 1774562400000,
+      "n": 0
+     },
+     "glu": {
+      "lv": 0,
+      "ready": 1774763280000,
+      "last": 1774562400000,
+      "n": 0
+     },
+     "chest": {
+      "lv": 0,
+      "ready": 1774625760000,
+      "last": 1774288800000,
+      "n": 0
+     },
+     "fdelt": {
+      "lv": 0,
+      "ready": 1774759680000,
+      "last": 1774602000000,
+      "n": 0
+     },
+     "tri": {
+      "lv": 0,
+      "ready": 1774462896000,
+      "last": 1774288800000,
+      "n": 0
+     },
+     "ubk": {
+      "lv": 0,
+      "ready": 1774713888000,
+      "last": 1774548000000,
+      "n": 0
+     },
+     "lats": {
+      "lv": 0,
+      "ready": 1774713888000,
+      "last": 1774548000000,
+      "n": 0
+     },
+     "bic": {
+      "lv": 0,
+      "ready": 1774651680000,
+      "last": 1774548000000,
+      "n": 0
+     },
+     "rdelt": {
+      "lv": 0,
+      "ready": 1774677600000,
+      "last": 1774548000000,
+      "n": 0
+     },
+     "lbk": {
+      "lv": 0,
+      "ready": 1774703520000,
+      "last": 1774548000000,
+      "n": 0
+     },
+     "quad": {
+      "lv": 0,
+      "ready": 1774723507200,
+      "last": 1774447200000,
+      "n": 0
+     },
+     "add": {
+      "lv": 0,
+      "ready": 1774639548000,
+      "last": 1774447200000,
+      "n": 0
+     },
+     "sdelt": {
+      "lv": 0.120879,
+      "ready": 1774798560000,
+      "last": 1774602000000,
+      "n": 0
+     },
+     "traps": {
+      "lv": 0.120879,
+      "ready": 1774798560000,
+      "last": 1774602000000,
+      "n": 0
+     }
+    },
+    "wk": {
+     "abd": 5,
+     "glu": 12.5,
+     "chest": 14,
+     "fdelt": 10.5,
+     "tri": 7,
+     "ubk": 5,
+     "lats": 5,
+     "bic": 2.5,
+     "rdelt": 2.5,
+     "lbk": 7.5,
+     "quad": 10,
+     "add": 5,
+     "sdelt": 7,
+     "traps": 7
+    }
+   },
+   "fits": [
+    {
+     "score": 99,
+     "red": [],
+     "ready": 0
+    },
+    {
+     "score": 100,
+     "red": [],
+     "ready": 0
+    },
+    {
+     "score": 95,
+     "red": [],
+     "ready": 0
+    }
+   ],
+   "best": {
+    "i": 1,
+    "f": {
+     "score": 100,
+     "red": [],
+     "ready": 0
+    }
+   },
+   "adv": null,
+   "names": "hip abductors, glutes, chest and more"
+  }
+ },
+ "summer evening": {
+  "auto": {
+   "Bench press": {
+    "p": [
+     "chest"
+    ],
+    "s": [
+     "fdelt",
+     "tri"
+    ]
+   },
+   "Incline dumbbell press": {
+    "p": [
+     "uchest",
+     "fdelt"
+    ],
+    "s": [
+     "tri"
+    ]
+   },
+   "Close grip bench": {
+    "p": [
+     "tri",
+     "chest"
+    ],
+    "s": [
+     "fdelt"
+    ]
+   },
+   "Cable fly": {
+    "p": [
+     "chest"
+    ],
+    "s": [
+     "fdelt"
+    ]
+   },
+   "Dips": {
+    "p": [
+     "chest",
+     "tri"
+    ],
+    "s": [
+     "fdelt"
+    ]
+   },
+   "Bench dips": {
+    "p": [
+     "chest"
+    ],
+    "s": [
+     "fdelt",
+     "tri"
+    ]
+   },
+   "Face pulls": {
+    "p": [
+     "rdelt"
+    ],
+    "s": [
+     "ubk",
+     "traps"
+    ]
+   },
+   "Upright row": {
+    "p": [
+     "sdelt",
+     "traps"
+    ],
+    "s": [
+     "fdelt"
+    ]
+   },
+   "Overhead press": {
+    "p": [
+     "fdelt",
+     "sdelt"
+    ],
+    "s": [
+     "tri",
+     "traps",
+     "uchest"
+    ]
+   },
+   "Lateral raise": {
+    "p": [
+     "sdelt"
+    ],
+    "s": [
+     "traps"
+    ]
+   },
+   "Front raise": {
+    "p": [
+     "fdelt"
+    ],
+    "s": [
+     "uchest"
+    ]
+   },
+   "Shrugs": {
+    "p": [
+     "traps"
+    ],
+    "s": []
+   },
+   "Chin ups": {
+    "p": [
+     "lats",
+     "bic"
+    ],
+    "s": [
+     "ubk"
+    ]
+   },
+   "Lat pulldown": {
+    "p": [
+     "lats"
+    ],
+    "s": [
+     "bic",
+     "ubk",
+     "rdelt"
+    ]
+   },
+   "Straight arm pulldown": {
+    "p": [
+     "lats"
+    ],
+    "s": [
+     "bic",
+     "ubk",
+     "rdelt"
+    ]
+   },
+   "Barbell row": {
+    "p": [
+     "ubk",
+     "lats"
+    ],
+    "s": [
+     "bic",
+     "rdelt",
+     "lbk"
+    ]
+   },
+   "Seated cable row": {
+    "p": [
+     "ubk",
+     "lats"
+    ],
+    "s": [
+     "bic",
+     "rdelt"
+    ]
+   },
+   "Romanian deadlift": {
+    "p": [
+     "ham",
+     "glu"
+    ],
+    "s": [
+     "lbk"
+    ]
+   },
+   "Sumo deadlift": {
+    "p": [
+     "glu",
+     "quad",
+     "add"
+    ],
+    "s": [
+     "ham",
+     "lbk"
+    ]
+   },
+   "Deadlift": {
+    "p": [
+     "ham",
+     "glu",
+     "lbk"
+    ],
+    "s": [
+     "quad",
+     "traps",
+     "fore",
+     "lats"
+    ]
+   },
+   "Good morning": {
+    "p": [
+     "ham",
+     "lbk"
+    ],
+    "s": [
+     "glu"
+    ]
+   },
+   "Back extension": {
+    "p": [
+     "lbk"
+    ],
+    "s": [
+     "glu",
+     "ham"
+    ]
+   },
+   "Hip thrust": {
+    "p": [
+     "glu"
+    ],
+    "s": [
+     "ham"
+    ]
+   },
+   "Glute kickback": {
+    "p": [
+     "glu"
+    ],
+    "s": [
+     "ham"
+    ]
+   },
+   "Hip abduction": {
+    "p": [
+     "abd"
+    ],
+    "s": [
+     "glu"
+    ]
+   },
+   "Copenhagen plank": {
+    "p": [
+     "add"
+    ],
+    "s": []
+   },
+   "Leg press": {
+    "p": [
+     "quad"
+    ],
+    "s": [
+     "glu"
+    ]
+   },
+   "Bulgarian split squat": {
+    "p": [
+     "quad",
+     "glu"
+    ],
+    "s": [
+     "ham",
+     "add"
+    ]
+   },
+   "Back squat": {
+    "p": [
+     "quad",
+     "glu"
+    ],
+    "s": [
+     "add",
+     "lbk"
+    ]
+   },
+   "Nordic curl": {
+    "p": [
+     "ham"
+    ],
+    "s": [
+     "calf"
+    ]
+   },
+   "Calf raise": {
+    "p": [
+     "calf"
+    ],
+    "s": []
+   },
+   "Hammer curl": {
+    "p": [
+     "bic",
+     "fore"
+    ],
+    "s": []
+   },
+   "Farmer carry": {
+    "p": [
+     "fore"
+    ],
+    "s": [
+     "traps",
+     "lats"
+    ]
+   },
+   "Barbell curl": {
+    "p": [
+     "bic"
+    ],
+    "s": [
+     "fore"
+    ]
+   },
+   "Tricep pushdown": {
+    "p": [
+     "tri"
+    ],
+    "s": []
+   },
+   "Skull crusher": {
+    "p": [
+     "tri"
+    ],
+    "s": []
+   },
+   "Russian twist": {
+    "p": [
+     "obl"
+    ],
+    "s": [
+     "abs"
+    ]
+   },
+   "Plank": {
+    "p": [
+     "abs"
+    ],
+    "s": [
+     "hipf",
+     "obl"
+    ]
+   },
+   "Hanging leg raise": {
+    "p": [
+     "abs"
+    ],
+    "s": [
+     "hipf",
+     "obl"
+    ]
+   },
+   "Kettlebell swing": {
+    "p": [
+     "glu",
+     "ham"
+    ],
+    "s": [
+     "lbk"
+    ]
+   },
+   "Power clean": {
+    "p": [
+     "glu",
+     "quad",
+     "traps"
+    ],
+    "s": [
+     "ham",
+     "sdelt"
+    ]
+   },
+   "Burpee": {
+    "p": [
+     "quad",
+     "chest"
+    ],
+    "s": [
+     "abs",
+     "fdelt"
+    ]
+   },
+   "Sled push": {
+    "p": [
+     "quad",
+     "glu"
+    ],
+    "s": [
+     "calf"
+    ]
+   },
+   "Mystery move": null,
+   "Rowing machine": null
+  },
+  "ready": {
+   "0": "ready",
+   "1": "~1h",
+   "5": "~5h",
+   "19": "~19h",
+   "21": "tomorrow",
+   "30": "Sat",
+   "47": "Sat",
+   "49": "Sun",
+   "70": "Sun",
+   "100": "Tue",
+   "170": "Fri",
+   "-2": "ready",
+   "0.4": "ready"
+  },
+  "s0": {
+   "M": {
+    "m": {
+     "chest": {
+      "lv": 0.0896,
+      "ready": 1783051344000,
+      "last": 1782838800000,
+      "n": 0
+     },
+     "fdelt": {
+      "lv": 0,
+      "ready": 1782986760000,
+      "last": 1782838800000,
+      "n": 0
+     },
+     "tri": {
+      "lv": 0,
+      "ready": 1782957168000,
+      "last": 1782838800000,
+      "n": 0
+     },
+     "sdelt": {
+      "lv": 0,
+      "ready": 1782806220000,
+      "last": 1782629100000,
+      "n": 0
+     },
+     "traps": {
+      "lv": 0,
+      "ready": 1782777060000,
+      "last": 1782629100000,
+      "n": 0
+     },
+     "lats": {
+      "lv": 0,
+      "ready": 1783030572000,
+      "last": 1782794700000,
+      "n": 0
+     },
+     "bic": {
+      "lv": 0,
+      "ready": 1783014904800,
+      "last": 1782830700000,
+      "n": 0
+     },
+     "ubk": {
+      "lv": 0,
+      "ready": 1782983916000,
+      "last": 1782794700000,
+      "n": 0
+     },
+     "rdelt": {
+      "lv": 0,
+      "ready": 1782952380000,
+      "last": 1782794700000,
+      "n": 0
+     },
+     "abd": {
+      "lv": 0.771689,
+      "ready": 1783153980000,
+      "last": 1782996300000,
+      "n": 0
+     },
+     "glu": {
+      "lv": 0.782986,
+      "ready": 1783162188000,
+      "last": 1782996300000,
+      "n": 0
+     },
+     "obl": {
+      "lv": 0,
+      "ready": 1782765900000,
+      "last": 1782593100000,
+      "n": 0
+     },
+     "abs": {
+      "lv": 0,
+      "ready": 1782727020000,
+      "last": 1782593100000,
+      "n": 0
+     },
+     "fore": {
+      "lv": 0,
+      "ready": 1783014904800,
+      "last": 1782830700000,
+      "n": 0
+     },
+     "quad": {
+      "lv": 0,
+      "ready": 1782648972000,
+      "last": 1782413100000,
+      "n": 0
+     },
+     "add": {
+      "lv": 0,
+      "ready": 1782888300000,
+      "last": 1782672300000,
+      "n": 0
+     }
+    },
+    "wk": {
+     "chest": 3,
+     "fdelt": 1.5,
+     "tri": 1.5,
+     "sdelt": 3,
+     "traps": 1.5,
+     "lats": 7,
+     "bic": 6.5,
+     "ubk": 5,
+     "rdelt": 3.5,
+     "abd": 5,
+     "glu": 2.5,
+     "obl": 5,
+     "abs": 2.5,
+     "fore": 3,
+     "add": 5
+    }
+   },
+   "fits": [
+    {
+     "score": 84,
+     "red": [
+      "abd"
+     ],
+     "ready": 1783153980000
+    },
+    {
+     "score": 100,
+     "red": [],
+     "ready": 0
+    },
+    {
+     "score": 99,
+     "red": [],
+     "ready": 0
+    }
+   ],
+   "best": {
+    "i": 1,
+    "f": {
+     "score": 100,
+     "red": [],
+     "ready": 0
+    }
+   },
+   "adv": null,
+   "names": "chest, shoulders, triceps and more"
+  },
+  "s1": {
+   "M": {
+    "m": {
+     "glu": {
+      "lv": 1,
+      "ready": 1783247472000,
+      "last": 1783011600000,
+      "n": 0
+     },
+     "ham": {
+      "lv": 1,
+      "ready": 1783247472000,
+      "last": 1783011600000,
+      "n": 0
+     },
+     "lbk": {
+      "lv": 1,
+      "ready": 1783200816000,
+      "last": 1783011600000,
+      "n": 0
+     },
+     "chest": {
+      "lv": 1,
+      "ready": 1783348560000,
+      "last": 1783011600000,
+      "n": 0
+     },
+     "fdelt": {
+      "lv": 1,
+      "ready": 1783229220000,
+      "last": 1783011600000,
+      "n": 0
+     },
+     "quad": {
+      "lv": 0,
+      "ready": 1782841788000,
+      "last": 1782675900000,
+      "n": 0
+     },
+     "traps": {
+      "lv": 0,
+      "ready": 1782814140000,
+      "last": 1782675900000,
+      "n": 0
+     },
+     "sdelt": {
+      "lv": 0,
+      "ready": 1782805500000,
+      "last": 1782675900000,
+      "n": 0
+     },
+     "tri": {
+      "lv": 0.8811,
+      "ready": 1783185696000,
+      "last": 1783011600000,
+      "n": 0
+     },
+     "bic": {
+      "lv": 0.041667,
+      "ready": 1783039500000,
+      "last": 1782866700000,
+      "n": 0
+     },
+     "fore": {
+      "lv": 0,
+      "ready": 1783000620000,
+      "last": 1782866700000,
+      "n": 0
+     },
+     "uchest": {
+      "lv": 0,
+      "ready": 1782969516000,
+      "last": 1782780300000,
+      "n": 0
+     },
+     "ubk": {
+      "lv": 0,
+      "ready": 1782725954400,
+      "last": 1782510300000,
+      "n": 0
+     },
+     "lats": {
+      "lv": 0,
+      "ready": 1782725954400,
+      "last": 1782510300000,
+      "n": 0
+     },
+     "rdelt": {
+      "lv": 0,
+      "ready": 1782678780000,
+      "last": 1782510300000,
+      "n": 0
+     }
+    },
+    "wk": {
+     "glu": 9,
+     "ham": 8.5,
+     "lbk": 4,
+     "chest": 11,
+     "fdelt": 9.5,
+     "quad": 1,
+     "traps": 1,
+     "sdelt": 0.5,
+     "tri": 5,
+     "bic": 5.5,
+     "fore": 2.5,
+     "uchest": 2,
+     "ubk": 1,
+     "lats": 1,
+     "rdelt": 0.5
+    }
+   },
+   "fits": [
+    {
+     "score": 9,
+     "red": [
+      "glu",
+      "ham",
+      "chest"
+     ],
+     "ready": 1783348560000
+    },
+    {
+     "score": 33,
+     "red": [
+      "glu",
+      "ham",
+      "chest"
+     ],
+     "ready": 1783348560000
+    },
+    {
+     "score": 63,
+     "red": [
+      "chest",
+      "fdelt"
+     ],
+     "ready": 1783348560000
+    }
+   ],
+   "best": {
+    "i": 2,
+    "f": {
+     "score": 63,
+     "red": [
+      "chest",
+      "fdelt"
+     ],
+     "ready": 1783348560000
+    }
+   },
+   "adv": null,
+   "names": "glutes, hamstrings, lower back and more"
+  },
+  "s2": {
+   "M": {
+    "m": {
+     "lats": {
+      "lv": 0.923687,
+      "ready": 1783250172000,
+      "last": 1783014300000,
+      "n": 0
+     },
+     "bic": {
+      "lv": 0.857306,
+      "ready": 1783140444000,
+      "last": 1783014300000,
+      "n": 0
+     },
+     "ubk": {
+      "lv": 0.904871,
+      "ready": 1783203516000,
+      "last": 1783014300000,
+      "n": 0
+     },
+     "rdelt": {
+      "lv": 0.885845,
+      "ready": 1783171980000,
+      "last": 1783014300000,
+      "n": 0
+     },
+     "quad": {
+      "lv": 0.652778,
+      "ready": 1783140588000,
+      "last": 1782974700000,
+      "n": 0
+     },
+     "glu": {
+      "lv": 0.673746,
+      "ready": 1783140588000,
+      "last": 1782974700000,
+      "n": 0
+     },
+     "add": {
+      "lv": 0.555556,
+      "ready": 1783104300000,
+      "last": 1782974700000,
+      "n": 0
+     },
+     "lbk": {
+      "lv": 0.67963,
+      "ready": 1783130220000,
+      "last": 1782974700000,
+      "n": 0
+     },
+     "ham": {
+      "lv": 0.333333,
+      "ready": 1783118700000,
+      "last": 1782859500000,
+      "n": 0
+     },
+     "tri": {
+      "lv": 0,
+      "ready": 1783020492000,
+      "last": 1782909900000,
+      "n": 0
+     },
+     "uchest": {
+      "lv": 0.35312,
+      "ready": 1783099116000,
+      "last": 1782909900000,
+      "n": 0
+     },
+     "fdelt": {
+      "lv": 0.223744,
+      "ready": 1783067580000,
+      "last": 1782909900000,
+      "n": 0
+     },
+     "sdelt": {
+      "lv": 0,
+      "ready": 1782848700000,
+      "last": 1782632700000,
+      "n": 0
+     },
+     "traps": {
+      "lv": 0,
+      "ready": 1782800100000,
+      "last": 1782632700000,
+      "n": 0
+     },
+     "chest": {
+      "lv": 0,
+      "ready": 1782974988000,
+      "last": 1782809100000,
+      "n": 0
+     }
+    },
+    "wk": {
+     "lats": 4,
+     "bic": 2,
+     "ubk": 2,
+     "rdelt": 2,
+     "quad": 1,
+     "glu": 7.5,
+     "add": 0.5,
+     "lbk": 9.5,
+     "ham": 10,
+     "tri": 3,
+     "uchest": 2,
+     "fdelt": 2.5,
+     "sdelt": 5,
+     "traps": 2.5,
+     "chest": 1
+    }
+   },
+   "fits": [
+    {
+     "score": 45,
+     "red": [
+      "lats",
+      "glu",
+      "quad"
+     ],
+     "ready": 1783250172000
+    },
+    {
+     "score": 52,
+     "red": [
+      "lbk",
+      "glu",
+      "quad"
+     ],
+     "ready": 1783140588000
+    },
+    {
+     "score": 86,
+     "red": [],
+     "ready": 0
+    }
+   ],
+   "best": {
+    "i": 2,
+    "f": {
+     "score": 86,
+     "red": [],
+     "ready": 0
+    }
+   },
+   "adv": null,
+   "names": "lats, biceps, upper back and more"
+  },
+  "s3": {
+   "M": {
+    "m": {
+     "ham": {
+      "lv": 1,
+      "ready": 1783270800000,
+      "last": 1783011600000,
+      "n": 0
+     },
+     "glu": {
+      "lv": 0.920139,
+      "ready": 1783270800000,
+      "last": 1783011600000,
+      "n": 0
+     },
+     "lbk": {
+      "lv": 0.920139,
+      "ready": 1783270800000,
+      "last": 1783011600000,
+      "n": 0
+     },
+     "quad": {
+      "lv": 0.896953,
+      "ready": 1783212480000,
+      "last": 1783011600000,
+      "n": 0
+     },
+     "traps": {
+      "lv": 0.876344,
+      "ready": 1783179000000,
+      "last": 1783011600000,
+      "n": 0
+     },
+     "fore": {
+      "lv": 0.84543,
+      "ready": 1783145520000,
+      "last": 1783011600000,
+      "n": 0
+     },
+     "lats": {
+      "lv": 0.896953,
+      "ready": 1783212480000,
+      "last": 1783011600000,
+      "n": 0
+     },
+     "obl": {
+      "lv": 0,
+      "ready": 1782578700000,
+      "last": 1782405900000,
+      "n": 0
+     },
+     "abs": {
+      "lv": 0,
+      "ready": 1782539820000,
+      "last": 1782405900000,
+      "n": 0
+     },
+     "calf": {
+      "lv": 0.38172,
+      "ready": 1783083420000,
+      "last": 1782949500000,
+      "n": 0
+     }
+    },
+    "wk": {
+     "ham": 21,
+     "glu": 14,
+     "lbk": 8,
+     "quad": 4,
+     "traps": 4,
+     "fore": 4,
+     "lats": 4,
+     "calf": 5
+    }
+   },
+   "fits": [
+    {
+     "score": 38,
+     "red": [
+      "ham",
+      "glu",
+      "lbk",
+      "quad"
+     ],
+     "ready": 1783270800000
+    },
+    {
+     "score": 25,
+     "red": [
+      "ham",
+      "glu",
+      "lats"
+     ],
+     "ready": 1783270800000
+    },
+    {
+     "score": 43,
+     "red": [
+      "ham",
+      "glu",
+      "lbk",
+      "lats"
+     ],
+     "ready": 1783270800000
+    }
+   ],
+   "best": {
+    "i": 2,
+    "f": {
+     "score": 43,
+     "red": [
+      "ham",
+      "glu",
+      "lbk",
+      "lats"
+     ],
+     "ready": 1783270800000
+    }
+   },
+   "adv": null,
+   "names": "hamstrings, glutes, lower back and more"
+  },
+  "s4": {
+   "M": {
+    "m": {
+     "quad": {
+      "lv": 0.974683,
+      "ready": 1783287907200,
+      "last": 1783011600000,
+      "n": 0
+     },
+     "glu": {
+      "lv": 0.967171,
+      "ready": 1783287907200,
+      "last": 1783011600000,
+      "n": 0
+     },
+     "calf": {
+      "lv": 0.865478,
+      "ready": 1783165478400,
+      "last": 1783011600000,
+      "n": 0
+     },
+     "chest": {
+      "lv": 0.480596,
+      "ready": 1783175760000,
+      "last": 1782895500000,
+      "n": 0
+     },
+     "fdelt": {
+      "lv": 0.204659,
+      "ready": 1783063980000,
+      "last": 1782895500000,
+      "n": 0
+     },
+     "tri": {
+      "lv": 0,
+      "ready": 1783030284000,
+      "last": 1782895500000,
+      "n": 0
+     },
+     "traps": {
+      "lv": 0,
+      "ready": 1782948960000,
+      "last": 1782752400000,
+      "n": 0
+     },
+     "add": {
+      "lv": 0,
+      "ready": 1782685980000,
+      "last": 1782528300000,
+      "n": 0
+     },
+     "lbk": {
+      "lv": 0,
+      "ready": 1782717516000,
+      "last": 1782528300000,
+      "n": 0
+     },
+     "ham": {
+      "lv": 0,
+      "ready": 1782735120000,
+      "last": 1782579600000,
+      "n": 0
+     },
+     "sdelt": {
+      "lv": 0,
+      "ready": 1782709200000,
+      "last": 1782579600000,
+      "n": 0
+     }
+    },
+    "wk": {
+     "quad": 20,
+     "glu": 19.5,
+     "calf": 5,
+     "chest": 11,
+     "fdelt": 5.5,
+     "tri": 5.5,
+     "traps": 9,
+     "add": 2,
+     "lbk": 2,
+     "ham": 2.5,
+     "sdelt": 2.5
+    }
+   },
+   "fits": [
+    {
+     "score": 51,
+     "red": [
+      "quad",
+      "glu"
+     ],
+     "ready": 1783287907200
+    },
+    {
+     "score": 34,
+     "red": [
+      "quad",
+      "glu"
+     ],
+     "ready": 1783287907200
+    },
+    {
+     "score": 48,
+     "red": [
+      "quad",
+      "glu"
+     ],
+     "ready": 1783287907200
+    }
+   ],
+   "best": {
+    "i": 2,
+    "f": {
+     "score": 48,
+     "red": [
+      "quad",
+      "glu"
+     ],
+     "ready": 1783287907200
+    }
+   },
+   "adv": null,
+   "names": "quads, glutes, calves and more"
+  },
+  "s5": {
+   "M": {
+    "m": {
+     "abd": {
+      "lv": 0.016667,
+      "ready": 1783035900000,
+      "last": 1782819900000,
+      "n": 0
+     },
+     "glu": {
+      "lv": 0,
+      "ready": 1783020780000,
+      "last": 1782819900000,
+      "n": 0
+     },
+     "chest": {
+      "lv": 0,
+      "ready": 1782883260000,
+      "last": 1782546300000,
+      "n": 0
+     },
+     "fdelt": {
+      "lv": 0,
+      "ready": 1783017180000,
+      "last": 1782859500000,
+      "n": 0
+     },
+     "tri": {
+      "lv": 0,
+      "ready": 1782720396000,
+      "last": 1782546300000,
+      "n": 0
+     },
+     "ubk": {
+      "lv": 0,
+      "ready": 1783004688000,
+      "last": 1782838800000,
+      "n": 0
+     },
+     "lats": {
+      "lv": 0,
+      "ready": 1783004688000,
+      "last": 1782838800000,
+      "n": 0
+     },
+     "bic": {
+      "lv": 0,
+      "ready": 1782942480000,
+      "last": 1782838800000,
+      "n": 0
+     },
+     "rdelt": {
+      "lv": 0,
+      "ready": 1782968400000,
+      "last": 1782838800000,
+      "n": 0
+     },
+     "lbk": {
+      "lv": 0,
+      "ready": 1782994320000,
+      "last": 1782838800000,
+      "n": 0
+     },
+     "quad": {
+      "lv": 0,
+      "ready": 1782981007200,
+      "last": 1782704700000,
+      "n": 0
+     },
+     "add": {
+      "lv": 0,
+      "ready": 1782897048000,
+      "last": 1782704700000,
+      "n": 0
+     },
+     "sdelt": {
+      "lv": 0.120879,
+      "ready": 1783056060000,
+      "last": 1782859500000,
+      "n": 0
+     },
+     "traps": {
+      "lv": 0.120879,
+      "ready": 1783056060000,
+      "last": 1782859500000,
+      "n": 0
+     }
+    },
+    "wk": {
+     "abd": 5,
+     "glu": 12.5,
+     "chest": 14,
+     "fdelt": 10.5,
+     "tri": 7,
+     "ubk": 5,
+     "lats": 5,
+     "bic": 2.5,
+     "rdelt": 2.5,
+     "lbk": 7.5,
+     "quad": 10,
+     "add": 5,
+     "sdelt": 7,
+     "traps": 7
+    }
+   },
+   "fits": [
+    {
+     "score": 99,
+     "red": [],
+     "ready": 0
+    },
+    {
+     "score": 100,
+     "red": [],
+     "ready": 0
+    },
+    {
+     "score": 95,
+     "red": [],
+     "ready": 0
+    }
+   ],
+   "best": {
+    "i": 1,
+    "f": {
+     "score": 100,
+     "red": [],
+     "ready": 0
+    }
+   },
+   "adv": null,
+   "names": "hip abductors, glutes, chest and more"
+  }
+ }
+}

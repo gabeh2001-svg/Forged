@@ -17,13 +17,8 @@
 .mwfit{font-size:13px;line-height:1.4;margin:-4px 2px 12px;color:#F2A9A0}.mwfit.ok{color:#9AD38A}`;document.head.appendChild(st)})();
 
 // how well a session suits today: 100 = everything it works is fresh
-function muFit(day,M){M=M||muLoad();const w={};(day&&day.ex||[]).forEach(e=>{const m=muOf(e);if(!m)return;const s=+e.s||3;m.p.forEach(k=>w[k]=(w[k]||0)+s);(m.s||[]).forEach(k=>w[k]=(w[k]||0)+s*.5)});
- const ks=Object.keys(w);if(!ks.length)return null;let tot=0,fresh=0;ks.forEach(k=>{const lv=(M.m[k]||{}).lv||0;tot+=w[k];fresh+=w[k]*(1-lv)});
- const prim=new Set();(day.ex||[]).forEach(e=>{const m=muOf(e);if(m)m.p.forEach(k=>prim.add(k))});
- const red=[...prim].filter(k=>((M.m[k]||{}).lv||0)>=.6).sort((a,b)=>M.m[b].lv-M.m[a].lv);
- return{score:Math.round(fresh/tot*100),red,ready:red.length?Math.max(...red.map(k=>M.m[k].ready)):0}}
-function muBest(p,M,skip){let best=null;(p&&p.days||[]).forEach((d,i)=>{if(d===skip)return;const f=muFit(d,M);if(f&&(!best||f.score>best.f.score))best={d,i,f}});return best}
-const MUGRP={chest:'chest',uchest:'chest',fdelt:'shoulders',sdelt:'shoulders',rdelt:'shoulders'};const muNames=ks=>{const n=[...new Set(ks.map(k=>MUGRP[k]||MUS[k][0].toLowerCase()))];return n.length>3?n.slice(0,3).join(', ')+' and more':n.length>1?n.slice(0,-1).join(', ')+' and '+n[n.length-1]:n[0]||''};
+// fit, best and names now live in src/lib/recovery.js (2.0 Phase 2)
+const muFit=(day,M)=>SWL.recovery.fit(day,M||muLoad()),muBest=SWL.recovery.best,muNames=SWL.recovery.names;
 function muAdvice(){const t=today();if(t!==realToday())return null;let p=null,d=null;try{p=activePlan();d=dayWork(t)}catch(_){}if(!p||!d||(S.fd||{})[t])return null;
  const M=muLoad(),f=muFit(d,M);if(!f)return null;const alt=muBest(p,M,d);const better=alt&&alt.f.score>=f.score+20&&!alt.f.red.length?alt:null;return{d,f,alt:better,p}}
 // the card on Home and the Workout page

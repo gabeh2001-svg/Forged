@@ -34,47 +34,21 @@
 .muw .mu1{display:flex;justify-content:center;gap:8px;height:118px;margin-top:4px}.muw .mu1 svg{height:100%;width:auto}.muw.big .mubody{display:flex;justify-content:center;gap:10px;height:200px}.muw.big .mubody>div{height:100%}.muw.big .mubody svg{height:100%;width:auto}.muw:not(.big) .mubody:not(.mu1){display:flex;gap:4px;height:120px}.muw:not(.big) .mubody:not(.mu1)>div{height:100%}.muw:not(.big) .mubody:not(.mu1) svg{height:100%;width:auto}.muw .tx b{display:block;font-size:17px;font-weight:800;line-height:1.2}.muw .tx small{display:block;font-size:12.5px;color:rgba(243,241,236,.7);margin-top:3px;line-height:1.35}`;document.head.appendChild(st)})();
 
 /* ---------- 1. muscles ---------- */
-const MUS={chest:['Chest','Chest',72,'pecs'],uchest:['Upper chest','Chest',72,'incline pecs clavicular'],
- fdelt:['Front delts','Shoulders',60,'shoulders anterior deltoid'],sdelt:['Side delts','Shoulders',60,'shoulders lateral deltoid'],rdelt:['Rear delts','Shoulders',60,'shoulders posterior deltoid'],traps:['Traps','Shoulders',60,'trapezius neck'],
- lats:['Lats','Back',72,'latissimus wings'],ubk:['Upper back','Back',72,'rhomboids mid back'],lbk:['Lower back','Back',72,'erectors spinal'],
- bic:['Biceps','Arms',48,'arms'],tri:['Triceps','Arms',48,'arms'],fore:['Forearms','Arms',48,'grip wrist'],
- abs:['Abs','Abs',48,'core six pack rectus'],obl:['Obliques','Abs',48,'core sides waist'],
- glu:['Glutes','Glutes',72,'bum butt gluteus maximus'],abd:['Hip abductors','Glutes',60,'glute medius outer hip'],
- quad:['Quads','Legs',72,'thighs quadriceps'],ham:['Hamstrings','Legs',72,'hammies back of thigh'],add:['Adductors','Legs',60,'inner thigh groin'],calf:['Calves','Legs',48,'lower leg'],hipf:['Hip flexors','Legs',48,'psoas']};
-const MSEC=['Chest','Shoulders','Back','Arms','Abs','Glutes','Legs'];
-// name patterns: [regex, primary, secondary] — first match wins, so specific ones come first
-const MUMAP=[
- [/close.?grip (bench|press)|jm press/,'tri chest','fdelt'],[/incline.*(fly|flye)/,'uchest','fdelt'],[/incline|landmine press/,'uchest fdelt','tri'],[/decline/,'chest','tri'],
- [/(bench|chest|floor) press|bench\b|press.?ups?|push.?ups?|svend/,'chest','fdelt tri'],[/(fly|flye|pec deck|crossover|cable cross)/,'chest','fdelt'],
- [/bench dips?|chair dips?|tricep dips?/,'tri','chest fdelt'],[/\bdips?\b/,'chest tri','fdelt'],
- [/face ?pulls?/,'rdelt','ubk traps'],[/rear delt|reverse (fly|flye|pec)/,'rdelt','ubk'],[/upright rows?/,'sdelt traps','fdelt'],
- [/(overhead|shoulder|military|arnold|push) press|\bohp\b|pike push/,'fdelt sdelt','tri traps uchest'],[/lateral raise|side raise|lat raise/,'sdelt','traps'],[/front raise/,'fdelt','uchest'],[/shrugs?/,'traps',''],
- [/chin.?ups?/,'lats bic','ubk'],[/pull.?ups?|pulldown|pull.?down|lat pull/,'lats','bic ubk rdelt'],[/straight.?arm|pull.?over/,'lats','chest tri'],
- [/(bent.?over|barbell|pendlay|yates).*rows?/,'ubk lats','bic rdelt lbk'],[/rows?\b|t.?bar|inverted/,'ubk lats','bic rdelt'],
- [/romanian|\brdl\b|stiff.?leg|single.?leg deadlift/,'ham glu','lbk'],[/sumo/,'glu quad add','ham lbk'],[/deadlift|rack pull|trap bar/,'ham glu lbk','quad traps fore lats'],[/good mornings?/,'ham lbk','glu'],
- [/hyperextension|back extension|superman/,'lbk','glu ham'],[/hip thrust|glute bridge|bridges?\b/,'glu','ham'],[/kickback.*(glute|cable)|glute kickback|donkey kick/,'glu','ham'],
- [/abduct|clamshell|fire hydrant|lateral walk|band walk/,'abd','glu'],[/adduct|copenhagen/,'add',''],
- [/front squat|hack squat|leg press|sissy|leg extension|extension.*leg/,'quad','glu'],[/split squat|bulgarian|lunges?|step.?ups?|pistol/,'quad glu','ham add'],[/squat|thruster/,'quad glu','add lbk'],
- [/nordic|leg curl|ham(string)? curl|glute.?ham/,'ham','calf'],[/calf|calves|heel raise/,'calf',''],
- [/hammer curl|reverse curl/,'bic fore',''],[/wrist|farmer|grip|dead ?hang|\bhang\b/,'fore','traps lats'],[/curl/,'bic','fore'],
- [/tricep|triceps|push.?down|pushdown|skull|kickback|overhead extension|french press/,'tri',''],
- [/russian twist|oblique|side plank|woodchop|wood chop|pallof|side bend/,'obl','abs'],[/plank|crunch|sit.?ups?|\babs?\b|leg raise|knee raise|hollow|rollout|ab wheel|v.?ups?|toes.?to.?bar|dead ?bug|flutter|mountain climber/,'abs','hipf obl'],
- [/kettlebell swing|kb swing|swings?\b/,'glu ham','lbk'],[/clean|snatch/,'glu quad traps','ham sdelt'],[/burpee/,'quad chest','abs fdelt'],[/sled|prowler/,'quad glu','calf']];
-function muAuto(n){const s=String(n||'').toLowerCase();for(const [re,p,sc] of MUMAP)if(re.test(s))return{p:p.split(' ').filter(Boolean),s:sc.split(' ').filter(Boolean)};return null}
-const muOf=e=>{if(!e||e.eq==='Cardio')return null;if(e.mu&&(e.mu.p||[]).length)return e.mu;return muAuto(e.n)};
+// the muscles and name patterns now live in src/lib/recovery.js (2.0 Phase 2)
+const MUS=SWL.recovery.MUSCLES,MSEC=SWL.recovery.SECTIONS,MUMAP=SWL.recovery.NAME_MAP;
+const muAuto=SWL.recovery.auto;
+const muOf=SWL.recovery.of;
 
 /* ---------- 2. fatigue from what you've done ---------- */
-function muLoad(){const now=Date.now(),out={},wk={},seen=new Set(),sess=[];const t0=addDays(realToday(),-8);
+function muLoad(){const now=Date.now(),seen=new Set(),sess=[];const t0=addDays(realToday(),-8);
  const add=(e,t,sets,fail)=>{const m=muOf(e);if(!m||!sets)return;sess.push({e,t,sets,fail,m})};
  const tsOf=(h)=>h.sid&&+h.sid>1e12?+h.sid:new Date(h.d+'T18:00').getTime();
  (S.plans||[]).forEach(p=>(p.days||[]).forEach(d=>(d.ex||[]).forEach(e=>{const k=xKey(e);if(!k||seen.has(k))return;seen.add(k);let h=[];try{h=xHist(e)}catch(_){}h.filter(x=>x.d>=t0).forEach(x=>add(e,tsOf(x),(x.s||[]).length,e.t==='Until Failure'))})));
  // finished workouts whose exercises weren't logged set by set
  Object.keys(S.fd||{}).filter(d=>d>=t0&&S.fd[d]).forEach(d=>{let w=null;try{w=dayWork(d)}catch(_){}if(!w)return;(w.ex||[]).forEach(e=>{if(sess.some(x=>xKey(x.e)===xKey(e)&&new Date(x.t).toISOString().slice(0,10)===d))return;add(e,new Date(d+'T18:00').getTime(),+e.s||3,e.t==='Until Failure')})});
- sess.forEach(x=>{const parts=[...x.m.p.map(k=>[k,1]),...(x.m.s||[]).map(k=>[k,.5])];parts.forEach(([k,f])=>{if(!MUS[k])return;const sets=x.sets*f,T=MUS[k][2]*Math.max(.6,Math.min(1.5,.55+.09*sets))*(x.fail?1.3:1)*36e5,left=x.t+T-now,lv=Math.max(0,Math.min(1,left/T));
-  const o=out[k]=out[k]||{lv:0,ready:0,last:0,n:0};o.lv=Math.min(1,Math.max(o.lv,lv)+(o.lv>0&&lv>0?.15*Math.min(o.lv,lv):0));o.ready=Math.max(o.ready,x.t+T);o.last=Math.max(o.last,x.t);if(now-x.t<7*864e5)wk[k]=(wk[k]||0)+sets})});
- return{m:out,wk}}
-const muCol=lv=>{const c=[[0,'#3E4B5C'],[.35,'#E9B44C'],[.7,'#EF7D3C'],[1,'#E5484D']];if(lv<=0)return c[0][1];for(let i=1;i<c.length;i++)if(lv<=c[i][0]){const [a,ca]=c[i-1],[b,cb]=c[i],t=(lv-a)/(b-a),h=x=>parseInt(x,16);const m=j=>Math.round(h(ca.substr(1+2*j,2))+(h(cb.substr(1+2*j,2))-h(ca.substr(1+2*j,2)))*t).toString(16).padStart(2,'0');return'#'+m(0)+m(1)+m(2)}return'#E5484D'};
-const muReady=ms=>{const h=Math.round((ms-Date.now())/36e5);if(h<=0)return'ready';if(h<20)return`~${h}h`;const d=new Date(ms),t=new Date();t.setHours(0,0,0,0);const dd=Math.round((new Date(d.toDateString())-t)/864e5);return dd<=1?'tomorrow':d.toLocaleDateString('en-GB',{weekday:'short'})};
+ return SWL.recovery.levels(sess,now)}
+const muCol=SWL.recovery.colour;
+const muReady=ms=>SWL.recovery.readyText(ms);
 
 /* ---------- 3. the body ---------- */
 const MIR=s=>s.replace(/(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/g,(m,x,y)=>(160-+x)+','+y);
