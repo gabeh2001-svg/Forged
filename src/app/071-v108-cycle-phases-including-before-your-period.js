@@ -108,24 +108,18 @@ function dietCard(){return`<div class="card dpc"><h2>How do you eat?</h2><p clas
 /* ---------- 2. phases, including before your period ---------- */
 CYPH.pms=['Before your period','Many people feel hungrier, more tired or more emotional in the days before a period. That’s hormones, not willpower. Train as you feel and keep meals regular.'];
 CYPH.luteal[0]='Second half of your cycle';
-{const _n=cycNow;cycNow=function(d){const n=_n.apply(this,arguments);if(n&&n.ph==='luteal'&&n.toNext>=0&&n.toNext<=5)n.ph='pms';return n}}
+// the days before a period count as their own phase: now part of cycNow (src/lib/cycle.js)
 
 /* ---------- 3. targets that follow your cycle ---------- */
 // one cycle, day by day: what each day adds or takes back, summing to zero
-function cyProfile(){const st=cycStats(),len=Math.max(21,Math.min(40,st.len||28)),pl=Math.max(1,st.pl||5),ovd=len-13,D=[];
- for(let i=1;i<=len;i++){const toNext=len+1-i,ph=i<=pl?'period':Math.abs(i-ovd)<=1?'ovulation':i<ovd?'follicular':toNext<=pmsLen()?'pms':'luteal';D.push({i,ph,a:ph==='pms'?150:ph==='luteal'?50:0})}
- const base=+((S.cyT&&S.cyT.b&&S.cyT.b.k)||S.setup.k)||0,lo=D.filter(x=>x.ph==='period'||x.ph==='follicular'),pos=D.reduce((s,x)=>s+x.a,0);
- let take=lo.length?pos/lo.length:0;take=Math.min(take,100,Math.max(0,base-1200));const scale=pos?take*lo.length/pos:0;
- D.forEach(x=>{if(x.a>0)x.a=Math.round(x.a*scale/5)*5;else if(x.ph==='period'||x.ph==='follicular')x.a=-Math.round(take/5)*5});
- // round-off goes to the first follicular day so the cycle sums to exactly zero
- const off=D.reduce((s,x)=>s+x.a,0),f=D.find(x=>x.ph==='follicular')||D.find(x=>x.ph==='period');if(f)f.a-=off;return D}
+function cyProfile(){return SWL.cycle.profile(cycStats(),+((S.cyT&&S.cyT.b&&S.cyT.b.k)||S.setup.k)||0,pmsLen())}
 const cyFoodOn=()=>cycOn()&&!!(S.cyc&&S.cyc.fd)&&S.cyc.hc!=='y';
 function cyAdjToday(){if(!cyFoodOn())return null;const n=cycNow();if(!n||n.ph==='late'||n.day>(n.st.len||28)||!(+S.setup.k>0))return null;const P=cyProfile(),x=P[n.day-1];return x?{a:x.a,ph:x.ph,day:n.day,P}:null}
 function cyTApply(){try{if(!S.setup||!S.setup.done)return;const g=S.setup,T=S.cyT=S.cyT||{};const num=v=>+v||0;
  if(!T.b)T.b={k:num(g.k),f:num(g.f),c:num(g.c)};if(!T.a)T.a={...T.b};
  // a target changed somewhere else (Settings, an estimate): that's the new usual target
  ['k','f','c'].forEach(x=>{if(num(g[x])!==num(T.a[x]))T.b[x]=num(g[x])});
- const A=cyAdjToday(),a=A?A.a:0,nk=T.b.k+a,nc=T.b.c?Math.max(0,T.b.c+Math.round(a*2/3/4)):T.b.c,nf=T.b.f?Math.max(0,T.b.f+Math.round(a/3/9)):T.b.f;
+ const A=cyAdjToday(),a=A?A.a:0,X=SWL.cycle.shift(T.b,a),nk=X.k,nc=X.c,nf=X.f;
  T.adj=a;T.ph=A?A.ph:null;
  if(num(g.k)!==nk||num(g.c)!==nc||num(g.f)!==nf){if(T.b.k)g.k=nk;if(T.b.c)g.c=nc;if(T.b.f)g.f=nf;T.a={k:num(g.k),f:num(g.f),c:num(g.c)};save()}}catch(_){}}
 {const _r=render;render=function(){cyTApply();return _r.apply(this,arguments)}}

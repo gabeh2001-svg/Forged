@@ -1,0 +1,23 @@
+// src/lib/cycle.js
+import test from 'node:test';
+import assert from 'node:assert';
+import * as C from '../../src/lib/cycle.js';
+import {addDays} from '../../src/lib/dates.js';
+const reg=(start,n,len=28,pl=5)=>Array.from({length:n},(_,i)=>{const s=addDays(start,i*len);return{s,e:addDays(s,pl-1)}});
+test('usual lengths: 28 and 5 until there is history, then the median of the last six',()=>{assert.deepEqual([C.stats({p:[]}).len,C.stats({p:[]}).pl],[28,5]);assert.equal(C.stats({p:[],len:31}).len,31);
+ const c={p:reg('2026-01-01',8,30,4)};const st=C.stats(c);assert.equal(st.len,30);assert.equal(st.pl,4);assert.equal(st.n,6);assert.equal(st.sd,0)});
+test('gaps under 15 or over 60 days are ignored (a missed log is not a 90-day cycle)',()=>{const p=[{s:'2026-01-01'},{s:'2026-01-29'},{s:'2026-05-01'},{s:'2026-05-30'}];assert.deepEqual(C.stats({p}).L,[28,29])});
+test('PMS window: 5 days until two cycles have symptoms, then your own median, kept between 3 and 10',()=>{const p=reg('2026-01-01',4);assert.equal(C.pmsLen({p,d:{}}),5);
+ const d={[addDays(p[1].s,-7)]:{sy:['Cramps']},[addDays(p[2].s,-9)]:{sy:['Bloating']},[addDays(p[3].s,-2)]:{sy:['Good energy']}};assert.equal(C.pmsLen({p,d}),8);
+ const d2={[addDays(p[1].s,-1)]:{sy:['Cramps']},[addDays(p[2].s,-1)]:{sy:['Cramps']}};assert.equal(C.pmsLen({p,d:d2}),3)});
+test('phases through one 28-day cycle',()=>{const c={p:reg('2026-11-01',2),d:{}},ph=k=>C.now(c,addDays('2026-11-29',k-1)).ph;
+ assert.equal(ph(1),'period');assert.equal(ph(5),'period');assert.equal(ph(6),'follicular');assert.equal(ph(13),'follicular');assert.equal(ph(14),'ovulation');assert.equal(ph(16),'ovulation');
+ assert.equal(ph(17),'luteal');assert.equal(ph(23),'luteal');assert.equal(ph(24),'pms');assert.equal(ph(28),'pms');const n=C.now(c,'2026-12-10');assert.equal(n.day,12);assert.equal(n.next,'2026-12-27');assert.equal(n.toNext,17)});
+test('late after the usual length plus 3; nothing before the first period',()=>{const c={p:reg('2026-11-01',1),d:{}};assert.equal(C.now(c,'2026-12-01').ph,'follicular');assert.equal(C.now(c,'2026-12-02').ph,'late');assert.equal(C.now(c,'2026-10-01'),null)});
+test('an ongoing period stays a period up to the usual length',()=>{const c={p:[...reg('2026-10-01',2),{s:'2026-11-26'}],d:{}};assert.equal(C.now(c,'2026-11-28').ph,'period');assert.equal(C.now(c,'2026-11-28').ongoing,true)});
+test('forecast phases on the calendar',()=>{const c={p:reg('2026-11-01',2),d:{}},t='2026-12-01';assert.equal(C.phaseOf(c,'2026-12-27',t),'period');assert.equal(C.phaseOf(c,'2027-01-10',t),'o');assert.equal(C.phaseOf(c,'2027-01-20',t),'pms');assert.equal(C.phaseOf(c,'2027-01-15',t),'l');assert.equal(C.phaseOf(c,'2027-01-05',t),'f');assert.equal(C.phaseOf({p:[]},t,t),null)});
+test('tidy closes a period left open over 9 days at the usual length',()=>{const c={p:[...reg('2026-10-01',2,28,4),{s:'2026-11-26'}]};C.tidy(c,'2026-12-10');assert.equal(c.p[2].e,'2026-11-29')});
+test('target shift sums to zero, at most +150 before a period, never taking more than 100 a day',()=>{const st={len:28,pl:5},P=C.profile(st,2000,5);assert.equal(P.length,28);assert.equal(P.reduce((a,x)=>a+x.a,0),0);
+ assert.ok(P.every(x=>x.a<=150&&x.a>=-100-20));assert.equal(P.find(x=>x.ph==='pms').a>0,true);assert.equal(P.find(x=>x.ph==='ovulation').a,0);
+ const low=C.profile(st,1250,5);assert.ok(low.every(x=>x.a>=-50-20),'never takes a target far below 1,200')});
+test('the shift goes a third to fat and two thirds to carbs; protein is not touched',()=>{assert.deepEqual(C.shift({k:2000,f:70,c:200},150),{k:2150,c:225,f:76});assert.deepEqual(C.shift({k:2000,f:0,c:0},-90),{k:1910,c:0,f:0})});

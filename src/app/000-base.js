@@ -861,11 +861,7 @@ function reqShow(){let o=$('#req');const miss=S.user&&S.setup.done?REQS.filter(r
  if(o)return;o=document.createElement('div');o.id='req';document.body.appendChild(o);
  o.innerHTML=`<div class="mwb"></div><div class="card mwc" role="dialog" aria-label="One more thing"><h2>One more thing</h2><p class="sm">Swell now uses your ${miss.map(r=>r.why).join(' and ')} to work out food estimates for you. Add it to carry on.</p><div id="hbox">${hField()}</div><p class="err" id="reqerr" hidden>Enter your height to carry on.</p><button class="btn big on" data-a="reqsave">Save and continue</button><button class="btn big" data-a="reqest">Save and generate estimated macros</button><p class="sm" style="text-align:center;margin:6px 0 0">Works out your daily calories and macros on your phone using the Mifflin-St Jeor equation.</p></div>`}
 const ACT=[['Mostly sitting, little exercise',1.2],['Light: 1 to 3 workouts a week',1.375],['Moderate: 3 to 5 workouts a week',1.55],['Very active: 6 to 7 workouts a week',1.725],['Athlete or physical job plus training',1.9]];
-function calcEst(E){const u=U(),wkg=u==='lb'?+E.w*0.4536:+E.w,h=+S.setup.h,age=+E.age;if(!(wkg>0&&h>0&&age>0&&E.sex))return null;
- const bmr=10*wkg+6.25*h-5*age+(E.sex==='Male'?5:-161),tdee=bmr*ACT[(+E.act||2)-1][1];let adj=E.goal==='lose'?-(+E.rate||.5)*1100:E.goal==='gain'?(+E.rate||.25)*1100:0;
- if(E.goal==='lose')adj=Math.max(adj,-tdee*.25);let k=Math.round((tdee+adj)/10)*10;const floor=E.sex==='Male'?1500:1200,floored=k<floor;if(floored)k=floor;
- const p=Math.round(wkg*(E.goal==='maintain'?1.6:E.goal==='lose'?2:1.8)),f=Math.max(Math.round(k*.27/9),Math.round(wkg*.6)),c=Math.max(0,Math.round((k-p*4-f*9)/4));
- return{bmr:Math.round(bmr),tdee:Math.round(tdee/10)*10,k,p,f,c,floored}}
+// calcEst: see src/lib/metabolism.js (2.0 Phase 2); the app's handle on it is in the v24 block
 function estForm(){const E=EST,u=U(),r=calcEst(E),opt=(a,v)=>a.map(x=>`<option value="${x[0]}" ${String(x[0])===String(v)?'selected':''}>${x[1]}</option>`).join(''),rl=x=>u==='lb'?`${r1(x/0.4536)} lb`:`${x} kg`;
  const rates=E.goal==='lose'?[.25,.5,.75]:[.25,.5];
  return`<h2>Work out my food goals</h2><p class="sm">A rough daily target from your weight, height, age and goal. It’s worked out on your phone using a standard formula.</p>

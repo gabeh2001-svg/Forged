@@ -25,15 +25,10 @@
 .medt{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:99px;font-size:10.5px;font-weight:800;letter-spacing:.04em;background:rgba(127,208,255,.16);color:#9fd8ff;vertical-align:1px}`;document.head.appendChild(st)})();
 
 /* ---------- 1. your own BMR, if you know it ---------- */
-{const _c=calcEst;calcEst=function(E){const r=_c.apply(this,arguments);try{const m=+S.setup.bmrM;if(r&&m>500&&m<4000&&r.bmr>0){const f=r.tdee/r.bmr,nt=Math.round(m*f/10)*10,d=nt-r.tdee,floor=E&&E.sex==='Male'?1500:1200;
-  r.bmr=m;r.tdee=nt;r.k=Math.max(floor,Math.round((r.k+d)/10)*10);r.c=Math.max(0,Math.round((r.k-r.p*4-r.f*9)/4));r.own=1}}catch(_){}return r}}
+// a measured BMR: now part of calcEst (src/lib/metabolism.js)
 
 /* ---------- 2. learning your real maintenance from logs and weigh-ins ---------- */
-function adaptKcal(){const t=realToday(),cyc=typeof cycOn==='function'&&cycOn(),need=14,win=Math.max(28,cyc?Math.min(45,(cycStats().len||28)+7):28);
- const from=addDays(t,-win+1),K=[],W=[];for(let d=from;d<t;d=addDays(d,1)){const m=(S.macros||{})[d];if(m&&+m.k>=600)K.push(+m.k);const b=(S.bm||{})[d];if(b&&+b.w>0)W.push([cyDD?cyDD(from,d):0,U()==='lb'?+b.w*.4536:+b.w])}
- const st={days:K.length,need,wts:W.length,span:W.length?W[W.length-1][0]-W[0][0]:0,win};if(K.length<need||W.length<4||st.span<14)return st;
- const n=W.length,mx=W.reduce((a,x)=>a+x[0],0)/n,my=W.reduce((a,x)=>a+x[1],0)/n,sl=W.reduce((a,x)=>a+(x[0]-mx)*(x[1]-my),0)/Math.max(1e-9,W.reduce((a,x)=>a+(x[0]-mx)**2,0));
- const avg=K.reduce((a,b)=>a+b,0)/K.length,tdee=Math.round((avg-sl*7700)/10)*10;st.tdee=Math.max(1000,Math.min(5000,tdee));st.avg=Math.round(avg);st.kgwk=Math.round(sl*7*100)/100;return st}
+function adaptKcal(){const cyc=typeof cycOn==='function'&&cycOn();return SWL.metabolism.adapt({today:realToday(),macros:S.macros||{},bm:S.bm||{},unit:U(),cycleLen:cyc?(cycStats().len||28):null})}
 const AD_OF=()=>{try{return calcEst({...EST})}catch(_){return null}};
 function adaptBox(){const a=adaptKcal();if(!a.tdee){const p=Math.min(1,(a.days/a.need)*.6+(Math.min(a.wts,4)/4)*.4);return`<div class="adb"><span class="sm">Your real maintenance</span><p class="sm" style="margin:4px 0 0;color:inherit">Formulas are a starting point and can be out by 10% or more. Log your food most days and weigh in at least once a week, and after about two weeks Swell works out what actually holds your weight steady.</p><div class="pg2"><i style="width:${Math.round(p*100)}%"></i></div><span class="sm">${a.days} of ${a.need} days logged · ${Math.min(a.wts,4)} of 4 weigh-ins</span></div>`}
  const g=+S.setup.k||0,diff=a.tdee-g;return`<div class="adb"><span class="sm">From your own logs (last ${a.win} days)</span><b class="k">${a.tdee.toLocaleString('en-GB')} kcal</b><p class="sm" style="margin:0;color:inherit">keeps your weight steady. You’ve eaten about ${a.avg.toLocaleString('en-GB')} a day and your weight moved ${a.kgwk>0?'+':''}${U()==='lb'?Math.round(a.kgwk/.4536*10)/10+' lb':a.kgwk+' kg'} a week.${typeof cycOn==='function'&&cycOn()?' This covers a full cycle, so period water weight evens out.':''}</p>
@@ -44,8 +39,8 @@ function adaptBox(){const a=adaptKcal();if(!a.tdee){const p=Math.min(1,(a.days/a
 document.addEventListener('change',e=>{const i=e.target.closest&&e.target.closest('[data-bmrm]');if(!i)return;const v=+i.value;S.setup.bmrM=v>500&&v<4000?v:undefined;save();try{sheet(estForm())}catch(_){}},true);
 window.addEventListener('click',e=>{const b=e.target.closest('[data-a=aduse],[data-a=adnudge]');if(!b)return;e.stopImmediatePropagation();e.preventDefault();
  if(b.dataset.a==='adnudge'){try{estOpen()}catch(_){}try{sheet(estForm())}catch(_){}return}
- const a=adaptKcal();if(!a.tdee)return;const s=S.setup,gt=String((S.goal2&&S.goal2.type)||(typeof EST!=='undefined'&&EST&&EST.goal)||''),adj=/lose/i.test(gt)?-400:/gain|muscle/i.test(gt)?250:0,nk=Math.max(1200,Math.round((a.tdee+adj)/10)*10),p=+s.p||0;
- s.k=nk;s.f=Math.round(nk*.27/9);s.c=Math.max(0,Math.round((nk-p*4-s.f*9)/4));S.adSeen=nk;save();sheet(null);render();toast(`Target updated to ${nk.toLocaleString('en-GB')} kcal.`)},true);
+ const a=adaptKcal();if(!a.tdee)return;const s=S.setup,gt=String((S.goal2&&S.goal2.type)||(typeof EST!=='undefined'&&EST&&EST.goal)||''),T=SWL.metabolism.fromMaintenance(a.tdee,gt,s.p),nk=T.k;
+ s.k=T.k;s.f=T.f;s.c=T.c;S.adSeen=nk;save();sheet(null);render();toast(`Target updated to ${nk.toLocaleString('en-GB')} kcal.`)},true);
 // a gentle nudge on Diet when your logs say your target is off by 150 kcal or more
 {const _r=render;render=function(){const r=_r.apply(this,arguments);try{if(tab==='diet'&&S.user&&S.setup.done){const hero=$('#app .card.dp');if(hero&&!hero.querySelector('.adn')){const a=adaptKcal();if(a.tdee&&Math.abs(a.tdee-(+S.setup.k||0))>=150&&S.adSeen!==a.tdee){
   hero.insertAdjacentHTML('beforeend',`<div class="adn" data-a="adnudge"><span>Your logs suggest <b>${a.tdee.toLocaleString('en-GB')} kcal</b> holds your weight steady. Your target may need a tweak.</span><b>Review</b></div>`)}}}}catch(_){}return r}}

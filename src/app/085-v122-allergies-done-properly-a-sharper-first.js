@@ -70,11 +70,8 @@ new MutationObserver(()=>{try{const box=document.querySelector('#bcs .bpc, #bcs 
  const at=host.querySelector('[data-a=bpadd]')||box;at.insertAdjacentHTML('beforebegin',`<div class="rtalg"><b>${H.c.length?'Contains '+esc(H.c.join(', ').toLowerCase()):'May contain '+esc(H.t.join(', ').toLowerCase())}.</b> You’ve said to leave ${H.c.length+H.t.length>1?'these':'this'} out.</div>`)}catch(_){}}).observe(document.body,{childList:true,subtree:true});
 
 /* ---------- 2. a sharper first estimate: burn built from parts ---------- */
-function burnParts(E){const s=S.setup||{},X=s.est||{},u=U(),kg=u==='lb'?+E.w*.4536:+E.w,h=+s.h,age=+E.age;if(!(kg>0&&h>0&&age>0))return null;
- const sx=E.sex==='Male'?'m':'f',bf=+X.bf;let bmr=+s.bmrM>500?+s.bmrM:bf>3&&bf<60?370+21.6*kg*(1-bf/100):10*kg+6.25*h-5*age+(sx==='m'?5:-161);
- const steps=+X.steps||0,job=X.job==='phys'?.15:X.job==='feet'?.075:0,met=X.type==='cardio'?7.5:X.type==='mixed'?6:5,wk=+X.wk||0,min=+X.min||45;
- const stepK=steps*kg*.0005,jobK=bmr*job,exK=wk*min*(met-1)*3.5*kg/200/7,tdee=(bmr+stepK+jobK+exK)/.9;return{bmr:Math.round(bmr),stepK:Math.round(stepK),jobK:Math.round(jobK),exK:Math.round(exK),tef:Math.round(tdee*.1),tdee:Math.round(tdee/10)*10}}
-{const _c=calcEst;calcEst=function(E){const r=_c.apply(this,arguments);try{const X=(S.setup||{}).est;if(r&&X&&X.steps!=null){const b=burnParts(E);if(b){const d=b.tdee-r.tdee,floor=E&&E.sex==='Male'?1500:1200;r.tdee=b.tdee;r.bmr=b.bmr;if(r.lo!=null)r.lo=Math.round((r.lo+d)/10)*10;if(r.hi!=null)r.hi=Math.round((r.hi+d)/10)*10;r.k=Math.max(floor,Math.round((r.k+d)/10)*10);r.c=Math.max(0,Math.round((r.k-r.p*4-r.f*9)/4));r.parts=b}}}catch(_){}return r}}
+const burnParts=E=>SWL.metabolism.burnParts(E,metCtx()); // src/lib/metabolism.js
+// burn from the sign-up answers: now part of calcEst (src/lib/metabolism.js)
 // sign-up step 2: steps, job and training instead of one activity guess
 const STEPQ=[[3000,'Under 5,000'],[6500,'5,000 to 8,000'],[10000,'8,000 to 12,000'],[14000,'Over 12,000']],JOBQ=[['desk','Mostly sitting'],['feet','On my feet a lot'],['phys','Physical work']],WKQ=[[0,'None'],[2,'1 or 2'],[3.5,'3 or 4'],[5.5,'5 or more']],TYQ=[['weights','Weights'],['cardio','Cardio'],['mixed','Both']];
 {const _s=obStep;obStep=function(){let h=_s.apply(this,arguments);if(OB.i!==1)return h;const X=S.setup.est=S.setup.est||{},ch=(a,v,l)=>`<button class="chip ${String(X[a])===String(v)?'on':''}" data-a="obx" data-k="${a}" data-i="${v}">${l}</button>`;

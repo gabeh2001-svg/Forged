@@ -2,19 +2,11 @@
 const RECOMP='Lose fat, build muscle';
 GT.splice(2,0,RECOMP);
 // activity multiplier by workouts a week (midpoints of the standard Mifflin-St Jeor activity bands)
-const DAYM=[1.2,1.3,1.375,1.45,1.55,1.6,1.675,1.725];
-const LIFE=[['sit','Mostly sitting',0],['feet','On my feet a fair bit',.075],['phys','Physical job',.15]];
-function actMult(d,life){const m=x=>DAYM[Math.max(0,Math.min(7,x))]+((LIFE.find(l=>l[0]===life)||LIFE[0])[2]);
- // real weeks vary, so blend in one day fewer and one day more
- return{m:m(d-1)*.25+m(d)*.5+m(d+1)*.25,lo:m(d-1),hi:m(d+1)}}
-const PROT={lose:2.2,maintain:1.8,recomp:2.2,gain:2.0};
-function calcEst(E){const u=U(),wkg=u==='lb'?+E.w*0.4536:+E.w,h=+S.setup.h,age=+E.age,d=E.days===''||E.days==null?NaN:+E.days;if(!(wkg>0&&h>0&&age>0&&E.sex&&d>=0))return null;
- const bmr=10*wkg+6.25*h-5*age+(E.sex==='Male'?5:-161),A=actMult(d,E.life||'sit'),tdee=bmr*A.m;
- let adj=E.goal==='lose'?-(+E.rate||.5)*1100:E.goal==='gain'?(+E.rate||.25)*1100:0;
- if(E.goal==='lose')adj=Math.max(adj,-tdee*.25);let k=Math.round((tdee+adj)/10)*10;const floor=E.sex==='Male'?1500:1200,floored=k<floor;if(floored)k=floor;
- let pf=PROT[E.goal]||1.8;if(E.goal==='maintain'&&d<3)pf=1.4;
- const p=Math.round(wkg*pf),f=Math.max(Math.round(k*.28/9),Math.round(wkg*.8)),c=Math.max(0,Math.round((k-p*4-f*9)/4));
- return{bmr:Math.round(bmr),mult:A.m,tdee:Math.round(tdee/10)*10,lo:Math.round(bmr*A.lo/10)*10,hi:Math.round(bmr*A.hi/10)*10,k,p,f,c,floored,pf,d}}
+// the formula, activity and protein now live in src/lib/metabolism.js (2.0 Phase 2)
+const DAYM=SWL.metabolism.DAYM,LIFE=SWL.metabolism.LIFE,PROT=SWL.metabolism.PROT,actMult=SWL.metabolism.actMult;
+const metCtx=()=>({unit:U(),h:+S.setup.h,bmrM:S.setup.bmrM,est:(S.setup||{}).est});
+// the estimate includes a measured BMR (v120) and the burn from sign-up answers (v122)
+function calcEst(E){return SWL.metabolism.estimate(E,metCtx())}
 function estForm(){const E=EST,u=U(),r=calcEst(E),opt=(a,v)=>a.map(x=>`<option value="${x[0]}" ${String(x[0])===String(v)?'selected':''}>${x[1]}</option>`).join(''),rl=x=>u==='lb'?`${r1(x/0.4536)} lb`:`${x} kg`;
  const rates=E.goal==='lose'?[.25,.5,.75]:[.25,.5];
  return`<h2>Work out my food goals</h2><p class="sm">A daily target from your weight, height, age, training and goal, worked out on your phone with the Mifflin-St Jeor formula.</p>

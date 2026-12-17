@@ -24,18 +24,12 @@
 
 /* ---------- 1. when PMS usually starts, from your own logs ---------- */
 let PMSL=null;
-function pmsLen(){if(PMSL&&PMSL.t===S.cyc?.d&&PMSL.n===Object.keys(S.cyc?.d||{}).length)return PMSL.v;let v=5;
- try{const c=CYC(),P=c.p.map(x=>x.s).sort(),B=[];for(let i=1;i<P.length;i++){let first=null;for(let k=10;k>=1;k--){const d=addDays(P[i],-k),x=c.d[d];if(x&&(x.sy||[]).some(s=>s!=='Good energy')){first=k;break}}if(first)B.push(first)}
-  if(B.length>=2){const s=B.sort((a,b)=>a-b),m=s.length>>1;v=Math.max(3,Math.min(10,Math.round(s.length%2?s[m]:(s[m-1]+s[m])/2)))}}catch(_){}
+function pmsLen(){if(PMSL&&PMSL.t===S.cyc?.d&&PMSL.n===Object.keys(S.cyc?.d||{}).length)return PMSL.v;let v=5;try{v=SWL.cycle.pmsLen(CYC())}catch(_){}
  PMSL={t:S.cyc?.d,n:Object.keys(S.cyc?.d||{}).length,v};return v}
-{const _n=cycNow;cycNow=function(d){const n=_n.apply(this,arguments);if(n&&(n.ph==='luteal'||n.ph==='pms')){const L=pmsLen();n.ph=n.toNext>=0&&n.toNext<=L?'pms':'luteal'}return n}}
+// the PMS window from your own logs: now part of cycNow (src/lib/cycle.js)
 
 /* ---------- 2. every phase on the calendar ---------- */
-function cyPhaseOf(d){const st=cycStats(),n=cycNow(),t=realToday(),len=st.len||28,pl=st.pl||5,S0=st.P.map(x=>x.s);if(!S0.length)return null;
- if(n)for(let k=0;k<14;k++)S0.push(addDays(n.next,k*len));const starts=[...new Set(S0)].sort();
- let s=null,nx=null;for(const x of starts){if(x<=d)s=x;else{nx=x;break}}if(!s)return null;if(!nx)nx=addDays(s,len);
- const day=cyDD(s,d)+1,toN=cyDD(d,nx);if(cyDD(s,nx)>45)return null;
- if(day<=pl)return'period';if(Math.abs(toN-14)<=1)return'o';if(toN<=pmsLen())return'pms';if(toN<14)return'l';return'f'}
+function cyPhaseOf(d){return SWL.cycle.phaseOf(CYC(),d,realToday(),pmsLen())}
 {const _m=cycMonth;cycMonth=function(ym){let h=_m.apply(this,arguments);const t=realToday();
  return h.replace(/<button class="([^"]*)" data-a="cyday" data-i="(\d{4}-\d\d-\d\d)" aria-label="([^"]*)"/g,(m,cl,d,al)=>{if(/\b(p|pr)\b/.test(cl))return m;const ph=cyPhaseOf(d);if(!ph||ph==='period')return m;
   const nm={f:'after your period',o:'around ovulation',l:'second half of your cycle',pms:'before your period'}[ph];return`<button class="${cl} ph-${ph}${d>t?' fut':''}" data-a="cyday" data-i="${d}" aria-label="${al}, ${nm}"`})}}

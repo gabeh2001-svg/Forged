@@ -1,0 +1,3490 @@
+{
+ "winter": {
+  "est": [
+   [
+    {
+     "w": 253,
+     "age": 23,
+     "sex": "Female",
+     "days": 0,
+     "life": "feet",
+     "goal": "maintain",
+     "rate": 0.75
+    },
+    {
+     "bmr": 1828,
+     "mult": 1.2999999999999998,
+     "tdee": 3050,
+     "lo": 3000,
+     "hi": 3180,
+     "k": 3050,
+     "p": 161,
+     "f": 92,
+     "c": 395,
+     "floored": false,
+     "pf": 1.4,
+     "d": 0,
+     "parts": {
+      "bmr": 1828,
+      "stepK": 574,
+      "jobK": 274,
+      "exK": 69,
+      "tef": 305,
+      "tdee": 3050
+     }
+    },
+    {
+     "bmr": 1828,
+     "stepK": 574,
+     "jobK": 274,
+     "exK": 69,
+     "tef": 305,
+     "tdee": 3050
+    }
+   ],
+   [
+    {
+     "w": 231,
+     "age": 30,
+     "sex": "Female",
+     "days": 1,
+     "life": "feet",
+     "goal": "gain",
+     "rate": 0.25
+    },
+    {
+     "bmr": 1954,
+     "mult": 1.3687500000000001,
+     "tdee": 2880,
+     "lo": 2660,
+     "hi": 3000,
+     "k": 3160,
+     "p": 210,
+     "f": 91,
+     "c": 375,
+     "floored": false,
+     "pf": 2,
+     "d": 1,
+     "own": 1,
+     "parts": {
+      "bmr": 1954,
+      "stepK": 341,
+      "jobK": 293,
+      "exK": 0,
+      "tef": 288,
+      "tdee": 2880
+     }
+    },
+    {
+     "bmr": 1954,
+     "stepK": 341,
+     "jobK": 293,
+     "exK": 0,
+     "tef": 288,
+     "tdee": 2880
+    }
+   ],
+   [
+    {
+     "w": 80,
+     "age": 42,
+     "sex": "Female",
+     "days": 6,
+     "life": "phys",
+     "goal": "maintain",
+     "rate": 0.5
+    },
+    {
+     "bmr": 1631,
+     "mult": 1.81875,
+     "tdee": 2480,
+     "lo": 2380,
+     "hi": 2570,
+     "k": 2480,
+     "p": 144,
+     "f": 84,
+     "c": 287,
+     "floored": false,
+     "pf": 1.8,
+     "d": 6,
+     "parts": {
+      "bmr": 1631,
+      "stepK": 400,
+      "jobK": 122,
+      "exK": 78,
+      "tef": 248,
+      "tdee": 2480
+     }
+    },
+    {
+     "bmr": 1631,
+     "stepK": 400,
+     "jobK": 122,
+     "exK": 78,
+     "tef": 248,
+     "tdee": 2480
+    }
+   ],
+   [
+    {
+     "w": 167,
+     "age": 31,
+     "sex": "Female",
+     "days": 3,
+     "life": "sit",
+     "goal": "recomp",
+     "rate": 0.75
+    },
+    {
+     "bmr": 1862,
+     "mult": 1.45625,
+     "tdee": 2920,
+     "lo": 2170,
+     "hi": 2420,
+     "k": 2920,
+     "p": 167,
+     "f": 64,
+     "c": 419,
+     "floored": false,
+     "pf": 2.2,
+     "d": 3,
+     "own": 1,
+     "parts": {
+      "bmr": 1862,
+      "stepK": 530,
+      "jobK": 0,
+      "exK": 239,
+      "tef": 292,
+      "tdee": 2920
+     }
+    },
+    {
+     "bmr": 1862,
+     "stepK": 530,
+     "jobK": 0,
+     "exK": 239,
+     "tef": 292,
+     "tdee": 2920
+    }
+   ],
+   [
+    {
+     "w": 84,
+     "age": 36,
+     "sex": "Female",
+     "days": 4,
+     "life": "phys",
+     "goal": "maintain",
+     "rate": 0.75
+    },
+    {
+     "bmr": 1530,
+     "mult": 1.6875,
+     "tdee": 2210,
+     "lo": 2080,
+     "hi": 2310,
+     "k": 2210,
+     "p": 151,
+     "f": 80,
+     "c": 222,
+     "floored": false,
+     "pf": 1.8,
+     "d": 4,
+     "parts": {
+      "bmr": 1530,
+      "stepK": 126,
+      "jobK": 115,
+      "exK": 221,
+      "tef": 221,
+      "tdee": 2210
+     }
+    },
+    {
+     "bmr": 1530,
+     "stepK": 126,
+     "jobK": 115,
+     "exK": 221,
+     "tef": 221,
+     "tdee": 2210
+    }
+   ],
+   [
+    {
+     "w": 114,
+     "age": 35,
+     "sex": "Male",
+     "days": 6,
+     "life": "sit",
+     "goal": "maintain",
+     "rate": 0.75
+    },
+    {
+     "bmr": 1970,
+     "mult": 1.6687500000000002,
+     "tdee": 3290,
+     "lo": 3150,
+     "hi": 3400,
+     "k": 3290,
+     "p": 205,
+     "f": 102,
+     "c": 388,
+     "floored": false,
+     "pf": 1.8,
+     "d": 6
+    },
+    {
+     "bmr": 1970,
+     "stepK": 0,
+     "jobK": 0,
+     "exK": 0,
+     "tef": 219,
+     "tdee": 2190
+    }
+   ],
+   [
+    {
+     "w": 104,
+     "age": 57,
+     "sex": "Female",
+     "days": 0,
+     "life": "feet",
+     "goal": "maintain",
+     "rate": 0.5
+    },
+    {
+     "bmr": 1675,
+     "mult": 1.2999999999999998,
+     "tdee": 2180,
+     "lo": 2140,
+     "hi": 2300,
+     "k": 2180,
+     "p": 146,
+     "f": 83,
+     "c": 212,
+     "floored": false,
+     "pf": 1.4,
+     "d": 0
+    },
+    {
+     "bmr": 1675,
+     "stepK": 0,
+     "jobK": 0,
+     "exK": 0,
+     "tef": 186,
+     "tdee": 1860
+    }
+   ],
+   [
+    {
+     "w": 197,
+     "age": 23,
+     "sex": "Female",
+     "days": "",
+     "life": "phys",
+     "goal": "lose",
+     "rate": 0.25
+    },
+    null,
+    {
+     "bmr": 1611,
+     "stepK": 134,
+     "jobK": 242,
+     "exK": 94,
+     "tef": 231,
+     "tdee": 2310
+    }
+   ],
+   [
+    {
+     "w": 90,
+     "age": 29,
+     "sex": "Male",
+     "days": 2,
+     "life": "feet",
+     "goal": "lose",
+     "rate": 0.5
+    },
+    {
+     "bmr": 1866,
+     "mult": 1.4500000000000002,
+     "tdee": 2380,
+     "lo": 2240,
+     "hi": 2520,
+     "k": 1830,
+     "p": 198,
+     "f": 72,
+     "c": 98,
+     "floored": false,
+     "pf": 2.2,
+     "d": 2,
+     "parts": {
+      "bmr": 1866,
+      "stepK": 135,
+      "jobK": 140,
+      "exK": 0,
+      "tef": 238,
+      "tdee": 2380
+     }
+    },
+    {
+     "bmr": 1866,
+     "stepK": 135,
+     "jobK": 140,
+     "exK": 0,
+     "tef": 238,
+     "tdee": 2380
+    }
+   ],
+   [
+    {
+     "w": 107,
+     "age": 25,
+     "sex": "Male",
+     "days": 6,
+     "life": "phys",
+     "goal": "lose",
+     "rate": 0.75
+    },
+    {
+     "bmr": 2075,
+     "mult": 1.81875,
+     "tdee": 3770,
+     "lo": 3630,
+     "hi": 3890,
+     "k": 2950,
+     "p": 235,
+     "f": 92,
+     "c": 296,
+     "floored": false,
+     "pf": 2.2,
+     "d": 6
+    },
+    {
+     "bmr": 2075,
+     "stepK": 0,
+     "jobK": 0,
+     "exK": 0,
+     "tef": 231,
+     "tdee": 2310
+    }
+   ],
+   [
+    {
+     "w": 98,
+     "age": 60,
+     "sex": "Male",
+     "days": 2,
+     "life": "phys",
+     "goal": "gain",
+     "rate": 0.25
+    },
+    {
+     "bmr": 1417,
+     "mult": 1.525,
+     "tdee": 2160,
+     "lo": 2730,
+     "hi": 3020,
+     "k": 2440,
+     "p": 196,
+     "f": 98,
+     "c": 194,
+     "floored": false,
+     "pf": 2,
+     "d": 2,
+     "own": 1
+    },
+    {
+     "bmr": 1417,
+     "stepK": 0,
+     "jobK": 0,
+     "exK": 0,
+     "tef": 157,
+     "tdee": 1570
+    }
+   ],
+   [
+    {
+     "w": 63,
+     "age": 33,
+     "sex": "Male",
+     "days": 6,
+     "life": "sit",
+     "goal": "lose",
+     "rate": 0.75
+    },
+    {
+     "bmr": 1514,
+     "mult": 1.6687500000000002,
+     "tdee": 2160,
+     "lo": 2050,
+     "hi": 2240,
+     "k": 1520,
+     "p": 139,
+     "f": 59,
+     "c": 108,
+     "floored": false,
+     "pf": 2.2,
+     "d": 6,
+     "parts": {
+      "bmr": 1514,
+      "stepK": 205,
+      "jobK": 227,
+      "exK": 0,
+      "tef": 216,
+      "tdee": 2160
+     }
+    },
+    {
+     "bmr": 1514,
+     "stepK": 205,
+     "jobK": 227,
+     "exK": 0,
+     "tef": 216,
+     "tdee": 2160
+    }
+   ],
+   [
+    {
+     "w": 223,
+     "age": 51,
+     "sex": "Female",
+     "days": 4,
+     "life": "feet",
+     "goal": "maintain",
+     "rate": 0.25
+    },
+    {
+     "bmr": 1341,
+     "mult": 1.6125,
+     "tdee": 2160,
+     "lo": 2620,
+     "hi": 2880,
+     "k": 2160,
+     "p": 182,
+     "f": 86,
+     "c": 165,
+     "floored": false,
+     "pf": 1.8,
+     "d": 4,
+     "own": 1
+    },
+    {
+     "bmr": 1341,
+     "stepK": 0,
+     "jobK": 0,
+     "exK": 0,
+     "tef": 149,
+     "tdee": 1490
+    }
+   ],
+   [
+    {
+     "w": 75,
+     "age": 60,
+     "sex": "Female",
+     "days": 4,
+     "life": "feet",
+     "goal": "gain",
+     "rate": 0.5
+    },
+    {
+     "bmr": 1402,
+     "mult": 1.6125,
+     "tdee": 2260,
+     "lo": 2140,
+     "hi": 2350,
+     "k": 2810,
+     "p": 150,
+     "f": 87,
+     "c": 357,
+     "floored": false,
+     "pf": 2,
+     "d": 4
+    },
+    {
+     "bmr": 1402,
+     "stepK": 0,
+     "jobK": 0,
+     "exK": 0,
+     "tef": 156,
+     "tdee": 1560
+    }
+   ],
+   [
+    {
+     "w": 62,
+     "age": 53,
+     "sex": "Female",
+     "days": 7,
+     "life": "sit",
+     "goal": "gain",
+     "rate": 0.75
+    },
+    {
+     "bmr": 1188,
+     "mult": 1.7125,
+     "tdee": 2030,
+     "lo": 1990,
+     "hi": 2050,
+     "k": 2860,
+     "p": 124,
+     "f": 89,
+     "c": 391,
+     "floored": false,
+     "pf": 2,
+     "d": 7
+    },
+    {
+     "bmr": 1188,
+     "stepK": 0,
+     "jobK": 0,
+     "exK": 0,
+     "tef": 132,
+     "tdee": 1320
+    }
+   ],
+   [
+    {
+     "w": 79,
+     "age": 64,
+     "sex": "Female",
+     "days": 6,
+     "life": "sit",
+     "goal": "gain",
+     "rate": 0.75
+    },
+    {
+     "bmr": 1786,
+     "mult": 1.6687500000000002,
+     "tdee": 2270,
+     "lo": 2170,
+     "hi": 2350,
+     "k": 3100,
+     "p": 158,
+     "f": 99,
+     "c": 394,
+     "floored": false,
+     "pf": 2,
+     "d": 6,
+     "parts": {
+      "bmr": 1786,
+      "stepK": 257,
+      "jobK": 0,
+      "exK": 0,
+      "tef": 227,
+      "tdee": 2270
+     }
+    },
+    {
+     "bmr": 1786,
+     "stepK": 257,
+     "jobK": 0,
+     "exK": 0,
+     "tef": 227,
+     "tdee": 2270
+    }
+   ],
+   [
+    {
+     "w": 73,
+     "age": 52,
+     "sex": "Male",
+     "days": 0,
+     "life": "sit",
+     "goal": "recomp",
+     "rate": 0.75
+    },
+    {
+     "bmr": 1644,
+     "mult": 1.2249999999999999,
+     "tdee": 2010,
+     "lo": 1970,
+     "hi": 2140,
+     "k": 2010,
+     "p": 161,
+     "f": 63,
+     "c": 200,
+     "floored": false,
+     "pf": 2.2,
+     "d": 0
+    },
+    {
+     "bmr": 1644,
+     "stepK": 0,
+     "jobK": 0,
+     "exK": 0,
+     "tef": 183,
+     "tdee": 1830
+    }
+   ],
+   [
+    {
+     "w": 115,
+     "age": 71,
+     "sex": "Female",
+     "days": 7,
+     "life": "feet",
+     "goal": "recomp",
+     "rate": 0.5
+    },
+    {
+     "bmr": 1215,
+     "mult": 1.7874999999999999,
+     "tdee": 2610,
+     "lo": 3460,
+     "hi": 3550,
+     "k": 2610,
+     "p": 253,
+     "f": 96,
+     "c": 184,
+     "floored": false,
+     "pf": 2.2,
+     "d": 7,
+     "own": 1,
+     "parts": {
+      "bmr": 1215,
+      "stepK": 805,
+      "jobK": 91,
+      "exK": 237,
+      "tef": 261,
+      "tdee": 2610
+     }
+    },
+    {
+     "bmr": 1215,
+     "stepK": 805,
+     "jobK": 91,
+     "exK": 237,
+     "tef": 261,
+     "tdee": 2610
+    }
+   ],
+   [
+    {
+     "w": 56,
+     "age": 34,
+     "sex": "Male",
+     "days": 5,
+     "life": "sit",
+     "goal": "maintain",
+     "rate": 0.75
+    },
+    {
+     "bmr": 1508,
+     "mult": 1.60625,
+     "tdee": 2110,
+     "lo": 2030,
+     "hi": 2220,
+     "k": 2110,
+     "p": 101,
+     "f": 75,
+     "c": 258,
+     "floored": false,
+     "pf": 1.8,
+     "d": 5,
+     "parts": {
+      "bmr": 1508,
+      "stepK": 280,
+      "jobK": 113,
+      "exK": 0,
+      "tef": 211,
+      "tdee": 2110
+     }
+    },
+    {
+     "bmr": 1508,
+     "stepK": 280,
+     "jobK": 113,
+     "exK": 0,
+     "tef": 211,
+     "tdee": 2110
+    }
+   ],
+   [
+    {
+     "w": 118,
+     "age": 31,
+     "sex": "Male",
+     "days": 6,
+     "life": "phys",
+     "goal": "recomp",
+     "rate": 0.5
+    },
+    {
+     "bmr": 2124,
+     "mult": 1.81875,
+     "tdee": 3260,
+     "lo": 3120,
+     "hi": 3380,
+     "k": 3260,
+     "p": 260,
+     "f": 120,
+     "c": 285,
+     "floored": false,
+     "pf": 2.2,
+     "d": 6,
+     "parts": {
+      "bmr": 2124,
+      "stepK": 384,
+      "jobK": 159,
+      "exK": 266,
+      "tef": 326,
+      "tdee": 3260
+     }
+    },
+    {
+     "bmr": 2124,
+     "stepK": 384,
+     "jobK": 159,
+     "exK": 266,
+     "tef": 326,
+     "tdee": 3260
+    }
+   ],
+   [
+    {
+     "w": 102,
+     "age": 47,
+     "sex": "Male",
+     "days": 7,
+     "life": "phys",
+     "goal": "recomp",
+     "rate": 0.5
+    },
+    {
+     "bmr": 1821,
+     "mult": 1.8625,
+     "tdee": 3390,
+     "lo": 3320,
+     "hi": 3410,
+     "k": 3390,
+     "p": 224,
+     "f": 105,
+     "c": 387,
+     "floored": false,
+     "pf": 2.2,
+     "d": 7
+    },
+    {
+     "bmr": 1821,
+     "stepK": 0,
+     "jobK": 0,
+     "exK": 0,
+     "tef": 202,
+     "tdee": 2020
+    }
+   ],
+   [
+    {
+     "w": 114,
+     "age": 61,
+     "sex": "Male",
+     "days": 3,
+     "life": "feet",
+     "goal": "lose",
+     "rate": 0.25
+    },
+    {
+     "bmr": 2365,
+     "mult": 1.53125,
+     "tdee": 3710,
+     "lo": 3560,
+     "hi": 3880,
+     "k": 3430,
+     "p": 251,
+     "f": 91,
+     "c": 402,
+     "floored": false,
+     "pf": 2.2,
+     "d": 3,
+     "parts": {
+      "bmr": 2365,
+      "stepK": 798,
+      "jobK": 177,
+      "exK": 0,
+      "tef": 371,
+      "tdee": 3710
+     }
+    },
+    {
+     "bmr": 2365,
+     "stepK": 798,
+     "jobK": 177,
+     "exK": 0,
+     "tef": 371,
+     "tdee": 3710
+    }
+   ],
+   [
+    {
+     "w": 111,
+     "age": 63,
+     "sex": "Female",
+     "days": 7,
+     "life": "feet",
+     "goal": "maintain",
+     "rate": 0.25
+    },
+    {
+     "bmr": 1578,
+     "mult": 1.7874999999999999,
+     "tdee": 2880,
+     "lo": 2820,
+     "hi": 2900,
+     "k": 2880,
+     "p": 200,
+     "f": 89,
+     "c": 320,
+     "floored": false,
+     "pf": 1.8,
+     "d": 7,
+     "parts": {
+      "bmr": 1578,
+      "stepK": 777,
+      "jobK": 237,
+      "exK": 0,
+      "tef": 288,
+      "tdee": 2880
+     }
+    },
+    {
+     "bmr": 1578,
+     "stepK": 777,
+     "jobK": 237,
+     "exK": 0,
+     "tef": 288,
+     "tdee": 2880
+    }
+   ],
+   [
+    {
+     "w": 236,
+     "age": 54,
+     "sex": "Female",
+     "days": 1,
+     "life": "phys",
+     "goal": "maintain",
+     "rate": 0.5
+    },
+    {
+     "bmr": 1621,
+     "mult": 1.44375,
+     "tdee": 2290,
+     "lo": 2140,
+     "hi": 2420,
+     "k": 2290,
+     "p": 150,
+     "f": 86,
+     "c": 229,
+     "floored": false,
+     "pf": 1.4,
+     "d": 1,
+     "parts": {
+      "bmr": 1621,
+      "stepK": 161,
+      "jobK": 122,
+      "exK": 161,
+      "tef": 229,
+      "tdee": 2290
+     }
+    },
+    {
+     "bmr": 1621,
+     "stepK": 161,
+     "jobK": 122,
+     "exK": 161,
+     "tef": 229,
+     "tdee": 2290
+    }
+   ],
+   [
+    {
+     "w": 98,
+     "age": 72,
+     "sex": "Female",
+     "days": 7,
+     "life": "feet",
+     "goal": "lose",
+     "rate": 0.25
+    },
+    {
+     "bmr": 1659,
+     "mult": 1.7874999999999999,
+     "tdee": 2140,
+     "lo": 2070,
+     "hi": 2160,
+     "k": 1860,
+     "p": 216,
+     "f": 84,
+     "c": 60,
+     "floored": false,
+     "pf": 2.2,
+     "d": 7,
+     "parts": {
+      "bmr": 1659,
+      "stepK": 147,
+      "jobK": 124,
+      "exK": 0,
+      "tef": 214,
+      "tdee": 2140
+     }
+    },
+    {
+     "bmr": 1659,
+     "stepK": 147,
+     "jobK": 124,
+     "exK": 0,
+     "tef": 214,
+     "tdee": 2140
+    }
+   ],
+   [
+    {
+     "w": 60,
+     "age": 47,
+     "sex": "Male",
+     "days": 1,
+     "life": "sit",
+     "goal": "lose",
+     "rate": 0.75
+    },
+    {
+     "bmr": 1420,
+     "mult": 1.29375,
+     "tdee": 1860,
+     "lo": 1730,
+     "hi": 1980,
+     "k": 1500,
+     "p": 132,
+     "f": 48,
+     "c": 135,
+     "floored": true,
+     "pf": 2.2,
+     "d": 1,
+     "parts": {
+      "bmr": 1420,
+      "stepK": 195,
+      "jobK": 0,
+      "exK": 59,
+      "tef": 186,
+      "tdee": 1860
+     }
+    },
+    {
+     "bmr": 1420,
+     "stepK": 195,
+     "jobK": 0,
+     "exK": 59,
+     "tef": 186,
+     "tdee": 1860
+    }
+   ],
+   [
+    {
+     "w": 160,
+     "age": 51,
+     "sex": "Male",
+     "days": 1,
+     "life": "sit",
+     "goal": "lose",
+     "rate": 0.75
+    },
+    {
+     "bmr": 1607,
+     "mult": 1.29375,
+     "tdee": 2470,
+     "lo": 2320,
+     "hi": 2600,
+     "k": 1950,
+     "p": 160,
+     "f": 58,
+     "c": 197,
+     "floored": false,
+     "pf": 2.2,
+     "d": 1,
+     "parts": {
+      "bmr": 1607,
+      "stepK": 236,
+      "jobK": 241,
+      "exK": 143,
+      "tef": 247,
+      "tdee": 2470
+     }
+    },
+    {
+     "bmr": 1607,
+     "stepK": 236,
+     "jobK": 241,
+     "exK": 143,
+     "tef": 247,
+     "tdee": 2470
+    }
+   ],
+   [
+    {
+     "w": 96,
+     "age": 65,
+     "sex": "Female",
+     "days": 4,
+     "life": "phys",
+     "goal": "lose",
+     "rate": 0.25
+    },
+    {
+     "bmr": 1468,
+     "mult": 1.6875,
+     "tdee": 2090,
+     "lo": 1960,
+     "hi": 2180,
+     "k": 1810,
+     "p": 211,
+     "f": 77,
+     "c": 68,
+     "floored": false,
+     "pf": 2.2,
+     "d": 4,
+     "parts": {
+      "bmr": 1468,
+      "stepK": 144,
+      "jobK": 110,
+      "exK": 158,
+      "tef": 209,
+      "tdee": 2090
+     }
+    },
+    {
+     "bmr": 1468,
+     "stepK": 144,
+     "jobK": 110,
+     "exK": 158,
+     "tef": 209,
+     "tdee": 2090
+    }
+   ],
+   [
+    {
+     "w": 54,
+     "age": 52,
+     "sex": "Male",
+     "days": 6,
+     "life": "sit",
+     "goal": "gain",
+     "rate": 0.75
+    },
+    {
+     "bmr": 1391,
+     "mult": 1.6687500000000002,
+     "tdee": 2270,
+     "lo": 2180,
+     "hi": 2350,
+     "k": 3100,
+     "p": 108,
+     "f": 98,
+     "c": 447,
+     "floored": false,
+     "pf": 2,
+     "d": 6,
+     "parts": {
+      "bmr": 1391,
+      "stepK": 270,
+      "jobK": 209,
+      "exK": 170,
+      "tef": 227,
+      "tdee": 2270
+     }
+    },
+    {
+     "bmr": 1391,
+     "stepK": 270,
+     "jobK": 209,
+     "exK": 170,
+     "tef": 227,
+     "tdee": 2270
+    }
+   ],
+   [
+    {
+     "w": 143,
+     "age": 29,
+     "sex": "Female",
+     "days": 4,
+     "life": "feet",
+     "goal": "recomp",
+     "rate": 0.25
+    },
+    {
+     "bmr": 1518,
+     "mult": 1.6125,
+     "tdee": 2170,
+     "lo": 2030,
+     "hi": 2260,
+     "k": 2170,
+     "p": 143,
+     "f": 76,
+     "c": 229,
+     "floored": false,
+     "pf": 2.2,
+     "d": 4,
+     "parts": {
+      "bmr": 1518,
+      "stepK": 324,
+      "jobK": 0,
+      "exK": 107,
+      "tef": 217,
+      "tdee": 2170
+     }
+    },
+    {
+     "bmr": 1518,
+     "stepK": 324,
+     "jobK": 0,
+     "exK": 107,
+     "tef": 217,
+     "tdee": 2170
+    }
+   ],
+   [
+    {
+     "w": 204,
+     "age": 35,
+     "sex": "Female",
+     "days": 7,
+     "life": "phys",
+     "goal": "lose",
+     "rate": 0.75
+    },
+    {
+     "bmr": 1702,
+     "mult": 1.8625,
+     "tdee": 2690,
+     "lo": 2630,
+     "hi": 2710,
+     "k": 1900,
+     "p": 204,
+     "f": 74,
+     "c": 105,
+     "floored": false,
+     "pf": 2.2,
+     "d": 7,
+     "parts": {
+      "bmr": 1702,
+      "stepK": 463,
+      "jobK": 255,
+      "exK": 0,
+      "tef": 269,
+      "tdee": 2690
+     }
+    },
+    {
+     "bmr": 1702,
+     "stepK": 463,
+     "jobK": 255,
+     "exK": 0,
+     "tef": 269,
+     "tdee": 2690
+    }
+   ],
+   [
+    {
+     "w": 103,
+     "age": 26,
+     "sex": "Female",
+     "days": 3,
+     "life": "sit",
+     "goal": "gain",
+     "rate": 0.25
+    },
+    {
+     "bmr": 1764,
+     "mult": 1.45625,
+     "tdee": 2570,
+     "lo": 2430,
+     "hi": 2730,
+     "k": 2840,
+     "p": 206,
+     "f": 88,
+     "c": 306,
+     "floored": false,
+     "pf": 2,
+     "d": 3
+    },
+    {
+     "bmr": 1764,
+     "stepK": 0,
+     "jobK": 0,
+     "exK": 0,
+     "tef": 196,
+     "tdee": 1960
+    }
+   ],
+   [
+    {
+     "w": 55,
+     "age": 70,
+     "sex": "Male",
+     "days": 4,
+     "life": "phys",
+     "goal": "maintain",
+     "rate": 0.25
+    },
+    {
+     "bmr": 1897,
+     "mult": 1.6875,
+     "tdee": 2280,
+     "lo": 970,
+     "hi": 1150,
+     "k": 2280,
+     "p": 99,
+     "f": 62,
+     "c": 332,
+     "floored": false,
+     "pf": 1.8,
+     "d": 4,
+     "own": 1,
+     "parts": {
+      "bmr": 1897,
+      "stepK": 83,
+      "jobK": 0,
+      "exK": 72,
+      "tef": 228,
+      "tdee": 2280
+     }
+    },
+    {
+     "bmr": 1897,
+     "stepK": 83,
+     "jobK": 0,
+     "exK": 72,
+     "tef": 228,
+     "tdee": 2280
+    }
+   ],
+   [
+    {
+     "w": 124,
+     "age": 57,
+     "sex": "Male",
+     "days": 3,
+     "life": "sit",
+     "goal": "gain",
+     "rate": 0.25
+    },
+    {
+     "bmr": 1314,
+     "mult": 1.45625,
+     "tdee": 1850,
+     "lo": 1750,
+     "hi": 1980,
+     "k": 2130,
+     "p": 112,
+     "f": 68,
+     "c": 268,
+     "floored": false,
+     "pf": 2,
+     "d": 3,
+     "parts": {
+      "bmr": 1314,
+      "stepK": 183,
+      "jobK": 99,
+      "exK": 74,
+      "tef": 185,
+      "tdee": 1850
+     }
+    },
+    {
+     "bmr": 1314,
+     "stepK": 183,
+     "jobK": 99,
+     "exK": 74,
+     "tef": 185,
+     "tdee": 1850
+    }
+   ],
+   [
+    {
+     "w": 53,
+     "age": 32,
+     "sex": "Male",
+     "days": 3,
+     "life": "sit",
+     "goal": "lose",
+     "rate": 0.25
+    },
+    {
+     "bmr": 1400,
+     "mult": 1.45625,
+     "tdee": 2200,
+     "lo": 2090,
+     "hi": 2330,
+     "k": 1920,
+     "p": 117,
+     "f": 55,
+     "c": 239,
+     "floored": false,
+     "pf": 2.2,
+     "d": 3,
+     "parts": {
+      "bmr": 1400,
+      "stepK": 371,
+      "jobK": 210,
+      "exK": 0,
+      "tef": 220,
+      "tdee": 2200
+     }
+    },
+    {
+     "bmr": 1400,
+     "stepK": 371,
+     "jobK": 210,
+     "exK": 0,
+     "tef": 220,
+     "tdee": 2200
+    }
+   ],
+   [
+    {
+     "w": 99,
+     "age": 21,
+     "sex": "Female",
+     "days": 6,
+     "life": "sit",
+     "goal": "recomp",
+     "rate": 0.25
+    },
+    {
+     "bmr": 1668,
+     "mult": 1.6687500000000002,
+     "tdee": 2780,
+     "lo": 2670,
+     "hi": 2880,
+     "k": 2780,
+     "p": 218,
+     "f": 86,
+     "c": 284,
+     "floored": false,
+     "pf": 2.2,
+     "d": 6
+    },
+    {
+     "bmr": 1668,
+     "stepK": 0,
+     "jobK": 0,
+     "exK": 0,
+     "tef": 185,
+     "tdee": 1850
+    }
+   ],
+   [
+    {
+     "w": 101,
+     "age": 60,
+     "sex": "Female",
+     "days": 0,
+     "life": "sit",
+     "goal": "gain",
+     "rate": 0.5
+    },
+    {
+     "bmr": 1612,
+     "mult": 1.2249999999999999,
+     "tdee": 2870,
+     "lo": 2830,
+     "hi": 2990,
+     "k": 3420,
+     "p": 202,
+     "f": 81,
+     "c": 471,
+     "floored": false,
+     "pf": 2,
+     "d": 0,
+     "parts": {
+      "bmr": 1612,
+      "stepK": 505,
+      "jobK": 242,
+      "exK": 227,
+      "tef": 287,
+      "tdee": 2870
+     }
+    },
+    {
+     "bmr": 1612,
+     "stepK": 505,
+     "jobK": 242,
+     "exK": 227,
+     "tef": 287,
+     "tdee": 2870
+    }
+   ],
+   [
+    {
+     "w": 143,
+     "age": 54,
+     "sex": "Male",
+     "days": 2,
+     "life": "phys",
+     "goal": "gain",
+     "rate": 0.75
+    },
+    {
+     "bmr": 1384,
+     "mult": 1.525,
+     "tdee": 1870,
+     "lo": 1770,
+     "hi": 1970,
+     "k": 2700,
+     "p": 130,
+     "f": 91,
+     "c": 340,
+     "floored": false,
+     "pf": 2,
+     "d": 2,
+     "parts": {
+      "bmr": 1384,
+      "stepK": 97,
+      "jobK": 0,
+      "exK": 204,
+      "tef": 187,
+      "tdee": 1870
+     }
+    },
+    {
+     "bmr": 1384,
+     "stepK": 97,
+     "jobK": 0,
+     "exK": 204,
+     "tef": 187,
+     "tdee": 1870
+    }
+   ],
+   [
+    {
+     "w": 198,
+     "age": 29,
+     "sex": "Female",
+     "days": 4,
+     "life": "feet",
+     "goal": "maintain",
+     "rate": 0.75
+    },
+    {
+     "bmr": 1755,
+     "mult": 1.6125,
+     "tdee": 2830,
+     "lo": 2680,
+     "hi": 2940,
+     "k": 2830,
+     "p": 162,
+     "f": 88,
+     "c": 348,
+     "floored": false,
+     "pf": 1.8,
+     "d": 4
+    },
+    {
+     "bmr": 1755,
+     "stepK": 0,
+     "jobK": 0,
+     "exK": 0,
+     "tef": 195,
+     "tdee": 1950
+    }
+   ],
+   [
+    {
+     "w": 74,
+     "age": 59,
+     "sex": "Female",
+     "days": 7,
+     "life": "feet",
+     "goal": "lose",
+     "rate": 0.25
+    },
+    {
+     "bmr": 1843,
+     "mult": 1.7874999999999999,
+     "tdee": 3290,
+     "lo": 2590,
+     "hi": 2660,
+     "k": 3020,
+     "p": 163,
+     "f": 74,
+     "c": 426,
+     "floored": false,
+     "pf": 2.2,
+     "d": 7,
+     "own": 1
+    },
+    {
+     "bmr": 1843,
+     "stepK": 0,
+     "jobK": 0,
+     "exK": 0,
+     "tef": 205,
+     "tdee": 2050
+    }
+   ]
+  ],
+  "adapt": [
+   {
+    "days": 8,
+    "need": 14,
+    "wts": 0,
+    "span": 0,
+    "win": 28
+   },
+   {
+    "days": 19,
+    "need": 14,
+    "wts": 1,
+    "span": 0,
+    "win": 28
+   },
+   {
+    "days": 24,
+    "need": 14,
+    "wts": 8,
+    "span": 18,
+    "win": 28,
+    "tdee": 1920,
+    "avg": 2222,
+    "kgwk": 0.27
+   },
+   {
+    "days": 22,
+    "need": 14,
+    "wts": 6,
+    "span": 23,
+    "win": 28,
+    "tdee": 2000,
+    "avg": 2179,
+    "kgwk": 0.16
+   },
+   {
+    "days": 24,
+    "need": 14,
+    "wts": 8,
+    "span": 27,
+    "win": 38,
+    "tdee": 2200,
+    "avg": 2126,
+    "kgwk": -0.07
+   },
+   {
+    "days": 25,
+    "need": 14,
+    "wts": 13,
+    "span": 23,
+    "win": 28,
+    "tdee": 2460,
+    "avg": 2216,
+    "kgwk": -0.23
+   },
+   {
+    "days": 20,
+    "need": 14,
+    "wts": 2,
+    "span": 12,
+    "win": 28
+   },
+   {
+    "days": 21,
+    "need": 14,
+    "wts": 10,
+    "span": 24,
+    "win": 28,
+    "tdee": 2690,
+    "avg": 2235,
+    "kgwk": -0.42
+   },
+   {
+    "days": 24,
+    "need": 14,
+    "wts": 10,
+    "span": 22,
+    "win": 28,
+    "tdee": 2170,
+    "avg": 2232,
+    "kgwk": 0.06
+   },
+   {
+    "days": 12,
+    "need": 14,
+    "wts": 11,
+    "span": 25,
+    "win": 28
+   }
+  ],
+  "use": [
+   [
+    "Lose weight",
+    1520,
+    46,
+    127,
+    1520
+   ],
+   [
+    "Gain muscle",
+    2170,
+    65,
+    246,
+    2170
+   ],
+   [
+    "Maintain",
+    1920,
+    58,
+    200,
+    1920
+   ],
+   [
+    "Lose weight",
+    1600,
+    48,
+    142,
+    1600
+   ],
+   [
+    "Gain muscle",
+    2250,
+    68,
+    260,
+    2250
+   ],
+   [
+    "Maintain",
+    2000,
+    60,
+    215,
+    2000
+   ],
+   [
+    "Lose weight",
+    1800,
+    54,
+    179,
+    1800
+   ],
+   [
+    "Gain muscle",
+    2450,
+    74,
+    296,
+    2450
+   ],
+   [
+    "Maintain",
+    2200,
+    66,
+    252,
+    2200
+   ],
+   [
+    "Lose weight",
+    2060,
+    62,
+    226,
+    2060
+   ],
+   [
+    "Gain muscle",
+    2710,
+    81,
+    345,
+    2710
+   ],
+   [
+    "Maintain",
+    2460,
+    74,
+    299,
+    2460
+   ],
+   [
+    "Lose weight",
+    2290,
+    69,
+    267,
+    2290
+   ],
+   [
+    "Gain muscle",
+    2940,
+    88,
+    387,
+    2940
+   ],
+   [
+    "Maintain",
+    2690,
+    81,
+    340,
+    2690
+   ],
+   [
+    "Lose weight",
+    1770,
+    53,
+    173,
+    1770
+   ],
+   [
+    "Gain muscle",
+    2420,
+    73,
+    291,
+    2420
+   ],
+   [
+    "Maintain",
+    2170,
+    65,
+    246,
+    2170
+   ]
+  ]
+ },
+ "summer": {
+  "est": [
+   [
+    {
+     "w": 253,
+     "age": 23,
+     "sex": "Female",
+     "days": 0,
+     "life": "feet",
+     "goal": "maintain",
+     "rate": 0.75
+    },
+    {
+     "bmr": 1828,
+     "mult": 1.2999999999999998,
+     "tdee": 3050,
+     "lo": 3000,
+     "hi": 3180,
+     "k": 3050,
+     "p": 161,
+     "f": 92,
+     "c": 395,
+     "floored": false,
+     "pf": 1.4,
+     "d": 0,
+     "parts": {
+      "bmr": 1828,
+      "stepK": 574,
+      "jobK": 274,
+      "exK": 69,
+      "tef": 305,
+      "tdee": 3050
+     }
+    },
+    {
+     "bmr": 1828,
+     "stepK": 574,
+     "jobK": 274,
+     "exK": 69,
+     "tef": 305,
+     "tdee": 3050
+    }
+   ],
+   [
+    {
+     "w": 231,
+     "age": 30,
+     "sex": "Female",
+     "days": 1,
+     "life": "feet",
+     "goal": "gain",
+     "rate": 0.25
+    },
+    {
+     "bmr": 1954,
+     "mult": 1.3687500000000001,
+     "tdee": 2880,
+     "lo": 2660,
+     "hi": 3000,
+     "k": 3160,
+     "p": 210,
+     "f": 91,
+     "c": 375,
+     "floored": false,
+     "pf": 2,
+     "d": 1,
+     "own": 1,
+     "parts": {
+      "bmr": 1954,
+      "stepK": 341,
+      "jobK": 293,
+      "exK": 0,
+      "tef": 288,
+      "tdee": 2880
+     }
+    },
+    {
+     "bmr": 1954,
+     "stepK": 341,
+     "jobK": 293,
+     "exK": 0,
+     "tef": 288,
+     "tdee": 2880
+    }
+   ],
+   [
+    {
+     "w": 80,
+     "age": 42,
+     "sex": "Female",
+     "days": 6,
+     "life": "phys",
+     "goal": "maintain",
+     "rate": 0.5
+    },
+    {
+     "bmr": 1631,
+     "mult": 1.81875,
+     "tdee": 2480,
+     "lo": 2380,
+     "hi": 2570,
+     "k": 2480,
+     "p": 144,
+     "f": 84,
+     "c": 287,
+     "floored": false,
+     "pf": 1.8,
+     "d": 6,
+     "parts": {
+      "bmr": 1631,
+      "stepK": 400,
+      "jobK": 122,
+      "exK": 78,
+      "tef": 248,
+      "tdee": 2480
+     }
+    },
+    {
+     "bmr": 1631,
+     "stepK": 400,
+     "jobK": 122,
+     "exK": 78,
+     "tef": 248,
+     "tdee": 2480
+    }
+   ],
+   [
+    {
+     "w": 167,
+     "age": 31,
+     "sex": "Female",
+     "days": 3,
+     "life": "sit",
+     "goal": "recomp",
+     "rate": 0.75
+    },
+    {
+     "bmr": 1862,
+     "mult": 1.45625,
+     "tdee": 2920,
+     "lo": 2170,
+     "hi": 2420,
+     "k": 2920,
+     "p": 167,
+     "f": 64,
+     "c": 419,
+     "floored": false,
+     "pf": 2.2,
+     "d": 3,
+     "own": 1,
+     "parts": {
+      "bmr": 1862,
+      "stepK": 530,
+      "jobK": 0,
+      "exK": 239,
+      "tef": 292,
+      "tdee": 2920
+     }
+    },
+    {
+     "bmr": 1862,
+     "stepK": 530,
+     "jobK": 0,
+     "exK": 239,
+     "tef": 292,
+     "tdee": 2920
+    }
+   ],
+   [
+    {
+     "w": 84,
+     "age": 36,
+     "sex": "Female",
+     "days": 4,
+     "life": "phys",
+     "goal": "maintain",
+     "rate": 0.75
+    },
+    {
+     "bmr": 1530,
+     "mult": 1.6875,
+     "tdee": 2210,
+     "lo": 2080,
+     "hi": 2310,
+     "k": 2210,
+     "p": 151,
+     "f": 80,
+     "c": 222,
+     "floored": false,
+     "pf": 1.8,
+     "d": 4,
+     "parts": {
+      "bmr": 1530,
+      "stepK": 126,
+      "jobK": 115,
+      "exK": 221,
+      "tef": 221,
+      "tdee": 2210
+     }
+    },
+    {
+     "bmr": 1530,
+     "stepK": 126,
+     "jobK": 115,
+     "exK": 221,
+     "tef": 221,
+     "tdee": 2210
+    }
+   ],
+   [
+    {
+     "w": 114,
+     "age": 35,
+     "sex": "Male",
+     "days": 6,
+     "life": "sit",
+     "goal": "maintain",
+     "rate": 0.75
+    },
+    {
+     "bmr": 1970,
+     "mult": 1.6687500000000002,
+     "tdee": 3290,
+     "lo": 3150,
+     "hi": 3400,
+     "k": 3290,
+     "p": 205,
+     "f": 102,
+     "c": 388,
+     "floored": false,
+     "pf": 1.8,
+     "d": 6
+    },
+    {
+     "bmr": 1970,
+     "stepK": 0,
+     "jobK": 0,
+     "exK": 0,
+     "tef": 219,
+     "tdee": 2190
+    }
+   ],
+   [
+    {
+     "w": 104,
+     "age": 57,
+     "sex": "Female",
+     "days": 0,
+     "life": "feet",
+     "goal": "maintain",
+     "rate": 0.5
+    },
+    {
+     "bmr": 1675,
+     "mult": 1.2999999999999998,
+     "tdee": 2180,
+     "lo": 2140,
+     "hi": 2300,
+     "k": 2180,
+     "p": 146,
+     "f": 83,
+     "c": 212,
+     "floored": false,
+     "pf": 1.4,
+     "d": 0
+    },
+    {
+     "bmr": 1675,
+     "stepK": 0,
+     "jobK": 0,
+     "exK": 0,
+     "tef": 186,
+     "tdee": 1860
+    }
+   ],
+   [
+    {
+     "w": 197,
+     "age": 23,
+     "sex": "Female",
+     "days": "",
+     "life": "phys",
+     "goal": "lose",
+     "rate": 0.25
+    },
+    null,
+    {
+     "bmr": 1611,
+     "stepK": 134,
+     "jobK": 242,
+     "exK": 94,
+     "tef": 231,
+     "tdee": 2310
+    }
+   ],
+   [
+    {
+     "w": 90,
+     "age": 29,
+     "sex": "Male",
+     "days": 2,
+     "life": "feet",
+     "goal": "lose",
+     "rate": 0.5
+    },
+    {
+     "bmr": 1866,
+     "mult": 1.4500000000000002,
+     "tdee": 2380,
+     "lo": 2240,
+     "hi": 2520,
+     "k": 1830,
+     "p": 198,
+     "f": 72,
+     "c": 98,
+     "floored": false,
+     "pf": 2.2,
+     "d": 2,
+     "parts": {
+      "bmr": 1866,
+      "stepK": 135,
+      "jobK": 140,
+      "exK": 0,
+      "tef": 238,
+      "tdee": 2380
+     }
+    },
+    {
+     "bmr": 1866,
+     "stepK": 135,
+     "jobK": 140,
+     "exK": 0,
+     "tef": 238,
+     "tdee": 2380
+    }
+   ],
+   [
+    {
+     "w": 107,
+     "age": 25,
+     "sex": "Male",
+     "days": 6,
+     "life": "phys",
+     "goal": "lose",
+     "rate": 0.75
+    },
+    {
+     "bmr": 2075,
+     "mult": 1.81875,
+     "tdee": 3770,
+     "lo": 3630,
+     "hi": 3890,
+     "k": 2950,
+     "p": 235,
+     "f": 92,
+     "c": 296,
+     "floored": false,
+     "pf": 2.2,
+     "d": 6
+    },
+    {
+     "bmr": 2075,
+     "stepK": 0,
+     "jobK": 0,
+     "exK": 0,
+     "tef": 231,
+     "tdee": 2310
+    }
+   ],
+   [
+    {
+     "w": 98,
+     "age": 60,
+     "sex": "Male",
+     "days": 2,
+     "life": "phys",
+     "goal": "gain",
+     "rate": 0.25
+    },
+    {
+     "bmr": 1417,
+     "mult": 1.525,
+     "tdee": 2160,
+     "lo": 2730,
+     "hi": 3020,
+     "k": 2440,
+     "p": 196,
+     "f": 98,
+     "c": 194,
+     "floored": false,
+     "pf": 2,
+     "d": 2,
+     "own": 1
+    },
+    {
+     "bmr": 1417,
+     "stepK": 0,
+     "jobK": 0,
+     "exK": 0,
+     "tef": 157,
+     "tdee": 1570
+    }
+   ],
+   [
+    {
+     "w": 63,
+     "age": 33,
+     "sex": "Male",
+     "days": 6,
+     "life": "sit",
+     "goal": "lose",
+     "rate": 0.75
+    },
+    {
+     "bmr": 1514,
+     "mult": 1.6687500000000002,
+     "tdee": 2160,
+     "lo": 2050,
+     "hi": 2240,
+     "k": 1520,
+     "p": 139,
+     "f": 59,
+     "c": 108,
+     "floored": false,
+     "pf": 2.2,
+     "d": 6,
+     "parts": {
+      "bmr": 1514,
+      "stepK": 205,
+      "jobK": 227,
+      "exK": 0,
+      "tef": 216,
+      "tdee": 2160
+     }
+    },
+    {
+     "bmr": 1514,
+     "stepK": 205,
+     "jobK": 227,
+     "exK": 0,
+     "tef": 216,
+     "tdee": 2160
+    }
+   ],
+   [
+    {
+     "w": 223,
+     "age": 51,
+     "sex": "Female",
+     "days": 4,
+     "life": "feet",
+     "goal": "maintain",
+     "rate": 0.25
+    },
+    {
+     "bmr": 1341,
+     "mult": 1.6125,
+     "tdee": 2160,
+     "lo": 2620,
+     "hi": 2880,
+     "k": 2160,
+     "p": 182,
+     "f": 86,
+     "c": 165,
+     "floored": false,
+     "pf": 1.8,
+     "d": 4,
+     "own": 1
+    },
+    {
+     "bmr": 1341,
+     "stepK": 0,
+     "jobK": 0,
+     "exK": 0,
+     "tef": 149,
+     "tdee": 1490
+    }
+   ],
+   [
+    {
+     "w": 75,
+     "age": 60,
+     "sex": "Female",
+     "days": 4,
+     "life": "feet",
+     "goal": "gain",
+     "rate": 0.5
+    },
+    {
+     "bmr": 1402,
+     "mult": 1.6125,
+     "tdee": 2260,
+     "lo": 2140,
+     "hi": 2350,
+     "k": 2810,
+     "p": 150,
+     "f": 87,
+     "c": 357,
+     "floored": false,
+     "pf": 2,
+     "d": 4
+    },
+    {
+     "bmr": 1402,
+     "stepK": 0,
+     "jobK": 0,
+     "exK": 0,
+     "tef": 156,
+     "tdee": 1560
+    }
+   ],
+   [
+    {
+     "w": 62,
+     "age": 53,
+     "sex": "Female",
+     "days": 7,
+     "life": "sit",
+     "goal": "gain",
+     "rate": 0.75
+    },
+    {
+     "bmr": 1188,
+     "mult": 1.7125,
+     "tdee": 2030,
+     "lo": 1990,
+     "hi": 2050,
+     "k": 2860,
+     "p": 124,
+     "f": 89,
+     "c": 391,
+     "floored": false,
+     "pf": 2,
+     "d": 7
+    },
+    {
+     "bmr": 1188,
+     "stepK": 0,
+     "jobK": 0,
+     "exK": 0,
+     "tef": 132,
+     "tdee": 1320
+    }
+   ],
+   [
+    {
+     "w": 79,
+     "age": 64,
+     "sex": "Female",
+     "days": 6,
+     "life": "sit",
+     "goal": "gain",
+     "rate": 0.75
+    },
+    {
+     "bmr": 1786,
+     "mult": 1.6687500000000002,
+     "tdee": 2270,
+     "lo": 2170,
+     "hi": 2350,
+     "k": 3100,
+     "p": 158,
+     "f": 99,
+     "c": 394,
+     "floored": false,
+     "pf": 2,
+     "d": 6,
+     "parts": {
+      "bmr": 1786,
+      "stepK": 257,
+      "jobK": 0,
+      "exK": 0,
+      "tef": 227,
+      "tdee": 2270
+     }
+    },
+    {
+     "bmr": 1786,
+     "stepK": 257,
+     "jobK": 0,
+     "exK": 0,
+     "tef": 227,
+     "tdee": 2270
+    }
+   ],
+   [
+    {
+     "w": 73,
+     "age": 52,
+     "sex": "Male",
+     "days": 0,
+     "life": "sit",
+     "goal": "recomp",
+     "rate": 0.75
+    },
+    {
+     "bmr": 1644,
+     "mult": 1.2249999999999999,
+     "tdee": 2010,
+     "lo": 1970,
+     "hi": 2140,
+     "k": 2010,
+     "p": 161,
+     "f": 63,
+     "c": 200,
+     "floored": false,
+     "pf": 2.2,
+     "d": 0
+    },
+    {
+     "bmr": 1644,
+     "stepK": 0,
+     "jobK": 0,
+     "exK": 0,
+     "tef": 183,
+     "tdee": 1830
+    }
+   ],
+   [
+    {
+     "w": 115,
+     "age": 71,
+     "sex": "Female",
+     "days": 7,
+     "life": "feet",
+     "goal": "recomp",
+     "rate": 0.5
+    },
+    {
+     "bmr": 1215,
+     "mult": 1.7874999999999999,
+     "tdee": 2610,
+     "lo": 3460,
+     "hi": 3550,
+     "k": 2610,
+     "p": 253,
+     "f": 96,
+     "c": 184,
+     "floored": false,
+     "pf": 2.2,
+     "d": 7,
+     "own": 1,
+     "parts": {
+      "bmr": 1215,
+      "stepK": 805,
+      "jobK": 91,
+      "exK": 237,
+      "tef": 261,
+      "tdee": 2610
+     }
+    },
+    {
+     "bmr": 1215,
+     "stepK": 805,
+     "jobK": 91,
+     "exK": 237,
+     "tef": 261,
+     "tdee": 2610
+    }
+   ],
+   [
+    {
+     "w": 56,
+     "age": 34,
+     "sex": "Male",
+     "days": 5,
+     "life": "sit",
+     "goal": "maintain",
+     "rate": 0.75
+    },
+    {
+     "bmr": 1508,
+     "mult": 1.60625,
+     "tdee": 2110,
+     "lo": 2030,
+     "hi": 2220,
+     "k": 2110,
+     "p": 101,
+     "f": 75,
+     "c": 258,
+     "floored": false,
+     "pf": 1.8,
+     "d": 5,
+     "parts": {
+      "bmr": 1508,
+      "stepK": 280,
+      "jobK": 113,
+      "exK": 0,
+      "tef": 211,
+      "tdee": 2110
+     }
+    },
+    {
+     "bmr": 1508,
+     "stepK": 280,
+     "jobK": 113,
+     "exK": 0,
+     "tef": 211,
+     "tdee": 2110
+    }
+   ],
+   [
+    {
+     "w": 118,
+     "age": 31,
+     "sex": "Male",
+     "days": 6,
+     "life": "phys",
+     "goal": "recomp",
+     "rate": 0.5
+    },
+    {
+     "bmr": 2124,
+     "mult": 1.81875,
+     "tdee": 3260,
+     "lo": 3120,
+     "hi": 3380,
+     "k": 3260,
+     "p": 260,
+     "f": 120,
+     "c": 285,
+     "floored": false,
+     "pf": 2.2,
+     "d": 6,
+     "parts": {
+      "bmr": 2124,
+      "stepK": 384,
+      "jobK": 159,
+      "exK": 266,
+      "tef": 326,
+      "tdee": 3260
+     }
+    },
+    {
+     "bmr": 2124,
+     "stepK": 384,
+     "jobK": 159,
+     "exK": 266,
+     "tef": 326,
+     "tdee": 3260
+    }
+   ],
+   [
+    {
+     "w": 102,
+     "age": 47,
+     "sex": "Male",
+     "days": 7,
+     "life": "phys",
+     "goal": "recomp",
+     "rate": 0.5
+    },
+    {
+     "bmr": 1821,
+     "mult": 1.8625,
+     "tdee": 3390,
+     "lo": 3320,
+     "hi": 3410,
+     "k": 3390,
+     "p": 224,
+     "f": 105,
+     "c": 387,
+     "floored": false,
+     "pf": 2.2,
+     "d": 7
+    },
+    {
+     "bmr": 1821,
+     "stepK": 0,
+     "jobK": 0,
+     "exK": 0,
+     "tef": 202,
+     "tdee": 2020
+    }
+   ],
+   [
+    {
+     "w": 114,
+     "age": 61,
+     "sex": "Male",
+     "days": 3,
+     "life": "feet",
+     "goal": "lose",
+     "rate": 0.25
+    },
+    {
+     "bmr": 2365,
+     "mult": 1.53125,
+     "tdee": 3710,
+     "lo": 3560,
+     "hi": 3880,
+     "k": 3430,
+     "p": 251,
+     "f": 91,
+     "c": 402,
+     "floored": false,
+     "pf": 2.2,
+     "d": 3,
+     "parts": {
+      "bmr": 2365,
+      "stepK": 798,
+      "jobK": 177,
+      "exK": 0,
+      "tef": 371,
+      "tdee": 3710
+     }
+    },
+    {
+     "bmr": 2365,
+     "stepK": 798,
+     "jobK": 177,
+     "exK": 0,
+     "tef": 371,
+     "tdee": 3710
+    }
+   ],
+   [
+    {
+     "w": 111,
+     "age": 63,
+     "sex": "Female",
+     "days": 7,
+     "life": "feet",
+     "goal": "maintain",
+     "rate": 0.25
+    },
+    {
+     "bmr": 1578,
+     "mult": 1.7874999999999999,
+     "tdee": 2880,
+     "lo": 2820,
+     "hi": 2900,
+     "k": 2880,
+     "p": 200,
+     "f": 89,
+     "c": 320,
+     "floored": false,
+     "pf": 1.8,
+     "d": 7,
+     "parts": {
+      "bmr": 1578,
+      "stepK": 777,
+      "jobK": 237,
+      "exK": 0,
+      "tef": 288,
+      "tdee": 2880
+     }
+    },
+    {
+     "bmr": 1578,
+     "stepK": 777,
+     "jobK": 237,
+     "exK": 0,
+     "tef": 288,
+     "tdee": 2880
+    }
+   ],
+   [
+    {
+     "w": 236,
+     "age": 54,
+     "sex": "Female",
+     "days": 1,
+     "life": "phys",
+     "goal": "maintain",
+     "rate": 0.5
+    },
+    {
+     "bmr": 1621,
+     "mult": 1.44375,
+     "tdee": 2290,
+     "lo": 2140,
+     "hi": 2420,
+     "k": 2290,
+     "p": 150,
+     "f": 86,
+     "c": 229,
+     "floored": false,
+     "pf": 1.4,
+     "d": 1,
+     "parts": {
+      "bmr": 1621,
+      "stepK": 161,
+      "jobK": 122,
+      "exK": 161,
+      "tef": 229,
+      "tdee": 2290
+     }
+    },
+    {
+     "bmr": 1621,
+     "stepK": 161,
+     "jobK": 122,
+     "exK": 161,
+     "tef": 229,
+     "tdee": 2290
+    }
+   ],
+   [
+    {
+     "w": 98,
+     "age": 72,
+     "sex": "Female",
+     "days": 7,
+     "life": "feet",
+     "goal": "lose",
+     "rate": 0.25
+    },
+    {
+     "bmr": 1659,
+     "mult": 1.7874999999999999,
+     "tdee": 2140,
+     "lo": 2070,
+     "hi": 2160,
+     "k": 1860,
+     "p": 216,
+     "f": 84,
+     "c": 60,
+     "floored": false,
+     "pf": 2.2,
+     "d": 7,
+     "parts": {
+      "bmr": 1659,
+      "stepK": 147,
+      "jobK": 124,
+      "exK": 0,
+      "tef": 214,
+      "tdee": 2140
+     }
+    },
+    {
+     "bmr": 1659,
+     "stepK": 147,
+     "jobK": 124,
+     "exK": 0,
+     "tef": 214,
+     "tdee": 2140
+    }
+   ],
+   [
+    {
+     "w": 60,
+     "age": 47,
+     "sex": "Male",
+     "days": 1,
+     "life": "sit",
+     "goal": "lose",
+     "rate": 0.75
+    },
+    {
+     "bmr": 1420,
+     "mult": 1.29375,
+     "tdee": 1860,
+     "lo": 1730,
+     "hi": 1980,
+     "k": 1500,
+     "p": 132,
+     "f": 48,
+     "c": 135,
+     "floored": true,
+     "pf": 2.2,
+     "d": 1,
+     "parts": {
+      "bmr": 1420,
+      "stepK": 195,
+      "jobK": 0,
+      "exK": 59,
+      "tef": 186,
+      "tdee": 1860
+     }
+    },
+    {
+     "bmr": 1420,
+     "stepK": 195,
+     "jobK": 0,
+     "exK": 59,
+     "tef": 186,
+     "tdee": 1860
+    }
+   ],
+   [
+    {
+     "w": 160,
+     "age": 51,
+     "sex": "Male",
+     "days": 1,
+     "life": "sit",
+     "goal": "lose",
+     "rate": 0.75
+    },
+    {
+     "bmr": 1607,
+     "mult": 1.29375,
+     "tdee": 2470,
+     "lo": 2320,
+     "hi": 2600,
+     "k": 1950,
+     "p": 160,
+     "f": 58,
+     "c": 197,
+     "floored": false,
+     "pf": 2.2,
+     "d": 1,
+     "parts": {
+      "bmr": 1607,
+      "stepK": 236,
+      "jobK": 241,
+      "exK": 143,
+      "tef": 247,
+      "tdee": 2470
+     }
+    },
+    {
+     "bmr": 1607,
+     "stepK": 236,
+     "jobK": 241,
+     "exK": 143,
+     "tef": 247,
+     "tdee": 2470
+    }
+   ],
+   [
+    {
+     "w": 96,
+     "age": 65,
+     "sex": "Female",
+     "days": 4,
+     "life": "phys",
+     "goal": "lose",
+     "rate": 0.25
+    },
+    {
+     "bmr": 1468,
+     "mult": 1.6875,
+     "tdee": 2090,
+     "lo": 1960,
+     "hi": 2180,
+     "k": 1810,
+     "p": 211,
+     "f": 77,
+     "c": 68,
+     "floored": false,
+     "pf": 2.2,
+     "d": 4,
+     "parts": {
+      "bmr": 1468,
+      "stepK": 144,
+      "jobK": 110,
+      "exK": 158,
+      "tef": 209,
+      "tdee": 2090
+     }
+    },
+    {
+     "bmr": 1468,
+     "stepK": 144,
+     "jobK": 110,
+     "exK": 158,
+     "tef": 209,
+     "tdee": 2090
+    }
+   ],
+   [
+    {
+     "w": 54,
+     "age": 52,
+     "sex": "Male",
+     "days": 6,
+     "life": "sit",
+     "goal": "gain",
+     "rate": 0.75
+    },
+    {
+     "bmr": 1391,
+     "mult": 1.6687500000000002,
+     "tdee": 2270,
+     "lo": 2180,
+     "hi": 2350,
+     "k": 3100,
+     "p": 108,
+     "f": 98,
+     "c": 447,
+     "floored": false,
+     "pf": 2,
+     "d": 6,
+     "parts": {
+      "bmr": 1391,
+      "stepK": 270,
+      "jobK": 209,
+      "exK": 170,
+      "tef": 227,
+      "tdee": 2270
+     }
+    },
+    {
+     "bmr": 1391,
+     "stepK": 270,
+     "jobK": 209,
+     "exK": 170,
+     "tef": 227,
+     "tdee": 2270
+    }
+   ],
+   [
+    {
+     "w": 143,
+     "age": 29,
+     "sex": "Female",
+     "days": 4,
+     "life": "feet",
+     "goal": "recomp",
+     "rate": 0.25
+    },
+    {
+     "bmr": 1518,
+     "mult": 1.6125,
+     "tdee": 2170,
+     "lo": 2030,
+     "hi": 2260,
+     "k": 2170,
+     "p": 143,
+     "f": 76,
+     "c": 229,
+     "floored": false,
+     "pf": 2.2,
+     "d": 4,
+     "parts": {
+      "bmr": 1518,
+      "stepK": 324,
+      "jobK": 0,
+      "exK": 107,
+      "tef": 217,
+      "tdee": 2170
+     }
+    },
+    {
+     "bmr": 1518,
+     "stepK": 324,
+     "jobK": 0,
+     "exK": 107,
+     "tef": 217,
+     "tdee": 2170
+    }
+   ],
+   [
+    {
+     "w": 204,
+     "age": 35,
+     "sex": "Female",
+     "days": 7,
+     "life": "phys",
+     "goal": "lose",
+     "rate": 0.75
+    },
+    {
+     "bmr": 1702,
+     "mult": 1.8625,
+     "tdee": 2690,
+     "lo": 2630,
+     "hi": 2710,
+     "k": 1900,
+     "p": 204,
+     "f": 74,
+     "c": 105,
+     "floored": false,
+     "pf": 2.2,
+     "d": 7,
+     "parts": {
+      "bmr": 1702,
+      "stepK": 463,
+      "jobK": 255,
+      "exK": 0,
+      "tef": 269,
+      "tdee": 2690
+     }
+    },
+    {
+     "bmr": 1702,
+     "stepK": 463,
+     "jobK": 255,
+     "exK": 0,
+     "tef": 269,
+     "tdee": 2690
+    }
+   ],
+   [
+    {
+     "w": 103,
+     "age": 26,
+     "sex": "Female",
+     "days": 3,
+     "life": "sit",
+     "goal": "gain",
+     "rate": 0.25
+    },
+    {
+     "bmr": 1764,
+     "mult": 1.45625,
+     "tdee": 2570,
+     "lo": 2430,
+     "hi": 2730,
+     "k": 2840,
+     "p": 206,
+     "f": 88,
+     "c": 306,
+     "floored": false,
+     "pf": 2,
+     "d": 3
+    },
+    {
+     "bmr": 1764,
+     "stepK": 0,
+     "jobK": 0,
+     "exK": 0,
+     "tef": 196,
+     "tdee": 1960
+    }
+   ],
+   [
+    {
+     "w": 55,
+     "age": 70,
+     "sex": "Male",
+     "days": 4,
+     "life": "phys",
+     "goal": "maintain",
+     "rate": 0.25
+    },
+    {
+     "bmr": 1897,
+     "mult": 1.6875,
+     "tdee": 2280,
+     "lo": 970,
+     "hi": 1150,
+     "k": 2280,
+     "p": 99,
+     "f": 62,
+     "c": 332,
+     "floored": false,
+     "pf": 1.8,
+     "d": 4,
+     "own": 1,
+     "parts": {
+      "bmr": 1897,
+      "stepK": 83,
+      "jobK": 0,
+      "exK": 72,
+      "tef": 228,
+      "tdee": 2280
+     }
+    },
+    {
+     "bmr": 1897,
+     "stepK": 83,
+     "jobK": 0,
+     "exK": 72,
+     "tef": 228,
+     "tdee": 2280
+    }
+   ],
+   [
+    {
+     "w": 124,
+     "age": 57,
+     "sex": "Male",
+     "days": 3,
+     "life": "sit",
+     "goal": "gain",
+     "rate": 0.25
+    },
+    {
+     "bmr": 1314,
+     "mult": 1.45625,
+     "tdee": 1850,
+     "lo": 1750,
+     "hi": 1980,
+     "k": 2130,
+     "p": 112,
+     "f": 68,
+     "c": 268,
+     "floored": false,
+     "pf": 2,
+     "d": 3,
+     "parts": {
+      "bmr": 1314,
+      "stepK": 183,
+      "jobK": 99,
+      "exK": 74,
+      "tef": 185,
+      "tdee": 1850
+     }
+    },
+    {
+     "bmr": 1314,
+     "stepK": 183,
+     "jobK": 99,
+     "exK": 74,
+     "tef": 185,
+     "tdee": 1850
+    }
+   ],
+   [
+    {
+     "w": 53,
+     "age": 32,
+     "sex": "Male",
+     "days": 3,
+     "life": "sit",
+     "goal": "lose",
+     "rate": 0.25
+    },
+    {
+     "bmr": 1400,
+     "mult": 1.45625,
+     "tdee": 2200,
+     "lo": 2090,
+     "hi": 2330,
+     "k": 1920,
+     "p": 117,
+     "f": 55,
+     "c": 239,
+     "floored": false,
+     "pf": 2.2,
+     "d": 3,
+     "parts": {
+      "bmr": 1400,
+      "stepK": 371,
+      "jobK": 210,
+      "exK": 0,
+      "tef": 220,
+      "tdee": 2200
+     }
+    },
+    {
+     "bmr": 1400,
+     "stepK": 371,
+     "jobK": 210,
+     "exK": 0,
+     "tef": 220,
+     "tdee": 2200
+    }
+   ],
+   [
+    {
+     "w": 99,
+     "age": 21,
+     "sex": "Female",
+     "days": 6,
+     "life": "sit",
+     "goal": "recomp",
+     "rate": 0.25
+    },
+    {
+     "bmr": 1668,
+     "mult": 1.6687500000000002,
+     "tdee": 2780,
+     "lo": 2670,
+     "hi": 2880,
+     "k": 2780,
+     "p": 218,
+     "f": 86,
+     "c": 284,
+     "floored": false,
+     "pf": 2.2,
+     "d": 6
+    },
+    {
+     "bmr": 1668,
+     "stepK": 0,
+     "jobK": 0,
+     "exK": 0,
+     "tef": 185,
+     "tdee": 1850
+    }
+   ],
+   [
+    {
+     "w": 101,
+     "age": 60,
+     "sex": "Female",
+     "days": 0,
+     "life": "sit",
+     "goal": "gain",
+     "rate": 0.5
+    },
+    {
+     "bmr": 1612,
+     "mult": 1.2249999999999999,
+     "tdee": 2870,
+     "lo": 2830,
+     "hi": 2990,
+     "k": 3420,
+     "p": 202,
+     "f": 81,
+     "c": 471,
+     "floored": false,
+     "pf": 2,
+     "d": 0,
+     "parts": {
+      "bmr": 1612,
+      "stepK": 505,
+      "jobK": 242,
+      "exK": 227,
+      "tef": 287,
+      "tdee": 2870
+     }
+    },
+    {
+     "bmr": 1612,
+     "stepK": 505,
+     "jobK": 242,
+     "exK": 227,
+     "tef": 287,
+     "tdee": 2870
+    }
+   ],
+   [
+    {
+     "w": 143,
+     "age": 54,
+     "sex": "Male",
+     "days": 2,
+     "life": "phys",
+     "goal": "gain",
+     "rate": 0.75
+    },
+    {
+     "bmr": 1384,
+     "mult": 1.525,
+     "tdee": 1870,
+     "lo": 1770,
+     "hi": 1970,
+     "k": 2700,
+     "p": 130,
+     "f": 91,
+     "c": 340,
+     "floored": false,
+     "pf": 2,
+     "d": 2,
+     "parts": {
+      "bmr": 1384,
+      "stepK": 97,
+      "jobK": 0,
+      "exK": 204,
+      "tef": 187,
+      "tdee": 1870
+     }
+    },
+    {
+     "bmr": 1384,
+     "stepK": 97,
+     "jobK": 0,
+     "exK": 204,
+     "tef": 187,
+     "tdee": 1870
+    }
+   ],
+   [
+    {
+     "w": 198,
+     "age": 29,
+     "sex": "Female",
+     "days": 4,
+     "life": "feet",
+     "goal": "maintain",
+     "rate": 0.75
+    },
+    {
+     "bmr": 1755,
+     "mult": 1.6125,
+     "tdee": 2830,
+     "lo": 2680,
+     "hi": 2940,
+     "k": 2830,
+     "p": 162,
+     "f": 88,
+     "c": 348,
+     "floored": false,
+     "pf": 1.8,
+     "d": 4
+    },
+    {
+     "bmr": 1755,
+     "stepK": 0,
+     "jobK": 0,
+     "exK": 0,
+     "tef": 195,
+     "tdee": 1950
+    }
+   ],
+   [
+    {
+     "w": 74,
+     "age": 59,
+     "sex": "Female",
+     "days": 7,
+     "life": "feet",
+     "goal": "lose",
+     "rate": 0.25
+    },
+    {
+     "bmr": 1843,
+     "mult": 1.7874999999999999,
+     "tdee": 3290,
+     "lo": 2590,
+     "hi": 2660,
+     "k": 3020,
+     "p": 163,
+     "f": 74,
+     "c": 426,
+     "floored": false,
+     "pf": 2.2,
+     "d": 7,
+     "own": 1
+    },
+    {
+     "bmr": 1843,
+     "stepK": 0,
+     "jobK": 0,
+     "exK": 0,
+     "tef": 205,
+     "tdee": 2050
+    }
+   ]
+  ],
+  "adapt": [
+   {
+    "days": 8,
+    "need": 14,
+    "wts": 0,
+    "span": 0,
+    "win": 28
+   },
+   {
+    "days": 19,
+    "need": 14,
+    "wts": 1,
+    "span": 0,
+    "win": 28
+   },
+   {
+    "days": 24,
+    "need": 14,
+    "wts": 8,
+    "span": 18,
+    "win": 28,
+    "tdee": 1920,
+    "avg": 2222,
+    "kgwk": 0.27
+   },
+   {
+    "days": 22,
+    "need": 14,
+    "wts": 6,
+    "span": 23,
+    "win": 28,
+    "tdee": 2000,
+    "avg": 2179,
+    "kgwk": 0.16
+   },
+   {
+    "days": 24,
+    "need": 14,
+    "wts": 8,
+    "span": 27,
+    "win": 38,
+    "tdee": 2200,
+    "avg": 2126,
+    "kgwk": -0.07
+   },
+   {
+    "days": 25,
+    "need": 14,
+    "wts": 13,
+    "span": 23,
+    "win": 28,
+    "tdee": 2460,
+    "avg": 2216,
+    "kgwk": -0.23
+   },
+   {
+    "days": 20,
+    "need": 14,
+    "wts": 2,
+    "span": 12,
+    "win": 28
+   },
+   {
+    "days": 21,
+    "need": 14,
+    "wts": 10,
+    "span": 24,
+    "win": 28,
+    "tdee": 2690,
+    "avg": 2235,
+    "kgwk": -0.42
+   },
+   {
+    "days": 24,
+    "need": 14,
+    "wts": 10,
+    "span": 22,
+    "win": 28,
+    "tdee": 2170,
+    "avg": 2232,
+    "kgwk": 0.06
+   },
+   {
+    "days": 12,
+    "need": 14,
+    "wts": 11,
+    "span": 25,
+    "win": 28
+   }
+  ],
+  "use": [
+   [
+    "Lose weight",
+    1520,
+    46,
+    127,
+    1520
+   ],
+   [
+    "Gain muscle",
+    2170,
+    65,
+    246,
+    2170
+   ],
+   [
+    "Maintain",
+    1920,
+    58,
+    200,
+    1920
+   ],
+   [
+    "Lose weight",
+    1600,
+    48,
+    142,
+    1600
+   ],
+   [
+    "Gain muscle",
+    2250,
+    68,
+    260,
+    2250
+   ],
+   [
+    "Maintain",
+    2000,
+    60,
+    215,
+    2000
+   ],
+   [
+    "Lose weight",
+    1800,
+    54,
+    179,
+    1800
+   ],
+   [
+    "Gain muscle",
+    2450,
+    74,
+    296,
+    2450
+   ],
+   [
+    "Maintain",
+    2200,
+    66,
+    252,
+    2200
+   ],
+   [
+    "Lose weight",
+    2060,
+    62,
+    226,
+    2060
+   ],
+   [
+    "Gain muscle",
+    2710,
+    81,
+    345,
+    2710
+   ],
+   [
+    "Maintain",
+    2460,
+    74,
+    299,
+    2460
+   ],
+   [
+    "Lose weight",
+    2290,
+    69,
+    267,
+    2290
+   ],
+   [
+    "Gain muscle",
+    2940,
+    88,
+    387,
+    2940
+   ],
+   [
+    "Maintain",
+    2690,
+    81,
+    340,
+    2690
+   ],
+   [
+    "Lose weight",
+    1770,
+    53,
+    173,
+    1770
+   ],
+   [
+    "Gain muscle",
+    2420,
+    73,
+    291,
+    2420
+   ],
+   [
+    "Maintain",
+    2170,
+    65,
+    246,
+    2170
+   ]
+  ]
+ }
+}

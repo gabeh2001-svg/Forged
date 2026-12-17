@@ -35,16 +35,12 @@
 .cyw2{display:flex;align-items:center;gap:12px;height:100%}.cyw2 svg{width:74px;height:74px;flex:none}`;document.head.appendChild(st)})();
 const CYC=()=>{S.cyc=S.cyc||{};const c=S.cyc;c.p=c.p||[];c.d=c.d||{};return c};
 const cycOn=()=>!!(S.cyc&&S.cyc.on);
-const cyDD=(a,b)=>Math.round((new Date(b+'T12:00')-new Date(a+'T12:00'))/864e5);
-const med=a=>{if(!a.length)return null;const s=a.slice().sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
-function cycTidy(){const c=CYC(),t=realToday();c.p.sort((a,b)=>a.s<b.s?-1:1);c.p.forEach(x=>{if(!x.e&&cyDD(x.s,t)>9)x.e=addDays(x.s,Math.max(2,Math.round(cycStats().pl||5))-1)})}
-function cycStats(){const c=CYC(),P=c.p.slice().sort((a,b)=>a.s<b.s?-1:1),L=[];for(let i=1;i<P.length;i++){const n=cyDD(P[i-1].s,P[i].s);if(n>=15&&n<=60)L.push(n)}
- const last=L.slice(-6),len=last.length>=1?Math.round(med(last)):(+c.len||28),pls=P.filter(x=>x.e).slice(-6).map(x=>cyDD(x.s,x.e)+1),pl=pls.length?Math.round(med(pls)):(+c.plen||5);
- const sd=last.length>=3?Math.sqrt(last.reduce((a,x)=>a+(x-len)**2,0)/last.length):0;return{len,pl,L:last,n:last.length,sd,P}}
-function cycNow(d){d=d||realToday();const c=CYC(),st=cycStats(),P=st.P.filter(x=>x.s<=d);if(!P.length)return null;const cur=P[P.length-1],day=cyDD(cur.s,d)+1,next=addDays(cur.s,st.len*Math.max(1,Math.ceil(day/st.len))),ov=addDays(next,-14);
- const inP=cur.e?d<=cur.e:day<=Math.max(st.pl,1)+(cur.e===undefined||cur.e===null?0:0),ongoing=!cur.e&&day<=10;
- const ovd=cyDD(d,ov);let ph=inP||ongoing&&day<=st.pl?'period':Math.abs(ovd)<=1?'ovulation':ovd>1?'follicular':'luteal';if(day>st.len+3)ph='late';
- return{day,next,ov,ph,cur,st,toNext:cyDD(d,next),ongoing:!cur.e}}
+// the cycle maths now lives in src/lib/cycle.js (2.0 Phase 2); these are the app's handles on it
+const cyDD=(a,b)=>SWL.dates.dayGap(b,a);
+const med=SWL.cycle.median;
+function cycTidy(){SWL.cycle.tidy(CYC(),realToday())}
+function cycStats(){return SWL.cycle.stats(CYC())}
+function cycNow(d){return SWL.cycle.now(CYC(),d||realToday(),pmsLen())}
 const CYPH={period:['Period','Train as you feel. Research finds only small, personal differences across the cycle, so there’s no need to skip sessions you’re up for.'],
  follicular:['Follicular phase','Many people feel their strongest in the days after a period, so it can be a good time for harder sessions if you feel up to it.'],
  ovulation:['Around ovulation (estimate)','Energy is often good now. If anything feels off, an easier day is fine.'],
