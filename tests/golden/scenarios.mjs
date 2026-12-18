@@ -136,7 +136,24 @@ const TRAIN_RUN=String(function(){
 const WORKOUT_RUN=String(function(){S.fold={'plan:Your plans':0,'plan:Reports':0};S.wlog=[{n:'Upper',done:3,of:3,d:addDays(realToday(),-2)}];tab='plan';D=null;render();
  const out=[];[...document.querySelectorAll('#app>*')].forEach(e=>{if(e.matches('nav,.navfade'))return;const h=e.querySelector(':scope>h2,:scope b,:scope .lab');out.push([e.tagName.toLowerCase(),[...e.classList].filter(c=>!/^(fhid|shut|fd|glide2)$/.test(c)).sort().join('.'),(e.matches('h3')?e.dataset.t||e.textContent:h?h.textContent:'').trim().replace(/\s+/g,' ').slice(0,40)])});
  return{cards:out,actions:[...new Set([...document.querySelectorAll('#app [data-a]')].map(e=>e.dataset.a))].sort()}});
+
+// Diet in depth (2.0 Phase 7): before Diet is rebuilt as one view, every block's full text and every button it offers,
+// in six situations. Text is the visible text (innerText), so hidden or folded content doesn't count.
+const DIETX_DUMP=String.raw`;const out=[];[...document.querySelectorAll('#app>*')].forEach(e=>{if(e.matches('nav,.navfade,script,style'))return;const cs=getComputedStyle(e);if(cs.display==='none')return;
+ out.push({el:e.tagName.toLowerCase()+'.'+[...e.classList].filter(c=>!/^(fhid|shut|fd|glide2|in|on|op)$/.test(c)).sort().join('.'),text:(e.innerText||'').replace(/\s+/g,' ').trim().slice(0,600),
+  acts:[...new Set([...e.querySelectorAll('[data-a]')].filter(x=>getComputedStyle(x).display!=='none').map(x=>x.dataset.a+(x.dataset.i!=null?':'+x.dataset.i:'')))].sort()})});return out`;
+const dx=body=>String(function(){/*B*/}).replace('/*B*/',body+DIETX_DUMP);
+const DX_RICH="const t=realToday();S.fold={'diet:Nutrition':0,'diet:Body and habits':0};S.meals={};S.meals[t]=[{n:'Porridge',k:350,p:12,f:8,c:55,fb:6},{n:'Chicken salad',k:450,p:40,f:18,c:20,rough:1}];S.macros={};S.macros[t]={k:800,p:52,f:26,c:75,fb:6};S.saved=[{n:'Porridge',k:350,p:12,f:8,c:55}];S.burn={};S.burn[t]=300;";
+const DX_HEAVY=DX_RICH+"S.eat=[{n:'Breakfast',t:'08:00'},{n:'Lunch',t:'12:30'},{n:'Dinner',t:'19:00'}];S.fast={on:1,plan:'16:8',start:'12:00',rem:1,long:null};S.cyc={on:true,asked:1,p:[{s:addDays(t,-12)}],d:{}};S.bm={};[1,3,5,8,12].forEach(i=>{S.bm[addDays(t,-i)]={w:82+i*.1}});S.fp={d:{},skip:{}};S.fp.d[addDays(t,1)]=[{n:'Chilli',k:600,p:40,f:20,c:50}];S.prep={};S.water={};S.water[t]=1250;S.recipes=[{n:'Chilli',sv:4,items:[{n:'Beef mince',g:500,k:1250,p:100,f:90,c:0}]}];S.rth=[{n:'Oat bar',s:55}];S.rsave=[{c:'5000159459228',n:'Oat bar',b:'Brand',s:55,R:{n:'Oat bar'},at:1}];";
+const DIETX_AREA=[
+ {name:'new user, nothing logged',clock:'2026-12-17T13:10:00Z',run:dx("S.meals={};S.macros={};S.fold={};tab='diet';render();")},
+ {name:'a day with food',clock:'2026-12-17T13:10:00Z',run:dx(DX_RICH+"tab='diet';render();")},
+ {name:'sections folded',clock:'2026-12-17T13:10:00Z',run:dx(DX_RICH.replace("S.fold={'diet:Nutrition':0,'diet:Body and habits':0}","S.fold={}")+"tab='diet';render();")},
+ {name:'heavy user',clock:'2026-12-17T13:10:00Z',run:dx(DX_HEAVY+"tab='diet';render();")},
+ {name:'heavy user in pounds',clock:'2026-12-17T13:10:00Z',run:dx(DX_HEAVY+"S.setup.u='lb';tab='diet';render();")},
+ {name:'looking at yesterday',clock:'2026-12-17T13:10:00Z',run:dx(DX_HEAVY+"S.meals[addDays(t,-1)]=[{n:'Toast',k:250,p:8,f:6,c:40}];VD=addDays(t,-1);tab='diet';render();")}];
 export const AREAS={
+ dietx:DIETX_AREA,
  workout:[{name:'a plan and a recent workout',clock:'2026-12-17T10:30:00Z',run:WORKOUT_RUN}],
  training:[{name:'winter',clock:'2026-12-17T10:30:00Z',run:TRAIN_RUN}],
  diet:[{name:'a day with food',clock:'2026-12-17T13:10:00Z',run:DIET_RUN},{name:'sections folded',clock:'2026-12-17T13:10:00Z',run:DIET_RUN.replace("S.fold={'diet:Nutrition':0,'diet:Body and habits':0}","S.fold={}")}],

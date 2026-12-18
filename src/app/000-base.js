@@ -349,8 +349,8 @@ const TOUR=[
  {t:'diet',q:'.card',n:-1,h:'Body metrics',p:'Log your scale readings. They save for the day, and your last entry shows faintly as a guide.'},
  {t:'plan',q:'.card',h:'Start any workout',p:'Pick a plan and day, then follow the guided session. Set the rest between sets here. It’s saved with that day.'},
  {t:'plan',q:'[data-a=newp]',h:'Your plans',p:'Build a plan with as many days as you like. Tap the circle to make a plan active, and it fills your week on Home. Tap a plan to edit it, swipe left to delete.'},
- {t:'timer',q:'.card',h:'Set counter',p:'Tap +1 after each set. Turn on auto-start rest and your rest timer begins on its own.'},
- {t:'timer',q:'.card',n:1,h:'Rest timer',p:'Tap a preset or set your own time under Custom. Pause holds it if you get interrupted.'},
+ {t:'timer',q:'.tmsets',h:'Set counter',p:'Tap +1 set after each set. Turn on “Start rest after each set” and your rest timer begins on its own.'},
+ {t:'timer',q:'.tmrest',h:'Rest timer',p:'Tap a preset or set your own time under Custom. Pause holds it if you get interrupted.'},
  {t:'timer',q:'[data-a=tnew]',h:'Your timers',p:'Save the sets and rest for an exercise. Tap one to run it, Edit to change it, or swipe left to delete.'}];
 /* tourShow(): an older copy, replaced later (removed in 2.0 Phase 7) */
 let RCOUNT=0; // counts full redraws (2.0 Phase 3)
@@ -428,7 +428,7 @@ TOUR.length=0;TOUR.push(
  {t:'plan',q:'.card',h:'Start any workout',p:'Pick a plan and day, then start the guided session. Set the rest between sets here. It’s saved with that day.'},
  {t:'plan',q:'[data-a=newp]',h:'Your plans',p:'Build a plan with as many days as you like. Tap the circle to make a plan active, and it fills your week on Home. Tap a plan to edit it, swipe left to delete.'},
  {t:'timer',q:'[data-a=tal]',h:'Your turn',p:'Tap +1 set to count a set.',base:()=>(S.tal||{})[today()]||0,ok:b=>((S.tal||{})[today()]||0)>b},
- {t:'timer',q:'.card',n:1,h:'Rest timer',p:'Tap a preset or set your own time under Custom. Pause holds it if you get interrupted.'},
+ {t:'timer',q:'.tmrest',h:'Rest timer',p:'Tap a preset or set your own time under Custom. Pause holds it if you get interrupted.'},
  {t:'timer',q:'[data-a=tnew]',h:'Your timers',p:'Save the sets and rest for an exercise. Tap one to run it, Edit to change it, or swipe left to delete.'});
 /* tourShow(): an older copy, replaced later (removed in 2.0 Phase 7) */
 setInterval(()=>{if(TU==null||TU>=TOUR.length)return;const s=TOUR[TU];if(s&&s.ok&&TB&&TB.i===TU&&s.ok(TB.b)){s.after&&s.after();TU++;TB=null;navigator.vibrate&&navigator.vibrate(12);save();render()}},300);
@@ -739,16 +739,14 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!
  {t:'diet',q:'.dp',h:'Today so far',p:'Shows how much of your calories and macros you’ve had. On a past day it becomes a summary of whether you hit your goals.'},
  {t:'diet',q:'[data-a=editgoal]',h:'Your goals',p:'Tap any goal number to change it.'},
  {t:'diet',q:'.scanb',h:'Scan label',p:'Take a photo of a nutrition label. Swell reads it on your phone and highlights anything it isn’t sure of, so you can check it.'},
- {t:'diet',q:'[data-a=msv]',h:'Your turn',p:'Tap Save for later. Meals you add with it on go into Saved meals, ready to add again in one tap.',ok:()=>!!M.sv,after:()=>{M.sv=false}},
- {t:'diet',q:'.card',pick:H('Saved meals'),h:'Saved meals',p:'Tap a saved meal and Swell asks if you’ve eaten it today. Add a picture to spot it quickly. Swipe left to delete.'},
  {t:'diet',q:'.card',pick:H('Body metrics'),h:'Body metrics',p:'Your scale readings stay saved until you change them. Log a new weight and Swell estimates the rest, shown in grey under each one.'},
  {t:'diet',q:'.eat',h:'Eating schedule',p:'Add your meal times. Swell nudges you on Home, and “Add reminders to my calendar” gets your phone to notify you.'},
- {t:'plan',q:'.dp',h:'Today’s workout',p:'Tracks how many exercises you’ve done. On a past day it shows whether the workout was done, part done or missed.'},
+ {t:'plan',q:'.wkst',h:'Today’s workout',p:'Tracks how many exercises you’ve done. On a past day it shows whether the workout was done, part done or missed.'},
  {t:'plan',q:'.card',pick:H('Start workout'),h:'Start any workout',p:'Pick a plan and day, then start the guided session. Set the rest between sets here. It’s saved with that day.'},
  {t:'plan',q:'[data-a=newp]',h:'Your plans',p:'Build a plan with strength or cardio exercises and supersets. Tap the circle to make a plan active and it fills your week on Home. Tap a plan to edit it, swipe left to delete.'},
  {t:'plan',q:'[data-a=imp]',h:'Paste a plan',p:'Already have a plan written out? Paste it here and Swell builds it for you.'},
  {t:'timer',q:'[data-a=tal]',h:'Your turn',p:'Tap +1 set to count a set. Turn on auto-start rest and your rest timer begins on its own.',base:()=>(S.tal||{})[today()]||0,ok:b=>((S.tal||{})[today()]||0)>b},
- {t:'timer',q:'.card',n:1,h:'Rest timer',p:'Tap a preset or set your own time under Custom. Pause holds it if you get interrupted.'},
+ {t:'timer',q:'.tmrest',h:'Rest timer',p:'Tap a preset or set your own time under Custom. Pause holds it if you get interrupted.'},
  {t:'timer',q:'[data-a=tnew]',h:'Your timers',p:'Save the sets and rest for an exercise. Tap one to run it, Edit to change it, or swipe left to delete.'})})();
 /* ---------- v17: height, required info prompt, food estimates ---------- */
 let EST=null;
@@ -820,13 +818,21 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!
 function tDots(){return`<div class="tdots" aria-hidden="true">${TOUR.map((_,i)=>`<i class="${i<=TU?'on':''}"></i>`).join('')}</div>`}
 function swapCard(cd,pos,html,k){const go=()=>{cd.style.cssText=pos;cd.innerHTML=html;cd.dataset.k=k;cd.animate([{opacity:0,transform:'translateY(16px) scale(.97)'},{opacity:1,transform:'none'}],{duration:380,easing:'cubic-bezier(.2,.8,.2,1)'})};
  if(!cd.innerHTML)return go();const a=cd.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-10px) scale(.97)'}],{duration:170,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'});a.onfinish=()=>{go();a.cancel()}}
+let TWAIT=null;
 function tourShow(){let o=$('#tour');if(TU==null||!S.user||!S.setup.done){TEL=null;if(o&&!o.dataset.out){o.dataset.out=1;const a=o.animate([{opacity:1},{opacity:0}],{duration:260,fill:'forwards'});a.onfinish=()=>o.remove()}return}
  if(o&&o.dataset.out){o.remove();o=null}
  if(!o){o=document.createElement('div');o.id='tour';o.innerHTML='<div class="tbk"></div><div class="tring" style="opacity:0"></div><div class="tcard"></div>';document.body.appendChild(o);o.animate([{opacity:0},{opacity:1}],{duration:320,easing:'ease-out'})}
  const bk=o.querySelector('.tbk'),rg=o.querySelector('.tring'),cd=o.querySelector('.tcard');
  if(TU>=TOUR.length){TEL=null;if(tab!=='home'){tab='home';return render()}rg.style.opacity=0;bk.style.background='rgba(4,6,12,.76)';bk.style.pointerEvents='';if(cd.dataset.k!=='end')swapCard(cd,'top:30vh',`<h2>You’re all set</h2><p>Put your plan in once and the app does the rest. You can replay this tour any time from Settings at the bottom of Home.</p><button class="btn big on" data-a="tdone2">Let’s go</button>`,'end');return}
  const s=TOUR[TU];if(tab!==s.t){tab=s.t;D=null;return render()}
- const all=[...document.querySelectorAll('#app '+s.q)],el=s.pick?s.pick(all):all[(s.n||0)<0?all.length+s.n:(s.n||0)];if(!el){TU++;TB=null;return tourShow()}
+ // 2.0 Phase 7: a target inside a folded section opens that section, and the tour only ever points at something
+ // visible (a "Your turn" step on a hidden button used to wait for a tap that couldn't happen)
+ const tvis=x=>{const r=x.getBoundingClientRect();return r.width>2&&r.height>2&&getComputedStyle(x).visibility!=='hidden'};
+ let all=[...document.querySelectorAll('#app '+s.q)];
+ const pk=s.pick?s.pick(all):null;if(pk?!tvis(pk):!all.some(tvis)){const f=pk&&pk.closest('.fhid')?pk:all.find(x=>x.closest('.fhid'));if(f){let n=f.closest('#app>*');while(n&&!n.matches('h3.dsec'))n=n.previousElementSibling;if(n&&n.dataset.t){S.fold=S.fold||{};S.fold[tab+':'+n.dataset.t]=0;try{foldApply()}catch(_){}}}}
+ all=all.filter(tvis);const el=s.pick?s.pick(all):all[(s.n||0)<0?all.length+s.n:(s.n||0)];
+ // parts drawn after render() (by later blocks) aren't there yet on a tab change: look again a moment later before skipping
+ if(!el){if(TWAIT!==TU){TWAIT=TU;setTimeout(()=>{if(TU!=null&&TWAIT===TU)tourShow()},60);return}TWAIT=null;TU++;TB=null;return tourShow()}TWAIT=null;
  if(!TB||TB.i!==TU)TB={i:TU,b:s.base?s.base():null};TEL=el;const act=!!s.ok;const tall=el.offsetHeight>innerHeight*.42;el.style.scrollMarginTop='calc(14px + env(safe-area-inset-top,0px))';el.scrollIntoView({block:tall?'start':'center',behavior:cd.innerHTML?'smooth':'auto'});const k=TU;
  setTimeout(()=>{if(TU!==k||tab!==s.t||!el.isConnected)return;const r0=el.getBoundingClientRect(),cap=vh0=>vh0*.44,r={left:r0.left,width:r0.width,top:r0.top,height:Math.min(r0.height,cap(innerHeight)),bottom:r0.top+Math.min(r0.height,cap(innerHeight))},pad=8,vh=innerHeight,top=Math.max(4,r.top-pad),h=Math.min(r.bottom+pad,vh-4)-top,below=r.top+r.height/2<vh/2;
   bk.style.background='';bk.style.pointerEvents=act?'none':'';rg.className='tring'+(act?' go':'');Object.assign(rg.style,{opacity:1,left:(r.left-pad)+'px',top:top+'px',width:(r.width+pad*2)+'px',height:h+'px'});

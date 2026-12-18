@@ -706,10 +706,8 @@ window.addEventListener('click',e=>{const el=e.target.closest('[data-a=tour]');i
  at('Macros',{t:'home',q:'.wd[data-id=water]',h:'Water',p:'Tap the bottle to add a glass. Open the widget to change sizes, take some off, or count coffee and tea towards your water.'});
  at('Water',{t:'home',q:'.grid',h:'Your widgets',p:'Each widget is one part of your day: water, caffeine, sleep, supplements, macros and more. Tap one to open it full screen.'});
  fix('Start workout',s=>{s.p='Guided walks you through a short warm-up, then every set, plate and rest. Log the weight and reps as you go and next time Swell shows what you did and when to add weight.'});
- at('Scan label or barcode',{t:'diet',q:'.dsc',h:'Describe a meal',p:'No label? Type something like “large bowl of chilli” and Swell estimates the calories, macros and fibre from UK food tables. Check the portion and adjust it.'});
- at('Saved meals',{t:'diet',q:'.card',pick:card('Recipes'),h:'Recipes',p:'Build a meal you cook often from its ingredients and servings, then log a portion in one tap.'});
  at('Body metrics',{t:'diet',q:'.trc',h:'Weight trend',p:'Your weigh-ins smoothed into a trend line. After a couple of weeks Swell works out what you really burn and can update your calorie goal.'});
- at('Start any workout',{t:'plan',q:'.card',pick:card('Did a workout'),h:'Log a session',p:'Swam, rode or ran without your phone? Log how long and how hard afterwards, and Swell works out roughly what you burned.'});
+ at('Start any workout',{t:'plan',q:'.wlog:not(.wprog)',h:'Log a session',p:'Swam, rode or ran without your phone? Log how long and how hard afterwards, and Swell works out roughly what you burned.'});
  // keep the live tour in step if it's the full one
  if(!TOURESS)tourSet(FULLTOUR)}
 /* ---------- v73: shopping lists, one per store, with prices, barcode scanning and a running total ---------- */
@@ -806,7 +804,7 @@ window.addEventListener('click',e=>{const el=e.target.closest('[data-a^=sh]');if
  setTimeout(()=>{const i=st.items.indexOf(it),inp=$(`#sheet [data-shp="${i}"]`);if(inp){inp.scrollIntoView({block:'center'});if(!it.p)inp.focus()}},120);toast(it.p?`${it.n} added at ${money(it.p)}.`:`${it.n} added. Pop the price in.`)}}
 {const _bl=bcLook;bcLook=function(code){if(BC&&BC.mode==='shop'){const c=String(code).replace(/\D/g,''),h=(S.bc||{})[c];if(h&&h.n){BC.code=c;return bcDone(h)}}return _bl.apply(this,arguments)}}
 {const _sh=sheet;sheet=function(h){if(!h)SHO=SHO&&$('#sheet .shl')?null:SHO;return _sh.apply(this,arguments)}}
-FULLTOUR.splice(Math.max(0,FULLTOUR.findIndex(x=>x.h==='Recipes')),0,{t:'diet',q:'.shc',h:'Shopping lists',p:'A list for each shop. Scan barcodes in store, add what you paid, and see the week’s total before the till. Swell remembers prices for next time.'});if(!TOURESS)tourSet(FULLTOUR);
+// (the Shopping lists, Recipes and Describe steps left the tour in 2.0 Phase 7: those live in the Log sheet now)
 {const R=RELEASES.find(r=>r.v===APP_VER);if(R)R.items.push({i:'<path d="M3 4h2l2.4 10.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/>',h:'Shopping lists',p:'On Diet, keep a list for each shop. Scan barcodes, add prices, tick things off, and see what the week will cost.'})}
 
 /* ---------- v74: fixes from testing on the phone ---------- */

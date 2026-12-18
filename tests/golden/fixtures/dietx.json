@@ -1,0 +1,605 @@
+{
+ "new user, nothing logged": [
+  {
+   "el": "div.hdr",
+   "text": "DIET Thursday 0 kcal · 0 meals · 0.0 L water 0 DAY STREAK M 14 T 15 W 16 T 17 F 18 S 19 S 20",
+   "acts": [
+    "pgset",
+    "stk",
+    "vd:2026-12-14",
+    "vd:2026-12-15",
+    "vd:2026-12-16",
+    "vd:2026-12-17",
+    "vd:2026-12-18",
+    "vd:2026-12-19",
+    "vd:2026-12-20",
+    "wkpn:-1",
+    "wkpn:1"
+   ]
+  },
+  {
+   "el": "div.card.dp",
+   "text": "LEFT TODAY 2,100 0 of 2,100 kcal Protein 0 / 140g Fat 0 / 70g Carbs 0 / 230g No sugar figures yet today. Food you scan or describe adds them. Edit goals Work out my goals",
+   "acts": [
+    "dgoals",
+    "estopen",
+    "sugx"
+   ]
+  },
+  {
+   "el": "h3.dsec",
+   "text": "TODAY",
+   "acts": []
+  },
+  {
+   "el": "div.card.dadd",
+   "text": "ADD FOOD Search or describe it Enter numbers",
+   "acts": [
+    "addm",
+    "bcgo",
+    "dscgo",
+    "lgcam",
+    "lgopen",
+    "scan"
+   ]
+  },
+  {
+   "el": "h3.dsec",
+   "text": "NUTRITION Nutrients, Food plan, Meal prep and more",
+   "acts": []
+  },
+  {
+   "el": "h3.dsec",
+   "text": "BODY AND HABITS Diet reports, Body metrics, Eating schedule",
+   "acts": []
+  }
+ ],
+ "a day with food": [
+  {
+   "el": "div.hdr",
+   "text": "DIET Thursday 800 kcal · 2 meals · 0.0 L water 1 DAY STREAK M 14 T 15 W 16 T 17 F 18 S 19 S 20",
+   "acts": [
+    "pgset",
+    "stk",
+    "vd:2026-12-14",
+    "vd:2026-12-15",
+    "vd:2026-12-16",
+    "vd:2026-12-17",
+    "vd:2026-12-18",
+    "vd:2026-12-19",
+    "vd:2026-12-20",
+    "wkpn:-1",
+    "wkpn:1"
+   ]
+  },
+  {
+   "el": "div.card.dp",
+   "text": "LEFT TODAY 1,300 800 of 2,100 kcal Protein 52 / 140g Fat 26 / 70g Carbs 75 / 230g No sugar figures yet today. Food you scan or describe adds them. Fibre 6 / 30g Edit goals Work out my goals",
+   "acts": [
+    "dgoals",
+    "estopen",
+    "sugx"
+   ]
+  },
+  {
+   "el": "h3.dsec",
+   "text": "TODAY",
+   "acts": []
+  },
+  {
+   "el": "div.card.dadd",
+   "text": "ADD FOOD Search or describe it Enter numbers",
+   "acts": [
+    "addm",
+    "bcgo",
+    "dscgo",
+    "lgcam",
+    "lgopen",
+    "scan"
+   ]
+  },
+  {
+   "el": "div.card.logc",
+   "text": "TODAY’S FOOD · 2 Delete Porridge 12g protein, 8g fat, 55g carbs 350 kcal Delete Chicken saladROUGH 40g protein, 18g fat, 20g carbs 450 kcal Tap a meal to edit it. Swipe left, or open it, to delete.",
+   "acts": [
+    "delm:0",
+    "delm:1"
+   ]
+  },
+  {
+   "el": "h3.dsec",
+   "text": "NUTRITION",
+   "acts": []
+  },
+  {
+   "el": "div.card.mnc",
+   "text": "NUTRIENTS Today 7 days Scan or describe your food and tick off supplements, and Swell shows your vitamins and minerals here. Based on 0 of 2 meals with nutrient figures. Against UK reference intakes. Tap a nutrient for what it does.",
+   "acts": [
+    "mnv:d",
+    "mnv:w"
+   ]
+  },
+  {
+   "el": "div.card.fpc",
+   "text": "FOOD PLAN Plan meals for the week, or just keep a shopping list.. Plan the week Shopping list",
+   "acts": [
+    "fpopen:list",
+    "fpopen:plan"
+   ]
+  },
+  {
+   "el": "div.card.fpc.mpdc",
+   "text": "MEAL PREP Pick a day to batch cook, and Swell lists what to make from your food plan. Set a prep day",
+   "acts": [
+    "mpopen"
+   ]
+  },
+  {
+   "el": "div.card.fstc",
+   "text": "FASTING Optional. Set an eating window, like 16:8, and Swell tracks it and tells you when it opens. Set up fasting",
+   "acts": [
+    "fstset"
+   ]
+  },
+  {
+   "el": "h3.dsec",
+   "text": "BODY AND HABITS",
+   "acts": []
+  },
+  {
+   "el": "div.card",
+   "text": "DIET REPORTS Your food each month, with your Wrapped. Dec December so far 1 day logged, 0 on target, 800 kcal a day ›",
+   "acts": [
+    "wrm:2026-12"
+   ]
+  },
+  {
+   "el": "div.card.dacc",
+   "text": "Body metrics Weight, body fat and more",
+   "acts": []
+  },
+  {
+   "el": "div.card.dacc.eat",
+   "text": "Eating schedule Optional meal-time nudges",
+   "acts": []
+  }
+ ],
+ "sections folded": [
+  {
+   "el": "div.hdr",
+   "text": "DIET Thursday 800 kcal · 2 meals · 0.0 L water 1 DAY STREAK M 14 T 15 W 16 T 17 F 18 S 19 S 20",
+   "acts": [
+    "pgset",
+    "stk",
+    "vd:2026-12-14",
+    "vd:2026-12-15",
+    "vd:2026-12-16",
+    "vd:2026-12-17",
+    "vd:2026-12-18",
+    "vd:2026-12-19",
+    "vd:2026-12-20",
+    "wkpn:-1",
+    "wkpn:1"
+   ]
+  },
+  {
+   "el": "div.card.dp",
+   "text": "LEFT TODAY 1,300 800 of 2,100 kcal Protein 52 / 140g Fat 26 / 70g Carbs 75 / 230g No sugar figures yet today. Food you scan or describe adds them. Fibre 6 / 30g Edit goals Work out my goals",
+   "acts": [
+    "dgoals",
+    "estopen",
+    "sugx"
+   ]
+  },
+  {
+   "el": "h3.dsec",
+   "text": "TODAY",
+   "acts": []
+  },
+  {
+   "el": "div.card.dadd",
+   "text": "ADD FOOD Search or describe it Enter numbers",
+   "acts": [
+    "addm",
+    "bcgo",
+    "dscgo",
+    "lgcam",
+    "lgopen",
+    "scan"
+   ]
+  },
+  {
+   "el": "div.card.logc",
+   "text": "TODAY’S FOOD · 2 Delete Porridge 12g protein, 8g fat, 55g carbs 350 kcal Delete Chicken saladROUGH 40g protein, 18g fat, 20g carbs 450 kcal Tap a meal to edit it. Swipe left, or open it, to delete.",
+   "acts": [
+    "delm:0",
+    "delm:1"
+   ]
+  },
+  {
+   "el": "h3.dsec",
+   "text": "NUTRITION Nutrients, Food plan, Meal prep and more",
+   "acts": []
+  },
+  {
+   "el": "h3.dsec",
+   "text": "BODY AND HABITS Diet reports, Body metrics, Eating schedule",
+   "acts": []
+  }
+ ],
+ "heavy user": [
+  {
+   "el": "div.hdr",
+   "text": "DIET Thursday 800 kcal · 2 meals · 1.3 L water 3 DAY STREAK M 14 T 15 W 16 T 17 F 18 S 19 S 20",
+   "acts": [
+    "pgset",
+    "stk",
+    "vd:2026-12-14",
+    "vd:2026-12-15",
+    "vd:2026-12-16",
+    "vd:2026-12-17",
+    "vd:2026-12-18",
+    "vd:2026-12-19",
+    "vd:2026-12-20",
+    "wkpn:-1",
+    "wkpn:1"
+   ]
+  },
+  {
+   "el": "div.card.dp",
+   "text": "LEFT TODAY 1,300 800 of 2,100 kcal Protein 52 / 140g Fat 26 / 70g Carbs 75 / 230g No sugar figures yet today. Food you scan or describe adds them. Fibre 6 / 30g Edit goals Work out my goals",
+   "acts": [
+    "dgoals",
+    "estopen",
+    "sugx"
+   ]
+  },
+  {
+   "el": "h3.dsec",
+   "text": "TODAY",
+   "acts": []
+  },
+  {
+   "el": "div.card.dadd",
+   "text": "ADD FOOD Search or describe it Enter numbers",
+   "acts": [
+    "addm",
+    "bcgo",
+    "dscgo",
+    "lgcam",
+    "lgopen",
+    "scan"
+   ]
+  },
+  {
+   "el": "div.card.svd2",
+   "text": "SAVED FOR LATER 55 Oat bar Brand ›",
+   "acts": [
+    "rtsvopen:0"
+   ]
+  },
+  {
+   "el": "div.card.trc",
+   "text": "WEIGHT TREND 82.7 kg Trend weight Down 0.34 kg a week Last two weeks Log food on 10 more days and Swell will work out how much you really burn. The line smooths out day-to-day swings from water and food. Dots are your weigh-ins.",
+   "acts": []
+  },
+  {
+   "el": "div.card.logc",
+   "text": "TODAY’S FOOD · 2 Delete Porridge 12g protein, 8g fat, 55g carbs 350 kcal Delete Chicken saladROUGH 40g protein, 18g fat, 20g carbs 450 kcal Tap a meal to edit it. Swipe left, or open it, to delete.",
+   "acts": [
+    "delm:0",
+    "delm:1"
+   ]
+  },
+  {
+   "el": "h3.dsec",
+   "text": "NUTRITION",
+   "acts": []
+  },
+  {
+   "el": "div.card.mnc",
+   "text": "NUTRIENTS Today 7 days Scan or describe your food and tick off supplements, and Swell shows your vitamins and minerals here. Based on 0 of 2 meals with nutrient figures. Against UK reference intakes. Tap a nutrient for what it does.",
+   "acts": [
+    "mnv:d",
+    "mnv:w"
+   ]
+  },
+  {
+   "el": "div.card.fpc",
+   "text": "FOOD PLAN 1 day planned · balance 0. Plan the week Shopping list",
+   "acts": [
+    "fpopen:list",
+    "fpopen:plan"
+   ]
+  },
+  {
+   "el": "div.card.fpc.mpdc",
+   "text": "MEAL PREP Pick a day to batch cook, and Swell lists what to make from your food plan. Set a prep day",
+   "acts": [
+    "mpopen"
+   ]
+  },
+  {
+   "el": "div.card.fstc",
+   "text": "EATING WINDOW 6h 50m Closes at 20:00 · 16:8 Change",
+   "acts": [
+    "fstset"
+   ]
+  },
+  {
+   "el": "h3.dsec",
+   "text": "BODY AND HABITS",
+   "acts": []
+  },
+  {
+   "el": "div.card",
+   "text": "DIET REPORTS Your food each month, with your Wrapped. Dec December so far 1 day logged, 0 on target, 800 kcal a day ›",
+   "acts": [
+    "wrm:2026-12"
+   ]
+  },
+  {
+   "el": "div.card.dacc",
+   "text": "Body metrics Last weight 82.1 kg, 16 Dec",
+   "acts": []
+  },
+  {
+   "el": "div.card.dacc.eat",
+   "text": "Eating schedule 3 meal times set",
+   "acts": [
+    "dele:0",
+    "dele:1",
+    "dele:2"
+   ]
+  }
+ ],
+ "heavy user in pounds": [
+  {
+   "el": "div.hdr",
+   "text": "DIET Thursday 800 kcal · 2 meals · 1.3 L water 3 DAY STREAK M 14 T 15 W 16 T 17 F 18 S 19 S 20",
+   "acts": [
+    "pgset",
+    "stk",
+    "vd:2026-12-14",
+    "vd:2026-12-15",
+    "vd:2026-12-16",
+    "vd:2026-12-17",
+    "vd:2026-12-18",
+    "vd:2026-12-19",
+    "vd:2026-12-20",
+    "wkpn:-1",
+    "wkpn:1"
+   ]
+  },
+  {
+   "el": "div.card.dp",
+   "text": "LEFT TODAY 1,300 800 of 2,100 kcal Protein 52 / 140g Fat 26 / 70g Carbs 75 / 230g No sugar figures yet today. Food you scan or describe adds them. Fibre 6 / 30g Edit goals Work out my goals",
+   "acts": [
+    "dgoals",
+    "estopen",
+    "sugx"
+   ]
+  },
+  {
+   "el": "h3.dsec",
+   "text": "TODAY",
+   "acts": []
+  },
+  {
+   "el": "div.card.dadd",
+   "text": "ADD FOOD Search or describe it Enter numbers",
+   "acts": [
+    "addm",
+    "bcgo",
+    "dscgo",
+    "lgcam",
+    "lgopen",
+    "scan"
+   ]
+  },
+  {
+   "el": "div.card.svd2",
+   "text": "SAVED FOR LATER 55 Oat bar Brand ›",
+   "acts": [
+    "rtsvopen:0"
+   ]
+  },
+  {
+   "el": "div.card.trc",
+   "text": "WEIGHT TREND 82.7 lb Trend weight Down 0.34 lb a week Last two weeks Log food on 10 more days and Swell will work out how much you really burn. The line smooths out day-to-day swings from water and food. Dots are your weigh-ins.",
+   "acts": []
+  },
+  {
+   "el": "div.card.logc",
+   "text": "TODAY’S FOOD · 2 Delete Porridge 12g protein, 8g fat, 55g carbs 350 kcal Delete Chicken saladROUGH 40g protein, 18g fat, 20g carbs 450 kcal Tap a meal to edit it. Swipe left, or open it, to delete.",
+   "acts": [
+    "delm:0",
+    "delm:1"
+   ]
+  },
+  {
+   "el": "h3.dsec",
+   "text": "NUTRITION",
+   "acts": []
+  },
+  {
+   "el": "div.card.mnc",
+   "text": "NUTRIENTS Today 7 days Scan or describe your food and tick off supplements, and Swell shows your vitamins and minerals here. Based on 0 of 2 meals with nutrient figures. Against UK reference intakes. Tap a nutrient for what it does.",
+   "acts": [
+    "mnv:d",
+    "mnv:w"
+   ]
+  },
+  {
+   "el": "div.card.fpc",
+   "text": "FOOD PLAN 1 day planned · balance 0. Plan the week Shopping list",
+   "acts": [
+    "fpopen:list",
+    "fpopen:plan"
+   ]
+  },
+  {
+   "el": "div.card.fpc.mpdc",
+   "text": "MEAL PREP Pick a day to batch cook, and Swell lists what to make from your food plan. Set a prep day",
+   "acts": [
+    "mpopen"
+   ]
+  },
+  {
+   "el": "div.card.fstc",
+   "text": "EATING WINDOW 6h 50m Closes at 20:00 · 16:8 Change",
+   "acts": [
+    "fstset"
+   ]
+  },
+  {
+   "el": "h3.dsec",
+   "text": "BODY AND HABITS",
+   "acts": []
+  },
+  {
+   "el": "div.card",
+   "text": "DIET REPORTS Your food each month, with your Wrapped. Dec December so far 1 day logged, 0 on target, 800 kcal a day ›",
+   "acts": [
+    "wrm:2026-12"
+   ]
+  },
+  {
+   "el": "div.card.dacc",
+   "text": "Body metrics Last weight 82.1 kg, 16 Dec",
+   "acts": []
+  },
+  {
+   "el": "div.card.dacc.eat",
+   "text": "Eating schedule 3 meal times set",
+   "acts": [
+    "dele:0",
+    "dele:1",
+    "dele:2"
+   ]
+  }
+ ],
+ "looking at yesterday": [
+  {
+   "el": "div.hdr",
+   "text": "DIET Wednesday 0 kcal · 1 meal · 0.0 L water Back to today M 14 T 15 W 16 T 17 F 18 S 19 S 20",
+   "acts": [
+    "pgset",
+    "vd:2026-12-14",
+    "vd:2026-12-15",
+    "vd:2026-12-16",
+    "vd:2026-12-17",
+    "vd:2026-12-18",
+    "vd:2026-12-19",
+    "vd:2026-12-20",
+    "wkpn:-1",
+    "wkpn:1"
+   ]
+  },
+  {
+   "el": "div.card.dp",
+   "text": "LEFT TODAY 2,100 0 of 2,100 kcal Fibre 0 / 30g Edit totals Work out my goals",
+   "acts": [
+    "dgoals",
+    "estopen"
+   ]
+  },
+  {
+   "el": "h3.dsec",
+   "text": "TODAY",
+   "acts": []
+  },
+  {
+   "el": "div.card.dadd",
+   "text": "ADD FOOD Search or describe it Enter numbers",
+   "acts": [
+    "addm",
+    "bcgo",
+    "dscgo",
+    "lgcam",
+    "lgopen",
+    "scan"
+   ]
+  },
+  {
+   "el": "div.card.svd2",
+   "text": "SAVED FOR LATER 55 Oat bar Brand ›",
+   "acts": [
+    "rtsvopen:0"
+   ]
+  },
+  {
+   "el": "div.card.trc",
+   "text": "WEIGHT TREND 82.7 kg Trend weight Down 0.34 kg a week Last two weeks Log food on 10 more days and Swell will work out how much you really burn. The line smooths out day-to-day swings from water and food. Dots are your weigh-ins.",
+   "acts": []
+  },
+  {
+   "el": "div.card.logc",
+   "text": "TODAY’S FOOD · 1 Delete Toast 8g protein, 6g fat, 40g carbs 250 kcal Tap a meal to edit it. Swipe left, or open it, to delete.",
+   "acts": [
+    "delm:0"
+   ]
+  },
+  {
+   "el": "h3.dsec",
+   "text": "NUTRITION",
+   "acts": []
+  },
+  {
+   "el": "div.card.mnc",
+   "text": "NUTRIENTS Today 7 days Scan or describe your food and tick off supplements, and Swell shows your vitamins and minerals here. Based on 0 of 1 meal with nutrient figures. Against UK reference intakes. Tap a nutrient for what it does.",
+   "acts": [
+    "mnv:d",
+    "mnv:w"
+   ]
+  },
+  {
+   "el": "div.card.fpc",
+   "text": "FOOD PLAN 1 day planned · balance 0. Plan the week Shopping list",
+   "acts": [
+    "fpopen:list",
+    "fpopen:plan"
+   ]
+  },
+  {
+   "el": "div.card.fpc.mpdc",
+   "text": "MEAL PREP Pick a day to batch cook, and Swell lists what to make from your food plan. Set a prep day",
+   "acts": [
+    "mpopen"
+   ]
+  },
+  {
+   "el": "div.card.fstc",
+   "text": "EATING WINDOW 6h 50m Closes at 20:00 · 16:8 Change",
+   "acts": [
+    "fstset"
+   ]
+  },
+  {
+   "el": "h3.dsec",
+   "text": "BODY AND HABITS",
+   "acts": []
+  },
+  {
+   "el": "div.card",
+   "text": "DIET REPORTS Your food each month, with your Wrapped. Dec December so far 2 days logged, 0 on target, 400 kcal a day ›",
+   "acts": [
+    "wrm:2026-12"
+   ]
+  },
+  {
+   "el": "div.card.dacc",
+   "text": "Body metrics Last weight 82.1 kg, 16 Dec",
+   "acts": []
+  },
+  {
+   "el": "div.card.dacc.eat",
+   "text": "Eating schedule 3 meal times set",
+   "acts": [
+    "dele:0",
+    "dele:1",
+    "dele:2"
+   ]
+  }
+ ]
+}
