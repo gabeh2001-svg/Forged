@@ -363,9 +363,7 @@ function wkSheet(){const e=S.wkEnd==null?0:+S.wkEnd;sheet(`<h2>Your week ends on
 
 /* ---------- reminders for water, supplements and bedtime ---------- */
 NT.push(['water','Water','At the times you picked on the Water screen, until you hit your goal.',false],['supp','Supplements','At each supplement’s time, if you haven’t ticked it off.',false],['bed','Bedtime','Your bedtime reminder, set up on the Sleep screen.',false]);
-{const _ns=notifSheet;notifSheet=function(){const all=NT.slice();if(!SLP().bed){const k=NT.findIndex(x=>x[0]==='bed');if(k>=0)NT.splice(k,1)}
- {const n=NT.find(x=>x[0]==='week');if(n)n[2]=`${WK7[S.wkEnd==null?0:+S.wkEnd]} mornings, to log your weight and look back on the week.`}
- try{_ns.apply(this,arguments)}finally{NT.splice(0,NT.length,...all)}}}
+// (the bedtime row and the weekly check-in wording now live on the Reminders page)
 // reminders for water, supplements, bedtime and the weekly check-in: now part of src/lib/reminders.js (2.0 Phase 2)
 {const _rs=remSig;remSig=function(){const d=realToday();return _rs.apply(this,arguments)+JSON.stringify([S.wat||0,S.sup||0,(S.slp||{}).bed||'',(S.slp||{}).lead,S.wkEnd,watOn(d)>=watGoal(d),supTaken(d)])}}
 

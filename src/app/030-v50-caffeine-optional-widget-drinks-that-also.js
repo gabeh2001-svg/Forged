@@ -228,11 +228,7 @@ function usage(){const L=S.logH||[],eve=L.filter(h=>h>=17),cnt={};eve.forEach(h=
 // reminders for bedtime easing, training-time workouts, evening loggers and caffeine: now part of src/lib/reminders.js (2.0 Phase 2)
 {const _rs=remSig;remSig=function(){return _rs.apply(this,arguments)+JSON.stringify([S.cafp||0,S.trainAt||'',S.trainT||'',(S.slp||{}).step,(S.slp||{}).ease,S.adapt,usage().batch,usage().logHour,(cafLog(realToday())||[]).length])}}
 NT.push(['caf','Caffeine','Your first-coffee window, pre-workout dose and a last call, if you use the Caffeine widget.',false]);
-{const _ns=notifSheet;notifSheet=function(){{const w=NT.find(x=>x[0]==='workout');if(w)w[2]=S.trainAt&&S.trainAt!=='varies'?`Before your usual ${TRB[S.trainAt][0].toLowerCase()} session, on days with a planned workout.`:'The morning of a planned workout, at 8am.'}const all=NT.slice();if(!S.lay||!S.lay.some(l=>l.id==='caf')){const k=NT.findIndex(x=>x[0]==='caf');if(k>=0&&!npGet().caf)NT.splice(k,1)}
- try{_ns.apply(this,arguments)}finally{NT.splice(0,NT.length,...all)}const u=usage(),c=$('#sheet .npl');if(!c)return;
- const lines=[];if(u.batch)lines.push(`You log most meals in the evening, so Swell sends one reminder at ${hm12((u.logHour??20)*60)} instead of one per meal.`);if(u.logHour!=null)lines.push(`Your “Log your day” reminder moves to ${hm12(Math.max(u.logHour,18)*60+30)}, just after you usually check in.`);
- if(S.slp&&S.slp.step!=null&&S.slp.ease!==false)lines.push(`Your bedtime reminder is easing you towards ${hm12f(toMin(S.slp.bed))}, starting at ${hm12f(S.slp.step%1440)}.`);
- c.insertAdjacentHTML('beforebegin',`<div class="adp" style="margin:0 0 6px"><div class="npr" style="border:0;padding:0"><div><b>Fit reminders to my day</b><small>${S.adapt===false?'Off. Reminders stay exactly as set.':lines.length?lines.join(' '):'Swell is learning when you use it. After a week or so, reminders shift to match.'}</small></div><button class="tg ${S.adapt!==false?'on':''}" data-a="adapt" role="switch" aria-checked="${S.adapt!==false}" aria-label="Fit reminders to my day"></button></div></div>`)}}
+// (the caffeine row, workout wording and "Fit reminders to my day" now live on the Reminders page)
 window.addEventListener('click',e=>{if(!e.target.closest('[data-a=adapt]'))return;e.stopImmediatePropagation();S.adapt=S.adapt===false?true:false;save();notifSheet();try{remSync(true)}catch(_){}},true);
 
 /* ---------- tips and what's new ---------- */

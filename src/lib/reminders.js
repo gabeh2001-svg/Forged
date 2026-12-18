@@ -24,6 +24,11 @@ const soon=(L,now)=>L.filter(x=>x.at.getTime()>now+60e3);
 //  water: {from,to,ev}, sleep: {bed, lead, eff} (when bedtime is on), trainAt, usage: {batch, logHour}, adapt,
 //  cafCutoff (minutes, when caffeine is on), cycle: {heads, pms, now: {ph,toNext,next}, pmsLen} or null,
 //  meds: [medicine names], fast: {on, rem, long: {st,h}, start, plan}}
+export const SUGGESTED={miss:0,wrap:1,week:2,mealb:3,log:4};
+const dayOf=x=>{const d=x.at;return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())};
+// keeps reminders you set, and only the highest-ranked suggested nudge on each local day
+export function onePerDay(R){const best={};R.forEach((x,i)=>{const r=SUGGESTED[x.t];if(r==null)return;const d=dayOf(x);if(!(d in best)||r<SUGGESTED[R[best[d]].t])best[d]=i});
+ return R.filter((x,i)=>SUGGESTED[x.t]==null||best[dayOf(x)]===i)}
 export function plan(ctx){const {P,today:t,now}=ctx,L=[];
  // 1. workouts, meals, the evening log, the weekly check-in, a missed-days nudge, Wrapped (v32)
  ctx.days.forEach((x,i)=>{const d=x.d;
@@ -62,6 +67,15 @@ export function plan(ctx){const {P,today:t,now}=ctx,L=[];
  // 6. fasting: the eating window opening, or a long fast's end (v135)
  const F=ctx.fast;if(F&&F.on&&F.rem){if(F.long){const end=F.long.st+F.long.h*36e5;if(end>now)R.push({k:'fastl|'+end,t:'fastl',at:new Date(end),p:{h:F.long.h}})}
   else for(let i=0;i<2;i++){const d=addDays(t,i),x=at(d,F.start);if(x.getTime()>now)R.push({k:'fast|'+d,t:'fast',at:x,p:{plan:F.plan}})}}
+ // 7. at most one suggested nudge a day (2.0 Phase 6, from the overhaul brief). Reminders you set at a time (meals, water,
+ //    supplements and medicines, bedtime, caffeine, fasting, period and PMS heads-ups, workout days) always come. Swell's
+ //    own nudges (log your day, the evening catch-up, missed days, the weekly check-in, Wrapped) are capped at one per day,
+ //    keeping the rarest: missed days, then Wrapped, then the check-in, then the catch-up, then the log nudge.
+ //    Research: Bidargaddi et al. 2018 (JMIR mHealth 6:e10123, a micro-randomised trial sending at most one tailored
+ //    prompt a day, which raised engagement over the next 24 hours, with the effect fading over time) and Bell et al. 2023
+ //    (JMIR mHealth 11:e38342, Drink Less, one daily notification raised app opening; the authors warn of the burden of
+ //    less helpful notifications building up).
+ R=onePerDay(R);
  // never more than 40 (the server takes the first 40): when there are more, the least important go first (water, then
  // coffee, meal and log nudges, latest first), so period, PMS, fasting, medicine and workout reminders always get through
  // (fixed in 2.0: they used to be added last and could be cut)

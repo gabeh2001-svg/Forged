@@ -13,6 +13,6 @@ function pushAsk(){const st=pushState();
  const go=OS=>OS.Notifications.requestPermission().then(()=>{if($('#sheet .setl'))settingsSheet();if(pushState()==='on')toast('Notifications are on. Swell will only send the useful ones.')});
  if(window.OneSignal&&window.OneSignal.Notifications)go(window.OneSignal);else if(OS_ON)OneSignalDeferred.push(go);else toast('Notifications only work in the installed Swell app.')}
 {const _ss=settingsSheet;settingsSheet=function(){_ss.apply(this,arguments);const L=$('#sheet .setl');if(!L)return;const st=pushState(),sub={on:'On',off:'Off. Tap to turn on.',blocked:'Switched off in your phone’s settings',home:'Add Swell to your Home Screen to use these',none:'Not supported on this phone'}[st];
- L.insertAdjacentHTML('afterbegin',`<button data-a="pushask">${ico('<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/>')}<span>Notifications<small>${sub}</small></span></button>`)}}
+ L.insertAdjacentHTML('afterbegin',`<button data-a="pushask">${ico('<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/>')}<span>Reminders<small>${sub}</small></span></button>`)}}
 document.addEventListener('click',e=>{if(e.target.closest('[data-a=pushask]'))pushAsk()});
 RELEASES.find(r=>r.v==='2026.10.27').items.push({i:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/>',h:'Notifications',p:'Turn on notifications in Settings to hear about new features and reminders.'});

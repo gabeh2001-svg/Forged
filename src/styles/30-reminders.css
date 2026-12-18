@@ -1,0 +1,8 @@
+/* Reminders page (2.0 Phase 6): section headings, the "Next" line and the link to where each time is set */
+#sheet .rmp .rmh{margin:var(--sw-s5,20px) 2px 2px;font-size:13px;font-weight:700;letter-spacing:.02em;color:var(--sw-text-2,rgba(235,240,255,.72))}
+#sheet .rmp .rms{margin:0 2px 6px}
+#sheet .rmp .npst+.btn{margin-top:var(--sw-s3,12px)}
+#sheet .rmp .rmnx{display:block;margin-top:4px;color:var(--G,#5fd39a)!important;font-weight:600}
+#sheet .rmp .rmgo{display:inline-block;margin:6px 0 0;padding:0;background:none;border:0;color:var(--sw-text,#fff);font:inherit;font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:3px;opacity:.85}
+#sheet .rmp>.btn{width:100%;margin-top:var(--sw-s3,12px)}
+#sheet .rmp .npr>div{min-width:0}

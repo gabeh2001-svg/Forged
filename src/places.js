@@ -16,7 +16,7 @@ export const PLACES=[
  {id:'diet-pref',name:'How you eat',tab:'diet',act:'dietpref'},
  {id:'diet-setup',name:'Diet set-up',tab:'diet',act:'pgset'},
  {id:'workout-setup',name:'Workout set-up',tab:'plan',act:'pgset'},
- {id:'reminders',name:'Notifications',tab:'home',act:'npopen'},
+ {id:'reminders',name:'Reminders',tab:'home',act:'npopen'},
  {id:'look',name:'Look',tab:'home',act:'natopen'},
  {id:'customise',name:'Customise look',tab:'home',act:'lxopen'},
  {id:'meal-prep',name:'Meal prep',tab:'diet',act:'mpopen'},

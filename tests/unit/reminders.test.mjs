@@ -34,3 +34,13 @@ test('never more than 40: water and coffee give way, period, fasting and medicin
  cycle:{heads:1,pms:1,now:{ph:'luteal',toNext:9,next:'2026-12-26'},pmsLen:6},fast:{on:1,rem:1,start:'12:00',plan:'16:8'},meds:['Sertraline']});
  for(let i=0;i<3;i++)c.days[i].sup={due:[{id:'m',n:'Sertraline',t:'08:00'}],taken:[]};const L=R.plan(c),k=kinds(L);
  assert.equal(L.length,40);for(const t of ['cyc','pms','fast','supp','meal'])assert.ok(k.includes(t),t);assert.equal(k.filter(t=>t==='meal').length,21);assert.ok(k.filter(t=>t==='water').length<36)});
+
+test('at most one suggested nudge a day, set reminders always come', async()=>{
+ const {onePerDay}=await import('../../src/lib/reminders.js');
+ const A=(t,hm,d='2026-12-20')=>({k:t+'|'+d,t,at:new Date(d+'T'+hm+':00')});
+ const R=[A('week','10:00'),A('meal','12:30'),A('mealb','20:00'),A('log','21:00'),A('supp','08:00'),A('log','21:00','2026-12-21'),A('bed','22:30')];
+ const out=onePerDay(R).map(x=>x.t+'@'+x.k.split('|')[1]);
+ assert.deepEqual(out,['week@2026-12-20','meal@2026-12-20','supp@2026-12-20','log@2026-12-21','bed@2026-12-20']);
+ // missed days beats everything on its day
+ assert.deepEqual(onePerDay([A('log','21:00'),A('miss','18:00')]).map(x=>x.t),['miss']);
+});

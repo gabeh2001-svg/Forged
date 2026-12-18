@@ -120,7 +120,7 @@ function pushNeed(){const st=pushState();if(st==='on')return;const msg={off:'All
  return P}}
 {const _cv=cafV;cafV=function(){let h=_cv.apply(this,arguments);return h.replace(/<text x="4" y="[\d.-]+" font-size="9.5" fill="rgba\(199,214,255,.75\)">Sleep-friendly level<\/text>/,'').replace('Solid line: what you’ve had. Dashed: your plan for the rest of the day.','Solid line: what you’ve had. Dashed: your plan for the rest of the day. Below the blue band is little enough not to affect sleep.')}}
 
-{const _ns=notifSheet;notifSheet=function(){if($('#sheet [data-pn]')){sheet(null);toast('Notifications are on, so your reminder is set.');return}return _ns.apply(this,arguments)}}
+// (closing the sheet after a one-off reminder is set now lives on the Reminders page)
 
 /* ---------- pages open from their widget on iPhone too ---------- */
 // Safari doesn't animate clip-path through the Web Animations API, so this uses a CSS transition, which it does animate.

@@ -149,6 +149,18 @@ J.bodyidle=async({p})=>{await p.evaluate(()=>{M3S.seen=Date.now();tab='plan';ren
 
 // ---- runner
 const want=process.argv.slice(2);let pass=0,failN=0;const t0=Date.now();
+// Reminders: one page from Settings; every row on says when it next fires; switches change the right setting
+J.reminders=async({p})=>{await p.evaluate(()=>{S.eat=[{n:'Lunch',t:'12:30'}];S.np=Object.assign(npGet(),{meal:true,water:true});S.cyc={on:true,asked:1,p:[{s:addDays(today(),-10)}],d:{}};save()});
+ await fake(p,'settings');await wait(300);ok(await act(p,'npopen',null,'#sheet'),'no Reminders row in Settings');await wait(300);
+ ok(await p.evaluate(()=>document.querySelector('#sheet h2').textContent==='Reminders'),'Reminders page didn’t open');
+ const rows=await p.evaluate(()=>[...document.querySelectorAll('#sheet .rmr')].map(r=>({k:r.querySelector('.tg').dataset.i,on:r.querySelector('.tg').classList.contains('on'),nx:!!r.querySelector('.rmnx')})));
+ ok(rows.find(r=>r.k==='meal').nx&&rows.find(r=>r.k==='water').nx,'meal or water has no Next line');
+ ok(rows.some(r=>r.k==='cyc')&&rows.some(r=>r.k==='pms'),'cycle heads-ups missing while tracking');
+ await act(p,'rmt','water','#sheet');await wait(200);
+ ok(await p.evaluate(()=>S.np.water===false&&!document.querySelector('#sheet .tg[data-i=water]').classList.contains('on')),'water switch didn’t turn off');
+ ok(await p.evaluate(()=>!document.querySelector('#sheet .tg[data-i=water]').closest('.rmr').querySelector('.rmnx')),'water still shows a Next line when off');
+ await act(p,'rmc','pms','#sheet');await wait(200);ok(await p.evaluate(()=>S.cyc.pmsr===false&&S.cyc.rem!==false),'PMS switch changed the wrong setting');
+ await act(p,'rmgo','water','#sheet');await wait(500);ok(await p.evaluate(()=>!document.querySelector('#sheet')&&FS==='water'),'Change times didn’t open Water')};
 for(const [name,fn] of Object.entries(J)){if(want.length&&!want.includes(name))continue;const a=await open({seed:seedUser()});
  try{await fn(a);ok(!a.errs.length,'errors on the page: '+a.errs.slice(0,3).join(' | '));pass++;console.log(`  pass  ${name}`)}
  catch(e){failN++;console.log(`  FAIL  ${name}: ${e.message}`);try{fs.mkdirSync(path.join(os.tmpdir(),'swell-fail'),{recursive:true});await a.p.screenshot({path:path.join(os.tmpdir(),'swell-fail',name+'.png')})}catch(_){}}
