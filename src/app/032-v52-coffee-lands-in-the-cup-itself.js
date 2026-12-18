@@ -8,7 +8,7 @@ cafDrop=function(v){const tgt=()=>FS==='caf'?$('#fs svg.cup'):$('#app .wd[data-i
 // one wave every 3.6 seconds, timed from the clock, so every cup and bottle on screen is in step
 const TIDE=3600,tidePh=()=>(Date.now()%TIDE)/TIDE;
 function tideSync(root){(root||document).querySelectorAll('.cup .cwv:not([data-ts])').forEach(g=>{g.dataset.ts=1;g.style.animationDelay=`-${Date.now()%TIDE}ms`})}
-new MutationObserver(()=>{if(document.querySelector('.cup .cwv:not([data-ts])'))tideSync()}).observe(document.body,{childList:true,subtree:true});
+TIDY.push(()=>{if(document.querySelector('.cup .cwv:not([data-ts])'))tideSync()});
 btPaint=function(svg,b,t){const ph=tidePh()*Math.PI*2,k=Math.PI*2/48,sl=Math.max(0,b.amp-.6);
  // the resting wave matches the coffee (same speed, same direction); a splash adds the original slosh on top
  const pts=(off,a)=>{let s='';for(let x=-2;x<=64;x+=4){const y=b.lv+(x-31)/31*b.tilt*2.2+Math.sin(x*k+ph+off)*1.1*a+(Math.sin(x*.22+t*5+off)+Math.sin(x*.5-t*3.4+off)*.3)*sl*a;s+=(s?' L':'M')+x+' '+y.toFixed(2)}return s};

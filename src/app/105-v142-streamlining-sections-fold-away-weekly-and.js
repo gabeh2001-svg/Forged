@@ -67,7 +67,7 @@ function tideSvg(){const id='td'+(++TDN),wave=(y,a)=>{let d=`M-100,${y}`;for(let
  <circle cx="50" cy="50" r="46" fill="url(#${id}b)"/><g clip-path="url(#${id}c)"><g class="lv"><path class="w3" d="${wave(47,3.2)}" fill="#3F86B8" opacity=".5"/><path class="w2" d="${wave(51,4.4)}" fill="#6DB6DE" opacity=".5"/><path class="w1" d="${wave(55,3.4)}" fill="url(#${id}w)" opacity=".82"/></g></g>
  <circle cx="50" cy="50" r="46" fill="url(#${id}s)"/><circle cx="50" cy="50" r="46" fill="none" stroke="#DDF1FB" stroke-opacity=".3" stroke-width=".8"/></svg>`}
 {let q=0;const fill=()=>{q=0;document.querySelectorAll('.corb:not([data-t]),#br .orb:not([data-t])').forEach(el=>{el.dataset.t=1;el.innerHTML=tideSvg()});const e=document.querySelector('#br .end');if(e&&!e.dataset.t){e.dataset.t=1;e.querySelectorAll('p').forEach(p=>{if(/feel/i.test(p.textContent))p.remove()});e.querySelectorAll('.chips').forEach(c=>c.remove())}};
- new MutationObserver(()=>{if(!q)q=requestAnimationFrame(fill)}).observe(document.body,{childList:true,subtree:true})}
+ TIDY.push(()=>{if(!q)q=requestAnimationFrame(fill)})}
 // the Timer page keeps one calm row instead of the long list
 brList=function(){const wkm=calmWeek();return`<div class="clw m" data-a="bropen" style="margin-top:6px"><div class="orbw"><i class="corb"></i></div><div class="tx"><div class="ct">Take a minute</div><div class="cs">${wkm?wkm+' min this week':'Breathing, stillness or a body scan'}</div></div></div>`};
 // mood is gone: nothing reads or writes it any more

@@ -52,6 +52,8 @@ Last updated 17/12/2026. Live: 12 Dec release (v144). Pending: version 2.0 (Phas
 
 - Phase 7 step 9 (motion, part 2): fsOpen and fsClose in one place, `src/views/motion.js`. fsClose's seven layers (v56 + v59, v76, v102, v112, v115, v132) reduced to the three cases that actually ran (Reduce Motion; back into an on-screen Home widget; a short fade). Checked against the old build: same animations, durations, curves and on-screen state at 0/250/700 ms in all four cases (`tests/motion-close.mjs`, run with R=<old checkout> to compare).
 
+- Phase 7 step 10: ten whole-page MutationObservers (v49, v52, v94, v114 ×2, v115, v122, v138, v140, v142) merged into one shared observer (TIDY list in 000-base, same microtask, same order). v138's scan and resize redraw for its old .mux figure removed (nothing draws it since v140). Close animations unchanged by the comparison test.
+
 ## Next
 - Phase 4 rest: Diet drawn once as a view (29 layers today: mostly text edits into the page's HTML, so it goes card by card against the `diet` structure pin).
 - Phase 3 rest: the shared sheet, list row and fold pieces in `src/ui`, used as screens are rebuilt in Phases 4 to 6; the 6 remaining every-screen problems (cycle buttons wrap, food-goal chips wrap, two contrast).

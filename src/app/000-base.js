@@ -1,5 +1,8 @@
 /* the steps around a redraw, in the order they were added (2.0 Phase 7; see render below) */
 const RMW=[],SMW=[];
+/* 2.0 Phase 7: one observer for everything that tidies the page after it changes. Nine blocks each watched the whole
+   page with their own observer; they now add a callback here, which runs in the same microtask, in the same order. */
+const TIDY=[];new MutationObserver(ms=>{for(const f of TIDY)try{f(ms)}catch(e){console.warn('Swell tidy:',e)}}).observe(document.documentElement,{childList:true,subtree:true});
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 SWL.ui.motion.install(); // code animations honour Reduce Motion (src/ui/motion.js)

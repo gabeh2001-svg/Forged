@@ -78,7 +78,7 @@ const shortSug=s=>{const t=String(s||'').split(/(?<=\.)\s+/).filter(Boolean);con
  <div class="gn">${num}</div><div class="gbar"><i style="width:${(pct*100).toFixed(1)}%"></i></div>${G.type==='Custom'?'':gChart(G,c,300,70,true)}<div class="g1">${esc(shortSug(c.sugg))}</div></div>`}}
 // the goal sheet: tap a session count or a weight and you get the number pad
 const _gfx=()=>document.querySelectorAll('input[type=number]:not([inputmode])').forEach(i=>{const k=(i.dataset.b||i.dataset.k||i.name||'')+'';i.setAttribute('inputmode',/(^|\.)(ts|freq|age|thr|s|sets|reps|min|sec|ms|perWeek|cm|ft|in)$|sut|wbm/i.test(k)||i.step==='1'?'numeric':'decimal')});
-new MutationObserver(()=>_gfx()).observe(document.documentElement,{childList:true,subtree:true});_gfx();
+TIDY.push(()=>_gfx());_gfx();
 
 /* ---------- 3. supplements: smooth ticks, calm day picks, and a missed-dose nudge ---------- */
 let SPT=0;

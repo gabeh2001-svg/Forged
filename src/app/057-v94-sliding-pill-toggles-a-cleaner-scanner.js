@@ -47,7 +47,7 @@ function segSlide(){document.querySelectorAll('.seg').forEach(sg=>{const B=[...s
  if(P&&P.x!==x&&!LRM()){i.classList.remove('go');i.style.width=P.w+'px';i.style.transform=`translateX(${P.x}px)`;void i.offsetWidth;i.classList.add('go');i.style.width=w+'px';i.style.transform=`translateX(${x}px)`}
  else{i.style.width=w+'px';i.style.transform=`translateX(${x}px)`}SEGP[key]={x,w}})}
 // any toggle that's redrawn, by any part of the app, gets its pill placed before the next paint
-{let busy=false;new MutationObserver(ms=>{if(busy)return;if(!ms.some(m=>[...m.addedNodes].some(n=>n.nodeType===1&&(n.matches('.seg')||n.querySelector&&n.querySelector('.seg')))))return;busy=true;try{segSlide()}catch(_){}busy=false}).observe(document.body,{childList:true,subtree:true})}
+{let busy=false;TIDY.push(ms=>{if(busy)return;if(!ms.some(m=>[...m.addedNodes].some(n=>n.nodeType===1&&(n.matches('.seg')||n.querySelector&&n.querySelector('.seg')))))return;busy=true;try{segSlide()}catch(_){}busy=false})}
 // 2. the scanner closes with an X
 {const _br=bcRender;bcRender=function(){const r=_br.apply(this,arguments);try{const o=$('#bcs');if(o&&!o.querySelector('.bcxx'))o.insertAdjacentHTML('beforeend','<button class="bcxx" data-a="bcx" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>')}catch(_){}return r}}
 // 3. looks: a small preview of each, your own colours at the end, and no Classic

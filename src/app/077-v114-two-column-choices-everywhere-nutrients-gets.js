@@ -40,13 +40,13 @@ function chipGrid(root){(root||document).querySelectorAll('.chips:not([data-g2])
  if(c.closest('.tmpre,.dgrid,.fpst,.shc,.cym,.mnc2,.fptray,.wd,.nav,.hdr,.cal'))return;
  if(c.classList.contains('dgrid'))return;const short=k.every(x=>(x.textContent||'').trim().length<=4);if(short&&k.length>3)return;
  c.classList.add('g2')})}
-{let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;try{chipGrid()}catch(_){}})}).observe(document.body,{childList:true,subtree:true})}
+{let q=0;TIDY.push(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;try{chipGrid()}catch(_){}})})}
 
 /* ---------- 2. hero actions: equal buttons; water and caffeine ---------- */
 /* a page wrapper, now part of src/views/pages.js (2.0 Phase 7) */
 
 /* ---------- 3. shops: one wide bar, a small add pill ---------- */
-{const fix=()=>{document.querySelectorAll('.fpst [data-a=shnew],.shc [data-a=shnew]').forEach(b=>{if(!b.classList.contains('addst')){b.classList.add('addst');b.textContent='+ Add shop'}})};new MutationObserver(()=>{try{fix()}catch(_){}}).observe(document.body,{childList:true,subtree:true})}
+{const fix=()=>{document.querySelectorAll('.fpst [data-a=shnew],.shc [data-a=shnew]').forEach(b=>{if(!b.classList.contains('addst')){b.classList.add('addst');b.textContent='+ Add shop'}})};TIDY.push(()=>{try{fix()}catch(_){}})}
 
 /* ---------- 4. Nutrients, its own page ---------- */
 let NUV='d',NUP=0;

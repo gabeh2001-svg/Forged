@@ -155,9 +155,7 @@ function muxStart(el){el.dataset.i=1;const fresh=Date.now()-MUX.seen>90000&&!MRM
  if(!fresh){muxDraw(el,false);return}
  el.classList.add('pend');const go=()=>{if(el.dataset.go)return;el.dataset.go=1;MUX.seen=Date.now();el.classList.remove('pend');el.classList.add('go');try{navigator.vibrate&&navigator.vibrate(6)}catch(_){}setTimeout(()=>{if(el.isConnected)muxDraw(el,true)},900)};
  if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go()}},{threshold:.55});io.observe(el)}else go()}
-{let q=0;const scan=()=>{q=0;document.querySelectorAll('.mux:not([data-i])').forEach(el=>{try{muxStart(el)}catch(_){}})};
- new MutationObserver(()=>{if(!q)q=requestAnimationFrame(scan)}).observe(document.body,{childList:true,subtree:true});
- addEventListener('resize',()=>document.querySelectorAll('.mux[data-i]').forEach(el=>{try{muxDraw(el,false)}catch(_){}}))}
+/* (the scan for v138's .mux figure went in 2.0 Phase 7: nothing draws that figure any more; v140's .m3 replaced it; its resize redraw went with it) */
 // turning: the figure narrows to an edge, swaps side and opens again
 function muxTurn(el,side){if(side===MUX.side)return;MUX.side=side;MUX.sel=null;const f=el.querySelector('.muxfig'),L=muLoad().m;muxUnzoom(el);f.style.transition='none';f.style.transform='';f.style.transformOrigin='';
  el.parentElement.querySelectorAll('.muxsd button').forEach(b=>b.classList.toggle('on',b.dataset.i===side));el.querySelectorAll('.muxlb').forEach(x=>x.remove());el.querySelector('.muxln').innerHTML='';el.classList.remove('go','pend');

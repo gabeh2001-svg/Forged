@@ -51,7 +51,7 @@
  return _fa.apply(this,arguments)}}
 
 /* ---------- 4. shops: balanced rows ---------- */
-new MutationObserver(()=>{document.querySelectorAll('.fpst').forEach(f=>{const n=f.querySelectorAll('[data-a=fpstore]').length;f.classList.toggle('multi',n>1)})}).observe(document.body,{childList:true,subtree:true});
+TIDY.push(()=>{document.querySelectorAll('.fpst').forEach(f=>{const n=f.querySelectorAll('[data-a=fpstore]').length;f.classList.toggle('multi',n>1)})});
 
 /* ---------- 5. widgets that use their space ---------- */
 {const _wd=wd;wd=function(l){

@@ -193,7 +193,7 @@ function m3Labels(I,M,now){const el=I.el,ln=el.querySelector('.muxln');if(M3S.se
  const ps=ln.querySelectorAll('path'),cs=ln.querySelectorAll('circle');I.labels.forEach((x,i)=>{const a=anchor(x.k,x.s)||x.a;if(!ps[i])return;const x0=x.lr==='L'?0:W,x1=x.lr==='L'?108:W-108;ps[i].setAttribute('d',`M${a[0].toFixed(1)},${a[1].toFixed(1)} L${x1},${x.ly} L${x0},${x.ly}`);cs[i].setAttribute('cx',a[0].toFixed(1));cs[i].setAttribute('cy',a[1].toFixed(1))})}
 // finding figures as pages are drawn
 {let q=0;const scan=()=>{q=0;document.querySelectorAll('.m3:not([data-i])').forEach(el=>{try{m3Start(el)}catch(e){console.warn(e)}});document.querySelectorAll('canvas.m3s:not([data-i])').forEach(c=>{try{m3Still(c)}catch(_){}})};
- new MutationObserver(()=>{if(!q)q=requestAnimationFrame(scan)}).observe(document.body,{childList:true,subtree:true});
+ TIDY.push(()=>{if(!q)q=requestAnimationFrame(scan)});
  addEventListener('resize',()=>{const I=M3S.inst;if(I&&I.el.isConnected){I.size();I.kick()}document.querySelectorAll('canvas.m3s').forEach(c=>{try{m3Still(c)}catch(_){}})})}
 window.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;const sd=t.closest('[data-a=m3side]'),out=t.closest('[data-a=m3out]');if(!sd&&!out)return;e.stopImmediatePropagation();e.preventDefault();const I=M3S.inst;if(!I||!I.el.isConnected)return;
  if(out){M3S.sel=null}else{M3S.sel=null;const want=+sd.dataset.i*Math.PI/180;M3S.base=I.v.yaw+m3Wrap(want-I.v.yaw)}try{navigator.vibrate&&navigator.vibrate(5)}catch(_){}m3Go(I)},true);
