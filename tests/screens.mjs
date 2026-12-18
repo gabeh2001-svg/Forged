@@ -50,14 +50,14 @@ async function run(size,look){const [sn,w,h]=size,T=n=>{const d=new Date();d.set
   await p.evaluate(pl=>{try{if(pl.act){const b=document.createElement('button');b.dataset.a=pl.act;document.querySelector('#app').appendChild(b);b.click();b.remove()}if(pl.js)(0,eval)(pl.js)}catch(e){console.error('open '+pl.id+': '+e.message)}},pl);await wait(pl.wait||700);
   let probs=await p.evaluate(audit);probs=probs.concat(await p.evaluate(bottomCheck));a.errs.slice(e0).forEach(m=>probs.push({k:'error',m}));
   if(probs.length){const f=`${OUT}/${pl.id}-${sn}${look?'-'+look:''}.png`;await p.screenshot({path:f}).catch(()=>{})}
-  res.push({place:pl.id,name:pl.name,size:sn,look:look||'classic',probs})}
+  res.push({place:pl.id,name:pl.name,size:sn,look:look||'basalt (default)',probs})}
  await a.close();return res}
 
 const all=[];const t0=Date.now();
 const jobs=quick?[[SIZES[1],null]]:[...SIZES.map(s=>[s,null]),...['basalt','avocado','tidepool','fig','matcha','coconut','flamingo','pistachio'].map(l=>[SIZES[1],l])];
-for(const [s,l] of jobs){const r=await run(s,l);all.push(...r);const n=r.reduce((a,x)=>a+x.probs.length,0);console.log(`${s[0].padEnd(9)} ${(l||'classic').padEnd(10)} ${r.length} screens, ${n} problems`)}
+for(const [s,l] of jobs){const r=await run(s,l);all.push(...r);const n=r.reduce((a,x)=>a+x.probs.length,0);console.log(`${s[0].padEnd(9)} ${(l||'basalt (default)').padEnd(10)} ${r.length} screens, ${n} problems`)}
 // group the same problem across layouts and looks
-const groups={};all.forEach(x=>x.probs.forEach(pr=>{const key=x.place+'|'+pr.k+'|'+pr.m;(groups[key]=groups[key]||{place:x.name,k:pr.k,m:pr.m,where:[]}).where.push(x.size+(x.look!=='classic'?'/'+x.look:''))}));
+const groups={};all.forEach(x=>x.probs.forEach(pr=>{const key=x.place+'|'+pr.k+'|'+pr.m;(groups[key]=groups[key]||{place:x.name,k:pr.k,m:pr.m,where:[]}).where.push(x.size+(x.look!=='basalt (default)'?'/'+x.look:''))}));
 const G=Object.values(groups).sort((a,b)=>a.k.localeCompare(b.k)||a.place.localeCompare(b.place));
 const by={};G.forEach(g=>by[g.k]=(by[g.k]||0)+1);
 console.log(`\n${all.length} screens checked in ${((Date.now()-t0)/1000).toFixed(0)} s. Distinct problems: ${G.length} (${Object.entries(by).map(([k,v])=>`${v} ${k}`).join(', ')||'none'})`);

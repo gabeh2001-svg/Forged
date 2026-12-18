@@ -14,7 +14,7 @@
 //   new version otherwise takes over the next time Swell is opened from closed.
 // - The service worker pattern (precache a whole version, wait, skipWaiting on request, reload on controllerchange)
 //   follows web.dev, "The service worker lifecycle" (Jake Archibald; from memory).
-const VERSION='2.0',DATA_VER=1;
+const VERSION='2.0',DATA_VER=2;
 
 // ---- copies of the data, kept in IndexedDB (roomier than LocalStorage), newest three only
 const SNDB=()=>SNDB.p||(SNDB.p=new Promise((res,rej)=>{try{const r=indexedDB.open('swell-safety',1);r.onupgradeneeded=()=>r.result.createObjectStore('snap',{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}));
@@ -32,9 +32,11 @@ async function snapMeta(){try{const all=await sndo('readonly',st=>st.getAll());S
  if(known&&(newVer||needMig)&&pre&&Object.keys(pre).length){snapPut(`Before version ${VERSION}`,pre).catch(()=>{})}
  // the migrations: each turns one data shape into the next. They run once, in order, are safe to run twice, and never
  // delete old data in the same release. 1 = the data version itself; nothing changes shape yet.
- const MIGR={1:s=>{}};
+ // 2 (2.0, 18/12/2026): the classic look is retired. Anyone still on it moves to Basalt; their old colours are kept in
+ // classicLook (never deleted in the same release). Safe to run twice: it only acts when no known look is set.
+ const MIGR={1:s=>{},2:s=>{if(s.nat&&NAT[s.nat])return;if(!s.classicLook)s.classicLook={p:s.p,s:s.s,tone:s.tone,lights:s.lights,bg:s.bg,nat:s.nat||null};const L=NAT.basalt;s.nat='basalt';s.p=L.p;s.s=L.s;s.tone=L.tone;s.lights=null}};
  try{for(let v=(S.dataVer||0)+1;v<=DATA_VER;v++){if(MIGR[v])MIGR[v](S);S.dataVer=v}}catch(e){console.warn('Swell data update stopped',e)}
- S.lastRunVer=VERSION;save();snapMeta()})();
+ S.lastRunVer=VERSION;save();snapMeta();try{natApply();applyBg()}catch(_){}})();
 
 // ---- updates: check on every open and every return to Swell, whatever the saver level
 const UPD={reg:null,ready:false,last:0,remote:null,go:false};

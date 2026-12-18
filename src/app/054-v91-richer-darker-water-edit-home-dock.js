@@ -74,7 +74,7 @@ lqDraw=function(k,s,V){const c=s.c,x=c.getContext('2d'),W=c.width,H=c.height,d=s
  x.globalAlpha=.10;x.fillStyle=`rgb(${M})`;x.fillRect(0,top,W,H-top);x.restore()};
 // the tank is filled right to the brim when you reach your goal
 // Edit Home: one dock at the bottom with your looks, Add widget and Done
-function edDock(){const L=[['','Classic','#120c2a','#7c3aed','#2f6bff']].concat(Object.entries(NAT).map(([k,v])=>[k,v.n,v.tone,v.p,v.s]));
+function edDock(){const L=[].concat(Object.entries(NAT).map(([k,v])=>[k,v.n,v.tone,v.p,v.s]));
  return`<div class="eddock" role="toolbar" aria-label="Edit Home"><div class="lk">${L.map(([k,n,a,b,c])=>`<button class="${(S.nat||'')===k?'on':''}" data-a="edlook" data-i="${k}" aria-label="${esc(n)} look"><i style="background:radial-gradient(circle at 70% 72%,${b} 0 30%,transparent 31%),radial-gradient(circle at 30% 70%,${c} 0 15%,transparent 16%),${a}"></i>${esc(n)}</button>`).join('')}</div><div class="row"><button class="btn" data-a="wgal">Add widget</button><button class="btn on" data-a="edone">Done</button></div></div>`}
 {const _r=render;render=function(){const r=_r.apply(this,arguments);try{const dk=$('.eddock');if(ED&&tab==='home'){if(!dk)document.body.insertAdjacentHTML('beforeend',edDock());else{dk.querySelectorAll('.lk button').forEach(b=>b.classList.toggle('on',(S.nat||'')===b.dataset.i))}}else if(dk)dk.remove()}catch(_){}return r}}
 window.addEventListener('click',e=>{const el=e.target.closest('.eddock [data-a=edone]');if(!el)return;if(!ED){e.stopImmediatePropagation();const dk=$('.eddock');dk&&dk.remove()}},true);

@@ -99,6 +99,10 @@ J.home=async({p})=>{const q=sel=>p.evaluate(s=>document.querySelectorAll('#app '
 // a new person's Home is chosen from their goal (four widgets); the sign-up journey itself is pinned in Phase 6
 J.newhome=async({p})=>{const r=await p.evaluate(()=>{OB.goal='muscle';OB.w=70;OB.age=30;OB.sex='m';OB.h=180;obFinish();return S.lay.map(l=>l.id).join()});ok(r==='work,macros,musc,water',`new Home was ${r}`)};
 
+// the classic look is retired (data version 2): anyone on it moves to Basalt, old colours kept in classicLook
+J.noclassic=async({p})=>{const r=await p.evaluate(()=>({nat:S.nat,dv:S.dataVer,look:document.documentElement.dataset.look,kept:!!S.classicLook}));
+ ok(r.nat==='basalt'&&r.look==='basalt'&&r.dv>=2&&r.kept,`classic not moved to Basalt: ${JSON.stringify(r)}`);await p.evaluate(()=>natSet(null));ok(await p.evaluate(()=>S.nat==='basalt'),'choosing no look brought classic back')};
+
 // ---- runner
 const want=process.argv.slice(2);let pass=0,failN=0;const t0=Date.now();
 for(const [name,fn] of Object.entries(J)){if(want.length&&!want.includes(name))continue;const a=await open({seed:seedUser()});

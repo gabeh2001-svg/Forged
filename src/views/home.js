@@ -22,8 +22,8 @@ function homeOffer(){const c=[];
 function homeResume(){if(AW||!S.awp)return'';if(S.awp.d!==realToday()){delete S.awp;save();return''}const P=S.awp,A=P.aw||{},ph=A.ph;
  const where=ph==='go'||ph==='load'||ph==='begin'?`Next: exercise ${(A.e||0)+1} of ${P.n}`:`Exercise ${(A.e||0)+1} of ${P.n}, set ${A.s||1}`;
  return`<div class="card awrc"><div style="min-width:0"><small>Workout paused</small><b>${esc(P.dn)}</b><span>${where}</span></div><div class="bts"><button class="btn on" data-a="awres">Resume</button><button class="glink" data-a="awhomeend">End workout</button></div></div>`}
-// today's session: the hero in the looks, a button in the classic look; nothing when the workout widget is on Home
-function homeHero(){const btn='<button class="btn big on" data-a="wsel">Start workout</button>';if(!S.nat||!NAT[S.nat])return btn;if(S.lay.some(l=>l.id==='work'))return'';if(ED)return btn;try{return wHero()}catch(_){return btn}}
+// today's session: the hero card (a plain button in edit mode); nothing when the workout widget is on Home
+function homeHero(){const btn='<button class="btn big on" data-a="wsel">Start workout</button>';if(S.lay.some(l=>l.id==='work'))return'';if(ED)return btn;try{return wHero()}catch(_){return btn}}
 // edit mode: widgets you can add, suggestions first (at most two marked)
 function homeAddChips(){let h='';try{h=hidden()}catch(_){return''}
  return h.replace(/<div class="chips">((?:<button class="chip" data-a="addw" data-i="[^"]+">[^<]*<\/button>)+)<\/div>/,(m,inner)=>{const B=[...inner.matchAll(/<button class="chip" data-a="addw" data-i="([^"]+)">([^<]*)<\/button>/g)].map(x=>({id:x[1],t:x[2],s:wSug(x[1])}));

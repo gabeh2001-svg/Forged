@@ -53,6 +53,7 @@ The plan comes from Gabe's overhaul brief ("Swell overhaul brief", 17/12/2026). 
 - Versions: plain numbers, starting at 2.0.
 - Pace: up to 6 publishes a month for the overhaul.
 - Testers send backups before Phase 1 so migrations are tested on real data.
+- Looks (18/12/2026): the classic look is retired. Data version 2 moves anyone on it to Basalt (old colours kept in `S.classicLook`); `natSet(null)` falls back to Basalt. Every screen is designed for the nature looks only.
 - WebKit tests need Playwright's browser download allowed in claude.ai Settings > Capabilities; until then, Chromium only.
 
 ### Releasing a version (from 2.0)
