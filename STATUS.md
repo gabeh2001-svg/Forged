@@ -21,8 +21,10 @@ Last updated 17/12/2026. Live: 12 Dec release (v144). Pending: version 2.0 (Phas
 
 - Nutrients overview-first (Phase 4): opens on 7 days; shows only what stands out (under two thirds of the reference intake, or over the safe upper level, named in the summary line); Show all for the rest (`SWL.nutrition.standout`, tested). Every-screen check: 0 problems.
 
+- Phase 4 measures: a usual food logs in 3 taps from Home (journey `threetaps`: Diet tab, Log box, the food; one tap logs one portion with Undo, Amount picks another). Every old way of logging goes through the one box (search, describe, camera for barcode or label, Drink, Eaten out, Type it in). Diet: one handler per tap passes; every-screen check clean; structure pinned in `tests/golden` (area `diet`). The My foods card is gone from Diet (its lists are in the Log sheet; recipes and saved meals keep their own cards).
+
 ## Next
-- Phase 4 rest: Diet drawn once as a view (29 layers today), with the My foods card folded into the Log sheet.
+- Phase 4 rest: Diet drawn once as a view (29 layers today: mostly text edits into the page's HTML, so it goes card by card against the `diet` structure pin).
 - Phase 3 rest: the shared sheet, list row and fold pieces in `src/ui`, used as screens are rebuilt in Phases 4 to 6; the 6 remaining every-screen problems (cycle buttons wrap, food-goal chips wrap, two contrast).
 - Phase 2 step 6: run `node tests/migrate/run.mjs` on the testers' backups when they arrive (Sarah, Mum, Gabe).
 - Publish Phase 0 when Gabe says "send it" (the new billing cycle starts 22/12).

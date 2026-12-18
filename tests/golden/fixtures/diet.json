@@ -37,11 +37,6 @@
     "Today’s food · 2"
    ],
    [
-    "div",
-    "card.mfc",
-    "My foods"
-   ],
-   [
     "h3",
     "dsec.emp",
     "Plan ahead"
@@ -119,9 +114,6 @@
    "ics",
    "lgcam",
    "lgopen",
-   "mflog",
-   "mfstar",
-   "mft",
    "mnv",
    "mpopen",
    "msv",
