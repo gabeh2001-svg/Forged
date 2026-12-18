@@ -166,8 +166,7 @@ tipCheck=function(){if(S.tipsOff||!S.user||!S.setup||!S.setup.done||!S.tourDone|
    else if(k==='off'){S.tipsOff=1;save();off();toast('No more tips. You can turn them back on in Settings.')}else off()});
   document.body.appendChild(d);setTimeout(off,ask?20000:14000)},1200)};
 // Settings: tips on or off
-{const _ss=settingsSheet;settingsSheet=function(){_ss.apply(this,arguments);const L=$('#sheet .setl');if(!L||L.querySelector('[data-a=tipst]'))return;
- const t=L.querySelector('[data-a=tour]'),h=`<button data-a="tipst">${ico('<circle cx="12" cy="11" r="7"/><path d="M12 8v3.5M12 14.5v.01M9.5 20h5"/>')}<span>Tips<small>${S.tipsOff?'Off. Tap to get helpful tips again.':'On. Swell points out features as you need them.'}</small></span></button>`;t?t.insertAdjacentHTML('afterend',h):L.insertAdjacentHTML('beforeend',h)}}
+/* a settingsSheet() wrapper, now a row in src/views/settings.js (2.0 Phase 7) */
 window.addEventListener('click',e=>{if(!e.target.closest('[data-a=tipst]'))return;e.stopImmediatePropagation();S.tipsOff=!S.tipsOff;if(!S.tipsOff)TIPT=0;save();settingsSheet();toast(S.tipsOff?'Tips are off.':'Tips are back on.')},true);
 // the short tour ends by pointing to the full one; ending early lands on that same last card
 window.addEventListener('click',e=>{const el=e.target.closest('[data-a=tskip2]');if(!el||typeof MINI!=='undefined'&&MINI||TU==null||TU>=TOUR.length)return;e.stopImmediatePropagation();e.preventDefault();TU=TOUR.length;tourShow()},true);

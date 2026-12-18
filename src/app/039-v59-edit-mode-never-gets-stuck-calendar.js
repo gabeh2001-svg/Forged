@@ -54,15 +54,9 @@ function wSug(id){const days=k=>Object.keys(S[k]||{}).length;try{
 
 /* ---------- 5. Settings grouped under headings, with short status lines ---------- */
 // Grouping by task ("what am I trying to change?") follows card-sorting practice; status lines say the current value only.
-const SETG=[['Your plan and goals',['estopen','trsheet','wkend','setunit']],['Look and feel',['lxopen','glint']],['Reminders and tips',['npopen','tipst']],['Your data',['bkup','rspick','impimg']],['Help',['tour']]];
-function setGroup(){try{const L=document.querySelector('#sheet .setl');if(!L)return;L.querySelectorAll(':scope > p.setg').forEach(x=>x.remove());
- const btn=a=>L.querySelector(`:scope > [data-a="${a}"]`),used=new Set(),frag=document.createDocumentFragment();
- SETG.forEach(([t,ids])=>{const bs=ids.map(btn).filter(Boolean);if(!bs.length)return;const hd=document.createElement('p');hd.className='setg';hd.textContent=t;frag.appendChild(hd);bs.forEach(b=>{used.add(b);frag.appendChild(b)})});
- const rest=[...L.children].filter(c=>c.matches('button')&&!used.has(c));if(rest.length){const hd=document.createElement('p');hd.className='setg';hd.textContent='More';frag.appendChild(hd);rest.forEach(b=>frag.appendChild(b))}
- L.prepend(frag);
- // keep each status line to the current value
- [['setunit',s=>s.replace(/^Currently\s+/i,'').replace(/\.\s*Tap to switch\.?$/i,'')],['tipst',s=>s.split('.')[0]],['wkend',s=>s.split('.')[0]],['bkup',s=>s.split('. ')[0]]].forEach(([a,f])=>{const sm=L.querySelector(`[data-a="${a}"] small`);if(sm)sm.textContent=f(sm.textContent).replace(/^./,c=>c.toUpperCase())})}catch(_){}}
-{const _sh=sheet;sheet=function(h){const r=_sh.apply(this,arguments);if(document.querySelector('#sheet .setl')){setGroup();queueMicrotask(setGroup);setTimeout(setGroup,0);setTimeout(setGroup,80)}return r}}
+/* SETG/SETON: the groups are in src/views/settings.js (2.0 Phase 7) */
+/* setGroup(): replaced by src/views/settings.js (2.0 Phase 7) */
+/* a sheet() wrapper for Settings, now part of src/views/settings.js (2.0 Phase 7) */
 
 /* ---------- 6. found in testing: numbers people type are checked before they're saved ---------- */
 // Forgiving input (accept "12,5" as 12.5, trim spaces) with a clear message for anything impossible, rather than saving it
@@ -484,9 +478,8 @@ Object.assign(NUMR,{'M.fb':[0,200]});
 {const t=FXADD.test.bind(FXADD);FXADD.test=s=>s!=='edone'&&t(s)}
 
 /* settings: warm-ups can be switched off */
-try{const g=SETG.find(x=>x[0]==='Your plan and goals');if(g&&!g[1].includes('wutog'))g[1].splice(g[1].indexOf('trsheet')+1,0,'wutog')}catch(_){}
-{const _ss=settingsSheet;settingsSheet=function(){const r=_ss.apply(this,arguments);try{const L=$('#sheet .setl');if(L&&!L.querySelector('[data-a=wutog]')){
-  L.insertAdjacentHTML('beforeend',`<button data-a="wutog">${ico('<path d="M12 3c2 3 5 4.5 5 9a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5.5 1.5 1.5 2.5 3 2.5-1-3 0-5 0-7z"/>')}<span>Warm-up before workouts<small>${S.wuOff?'Off':'On'}</small></span></button>`);setGroup()}}catch(_){}return r}}
+/* (group placement now in src/views/settings.js) (2.0 Phase 7) */
+/* a settingsSheet() wrapper, now a row in src/views/settings.js (2.0 Phase 7) */
 window.addEventListener('click',e=>{const el=e.target.closest('[data-a=wutog]');if(!el)return;e.stopImmediatePropagation();e.preventDefault();S.wuOff=!S.wuOff;save();const s=el.querySelector('small');if(s)s.textContent=S.wuOff?'Off':'On';toast(S.wuOff?'Warm-ups switched off.':'Warm-ups switched on.')},true);
 
 {const R=RELEASES.find(r=>r.v==='2026.11.23');if(R)R.items.push(
@@ -684,7 +677,7 @@ setTimeout(()=>{try{if(!NI_STANDALONE||!NI_IOS||S.iconV>=2||!S.user)return;if(S.
 // opened from that link in Safari: show how to add it
 setTimeout(()=>{try{if(/[?&]newicon=1/.test(location.search)&&!NI_STANDALONE){history.replaceState(null,'',location.pathname);if(!$('#sheet'))niGuide()}}catch(_){}},1500);
 // it stays in Settings for anyone on an old copy
-{const _ss=settingsSheet;settingsSheet=function(){const r=_ss.apply(this,arguments);try{if(NI_STANDALONE&&NI_IOS&&S.iconV<2){const L=$('#sheet .setl');if(L&&!L.querySelector('[data-a=niopen]')){L.insertAdjacentHTML('beforeend',`<button data-a="niopen">${ico('<rect x="5" y="5" width="14" height="14" rx="4"/><path d="M9 12h6M12 9v6"/>')}<span>Get the new icon<small>Add Swell to your Home Screen again</small></span></button>`);try{const g=SETG.find(x=>x[0]==='Help');if(g&&!g[1].includes('niopen'))g[1].push('niopen');setGroup()}catch(_){}}}}catch(_){}return r}}
+/* a settingsSheet() wrapper, now a row in src/views/settings.js (2.0 Phase 7) */
 
 {const R=RELEASES.find(r=>r.v==='2026.11.23');if(R)R.items.push({i:'<path d="M2 16c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 2-2 4-2"/><path d="M2 20c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 2-2 4-2"/>',h:'Log a session afterwards',p:'Swam, rode or ran without your phone? On Workout, tap Log a session, say how long and how hard, and Swell works out roughly what you burned. Swims can use laps.'})}
 

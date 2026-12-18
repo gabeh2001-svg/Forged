@@ -122,9 +122,8 @@ WIS.drop2=WIS.drop2||'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
  return`${wlab('drop2','Cycle')}<div class="cyw2">${cycRing(n)}<div><b style="font-size:17px">${esc(cycLine(n))}</b><p class="sm" style="margin:4px 0 0">${n?esc(CYPH[n.ph][0])+(n.ph!=='period'&&n.toNext>0?` · around ${cyFmt(n.next)}`:''):'Tap to set it up.'}</p></div></div>`}}
 document.addEventListener('click',e=>{const w=e.target.closest('#app .grid:not(.edit) .wd');if(!w||ED||e.target.closest('button,input,a,[data-a]'))return;if(Date.now()-WTD>450)return;const id=w.dataset.id;if(FSX[id]){fsOpen(id)}});
 // offered once to people who said they're female, in Settings and as a card on Home, never as a pop-up
-{const _ss=settingsSheet;settingsSheet=function(){const r=_ss.apply(this,arguments);try{const L=$('#sheet .setl');if(L&&!L.querySelector('[data-a=cyset]')){
-  L.insertAdjacentHTML('beforeend',`<button data-a="cyset">${ico('<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16"/>')}<span>Cycle tracking<small>${cycOn()?'On':'Off'}</small></span></button>`);setGroup()}}catch(_){}return r}}
-try{const g=SETG.find(x=>x[0]==='Your plan and goals');if(g&&!g[1].includes('cyset'))g[1].push('cyset')}catch(_){}
+/* a settingsSheet() wrapper, now a row in src/views/settings.js (2.0 Phase 7) */
+/* (group placement now in src/views/settings.js) (2.0 Phase 7) */
 window.addEventListener('click',e=>{const el=e.target.closest('[data-a=cyset]');if(!el)return;e.stopImmediatePropagation();e.preventDefault();const c=CYC();if(!c.on){c.on=1;NM.cyc='Cycle';if(!S.lay.some(l=>l.id==='cyc'))S.lay.push({id:'cyc',w:1,h:1});save()}sheet(null);render();setTimeout(()=>fsOpen('cyc'),80)},true);
 /* Home is drawn by src/views/home.js (2.0 Phase 3) */
 // discreet heads-up two days before

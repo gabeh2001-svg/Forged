@@ -152,7 +152,18 @@ const DIETX_AREA=[
  {name:'heavy user',clock:'2026-12-17T13:10:00Z',run:dx(DX_HEAVY+"tab='diet';render();")},
  {name:'heavy user in pounds',clock:'2026-12-17T13:10:00Z',run:dx(DX_HEAVY+"S.setup.u='lb';tab='diet';render();")},
  {name:'looking at yesterday',clock:'2026-12-17T13:10:00Z',run:dx(DX_HEAVY+"S.meals[addDays(t,-1)]=[{n:'Toast',k:250,p:8,f:6,c:40}];VD=addDays(t,-1);tab='diet';render();")}];
+
+// Settings in depth (2.0 Phase 7): before Settings is built in one place, every group, row, subtitle and switch
+const SET_DUMP=String.raw`;settingsSheet();await new Promise(r=>setTimeout(r,400));const L=document.querySelector('#sheet .setl');const out=[];let g='';
+ [...L.children].forEach(e=>{if(e.matches('p.setg')){g=e.textContent;return}const rows=e.matches('.sgrp')?[...e.children]:[e];rows.forEach(b=>{if(!b.dataset||!b.dataset.a)return;const sm=b.querySelector('small');
+  out.push([g,b.dataset.a,(b.querySelector('span')?.firstChild?.textContent||'').trim(),sm?sm.textContent:'',b.classList.contains('tog')?(b.classList.contains('on')?'switch on':'switch off'):'row'])})});
+ out.push(['sheet',[...document.querySelectorAll('#sheet .mwc>[data-a]')].map(x=>x.dataset.a).join(',')]);return out`;
+const sx=body=>String(async function(){/*B*/}).replace('/*B*/',body+SET_DUMP);
+const SETX_AREA=[
+ {name:'default',clock:'2026-12-17T13:10:00Z',run:sx("")},
+ {name:'most things changed',clock:'2026-12-17T13:10:00Z',run:sx("S.tipsOff=true;S.wuOff=true;S.setup.u='lb';S.motion='yes';S.liquid=false;S.trainAt='evening';S.trainT='18:30';S.wkEnd=5;S.lastBk=Date.now()-3*864e5;S.cyc={on:true,asked:1,p:[],d:{}};S.setup.diet='veg';S.nat='matcha';natSet('matcha');")}];
 export const AREAS={
+ settingsx:SETX_AREA,
  dietx:DIETX_AREA,
  workout:[{name:'a plan and a recent workout',clock:'2026-12-17T10:30:00Z',run:WORKOUT_RUN}],
  training:[{name:'winter',clock:'2026-12-17T10:30:00Z',run:TRAIN_RUN}],

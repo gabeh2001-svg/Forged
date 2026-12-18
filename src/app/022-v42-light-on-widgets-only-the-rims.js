@@ -19,8 +19,7 @@ async function glAsk(){if(!GL.need){glStart();return true}try{const r=await Devi
 // iPhone needs a tap before it shares tilt; once you've said yes, the first tap of each visit quietly picks it back up
 if(GL.need){const once=()=>{removeEventListener('pointerup',once,true);if(S.glint===true&&glOn())glAsk()};addEventListener('pointerup',once,true)}else if(glOn())glStart();
 document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(GL.raf);GL.raf=0}});
-{const _sh=sheet;sheet=function(h){if(h&&h.startsWith('<h2>Settings</h2>')&&h.includes('<button data-a="estopen">')){const on=GL.need?S.glint===true:S.glint!==false;
- h=h.replace('<button data-a="estopen">',`<button data-a="glint">${ico('<path d="M5 19L19 5"/><path d="M8 4h3M4 8v3M16 20h3M20 16v-3"/>')}<span>Light on widgets<small>${on?'On':'Off'}: widget edges catch the light as you tilt your phone</small></span></button><button data-a="estopen">`)}return _sh.call(this,h)}}
+/* a sheet() wrapper for Settings, now part of src/views/settings.js (2.0 Phase 7) */
 window.addEventListener('click',async e=>{const el=e.target.closest('[data-a=glint]');if(!el)return;e.stopImmediatePropagation();if(window.glSheet){glSheet();return}
  const on=GL.need?S.glint===true:S.glint!==false;
  if(on&&GL.need&&!GL.seen&&!MRM()){const ok=await glAsk();toast(ok?'Motion allowed. Tilt your phone and watch the widget edges.':'Your phone didn’t allow motion access. Close Swell fully and open it again to be asked once more.')}else if(on){S.glint=false;glStop();save();toast('Light on widgets is off.')}

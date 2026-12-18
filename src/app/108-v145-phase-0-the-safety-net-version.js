@@ -85,11 +85,7 @@ window.addEventListener('click',e=>{const el=e.target.closest&&e.target.closest(
  // a heavy action: ask on the button itself, not in a pop-up
  if(!el.dataset.sure){el.dataset.sure=1;el.textContent='Are you sure?';el.classList.add('on');setTimeout(()=>{if(el.isConnected){delete el.dataset.sure;el.textContent='Put back';el.classList.remove('on')}},4000);return}
  snapRestore(+el.dataset.i)},true);
-{const _ss=settingsSheet;settingsSheet=function(){const r=_ss.apply(this,arguments);try{const L=$('#sheet .setl');if(L&&!L.querySelector('[data-a=aboutsw]')){const I=p=>ico(p);
-  L.insertAdjacentHTML('beforeend',`<button data-a="datakeep">${I('<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/>')}<span>Kept on this phone<small>${KEEP?'Your phone has agreed to keep it':'Saved here. Keep a backup too'}</small></span></button>`+
-   (SNAPS.length?`<button data-a="dataput">${I('<path d="M4 12a8 8 0 1 0 2.3-5.7"/><path d="M4 4v4h4"/>')}<span>Put back my data<small>From before an update</small></span></button>`:'')+
-   `<button data-a="aboutsw">${I('<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>')}<span>About Swell<small>Version ${VERSION}${UPD.ready?', update ready':''}</small></span></button>`);
-  const g=SETG.find(x=>x[0]==='Your data');if(g)['datakeep','dataput'].forEach(k=>{if(!g[1].includes(k))g[1].push(k)});const h=SETG.find(x=>x[0]==='Help');if(h&&!h[1].includes('aboutsw'))h[1].push('aboutsw');setGroup()}}catch(_){}return r}}
+/* a settingsSheet() wrapper, now a row in src/views/settings.js (2.0 Phase 7) */
 
 // ---- What's new for 2.0, and the release key moves on (blocks above added to the 12 Dec release by its key)
 RELEASES.push({v:'2026.12.22',date:'Next update',items:[

@@ -178,6 +178,13 @@ J.timer=async({p})=>{await p.evaluate(()=>{tab='timer';render()});await wait(300
  await act(p,'edt','0');await wait(200);ok(await p.evaluate(()=>!!document.querySelector('#app [data-a=xdelt]')),'no Delete while editing');
  await act(p,'xdelt');await wait(250);ok(await p.evaluate(()=>(S.timers||[]).length===0),'timer not deleted');
  await p.evaluate(()=>document.querySelector('.sw-pill.u:not(.out) button').click());await wait(200);ok(await p.evaluate(()=>(S.timers||[]).length===1),'Undo didn’t bring the timer back: '+await p.evaluate(()=>JSON.stringify(S.timers)+[...document.querySelectorAll('.sw-pill')].map(x=>x.className+':'+x.textContent).join(' | ')))};
+// Settings switches flip and stay right after a tap (2.0 Phase 7: drawn from the setting, no page-wide observer)
+J.setswitch=async({p})=>{await p.evaluate(()=>settingsSheet());await wait(400);
+ const st=a=>p.evaluate(a=>{const b=document.querySelector(`#sheet [data-a=${a}]`);return b?b.classList.contains('on')+'|'+b.getAttribute('aria-checked')+'|'+b.querySelector('small').textContent:'missing'},a);
+ for(const [a,k,inv] of [['tipst','tipsOff',1],['wutog','wuOff',1],['lqset','liquid',0]]){const before=await st(a);await act(p,a,null,'#sheet');await wait(250);const after=await st(a);
+  ok(before!==after,`${a} didn’t change: ${after}`);const v=await p.evaluate(k=>S[k],k);const on=after.startsWith('true');ok(inv?on===!v:on===(v!==false),`${a} shows ${on?'on':'off'} but the setting is ${v}`);
+  ok(await p.evaluate(()=>document.querySelector('#sheet .setv>h2')?.textContent==='Settings'),`${a} left Settings`)}
+ const u0=await p.evaluate(()=>U());await act(p,'setunit',null,'#sheet');await wait(300);ok(await p.evaluate(u0=>U()!==u0&&document.querySelector('#sheet [data-a=setunit] small').textContent===(U()==='lb'?'Pounds (lb)':'Kilograms (kg)'),u0),'units row didn’t switch')};
 for(const [name,fn] of Object.entries(J)){if(want.length&&!want.includes(name))continue;const a=await open({seed:seedUser()});
  try{await fn(a);ok(!a.errs.length,'errors on the page: '+a.errs.slice(0,3).join(' | '));pass++;console.log(`  pass  ${name}`)}
  catch(e){failN++;console.log(`  FAIL  ${name}: ${e.message}`);try{fs.mkdirSync(path.join(os.tmpdir(),'swell-fail'),{recursive:true});await a.p.screenshot({path:path.join(os.tmpdir(),'swell-fail',name+'.png')})}catch(_){}}

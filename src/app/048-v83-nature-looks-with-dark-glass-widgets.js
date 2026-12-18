@@ -44,7 +44,7 @@ function natSet(id){if(!NAT[id])id='basalt'; /* no classic look since 2.0 */cons
 function natSheet(){sheet(`<h2>Look</h2><p class="sm" style="margin:-2px 0 12px">Each look comes from something in nature. Your widgets stay dark glass.</p><div class="natl">${Object.entries(NAT).map(([k,L])=>`<button class="${S.nat===k?'on':''}" data-a="natpick" data-i="${k}"><span class="sw"><i style="background:${L.tone}"></i><i style="background:${L.p}"></i><i style="background:${L.s}"></i></span><b>${L.n}</b><small>${L.from}</small></button>`).join('')}</div>
  <button class="btn big" data-a="natcu" style="margin-top:12px">Make your own colours</button><button class="btn big on" data-a="shx">Done</button>`)}
 window.addEventListener('click',e=>{const el=e.target.closest('[data-a=natpick],[data-a=natopen]');if(!el)return;e.stopImmediatePropagation();e.preventDefault();if(el.dataset.a==='natopen')return natSheet();natSet(el.dataset.i||null);natSheet()},true);
-{const _ss=settingsSheet;settingsSheet=function(){const r=_ss.apply(this,arguments);try{const L=$('#sheet .setl');if(L&&!L.querySelector('[data-a=natopen]')){L.insertAdjacentHTML('afterbegin',`<button data-a="natopen">${ico('<path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/>')}<span>Look<small>${S.nat&&NAT[S.nat]?NAT[S.nat].n:'Classic'}</small></span></button>`);setGroup()}}catch(_){}return r}}
-try{const g=SETG.find(x=>x[0]==='Look and feel');if(g&&!g[1].includes('natopen'))g[1].unshift('natopen')}catch(_){}
+/* a settingsSheet() wrapper, now a row in src/views/settings.js (2.0 Phase 7) */
+/* (group placement now in src/views/settings.js) (2.0 Phase 7) */
 natApply();
 

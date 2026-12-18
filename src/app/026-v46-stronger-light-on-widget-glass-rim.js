@@ -28,6 +28,6 @@ GLSIG='';try{glRefresh()}catch(_){}glPaint(GLS.a,.34);
 if(GL.need){const once=()=>{removeEventListener('touchend',once,true);removeEventListener('click',once,true);if(S.glint===true&&glOn()&&!GL.seen)glAsk()};addEventListener('touchend',once,true);addEventListener('click',once,true)}
 let glStatus=()=>{const on=GL.need?S.glint===true:S.glint!==false;if(!on)return'Off: widget edges catch the light as you tilt your phone';if(MRM())return'Paused, because Reduce Motion is on in your phone’s settings';
  if(!GL.seen)return GL.need?'On, but motion access isn’t allowed yet. Tap to allow it':'On, waiting for your phone’s motion sensor';return'On: tilt your phone and watch the widget edges'};
-{const _sh=sheet;sheet=function(h){_sh.apply(this,arguments);try{const sm=document.querySelector('#sheet [data-a=glint] small');if(sm)sm.textContent=glStatus()}catch(_){}}}
+/* a sheet() wrapper for Settings, now part of src/views/settings.js (2.0 Phase 7) */
 window.addEventListener('click',e=>{const el=e.target.closest('[data-a=glint]');if(!el)return;
  [80,700].forEach(t=>setTimeout(()=>{const sm=el.querySelector('small');if(sm)sm.textContent=glStatus()},t))},true);

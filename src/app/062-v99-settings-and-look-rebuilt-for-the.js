@@ -43,21 +43,12 @@ html[data-look] #sheet .mwc.setv.lkv{padding:16px 16px calc(env(safe-area-inset-
 {const _n=natApply;natApply=function(){const r=_n.apply(this,arguments);try{const L=S.nat&&NAT[S.nat];if(L){const R=document.documentElement;R.style.background=L.tone;R.style.setProperty('--tone0',L.tone);document.body.style.background=L.tone;const m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',L.tone)}}catch(_){}return r}}
 try{natApply()}catch(_){}
 // Settings: groups as cards, switches for on/off, one Look row, and an X to close
-const SETON=/^(On|Off)$/;
-function setDress(){const c=$('#sheet .mwc');if(!c||!S.nat||!NAT[S.nat])return;const L=c.querySelector('.setl');if(!L)return;c.classList.add('setv');
- if(!c.querySelector('.sx'))c.insertAdjacentHTML('afterbegin','<button class="sx" data-a="shx" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>');
- const lx=L.querySelector(':scope [data-a=lxopen]');if(lx)lx.remove();
- // wrap each group's rows in a card
- if(!c.querySelector('.lkg')){const B=[...L.querySelectorAll('button[data-a]')].filter(b=>!b.closest('.sgrp')||true);const loose=[...L.querySelectorAll(':scope>button')];
-  if(loose.length||!L.querySelector('p.setg')){const all=[...L.querySelectorAll('button[data-a]')],used=new Set(),frag=document.createDocumentFragment();
-   (typeof SETG!=='undefined'?SETG:[]).forEach(([name,acts])=>{const bs=acts.map(a=>all.find(b=>b.dataset.a===a)).filter(Boolean);if(!bs.length)return;const h=document.createElement('p');h.className='setg';h.textContent=name;const g=document.createElement('div');g.className='sgrp';bs.forEach(b=>{used.add(b);g.appendChild(b)});frag.append(h,g)});
-   const rest=all.filter(b=>!used.has(b));if(rest.length){const h=document.createElement('p');h.className='setg';h.textContent='More';const g=document.createElement('div');g.className='sgrp';rest.forEach(b=>g.appendChild(b));frag.append(h,g)}
-   L.innerHTML='';L.appendChild(frag)}}
- L.querySelectorAll('.sgrp>button').forEach(b=>{const sm=b.querySelector('span>small');const v=sm&&sm.textContent.trim();if(v&&SETON.test(v)){b.classList.add('tog');b.classList.toggle('on',v==='On');b.setAttribute('role','switch');b.setAttribute('aria-checked',v==='On');if(!b.querySelector('i.sw'))b.insertAdjacentHTML('beforeend','<i class="sw" aria-hidden="true"></i>')}else{b.classList.remove('tog','on');const s=b.querySelector('i.sw');s&&s.remove()}})}
-{const _ss=settingsSheet;settingsSheet=function(){const r=_ss.apply(this,arguments);try{setDress()}catch(_){}return r}}
+/* SETG/SETON: the groups are in src/views/settings.js (2.0 Phase 7) */
+/* setDress(): replaced by src/views/settings.js (2.0 Phase 7) */
+/* a settingsSheet() wrapper, now a row in src/views/settings.js (2.0 Phase 7) */
 // keep the switches in step after a tap (the rows update their own text)
-window.addEventListener('click',e=>{if(e.target.closest('#sheet .setv .sgrp>button'))setTimeout(()=>{try{setDress()}catch(_){}},0)});
-{let busy=false;new MutationObserver(()=>{if(busy||!$('#sheet .setv'))return;busy=true;try{setDress()}catch(_){}busy=false}).observe(document.body,{subtree:true,characterData:true,childList:true})}
+/* (switches are drawn from your settings now) (2.0 Phase 7) */
+/* (switches are drawn from your settings now; no page-wide observer) (2.0 Phase 7) */
 // one Look screen: the presets as previews, your own colours, and the effects
 function lkBig(k,L){const t=L.g==='l'?'rgba(30,30,30,.55)':'rgba(255,255,255,.7)';return`<span class="lkp" style="--a:${L.ac};--t:${t}"><em style="background:radial-gradient(120% 70% at 90% 0%,${L.p}88,transparent 60%),${L.tone}"></em><s></s><u></u></span>`}
 natSheet=function(){const E=Object.entries(NAT).filter(([k])=>k!=='custom');

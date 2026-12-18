@@ -99,9 +99,8 @@ window.addEventListener('click',e=>{const el=e.target.closest('[data-a=dietpref]
  if(a==='dpav'){const k=DPD.avoid.indexOf(i);if(k>=0)DPD.avoid.splice(k,1);else DPD.avoid.push(i);el.classList.toggle('on',k<0);return}
  if(a==='dpsave'){S.setup.diet=DPD.diet||'omni';S.setup.avoid=DPD.avoid;S.dietAsk=1;dietApply();save();sheet(null);render();toast('Saved. Food ideas now fit how you eat.');return}},true);
 // Settings row
-{const _ss=settingsSheet;settingsSheet=function(){const r=_ss.apply(this,arguments);try{const L=$('#sheet .setl');if(L&&!L.querySelector('[data-a=dietpref]')){
-  L.insertAdjacentHTML('beforeend',`<button data-a="dietpref">${ico('<path d="M7 3v8a3 3 0 0 0 3 3v7"/><path d="M10 3v5M4 3v5a3 3 0 0 0 3 3"/><path d="M17 21V3c2.5 1.5 3.5 4 3.5 7s-1.5 4-3.5 4"/>')}<span>How you eat<small>${esc(dietName())}</small></span></button>`);setGroup();try{setDress()}catch(_){}}}catch(_){}return r}}
-try{const g=SETG.find(x=>x[0]==='Your plan and goals');if(g&&!g[1].includes('dietpref'))g[1].splice(Math.max(0,g[1].indexOf('trsheet')+1),0,'dietpref')}catch(_){}
+/* a settingsSheet() wrapper, now a row in src/views/settings.js (2.0 Phase 7) */
+/* (group placement now in src/views/settings.js) (2.0 Phase 7) */
 // asked once on the Diet page, as a card (never a pop-up)
 function dietCard(){return`<div class="card dpc"><h2>How do you eat?</h2><p class="sm" style="margin:0">So food ideas and tips fit you. Tap one.</p><div class="chips dgrid">${DIETS.map(x=>`<button class="chip" data-a="dpsty" data-i="${x[0]}">${x[1]}</button>`).join('')}</div><div class="row2"><button class="btn" data-a="dietpref">Allergies and more</button><button class="btn" data-a="dpskip">Not now</button></div></div>`}
 

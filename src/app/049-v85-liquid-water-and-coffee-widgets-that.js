@@ -118,7 +118,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)spillStop()
 {const _r=render;render=function(){const r=_r.apply(this,arguments);try{if(tab==='home'){lqBind();lqCheck()}}catch(_){}return r}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)lqKick()});
 // the water and caffeine pages can switch the liquid widgets off
-{const _ss=settingsSheet;settingsSheet=function(){const r=_ss.apply(this,arguments);try{const L=$('#sheet .setl');if(L&&!L.querySelector('[data-a=lqset]')){L.insertAdjacentHTML('beforeend',`<button data-a="lqset">${ico('<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>')}<span>Liquid water and coffee widgets<small>${S.liquid===false?'Off':'On'}</small></span></button>`);setGroup()}}catch(_){}return r}}
-try{const g=SETG.find(x=>x[0]==='Look and feel');if(g&&!g[1].includes('lqset'))g[1].push('lqset')}catch(_){}
+/* a settingsSheet() wrapper, now a row in src/views/settings.js (2.0 Phase 7) */
+/* (group placement now in src/views/settings.js) (2.0 Phase 7) */
 window.addEventListener('click',e=>{const el=e.target.closest('[data-a=lqset]');if(!el)return;e.stopImmediatePropagation();e.preventDefault();S.liquid=S.liquid===false;save();const s=el.querySelector('small');if(s)s.textContent=S.liquid===false?'Off':'On';render()},true);
 {const R=RELEASES.find(r=>r.v===APP_VER);if(R)R.items.push({i:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',h:'Liquid widgets',p:'Your water and coffee now fill their widgets. Tap to splash, tilt your phone to slosh, and go over your goal to see what happens.'},{i:'<path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/>',h:'Looks from nature',p:'Pick a look in Settings: Basalt, Tide pool, Matcha, Flamingo and more, with dark glass widgets.'})}

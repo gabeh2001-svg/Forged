@@ -45,9 +45,8 @@ function motCard(){return`<div class="card motc"><h2>Let your water move?</h2><p
 window.addEventListener('click',e=>{const el=e.target.closest('[data-a=moton],[data-a=motno]');if(!el)return;e.stopImmediatePropagation();e.preventDefault();
  if(el.dataset.a==='motno'){S.motion='no';save();render();toast('No problem. You can turn it on in Settings.');return}
  motAsk().then(ok=>{render();toast(ok?'Done. Give your phone a tilt.':'Motion is off. The water still ripples when you tap it.')})},true);
-{const _ss=settingsSheet;settingsSheet=function(){const r=_ss.apply(this,arguments);try{const L=$('#sheet .setl');if(L&&window.LIQUID&&!L.querySelector('[data-a=motset]')){
- L.insertAdjacentHTML('beforeend',`<button data-a="motset">${ico('<path d="M7 3h10v18H7z"/><path d="M4 8c-1 2-1 6 0 8M20 8c1 2 1 6 0 8"/>')}<span>Tilt the water widgets<small>${S.motion==='yes'?'On':'Off'}</small></span></button>`);setGroup()}}catch(_){}return r}}
-try{const g=SETG.find(x=>x[0]==='Look and feel');if(g&&!g[1].includes('motset'))g[1].push('motset')}catch(_){}
+/* a settingsSheet() wrapper, now a row in src/views/settings.js (2.0 Phase 7) */
+/* (group placement now in src/views/settings.js) (2.0 Phase 7) */
 window.addEventListener('click',e=>{const el=e.target.closest('[data-a=motset]');if(!el)return;e.stopImmediatePropagation();e.preventDefault();const s=el.querySelector('small');
  if(S.motion==='yes'){S.motion='no';save();if(s)s.textContent='Off';return}motAsk().then(ok=>{if(s)s.textContent=ok?'On':'Off';if(!ok)toast('iPhone said no. If you tapped Cancel earlier, close Swell fully and try again.')})},true);
 

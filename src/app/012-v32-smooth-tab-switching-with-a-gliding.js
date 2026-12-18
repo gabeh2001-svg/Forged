@@ -24,7 +24,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-a=tab]');
 const NT=[['workout','Workout days','The morning of a planned workout, at 8am.',true],['rest','Rest timer','When your rest is over, even with your phone locked.',true],['meal','Meal times','At each time in your eating schedule on the Diet tab.',false],['log','Log your day','In the evening if you haven’t logged any food yet, at your end-of-day time.',true],['miss','Haven’t seen you','If you haven’t opened Swell for 3 days.',true],['week','Weekly check-in','Sunday mornings, to log your weight and look back on the week.',false],['wrap','Your Wrapped','When your monthly or yearly Wrapped is ready.',true],['news','News and updates','When there’s something new in Swell.',true]];
 function npGet(){S.np=S.np||{};NT.forEach(([k,,,d])=>{if(S.np[k]===undefined)S.np[k]=k==='meal'?!!(S.eat&&S.eat.length):d});return S.np}
 // the Notifications sheet is now the Reminders page (src/views/reminders.js, 2.0 Phase 6)
-{const _ss=settingsSheet;settingsSheet=function(){_ss.apply(this,arguments);const b=$('#sheet .setl [data-a=pushask]');if(b){b.dataset.a='npopen';const st=pushState(),n=NT.filter(x=>npGet()[x[0]]).length;const sm=b.querySelector('small');if(sm&&st==='on')sm.textContent=`On, ${n} of ${NT.length} kinds. See when each comes.`;else if(sm&&st==='off')sm.textContent='Off. Tap to choose what you get.'}}}
+/* a settingsSheet() wrapper, now a row in src/views/settings.js (2.0 Phase 7) */
 /* personal reminders: work out what's due over the next week and ask the server to schedule it */
 const REM_URL='/.netlify/functions/remind';
 // what fires when now lives in src/lib/reminders.js (2.0 Phase 2); remCtx gathers the facts it needs, asking for each

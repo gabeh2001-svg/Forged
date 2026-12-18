@@ -40,9 +40,7 @@ function trainSheet(){const a=S.trainAt||'';sheet(`<h2>When do you usually train
  <div class="chips">${[['morning','Morning'],['afternoon','Afternoon'],['evening','Evening'],['varies','It varies']].map(([k,n])=>`<button class="chip ${a===k?'on':''}" data-a="trat" data-i="${k}">${n}</button>`).join('')}</div>
  ${a&&a!=='varies'?`<label class="sm" style="display:block;margin-top:10px">Usual start time (optional)<input type="time" data-trt="1" value="${S.trainT||hhmm(TRB[a][1])}"></label>`:''}
  <button class="btn big on" data-a="shx" style="margin-top:12px">Done</button>`)}
-{const _ss=settingsSheet;settingsSheet=function(){_ss.apply(this,arguments);const L=$('#sheet .setl');if(!L||L.querySelector('[data-a=trsheet]'))return;const a=S.trainAt;
- const h=`<button data-a="trsheet">${ico('<path d="M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12"/>')}<span>When you train<small>${a?(a==='varies'?'It varies':TRB[a][0]+(S.trainT?' at '+hm12f(toMin(S.trainT)):'')):'Not set. Helps time reminders and caffeine.'}</small></span></button>`;
- const w=L.querySelector('[data-a=wkend]');w?w.insertAdjacentHTML('afterend',h):L.insertAdjacentHTML('beforeend',h)}}
+/* a settingsSheet() wrapper, now a row in src/views/settings.js (2.0 Phase 7) */
 
 /* ---------- caffeine maths ---------- */
 const CAFP=()=>{S.cafp=S.cafp||{};const c=S.cafp;c.goal=c.goal||'focus';c.sens=c.sens||'normal';return c};

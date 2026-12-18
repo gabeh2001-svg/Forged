@@ -10,6 +10,7 @@ const SCREENS={home:{seed:{lay:[{id:'work',w:2,h:2},{id:'water',w:1,h:1},{id:'ca
  diet:{seed:{meals:{[new Date().toISOString().slice(0,10)]:[{n:'Porridge',k:350,p:12,f:8,c:55},{n:'Chicken salad',k:450,p:40,f:18,c:20}]},saved:[{n:'Porridge',k:350,p:12,f:8,c:55}]},go:()=>{tab='diet';ED=false;try{FOLD={}}catch(_){}render()}},
  workout:{seed:{},go:()=>{tab='plan';ED=false;D=null;render()}},
  timer:{seed:{timers:[{n:'Squat',s:4,r:150000}]},go:()=>{tab='timer';ED=false;TNEW=false;N={};render()}},
+ settings:{seed:{},root:'#sheet .setl',go:()=>{tab='home';render();settingsSheet()}},
  reminders:{seed:{},root:'#sheet',go:()=>{tab='home';render();notifSheet()}}};
 const want=process.argv[2]||'home';let bad=0;
 for(const [name,sc] of Object.entries(SCREENS)){if(want!==name)continue;

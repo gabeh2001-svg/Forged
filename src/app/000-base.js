@@ -779,12 +779,7 @@ function defLights(){const a=+S.gi||75;return[{x:0,y:0,c:'p',r:120,a},{x:100,y:1
 const lcol=c=>c==='p'?(S.p||'#7f0000'):c==='s'?(S.s||'#000000'):c;
 function applyLights(){if(!S.lights||!S.lights.length)return false;const g=S.lights.map(l=>`radial-gradient(${l.r}% ${Math.round(l.r*.7)}% at ${l.x}% ${l.y}%,color-mix(in srgb,${lcol(l.c)} ${l.a}%,transparent),transparent 62%)`).join(',');
  const r=document.documentElement.style;r.setProperty('--g1',S.p||'#7f0000');r.setProperty('--g2',S.s||'#000000');document.body.style.background=g+','+(S.tone||'#080b13');document.body.style.backgroundAttachment='fixed';return true}
-function settingsSheet(){const I=p=>ico(p),u=U();sheet(`<h2>Settings</h2><div class="setl">
- <button data-a="lxopen">${I('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>')}<span>Customise look<small>Colours, light sources and background</small></span></button>
- <button data-a="estopen">${I('<path d="M12 7c-2-2-7-1.5-7 4 0 4.5 3 8.5 5 8.5 1 0 1.2-.5 2-.5s1 .5 2 .5c2 0 5-4 5-8.5 0-5.5-5-6-7-4z"/>')}<span>Work out my food goals<small>Daily calories and macros</small></span></button>
- <button data-a="setunit">${I('<path d="M6 7h12l-2 13H8z"/><path d="M9 7a3 3 0 0 1 6 0"/>')}<span>Weight units<small>Currently ${u==='lb'?'pounds (lb)':'kilograms (kg)'}. Tap to switch.</small></span></button>
- <button data-a="tour">${I('<circle cx="12" cy="12" r="9"/><path d="M10 9l5 3-5 3z"/>')}<span>Replay the guided tour<small>A quick walk through every screen</small></span></button>
- </div><button class="btn big" data-a="shx" style="margin-top:10px">Close</button>`)}
+/* settingsSheet(): replaced by src/views/settings.js (2.0 Phase 7) */
 function lxr(){let o=$('#lx');if(!o){o=document.createElement('div');o.id='lx';document.body.appendChild(o)}const L=S.lights,sel=L[LS];
  o.innerHTML=`<div class="lxtop"><b>Customise look</b><button class="btn on" data-a="lxdone" style="margin:0">Done</button></div><p class="hint">Drag the lights to move them. Tap one to change it.</p>${L.map((l,i)=>`<div class="lh ${i===LS?'sel':''}" data-li="${i}" style="left:clamp(30px,${l.x}%,calc(100% - 30px));top:clamp(104px,${l.y}%,calc(100% - 34px));color:${lcol(l.c)}"><i style="background:${lcol(l.c)}"></i></div>`).join('')}
  <div class="card lxp"><p class="sm" style="margin:0 0 4px">Colour scheme</p><div class="chips">${PRE.map((p,i)=>`<button class="chip ${S.p===p[1]&&S.s===p[2]?'on':''}" data-a="pre" data-i="${i}"><span class="sw2" style="background:linear-gradient(135deg,${p[1]},${p[2]})"></span>${p[0]}</button>`).join('')}</div>
