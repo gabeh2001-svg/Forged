@@ -292,6 +292,7 @@ var SWL = (() => {
     createStore: () => createStore,
     cycle: () => cycle_exports,
     dates: () => dates_exports,
+    drinks: () => drinks_exports,
     foodsearch: () => foodsearch_exports,
     memoryStorage: () => memoryStorage,
     metabolism: () => metabolism_exports,
@@ -1693,6 +1694,39 @@ var SWL = (() => {
     const rank = (L, key) => L.map((x, i) => ({ x, i, s: score(key(x), t) })).filter((o) => o.s > 0).sort((a, b) => b.s - a.s || a.i - b.i).slice(0, lim).map((o) => o.x);
     return { meals: rank(meals, (m) => m.n), recipes: rank(recipes, (r) => r.n), products: rank(products, (p) => p.p && p.p.n || p.n || ""), places: rank(chains, (c) => c.n), meal: looksLikeMeal(q) };
   }
+
+  // src/lib/drinks.js
+  var drinks_exports = {};
+  __export(drinks_exports, {
+    DRINKS: () => DRINKS,
+    sizeName: () => sizeName,
+    split: () => split
+  });
+  var DRINKS = {
+    water: { n: "Water", g: "water", kcal: 0, c: 0, p: 0, f: 0, sizes: [250, 500, 750] },
+    sparkling: { n: "Sparkling water", g: "water", kcal: 0, c: 0, p: 0, f: 0, sizes: [250, 330, 500] },
+    squash: { n: "Squash, no added sugar", g: "soft", kcal: 2, c: 0.2, p: 0, f: 0, sw: 1, sizes: [250, 500, 750] },
+    juice: { n: "Orange juice", g: "soft", kcal: 43, c: 9, p: 0.6, f: 0, sizes: [150, 250, 330] },
+    smoothie: { n: "Fruit smoothie", g: "soft", kcal: 55, c: 12, p: 0.6, f: 0.2, sizes: [150, 250, 330] },
+    cola: { n: "Cola", g: "soft", kcal: 42, c: 10.6, p: 0, f: 0, mg100: 10, sizes: [330, 500] },
+    diet: { n: "Diet or zero cola", g: "soft", kcal: 0.4, c: 0, p: 0, f: 0, mg100: 11, sw: 1, sizes: [330, 500] },
+    lemonade: { n: "Lemonade", g: "soft", kcal: 20, c: 5, p: 0, f: 0, sizes: [330, 500] },
+    milk: { n: "Semi-skimmed milk", g: "milk", kcal: 46, c: 4.8, p: 3.5, f: 1.7, sizes: [200, 300, 500] },
+    oatm: { n: "Oat drink", g: "milk", kcal: 59, c: 6.6, p: 1, f: 3, sizes: [200, 300, 500] },
+    hotchoc: { n: "Hot chocolate", g: "milk", kcal: 75, c: 10.5, p: 3, f: 2.3, sizes: [250, 350] },
+    sports: { n: "Sports drink", g: "soft", kcal: 26, c: 6.4, p: 0, f: 0, sizes: [500, 750] },
+    lager: { n: "Lager", g: "alcohol", kcal: 43, c: 3.1, p: 0.3, f: 0, units: 4, sizes: [330, 568] },
+    wine: { n: "Wine", g: "alcohol", kcal: 83, c: 2.6, p: 0.1, f: 0, units: 12.5, sizes: [125, 175, 250] },
+    spirit: { n: "Spirit and mixer", g: "alcohol", kcal: 60, c: 8, p: 0, f: 0, units: 5, sizes: [200, 250] }
+  };
+  function split(key, ml) {
+    const d = DRINKS[key];
+    if (!d || !(ml > 0)) return null;
+    const f = ml / 100, r1 = (x) => Math.round(x * 10) / 10;
+    const k = Math.round(d.kcal * f), food = k >= 5 ? { n: `${d.n}, ${ml} ml`, k, p: r1(d.p * f), f: r1(d.f * f), c: r1(d.c * f), drink: 1, ml, ...d.sw ? { sw: 1 } : {} } : null;
+    return { water: d.g === "alcohol" ? 0 : ml, mg: Math.round((d.mg100 || 0) * f), food, units: d.units ? r1(d.units * ml / 1e3) : 0, sw: !!d.sw };
+  }
+  var sizeName = (key, ml) => ({ 330: "Can", 568: "Pint", 125: "Small glass", 175: "Medium glass", 250: key === "wine" ? "Large glass" : "Glass", 500: "Bottle", 750: "Big bottle" })[ml] || `${ml} ml`;
   return __toCommonJS(index_exports);
 })();
 const $=s=>document.querySelector(s);
@@ -13127,6 +13161,39 @@ setTimeout(()=>{try{xrLoad().catch(()=>{})}catch(_){}},2500);
 {const r=RELEASES.find(x=>x.v===APP_VER);if(r)r.items.splice(1,0,{i:'<path d="M4 6h16M4 12h10M4 18h7"/>',h:'A calmer Home',p:'One suggestion at a time, steadier taps with no flicker, and Undo when you take a widget off Home.'})}
 // the classic look is retired (data version 2): anyone still on it is told once, in What's new
 {const r=RELEASES.find(x=>x.v===APP_VER);if(r)r.items.splice(2,0,{i:'<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18"/>',h:'Classic Swell retired',p:'If you were on the classic look, you’re now on Basalt. Pick any look, or your own colours, in Customise look.'})}
+/* ===== src/views/drinks.js: one way to log a drink (2.0 Phase 4). A drink is logged once and counts towards water,
+   caffeine and food as it should (src/lib/drinks.js). Coffee, tea and energy drinks open the coffee builder, which
+   already counts all three. Two taps for anything else: the drink, then its size; Undo takes it all back.
+   Research: Beverage Hydration Index (Maughan et al. 2016) for what counts as water; fewer taps per log keeps people
+   logging (Burke, Wang and Sevick 2011: consistency matters more than precision). ===== */
+(function(){const st=document.createElement('style');st.textContent=`
+.dk{display:flex;flex-direction:column;gap:var(--sw-2);padding-bottom:56px}.dk h2{margin:0 0 var(--sw-1)}
+.dkg{display:grid;grid-template-columns:1fr 1fr;gap:var(--sw-2)}
+.dkb{all:unset;box-sizing:border-box;cursor:pointer;min-height:var(--sw-touch);padding:12px 14px;border-radius:var(--sw-r-s);background:var(--sw-fill);color:var(--sw-text);font-weight:650;font-size:var(--sw-fs-s);line-height:1.25}
+.dkb small{display:block;font-weight:500;font-size:var(--sw-fs-xs);color:var(--sw-text-3);margin-top:2px}.dkb.on{background:var(--sw-fill-2);outline:2px solid var(--sw-accent)}
+.dkb:focus-visible{outline:3px solid var(--sw-accent);outline-offset:2px}
+.dksz{grid-column:1/-1;display:flex;gap:var(--sw-2);flex-wrap:wrap;padding:var(--sw-1) 0 var(--sw-2)}
+.dksz button{flex:1 1 0;min-width:84px;min-height:var(--sw-touch);margin:0;border-radius:var(--sw-pill);border:0;background:var(--sw-accent);color:var(--sw-on-accent);font:inherit;font-weight:750;cursor:pointer}
+.dksz button small{display:block;font-weight:600;font-size:11px;opacity:.75}`;document.head.appendChild(st)})();
+let DKO=null;
+const DKGROUPS=[['Caffeine',[['coffee','Coffee','Shots, milk and size'],['tea','Tea','Black, green or matcha'],['energy','Energy drink','Cans and shots']]],
+ ['Water and soft drinks',['water','sparkling','squash','juice','smoothie','cola','diet','lemonade','sports']],['Milk',['milk','oatm','hotchoc']],['Alcohol',['lager','wine','spirit']]];
+function dkHTML(){const D=SWL.drinks.DRINKS;return`<div class="dk"><h2>Log a drink</h2>${DKGROUPS.map(([h,L])=>`<p class="lgh">${h}</p><div class="dkg">${L.map(x=>{
+  if(Array.isArray(x))return`<button class="dkb" data-a="dago" data-i="${x[0]}">${x[1]}<small>${x[2]}</small></button>`;
+  const d=D[x],on=DKO===x;return`<button class="dkb ${on?'on':''}" data-a="dkpick" data-i="${x}" aria-expanded="${on}">${esc(d.n)}<small>${d.g==='alcohol'?'Calories, not water':d.kcal>=5?'Water and calories':'Counts as water'}</small></button>${on?`<div class="dksz">${d.sizes.map(ml=>`<button data-a="dkadd" data-i="${x}|${ml}">${esc(SWL.drinks.sizeName(x,ml))}<small>${ml} ml</small></button>`).join('')}</div>`:''}`}).join('')}</div>`).join('')}</div>`}
+function drinkOpen(key){DKO=key||null;sheet(dkHTML())}
+// log it: one entry per place it counts, one Undo for all of it
+function drinkLog(key,ml){const r=SWL.drinks.split(key,ml),d=today(),D=SWL.drinks.DRINKS[key];if(!r)return;const undo=[];
+ if(r.mg>0){S.cafl=S.cafl||{};const L=S.cafl[d]=S.cafl[d]||[],e={t:hhmm(nowMin()),mg:r.mg,n:`${D.n}, ${ml} ml`,k:r.food?r.food.k:0,ml:r.water};L.push(e);undo.push(()=>{const i=L.indexOf(e);if(i>=0)L.splice(i,1)})}
+ else if(r.water){S.water=S.water||{};S.water[d]=(+S.water[d]||0)+r.water;undo.push(()=>{S.water[d]=Math.max(0,(+S.water[d]||0)-r.water)})}
+ if(r.food){S.meals=S.meals||{};const M=S.meals[d]=S.meals[d]||[],m={...r.food,h:new Date().getHours(),...(r.mg>0?{caf:1}:{}),...(r.units?{units:r.units}:{})};M.push(m);addTot(m,1);undo.push(()=>{const i=M.indexOf(m);if(i>=0){M.splice(i,1);addTot(m,-1)}})}
+ save();sheet(null);DKO=null;render();try{evalDay()}catch(_){}try{btKick(1)}catch(_){}try{navigator.vibrate&&navigator.vibrate(8)}catch(_){}
+ toastUndo(`${SWL.drinks.sizeName(key,ml)} of ${D.n.toLowerCase()} added.`,()=>undo.reverse().forEach(f=>f()))}
+window.addEventListener('click',e=>{const el=e.target.closest('[data-a=dkopen],[data-a=dkpick],[data-a=dkadd]');if(!el)return;e.stopImmediatePropagation();e.preventDefault();const a=el.dataset.a,i=el.dataset.i;
+ if(a==='dkopen')return drinkOpen(i||null);
+ if(a==='dkpick'){DKO=DKO===i?null:i;const s=$('#sheet .dk');if(s){const y=$('#sheet').scrollTop;s.outerHTML=dkHTML();$('#sheet').scrollTop=y}return}
+ if(a==='dkadd'){const [k,ml]=i.split('|');return drinkLog(k,+ml)}},true);
+{const r=RELEASES.find(x=>x.v===APP_VER);if(r)r.items.splice(1,0,{i:'<path d="M7 3h10l-1.5 17a2 2 0 0 1-2 1.8h-3a2 2 0 0 1-2-1.8z"/><path d="M7.5 8h9"/>',h:'One way to log a drink',p:'Pick the drink, then the size. It counts towards water, caffeine and calories in one go.'})}
 /* ===== src/views/home.js: Home, drawn once in reading order (2.0 Phase 3). It replaces the original home() and the
    13 layers that patched or rearranged it (v29, v48, v58, v59 ×2, v77, v82, v87, v126, v130; render patches v55,
    v119, v143). What each widget shows still comes from wd() until Diet and Workout are rebuilt (Phases 4 and 5). =====
@@ -13210,7 +13277,7 @@ const homeForGoal=g=>(HOME_GOAL[g]||HOME_GOAL.maintain).map(l=>({...l}));
 .dadd .lgcam{all:unset;box-sizing:border-box;flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--sw-fill-2);border:1px solid var(--sw-line);color:var(--sw-text);cursor:pointer}.dadd .lgcam svg{width:22px;height:22px}
 .dadd .lgopen:focus-visible,.dadd .lgcam:focus-visible{outline:3px solid var(--sw-accent);outline-offset:2px}
 .dadd:not(.dscon) .dscw,.dadd:not(.dscon) .dscr{display:none!important}
-.lgft{display:flex;gap:var(--sw-2);flex-wrap:wrap}.lgft button{flex:1 1 40%;min-height:var(--sw-touch);margin:0}`;document.head.appendChild(st)})();
+.lgft{display:flex;gap:var(--sw-2);flex-wrap:wrap}.lgft button{flex:1 1 28%;padding-left:10px;padding-right:10px;white-space:nowrap;min-height:var(--sw-touch);margin:0}`;document.head.appendChild(st)})();
 const LGCAM='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8a2 2 0 0 1 2-2h2l1.5-2h5L16 6h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><circle cx="12" cy="12.5" r="3.5"/></svg>';
 let LG=null;
 function lgSources(){const o={meals:[],recipes:[],products:[],chains:[],usuals:[]};try{o.meals=mfMeals()}catch(_){}try{o.recipes=(S.recipes||[]).map((r,i)=>({...r,i}))}catch(_){}
@@ -13228,12 +13295,16 @@ function lgRes(){const q=(LG&&LG.q)||'',R=SWL.foodsearch.search(q,lgSources()),o
  if(R.meals.length)out.push('<p class="lgh">Your meals</p>'+R.meals.map(m=>lgRow('lgm',m.n,m.n,m.rough?'A rough guess':'',lgK(m.k))).join(''));
  if(R.recipes.length)out.push('<p class="lgh">Recipes</p>'+R.recipes.map(r=>{let k='';try{k=lgK(rcPer(r).k)}catch(_){}return lgRow('lgr',r.i,r.n,'A serving',k)}).join(''));
  if(R.products.length)out.push('<p class="lgh">Products</p>'+R.products.map(({code,p})=>lgRow('lgp',code,p.n,p.b||'',p.k100!=null?`${Math.round(p.k100)} kcal per 100 g`:'')).join(''));
+ // drinks: typed by name, they open the drink sheet on that drink (or the coffee builder for coffee, tea and energy)
+ {const D=SWL.drinks.DRINKS,sc=SWL.foodsearch.score,dk=Object.entries(D).filter(([k,d])=>sc(d.n,q)>0).slice(0,4),
+   caf=[['coffee','Coffee',/^(cof|lat|cap|flat|esp|ame|moch|mach|cold)/],['tea','Tea',/^(tea|gre|mat|chai)/],['energy','Energy drink',/^(ene|red ?b|monst|reli|prime)/]].filter(([,,re])=>re.test(SWL.foodsearch.norm(q)));
+  if(dk.length||caf.length)out.push('<p class="lgh">Drinks</p>'+caf.map(([c,n])=>lgRow('dago',c,n,'Shots, milk and size','')).join('')+dk.map(([k,d])=>lgRow('dkopen',k,d.n,d.g==='alcohol'?'Calories, not water':d.kcal>=5?'Water and calories':'Counts as water','')).join(''))}
  if(R.places.length)out.push('<p class="lgh">Eating out</p>'+R.places.map(c=>lgRow('lgc',c.id,c.n,'Pick from the menu','')).join(''));
  if(!R.meal)out.push(est);
  return out.join('')}
 function logOpen(q=''){LG={q};try{feReady().catch(()=>{})}catch(_){}
  sheet(`<div class="lg"><h2>Log food or drink</h2><div class="lgbar"><input data-lgq type="search" value="${esc(q)}" placeholder="Search or describe it" aria-label="Search your foods, or describe what you ate" enterkeyhint="go" autocomplete="off" autocapitalize="off"><button data-a="lgcam" aria-label="Scan a barcode or label">${LGCAM}</button></div>
- <div class="lgres" aria-live="polite">${lgRes()}</div><div class="lgft"><button class="btn" data-a="lgout">Eaten out</button><button class="btn" data-a="lgnum">Enter numbers</button></div></div>`);
+ <div class="lgres" aria-live="polite">${lgRes()}</div><div class="lgft"><button class="btn" data-a="dkopen">Drink</button><button class="btn" data-a="lgout">Eaten out</button><button class="btn" data-a="lgnum">Type it in</button></div></div>`);
  setTimeout(()=>{const i=$('#sheet [data-lgq]');if(i&&!matchMedia('(pointer:coarse)').matches)i.focus()},50)}
 const lgPaint=()=>{const r=$('#sheet .lgres');if(r)r.innerHTML=lgRes()};
 // hand over to Diet's own describe box, which shows the estimate and what it assumed

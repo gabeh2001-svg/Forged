@@ -6,6 +6,7 @@ export const PLACES=[
  {id:'home',name:'Home',tab:'home'},
  {id:'diet',name:'Diet',tab:'diet'},
  {id:'log',name:'Log food or drink',tab:'diet',act:'lgopen'},
+ {id:'drinks',name:'Log a drink',tab:'diet',js:"drinkOpen('cola')"},
  {id:'logtyped',name:'Log: typed a meal',tab:'diet',js:"logOpen('two eggs on toast')"},
  {id:'workout',name:'Workout',tab:'plan'},
  {id:'timer',name:'Timer',tab:'timer'},

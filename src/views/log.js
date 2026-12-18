@@ -28,7 +28,7 @@
 .dadd .lgcam{all:unset;box-sizing:border-box;flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--sw-fill-2);border:1px solid var(--sw-line);color:var(--sw-text);cursor:pointer}.dadd .lgcam svg{width:22px;height:22px}
 .dadd .lgopen:focus-visible,.dadd .lgcam:focus-visible{outline:3px solid var(--sw-accent);outline-offset:2px}
 .dadd:not(.dscon) .dscw,.dadd:not(.dscon) .dscr{display:none!important}
-.lgft{display:flex;gap:var(--sw-2);flex-wrap:wrap}.lgft button{flex:1 1 40%;min-height:var(--sw-touch);margin:0}`;document.head.appendChild(st)})();
+.lgft{display:flex;gap:var(--sw-2);flex-wrap:wrap}.lgft button{flex:1 1 28%;padding-left:10px;padding-right:10px;white-space:nowrap;min-height:var(--sw-touch);margin:0}`;document.head.appendChild(st)})();
 const LGCAM='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8a2 2 0 0 1 2-2h2l1.5-2h5L16 6h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><circle cx="12" cy="12.5" r="3.5"/></svg>';
 let LG=null;
 function lgSources(){const o={meals:[],recipes:[],products:[],chains:[],usuals:[]};try{o.meals=mfMeals()}catch(_){}try{o.recipes=(S.recipes||[]).map((r,i)=>({...r,i}))}catch(_){}
@@ -46,12 +46,16 @@ function lgRes(){const q=(LG&&LG.q)||'',R=SWL.foodsearch.search(q,lgSources()),o
  if(R.meals.length)out.push('<p class="lgh">Your meals</p>'+R.meals.map(m=>lgRow('lgm',m.n,m.n,m.rough?'A rough guess':'',lgK(m.k))).join(''));
  if(R.recipes.length)out.push('<p class="lgh">Recipes</p>'+R.recipes.map(r=>{let k='';try{k=lgK(rcPer(r).k)}catch(_){}return lgRow('lgr',r.i,r.n,'A serving',k)}).join(''));
  if(R.products.length)out.push('<p class="lgh">Products</p>'+R.products.map(({code,p})=>lgRow('lgp',code,p.n,p.b||'',p.k100!=null?`${Math.round(p.k100)} kcal per 100 g`:'')).join(''));
+ // drinks: typed by name, they open the drink sheet on that drink (or the coffee builder for coffee, tea and energy)
+ {const D=SWL.drinks.DRINKS,sc=SWL.foodsearch.score,dk=Object.entries(D).filter(([k,d])=>sc(d.n,q)>0).slice(0,4),
+   caf=[['coffee','Coffee',/^(cof|lat|cap|flat|esp|ame|moch|mach|cold)/],['tea','Tea',/^(tea|gre|mat|chai)/],['energy','Energy drink',/^(ene|red ?b|monst|reli|prime)/]].filter(([,,re])=>re.test(SWL.foodsearch.norm(q)));
+  if(dk.length||caf.length)out.push('<p class="lgh">Drinks</p>'+caf.map(([c,n])=>lgRow('dago',c,n,'Shots, milk and size','')).join('')+dk.map(([k,d])=>lgRow('dkopen',k,d.n,d.g==='alcohol'?'Calories, not water':d.kcal>=5?'Water and calories':'Counts as water','')).join(''))}
  if(R.places.length)out.push('<p class="lgh">Eating out</p>'+R.places.map(c=>lgRow('lgc',c.id,c.n,'Pick from the menu','')).join(''));
  if(!R.meal)out.push(est);
  return out.join('')}
 function logOpen(q=''){LG={q};try{feReady().catch(()=>{})}catch(_){}
  sheet(`<div class="lg"><h2>Log food or drink</h2><div class="lgbar"><input data-lgq type="search" value="${esc(q)}" placeholder="Search or describe it" aria-label="Search your foods, or describe what you ate" enterkeyhint="go" autocomplete="off" autocapitalize="off"><button data-a="lgcam" aria-label="Scan a barcode or label">${LGCAM}</button></div>
- <div class="lgres" aria-live="polite">${lgRes()}</div><div class="lgft"><button class="btn" data-a="lgout">Eaten out</button><button class="btn" data-a="lgnum">Enter numbers</button></div></div>`);
+ <div class="lgres" aria-live="polite">${lgRes()}</div><div class="lgft"><button class="btn" data-a="dkopen">Drink</button><button class="btn" data-a="lgout">Eaten out</button><button class="btn" data-a="lgnum">Type it in</button></div></div>`);
  setTimeout(()=>{const i=$('#sheet [data-lgq]');if(i&&!matchMedia('(pointer:coarse)').matches)i.focus()},50)}
 const lgPaint=()=>{const r=$('#sheet .lgres');if(r)r.innerHTML=lgRes()};
 // hand over to Diet's own describe box, which shows the estimate and what it assumed

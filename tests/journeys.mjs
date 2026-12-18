@@ -116,6 +116,14 @@ J.log=async({p})=>{await p.evaluate(()=>{const d=addDays(realToday(),-1);S.meals
  ok(await p.evaluate(()=>!!document.querySelector('#sheet [data-a=mfq], #sheet [data-a=mfadd]')),'no portion choice');await p.evaluate(()=>{const b=document.querySelector('#sheet [data-a=mfadd]')||document.querySelector('#sheet [data-a=mfq]');b.click()});await wait(400);
  ok(await p.evaluate(()=>((S.meals||{})[today()]||[]).length)===n0+1,'it wasn’t logged')};
 
+// drinks (src/views/drinks.js): a can of cola counts as water, caffeine and food at once; one Undo takes it all back
+J.drinks=async({p})=>{const st=()=>p.evaluate(()=>({w:watOn(today()),caf:((S.cafl||{})[today()]||[]).length,m:((S.meals||{})[today()]||[]).length}));const b=await st();
+ await p.evaluate(()=>{tab='diet';render();logOpen('cola')});await wait(200);ok(await p.evaluate(()=>!!document.querySelector('#sheet [data-a=dkopen][data-i=cola]')),'typing cola doesn’t offer the drink');
+ await p.evaluate(()=>document.querySelector('#sheet [data-a=dkopen][data-i=cola]').click());await wait(250);await p.evaluate(()=>document.querySelector('#sheet [data-a=dkadd][data-i="cola|330"]').click());await wait(300);
+ const a=await st();ok(a.w===b.w+330&&a.caf===b.caf+1&&a.m===b.m+1,`a can of cola should count three ways, got ${JSON.stringify([b,a])}`);
+ await p.evaluate(()=>document.querySelector('.sw-pill.u button').click());await wait(300);ok(JSON.stringify(await st())===JSON.stringify(b),'Undo didn’t take it all back');
+ await p.evaluate(()=>{drinkOpen('wine')});await wait(200);await p.evaluate(()=>document.querySelector('#sheet [data-a=dkadd][data-i="wine|175"]').click());await wait(300);const w=await st();ok(w.w===b.w&&w.m===b.m+1,'wine should be calories, not water')};
+
 // ---- runner
 const want=process.argv.slice(2);let pass=0,failN=0;const t0=Date.now();
 for(const [name,fn] of Object.entries(J)){if(want.length&&!want.includes(name))continue;const a=await open({seed:seedUser()});

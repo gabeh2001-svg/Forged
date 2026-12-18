@@ -12,3 +12,4 @@ export * as product from './product.js';
 export * as reminders from './reminders.js';
 export * as ui from '../ui/index.js';
 export * as foodsearch from './foodsearch.js';
+export * as drinks from './drinks.js';
