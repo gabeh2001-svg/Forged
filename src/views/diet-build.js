@@ -30,7 +30,7 @@ const dtpl=h=>{const T=document.createElement('template');T.innerHTML=h;return T
 function dietHdr(h){try{const t=today(),m=S.macros[t]||{},kc=Math.round(+m.k||0),meals=((S.meals||{})[t]||[]).length,C=dtpl(h),H=C.querySelector('.hdr');if(!H)return h;
  const tl=H.querySelector('.tl');if(tl&&tl.firstChild&&tl.firstChild.nodeType===3)tl.firstChild.nodeValue=dayName(t);
  const row=H.querySelector('.row');if(row){const L=row.firstElementChild,w=document.createElement('div');row.insertBefore(w,L);w.insertAdjacentHTML('afterbegin','<span class="deye">DIET</span>');w.appendChild(L);
-  let wl='';try{wl=L1(watOn())+' L water'}catch(_){}w.insertAdjacentHTML('beforeend',`<span class="hsub">${[kc.toLocaleString('en-GB')+' kcal',meals+' meal'+(meals===1?'':'s'),wl].filter(Boolean).join(' · ')}</span>`)}
+  let wl='';try{const w=watOn();if(w>0)wl=L1(w)+' L water'}catch(_){} /* water only once there is some (2.0 Phase 7: "0.0 L water" wrapped onto its own line) */w.insertAdjacentHTML('beforeend',`<span class="hsub">${[kc.toLocaleString('en-GB')+' kcal',meals+' meal'+(meals===1?'':'s'),wl].filter(Boolean).join(' · ')}</span>`)}
  const sb=H.querySelector('.stkb');if(sb){const n=(sb.textContent||'').trim();sb.innerHTML=`<b>${esc(n)}</b><small>DAY STREAK</small>`}
  const d=document.createElement('div');d.appendChild(C);return d.innerHTML}catch(_){return h}}
 // the summary: what's left (or eaten), the macro bars, then sugar, fibre, the goal buttons and any nudges

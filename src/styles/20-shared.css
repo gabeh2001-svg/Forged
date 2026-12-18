@@ -22,3 +22,11 @@ small,.l1,.l2,.mopt span{text-wrap:balance}
 b+small{display:block}
 /* WCAG 2.2 AA asks for 4.5:1 for normal text; this subtitle measured 4.2 to 4.4 in the light looks */
 html[data-ground="l"] #app .wlog small{color:var(--sw-text-2)!important}
+/* 2.0 Phase 7: on a past or future day the Today pill takes the streak's place; the title side now gives way instead
+   of the pill covering the day's name */
+#app>.hdr>.row>div:first-child{flex:1;min-width:0}
+#app>.hdr .today2.r2{flex:none;white-space:nowrap}
+#app>.hdr>.row:has(.today2)>div:first-child{container-type:inline-size}
+#app>.hdr>.row:has(.today2) .tl{font-size:min(44px,16.5cqi)!important;white-space:nowrap}
+/* small phones (iPhone SE): the summary's figure and macro bars stack, so "55 / 230g" isn't squeezed onto two lines */
+@media (max-width:359px){html[data-look] #app .dhero{flex-direction:column;align-items:stretch;gap:12px}html[data-look] #app .dhero>.r{width:100%}}

@@ -2,7 +2,7 @@
  "new user, nothing logged": [
   {
    "el": "div.hdr",
-   "text": "DIET Thursday 0 kcal · 0 meals · 0.0 L water 0 DAY STREAK M 14 T 15 W 16 T 17 F 18 S 19 S 20",
+   "text": "DIET Thursday 0 kcal · 0 meals 0 DAY STREAK M 14 T 15 W 16 T 17 F 18 S 19 S 20",
    "acts": [
     "pgset",
     "stk",
@@ -55,7 +55,7 @@
  "a day with food": [
   {
    "el": "div.hdr",
-   "text": "DIET Thursday 800 kcal · 2 meals · 0.0 L water 1 DAY STREAK M 14 T 15 W 16 T 17 F 18 S 19 S 20",
+   "text": "DIET Thursday 800 kcal · 2 meals 1 DAY STREAK M 14 T 15 W 16 T 17 F 18 S 19 S 20",
    "acts": [
     "pgset",
     "stk",
@@ -163,7 +163,7 @@
  "sections folded": [
   {
    "el": "div.hdr",
-   "text": "DIET Thursday 800 kcal · 2 meals · 0.0 L water 1 DAY STREAK M 14 T 15 W 16 T 17 F 18 S 19 S 20",
+   "text": "DIET Thursday 800 kcal · 2 meals 1 DAY STREAK M 14 T 15 W 16 T 17 F 18 S 19 S 20",
    "acts": [
     "pgset",
     "stk",
@@ -472,7 +472,7 @@
  "looking at yesterday": [
   {
    "el": "div.hdr",
-   "text": "DIET Wednesday 0 kcal · 1 meal · 0.0 L water Back to today M 14 T 15 W 16 T 17 F 18 S 19 S 20",
+   "text": "DIET Wednesday 0 kcal · 1 meal Today M 14 T 15 W 16 T 17 F 18 S 19 S 20",
    "acts": [
     "pgset",
     "vd:2026-12-14",
