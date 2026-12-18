@@ -94,6 +94,6 @@ const wk7=f=>{const t=realToday();return[...Array(7)].map((_,i)=>f(addDays(t,i-6
 let FSLAST=null;
 /* fsDress(): now src/views/pages.js (2.0 Phase 7) */
 /* (pages arrive finished; fsr does the entrance) (2.0 Phase 7) */
-{const _c=fsClose;fsClose=function(){FSLAST=null;return _c.apply(this,arguments)}}
+/* a fsClose layer, folded into src/views/motion.js (2.0 Phase 7) */
 document.addEventListener('click',e=>{const c=e.target.closest('#fs .clp');if(c&&!e.target.closest('button,a,input')){c.classList.toggle('open')}});
 

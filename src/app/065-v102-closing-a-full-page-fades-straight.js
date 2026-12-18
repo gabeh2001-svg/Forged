@@ -8,12 +8,7 @@
 //   My foods can have one: tap the initial square. No + badge on each, to keep the list calm.
 (function(){const st=document.createElement('style');st.textContent=`html[data-look] #fs{background-color:var(--tone0,#121212)!important}
 .mfr .ph.add::after{display:none!important}.mfr .ph{cursor:pointer}`;document.head.appendChild(st)})();
-{const _fc=fsClose;fsClose=function(){const o=$('#fs');if(!o||!S.nat||!NAT[S.nat]||MRM())return _fc.apply(this,arguments);
- const k=FS;FS=null;try{FXQ=Date.now()}catch(_){}o.style.pointerEvents='none';o.id='fsout';
- // draw Home underneath first, quietly
- try{render();document.querySelectorAll('#app .fx-in').forEach(el=>{el.getAnimations().forEach(a=>a.cancel());el.style.animation='none'})}catch(_){}
- o.getAnimations().forEach(a=>a.cancel());const wr=o.querySelector('.fsw');wr&&wr.getAnimations().forEach(a=>a.cancel());
- o.animate([{opacity:1,transform:'none'},{opacity:0,transform:'scale(.985)'}],{duration:200,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'}).onfinish=()=>{o.remove();try{lockOff()}catch(_){}}}}
+/* a fsClose layer, folded into src/views/motion.js (2.0 Phase 7) */
 // a picture for any food in My foods (kept by name in IndexedDB, like workout covers)
 S.fimg=S.fimg||{};
 {let FPK=null;const fi=document.createElement('input');fi.type='file';fi.accept='image/*';fi.style.cssText='position:fixed;left:-9999px;opacity:0';document.body.appendChild(fi);

@@ -845,7 +845,7 @@ try{const t=sessionStorage.getItem('swTab');if(t&&['diet','plan','timer'].includ
 {RMW.push(function(next){const r=next();try{sessionStorage.setItem('swTab',tab)}catch(_){}return r});}
 
 /* 14. pulling a full-screen page down shrinks it back into its widget, from wherever you dragged it */
-{const _fc=fsClose;fsClose=function(){const o=$('#fs');if(o&&o.style.transform){const cur=o.style.transform,br=o.style.borderRadius;o.style.transform='';o.style.borderRadius='';if(!MRM())o.animate([{transform:cur,borderRadius:br||'0px'},{transform:'none',borderRadius:'0px'}],{duration:400,easing:typeof FSE!=='undefined'?FSE:'cubic-bezier(.2,.8,.2,1)'})}return _fc.apply(this,arguments)}}
+/* a fsClose layer, folded into src/views/motion.js (2.0 Phase 7) */
 
 /* 11, 17, 23. scanned drinks: ml, water, caffeine, and only real food in the food log */
 const CAFGUESS=[[/red ?bull/i,32],[/monster|relentless|rockstar|reign|nos\b/i,32],[/prime energy|celsius|ghost energy|c4 energy/i,56],[/diet coke|coke light|coca[- ]cola light/i,12.9],[/coke zero|coca[- ]cola zero|zero sugar cola/i,9.6],[/coca[- ]cola|\bcoke\b/i,9.7],[/pepsi max|pepsi zero/i,13],[/pepsi/i,10.5],[/dr ?pepper/i,12.4],[/irn[- ]bru/i,4.5],[/mountain dew/i,16],[/cold brew|iced coffee|frappuccino|latte|cappuccino|coffee/i,30],[/green tea|matcha/i,12],[/\btea\b/i,10]];

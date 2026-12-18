@@ -42,17 +42,7 @@
 // (edited in place in the v96 block: 200 ms out with a short slide, 320 ms in with a 35 ms stagger)
 
 /* ---------- 2. closing a page folds it back into its widget ---------- */
-{const _prev=fsClose;fsClose=function(){const o=$('#fs');if(!o||MRM()||!S.nat||!NAT[S.nat])return _prev.apply(this,arguments);
- const k=FS,wid=k==='food'&&!$('#app .grid .wd[data-id="food"]')?'shop':k;FS=null;FSLAST=null;try{FXQ=Date.now()}catch(_){}o.style.pointerEvents='none';o.id='fsout';
- try{render();document.querySelectorAll('#app .fx-in').forEach(el=>{el.getAnimations().forEach(a=>a.cancel());el.style.animation='none'})}catch(_){}
- o.getAnimations().forEach(a=>a.cancel());const wr=o.querySelector('.fsw');wr&&wr.getAnimations().forEach(a=>a.cancel());
- const w=$(`#app .grid .wd[data-id="${wid}"]`),r=w&&w.getBoundingClientRect(),vis=r&&r.width&&r.bottom>0&&r.top<innerHeight;
- const done=()=>{o.remove();try{lockOff()}catch(_){}};
- if(!vis){o.animate([{opacity:1,transform:'none'},{opacity:0,transform:'scale(.985)'}],{duration:220,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'}).onfinish=done;return}
- const D=420;try{fsCT(o,'inset(0px 0px 0px 0px round 0px)',fsClip(r),D,done)}catch(_){setTimeout(done,D)}
- if(wr){wr.style.transformOrigin='0 0';wr.animate([{transform:'none',opacity:1},{opacity:1,offset:.3},{transform:fsMap(o,r),opacity:0}],{duration:D,easing:FSE,fill:'forwards'})}
- o.animate([{opacity:1},{opacity:1,offset:.78},{opacity:0}],{duration:D,fill:'forwards'});
- w.style.visibility='hidden';setTimeout(()=>{w.style.visibility='';w.animate([{opacity:0,transform:'scale(.97)'},{opacity:1,transform:'scale(1.012)',offset:.6},{opacity:1,transform:'none'}],{duration:380,easing:'cubic-bezier(.3,1.2,.5,1)'})},D-120)}}
+/* a fsClose layer, folded into src/views/motion.js (2.0 Phase 7) */
 
 /* ---------- 3. changing week: one motion, not two ---------- */
 {const _fa=fxApply;fxApply=function(root,pre,same){if(root&&root.id==='app'&&VDFROM!=null&&Date.now()-VDT<800&&!same){VDFROM=null;const r=undefined;

@@ -130,8 +130,8 @@ const lockOff=()=>{if(!$('#sheet,#tour,#wn,#req,#lx2,#aw,#wr,#fs,#bed,#bcs'))doc
 
 /* ---------- full-screen pages for water, supplements and sleep ---------- */
 let FS=null;
-function fsOpen(k){FS=k;fsr();const o=$('#fs');if(o&&!MRM())o.animate([{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'none'}],{duration:340,easing:'cubic-bezier(.16,1,.3,1)'})}
-function fsClose(){const o=$('#fs');FS=null;if(!o)return;const done=()=>{o.remove();lockOff();try{render()}catch(_){}};if(MRM())return done();o.style.pointerEvents='none';o.animate([{opacity:1},{opacity:0,transform:'translateY(10px)'}],{duration:200,easing:'cubic-bezier(.55,0,.9,.45)',fill:'forwards'}).onfinish=done}
+/* fsOpen(): now src/views/motion.js (2.0 Phase 7) */
+/* fsClose(): now src/views/motion.js (2.0 Phase 7) */
 function fsr(){if(!FS)return;let o=$('#fs');const fresh=!o;
  if(fresh){o=document.createElement('div');o.id='fs';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');document.body.appendChild(o);lockOn()}
  o.style.background=document.body.style.background||'';o.style.backgroundColor='#080b13';o.style.backgroundAttachment='fixed';

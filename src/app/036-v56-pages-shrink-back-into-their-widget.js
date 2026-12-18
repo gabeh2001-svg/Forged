@@ -8,20 +8,8 @@
 .wtop .rowm{width:100%}`;document.head.appendChild(st)})();
 function fsMap(o,r){const W=innerWidth,H=innerHeight,s=r.width/W,st=o.scrollTop,tx=r.left,ty=r.top+st*(1-s);
  return`translate(${tx.toFixed(1)}px,${ty.toFixed(1)}px) scale(${s.toFixed(4)})`}
-fsOpen=function(k){const w=$(`#app .grid .wd[data-id="${k}"]`);FSO=k;FS=k;fsr();const o=$('#fs');if(!o)return;const wr=o.querySelector('.fsw');
- if(MRM())return;const r=w&&w.getBoundingClientRect();
- if(!r||r.bottom<0||r.top>innerHeight){o.animate([{transform:'translateY(24px)',opacity:0},{transform:'none',opacity:1}],{duration:300,easing:'cubic-bezier(.16,1,.3,1)'});return}
- fsCT(o,fsClip(r),'inset(0px 0px 0px 0px round 0px)',460,()=>{o.style.clipPath=o.style.webkitClipPath=''});
- if(wr){wr.style.transformOrigin='0 0';const a=wr.animate([{transform:fsMap(o,r),opacity:0},{opacity:1,offset:.45},{transform:'none',opacity:1}],{duration:460,easing:FSE});a.onfinish=()=>{wr.style.transformOrigin=''}}};
-fsClose=function(){const o=$('#fs'),k=FS;FS=null;if(!o)return;const done=()=>{o.remove();lockOff();try{render()}catch(_){}};o.style.pointerEvents='none';
- if(MRM())return done();const w=$(`#app .grid .wd[data-id="${k}"]`),r=w&&w.getBoundingClientRect(),vis=r&&r.bottom>0&&r.top<innerHeight&&r.width;
- const wr=o.querySelector('.fsw');
- if(!vis){o.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(24px)'}],{duration:260,easing:'ease-in',fill:'forwards'}).onfinish=done;return}
- const D=400;fsCT(o,'inset(0px 0px 0px 0px round 0px)',fsClip(r),D,done);
- if(wr){wr.style.transformOrigin='0 0';wr.animate([{transform:'none',opacity:1},{opacity:1,offset:.35},{transform:fsMap(o,r),opacity:0}],{duration:D,easing:FSE,fill:'forwards'})}
- // the outline fades only as it lands, so the widget appears to take the page back in
- o.animate([{opacity:1},{opacity:1,offset:.8},{opacity:0}],{duration:D,fill:'forwards'});
- setTimeout(()=>w.animate&&w.animate([{transform:'scale(.97)'},{transform:'scale(1.015)',offset:.6},{transform:'none'}],{duration:420,easing:'cubic-bezier(.3,1.2,.5,1)'}),D-80)};
+/* this fsOpen/fsClose is now src/views/motion.js (2.0 Phase 7) */
+/* this fsOpen/fsClose is now src/views/motion.js (2.0 Phase 7) */
 
 /* ---------- caffeine: remove the last drink with one tap ---------- */
 function cafRemove(i){const d=today(),L=cafLog(d);if(!L.length)return;if(i==null){i=0;L.forEach((x,j)=>{if(x.t>=L[i].t)i=j})}const x=L[i];if(!x)return;L.splice(i,1);

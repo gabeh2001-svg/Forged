@@ -19,6 +19,6 @@ html.busy #bgl.drift i,html.ovr #bgl.drift i{animation-play-state:paused}
 {const _k=fxKey;fxKey=function(el){if(el.matches&&el.matches('.wd[data-id]'))return'wd|'+el.dataset.id;return _k.apply(this,arguments)}}
 let FXQ=0;
 {const _fa=fxApply;fxApply=function(root,pre,same){if(Date.now()-FXQ<1500)return _fa.call(this,root,pre,false);return _fa.apply(this,arguments)}}
-{const _fc=fsClose;fsClose=function(){if(FS)FXQ=Date.now();return _fc.apply(this,arguments)}}
+/* a fsClose layer, folded into src/views/motion.js (2.0 Phase 7) */
 {const _g=goalW;goalW=function(l){const G=S.goal2;if(G&&G.due&&G.due<=realToday()&&l&&l.w===1&&l.h===1)return`<div class="gdl"><span class="when">Deadline reached</span><b>Did you hit “${esc(G.name)}”?</b><div class="gdb"><button class="btn on" data-a="gyes2">Yes</button><button class="btn" data-a="gno2">Not yet</button></div></div>`;return _g.apply(this,arguments)}}
 

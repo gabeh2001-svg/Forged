@@ -72,20 +72,7 @@ document.addEventListener('pointerup',e=>{const l=document.querySelector('#app .
  return`<div class="nuw">${wlab('leaf','Nutrients')}<div class="hn" style="margin-top:6px"><b class="${pop?'pop':''}">${n}</b><span>of ${tot} hit today</span></div>${chips}${near.length?`<div class="ai">Almost there</div>${near.slice(0,4).map(([k,p])=>`<div class="nr"><span>${esc(nm(k))}</span><i><u style="width:${Math.max(4,Math.min(100,p))}%"></u></i><em>${Math.round(p)}%</em></div>`).join('')}`:'<div class="sb" style="margin-top:10px">Log food to see the rest fill up.</div>'}</div>`}catch(_){return _wd.apply(this,arguments)}}}
 
 /* ---------- 6. pages fold back into their widget with one moving shape ---------- */
-{const _prev=fsClose;fsClose=function(){const o=$('#fs');if(!o||MRM()||!S.nat||!NAT[S.nat])return _prev.apply(this,arguments);
- const k=FS,wid=k==='food'&&!$('#app .grid .wd[data-id="food"]')?'shop':k;
- if(!$(`#app .grid .wd[data-id="${wid}"]`)||tab!=='home')return _prev.apply(this,arguments);
- FS=null;FSLAST=null;try{FXQ=Date.now()}catch(_){}o.style.pointerEvents='none';o.id='fsout';
- try{render();document.querySelectorAll('#app .fx-in').forEach(el=>{el.getAnimations().forEach(a=>a.cancel());el.style.animation='none'})}catch(_){}
- const w=$(`#app .grid .wd[data-id="${wid}"]`),r=w&&w.getBoundingClientRect(),vis=r&&r.width&&r.bottom>0&&r.top<innerHeight;const done=()=>{o.remove();try{lockOff()}catch(_){}};
- o.getAnimations().forEach(a=>a.cancel());
- if(!vis){o.animate([{opacity:1,transform:'none'},{opacity:0,transform:'scale(.985)'}],{duration:220,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'}).onfinish=done;return}
- const cs=getComputedStyle(w),g=document.createElement('div');g.className='fsghost';g.style.background='linear-gradient(180deg,#1c1c1e,#121214)';g.style.border='1px solid rgba(255,255,255,.12)';g.style.boxShadow='0 20px 60px rgba(0,0,0,.5)';
- Object.assign(g.style,{left:'0px',top:'0px',width:innerWidth+'px',height:innerHeight+'px',borderRadius:'0px'});document.body.appendChild(g);
- o.animate([{opacity:1},{opacity:0}],{duration:160,easing:'ease-out',fill:'forwards'}).onfinish=done;
- const D=440,rad=cs.borderRadius||'24px';w.style.visibility='hidden';
- g.animate([{left:'0px',top:'0px',width:innerWidth+'px',height:innerHeight+'px',borderRadius:'0px',opacity:1},{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',borderRadius:rad,opacity:1,offset:.82},{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',borderRadius:rad,opacity:0}],{duration:D,easing:'cubic-bezier(.32,.72,0,1)',fill:'forwards'}).onfinish=()=>g.remove();
- setTimeout(()=>{w.style.visibility='';w.animate([{opacity:0,transform:'scale(.98)'},{opacity:1,transform:'scale(1.01)',offset:.6},{opacity:1,transform:'none'}],{duration:320,easing:'cubic-bezier(.3,1.2,.5,1)'})},D*.72)}}
+/* a fsClose layer, folded into src/views/motion.js (2.0 Phase 7) */
 
 {const R=RELEASES.find(r=>r.v===APP_VER);if(R)R.items.push({i:'<path d="m5 12 5 5 9-10"/>',h:'Quieter',p:'Fewer pop-up messages. What you press gives a little tick instead, and Undo appears as a pill at the bottom when you need it.'},
  {i:'<path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/>',h:'Nutrients, live',p:'The Nutrients widget counts the vitamins and minerals you’ve hit today and shows what’s closest next.'})}
