@@ -67,7 +67,7 @@ function bglPaint(){const LS=S.lights&&S.lights.length?S.lights:defLights();let 
 addEventListener('resize',()=>{try{bglPaint()}catch(_){}});setInterval(()=>{try{bglPaint()}catch(_){}},10*60e3);
 document.addEventListener('visibilitychange',()=>{const o=$('#bgl');if(o)o.style.animationPlayState=document.hidden?'paused':'';if(!document.hidden)try{bglPaint()}catch(_){}});
 const homeSp=()=>document.body.classList.toggle('hcompact',S.hsp==='compact');
-{const _r=render;render=function(){_r.apply(this,arguments);try{homeSp()}catch(_){}}}
+{RMW.push(function(next){next();try{homeSp()}catch(_){}});}
 // the Customise look bar gains a Looks tab first, and Background moves into "More" with Home spacing
 {const _r2=lx2r;lx2r=function(){if(!LX2.tab||LX2.tab==='col'&&!LX2.seen){LX2.tab='look';LX2.seen=1}
  if(LX2.tab!=='look'&&LX2.tab!=='more'){_r2.apply(this,arguments);const o=$('#lx2');if(!o)return;

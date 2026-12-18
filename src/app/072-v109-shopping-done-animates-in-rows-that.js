@@ -40,11 +40,11 @@ window.addEventListener('click',e=>{const el=e.target.closest('[data-a=shsave]')
 
 let TDWAS=false;
 // the header keeps today's height on other days, so the week strip never jumps (today's line can wrap to two rows)
-let HROWH=0;{const _r=render;render=function(){const r=_r.apply(this,arguments);try{const R=$('#app>.hdr>.row');if(R){if(today()===realToday()){R.style.minHeight='';HROWH=R.getBoundingClientRect().height}else if(HROWH)R.style.minHeight=HROWH+'px'}}catch(_){}return r}}
+let HROWH=0;{RMW.push(function(next){const r=next();try{const R=$('#app>.hdr>.row');if(R){if(today()===realToday()){R.style.minHeight='';HROWH=R.getBoundingClientRect().height}else if(HROWH)R.style.minHeight=HROWH+'px'}}catch(_){}return r});}
 /* ---------- 3. Back to today in the streak's place: nothing moves ---------- */
-{const _r=render;render=function(){const r=_r.apply(this,arguments);try{const H=$('#app>.hdr');if(H){const b=H.querySelector('.today2'),s=H.querySelector('.stkb');
+{RMW.push(function(next){const r=next();try{const H=$('#app>.hdr');if(H){const b=H.querySelector('.today2'),s=H.querySelector('.stkb');
   if(b&&s&&!b.classList.contains('r2')){b.classList.add('r2');s.classList.add('hide');s.parentNode.insertBefore(b,s);if(!TDWAS&&!RM2())b.animate([{opacity:0,transform:'scale(.92)'},{opacity:1,transform:'none'}],{duration:200,easing:'cubic-bezier(.2,.8,.2,1)'})}
-  TDWAS=!!b}}catch(_){}return r}}
+  TDWAS=!!b}}catch(_){}return r});}
 
 /* ---------- 4. no pop-ups for things you can see happen; a landing instead ---------- */
 let QUIET=0;
@@ -60,7 +60,7 @@ function fpLand(){const L=LAND;LAND=null;if(!L||RM2())return;requestAnimationFra
 {const _m=fpMove;fpMove=quiet(function(d,i,nd){const e=fpOf(d)[i];const r=_m.apply(this,arguments);LAND={d:nd,e};return r})}
 {const _l=fpLater;fpLater=quiet(function(d,i){const e=fpOf(d)[i];const r=_l.apply(this,arguments);let nd=d;for(const k of Object.keys(FP().d))if(fpOf(k).includes(e))nd=k;LAND={d:nd,e};return r})}
 {const _f=fsr;fsr=function(){const r=_f.apply(this,arguments);if(LAND)fpLand();return r}}
-{const _r=render;render=function(){const r=_r.apply(this,arguments);if(LAND&&FS!=='food')fpLand();return r}}
+{RMW.push(function(next){const r=next();if(LAND&&FS!=='food')fpLand();return r});}
 // widget Later: the next meal slides in rather than a message
 window.addEventListener('click',e=>{const el=e.target.closest('#app .wd[data-id=food] [data-a=fplater]');if(!el||RM2())return;setTimeout(()=>{const n=$('#app .wd[data-id=food] .fpnx');n&&n.animate([{opacity:0,transform:'translateX(16px)'},{opacity:1,transform:'none'}],{duration:280,easing:'cubic-bezier(.2,.8,.2,1)'})},0)});
 

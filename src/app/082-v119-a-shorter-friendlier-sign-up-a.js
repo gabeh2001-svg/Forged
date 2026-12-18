@@ -36,7 +36,7 @@ const LOCK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
 
 /* ---------- 1. the gear: centred at the bottom of Home ---------- */
 (function(){const st=document.createElement('style');st.textContent='.hdr .gearb{display:none!important}';document.head.appendChild(st)})();
-{const _r=render;render=function(){const r=_r.apply(this,arguments);try{if(tab==='home'&&S.user&&S.setup.done){const A=$('#app');if(A&&!A.querySelector('.gearw')){const nav=A.querySelector(':scope>nav');const d=document.createElement('div');d.className='gearw';d.innerHTML=`<button class="gearb" data-a="settings" aria-label="Settings">${GEAR}</button>`;nav?A.insertBefore(d,nav):A.appendChild(d)}}}catch(_){}return r}}
+{RMW.push(function(next){const r=next();try{if(tab==='home'&&S.user&&S.setup.done){const A=$('#app');if(A&&!A.querySelector('.gearw')){const nav=A.querySelector(':scope>nav');const d=document.createElement('div');d.className='gearw';d.innerHTML=`<button class="gearb" data-a="settings" aria-label="Settings">${GEAR}</button>`;nav?A.insertBefore(d,nav):A.appendChild(d)}}}catch(_){}return r});}
 
 /* ---------- 2. sign-up: four short steps, each with a why, each skippable ---------- */
 let OB={i:0,u:null,sex:'',age:'',w:'',h:'',ft:'',inch:'',goal:'',act:2,man:0,k:'',p:'',f:'',c:'',diet:'',av:[]};

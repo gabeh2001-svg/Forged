@@ -17,7 +17,7 @@ function navGlide(){const n=document.querySelector('#app .nav'),b=n&&n.querySele
  const hl=document.createElement('i');hl.className='navhl';hl.style.cssText=`width:${to.w}px;height:${to.h}px;transform:translate(${to.x}px,${to.y}px)`;n.appendChild(hl);n.classList.add('glide');
  const a=hl.animate([{transform:`translate(${from.x}px,${from.y}px)`,width:from.w+'px'},{transform:`translate(${to.x}px,${to.y}px)`,width:to.w+'px'}],{duration:420,easing:'cubic-bezier(.3,1.25,.4,1)'});
  a.onfinish=a.oncancel=()=>{hl.remove();n.classList.remove('glide')}}
-{const _r=render;render=function(){_r.apply(this,arguments);try{navGlide()}catch(_){}}}
+{RMW.push(function(next){next();try{navGlide()}catch(_){}});}
 // start each tab at the top instead of keeping the old scroll position
 document.addEventListener('click',e=>{const el=e.target.closest('[data-a=tab]');if(el&&el.dataset.i!==tab)scrollTo(0,0)},true);
 /* notification preferences */

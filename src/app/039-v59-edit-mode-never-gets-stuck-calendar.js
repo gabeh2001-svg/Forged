@@ -15,7 +15,7 @@ try{const n=$('#app .nav');if(n)n.style.translate=''}catch(_){}
 
 /* ---------- 1. a tip can never cover Done or block edit mode ---------- */
 {const _tc=tipCheck;tipCheck=function(){if(ED)return;return _tc.apply(this,arguments)}}
-{const _r=render;render=function(){_r.apply(this,arguments);if(ED)document.querySelectorAll('.ftip').forEach(t=>t.remove())}}
+{RMW.push(function(next){next();if(ED)document.querySelectorAll('.ftip').forEach(t=>t.remove())});}
 
 /* ---------- 2. Customise look keeps your place in each row when you pick something ---------- */
 {const _l=lx2r;lx2r=function(){const o=$('#lx2'),sx=o?[...o.querySelectorAll('.rowx')].map(r=>r.scrollLeft):[],tb=o&&o.querySelector('.tabs .on'),t0=tb&&tb.dataset.i;_l.apply(this,arguments);const n=$('#lx2');if(!n)return;
@@ -83,7 +83,7 @@ document.addEventListener('change',e=>{const t=e.target;if(!t.matches)return;
 try{const w=WAT();if(!(w.btl.ml>=100&&w.btl.ml<=3000))w.btl.ml=750;const c=CAFP();if(c.lim!=null&&!(c.lim>=50&&c.lim<=1000))c.lim=null}catch(_){}
 // long names wrap instead of running off the card, and tips belong to the tab they were shown on
 (function(){const st=document.createElement('style');st.textContent=`#app .sr b,#app .sr .in b,#app .card h2,#sheet b{overflow-wrap:anywhere}`;document.head.appendChild(st)})();
-{let lastTab=tab;const _r=render;render=function(){_r.apply(this,arguments);if(tab!==lastTab){lastTab=tab;document.querySelectorAll('.ftip').forEach(t=>t.remove())}}}
+{let lastTab=tab;RMW.push(function(next){next();if(tab!==lastTab){lastTab=tab;document.querySelectorAll('.ftip').forEach(t=>t.remove())}});}
 // meal names typed into the form are capped so lists stay tidy
 document.addEventListener('focusin',e=>{const t=e.target;if(t.matches&&t.matches('[data-b="M.n"]')&&!(t.maxLength>0))t.maxLength=80});
 /* ---------- v60: pop-ups have a pull-down handle and close with a slide instead of vanishing ---------- */
@@ -99,9 +99,9 @@ document.addEventListener('focusin',e=>{const t=e.target;if(t.matches&&t.matches
 #sheetx{position:fixed;inset:0;z-index:66;pointer-events:none}
 #sheetx .mwb{position:absolute;inset:0}
 `;document.head.appendChild(st)})();
-{const _s=sheet;sheet=function(h){const o=$('#sheet');
+{SMW.push(function(next,h){const o=$('#sheet');
  if(!h){if(o)shClose(o);GF=null;return}
- _s.apply(this,arguments);const c=$('#sheet .mwc');if(c&&!c.querySelector(':scope > .shg')){const g=document.createElement('div');g.className='shg';g.setAttribute('aria-hidden','true');g.innerHTML='<i></i>';c.prepend(g)}}}
+ next(h);const c=$('#sheet .mwc');if(c&&!c.querySelector(':scope > .shg')){const g=document.createElement('div');g.className='shg';g.setAttribute('aria-hidden','true');g.innerHTML='<i></i>';c.prepend(g)}});}
 // slide the card down and fade the backdrop, then remove it; renamed first so a new pop-up can open straight away
 function shClose(o,fromY){const c=o.querySelector('.mwc'),b=o.querySelector('.mwb');
  if(!c||matchMedia('(prefers-reduced-motion: reduce)').matches){o.remove();return}
@@ -239,7 +239,7 @@ TIPS.forEach(x=>{if(x.q==='[data-a=editgoal]')x.q='[data-a=dgoals]'});
 const DSCX=['Describe it: large bowl of chilli','Describe it: big bowl of chilli','e.g. large bowl of chilli','e.g. big bowl of chilli'];
 function dscFit(){const i=$('#app [data-dsc]');if(!i)return;const c=getComputedStyle(i),w=i.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight)-2;if(w<=0)return;
  const x=(dscFit.cx=dscFit.cx||document.createElement('canvas').getContext('2d'));x.font=`${c.fontWeight} ${c.fontSize} ${c.fontFamily}`;i.placeholder=DSCX.find(t=>x.measureText(t).width<=w)||DSCX[DSCX.length-1]}
-{const _r=render;render=function(){_r.apply(this,arguments);if(tab==='diet')try{dscFit()}catch(_){}}}
+{RMW.push(function(next){next();if(tab==='diet')try{dscFit()}catch(_){}});}
 addEventListener('resize',()=>{try{dscFit()}catch(_){}});
 
 {const R=RELEASES.find(r=>r.v==='2026.11.23');if(R)R.items.push(
@@ -462,7 +462,7 @@ window.addEventListener('click',e=>{const el=e.target.closest('[data-a^=rc]');if
 // describe-a-meal: carry fibre into the form (worked out on press, applied when the form redraws)
 let FBP=null,FBT=0;
 window.addEventListener('pointerdown',e=>{const el=e.target.closest('[data-a=dsuse]');if(!el||!DSC)return;let fb=0,any=false;DSC.items.forEach(x=>{const y=feMacApp(x);if(y.fb!=null){fb+=y.fb;any=true}});FBP=any?Math.round(fb*10)/10:null;FBT=Date.now()},true);
-{const _r=render;render=function(){if(FBP!=null&&Date.now()-FBT<3000&&!DSC&&M&&M.k){M.fb=FBP;FBP=null}return _r.apply(this,arguments)}}
+{RMW.push(function(next){if(FBP!=null&&Date.now()-FBT<3000&&!DSC&&M&&M.k){M.fb=FBP;FBP=null}return next()});}
 // the meal form gets an optional fibre box
 /* (this diet() wrapper is now part of src/views/diet-build.js, 2.0 Phase 7) */
 Object.assign(NUMR,{'M.fb':[0,200]});
@@ -791,7 +791,7 @@ window.addEventListener('click',e=>{const el=e.target.closest('[data-a^=sh]');if
  const it=shAdd(st,{n:[p.b,p.n].filter(Boolean).join(' ').slice(0,50)||'New item',q:1,bc:code||'',amt:p.ss||''});save();shSheet(st.id);
  setTimeout(()=>{const i=st.items.indexOf(it),inp=$(`#sheet [data-shp="${i}"]`);if(inp){inp.scrollIntoView({block:'center'});if(!it.p)inp.focus()}},120);toast(it.p?`${it.n} added at ${money(it.p)}.`:`${it.n} added. Pop the price in.`)}}
 {const _bl=bcLook;bcLook=function(code){if(BC&&BC.mode==='shop'){const c=String(code).replace(/\D/g,''),h=(S.bc||{})[c];if(h&&h.n){BC.code=c;return bcDone(h)}}return _bl.apply(this,arguments)}}
-{const _sh=sheet;sheet=function(h){if(!h)SHO=SHO&&$('#sheet .shl')?null:SHO;return _sh.apply(this,arguments)}}
+{SMW.push(function(next,h){if(!h)SHO=SHO&&$('#sheet .shl')?null:SHO;return next(h)});}
 // (the Shopping lists, Recipes and Describe steps left the tour in 2.0 Phase 7: those live in the Log sheet now)
 {const R=RELEASES.find(r=>r.v===APP_VER);if(R)R.items.push({i:'<path d="M3 4h2l2.4 10.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/>',h:'Shopping lists',p:'On Diet, keep a list for each shop. Scan barcodes, add prices, tick things off, and see what the week will cost.'})}
 
@@ -842,7 +842,7 @@ window.addEventListener('click',e=>{const el=e.target.closest('#sheet [data-a=me
 
 /* 12. a refresh keeps you on the tab you were on (a fresh launch still opens on Home) */
 try{const t=sessionStorage.getItem('swTab');if(t&&['diet','plan','timer'].includes(t)&&S.user&&S.setup&&S.setup.done)tab=t}catch(_){}
-{const _r=render;render=function(){const r=_r.apply(this,arguments);try{sessionStorage.setItem('swTab',tab)}catch(_){}return r}}
+{RMW.push(function(next){const r=next();try{sessionStorage.setItem('swTab',tab)}catch(_){}return r});}
 
 /* 14. pulling a full-screen page down shrinks it back into its widget, from wherever you dragged it */
 {const _fc=fsClose;fsClose=function(){const o=$('#fs');if(o&&o.style.transform){const cur=o.style.transform,br=o.style.borderRadius;o.style.transform='';o.style.borderRadius='';if(!MRM())o.animate([{transform:cur,borderRadius:br||'0px'},{transform:'none',borderRadius:'0px'}],{duration:400,easing:typeof FSE!=='undefined'?FSE:'cubic-bezier(.2,.8,.2,1)'})}return _fc.apply(this,arguments)}}

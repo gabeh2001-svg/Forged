@@ -47,8 +47,8 @@ function fxFloat(h,t,d){const f=document.createElement('div');f.className='fx-fl
 function fxBurst(el,x,y){if(FXRM.matches)return;if(el&&el.isConnected){const r=el.getBoundingClientRect();if(r.width){x=r.left+r.width/2;y=r.top+r.height/2}}if(x==null)return;const b=document.createElement('div');b.className='fx-burst';b.style.left=x+'px';b.style.top=y+'px';
  b.innerHTML='<div class="ck"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M4 9.5l3.2 3.2L14 6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>'+Array.from({length:8},(_,k)=>`<i style="--r:${k*45+22}deg"></i>`).join('');document.body.appendChild(b);setTimeout(()=>b.remove(),1000);navigator.vibrate&&navigator.vibrate(10)}
 /* wrap renderers so every change is animated */
-{const _r=render;render=function(){const a=$('#app'),c=fxCtx(),same=c===FXCTX,pre=same?fxSnap(a):null;_r.apply(this,arguments);FXCTX=c;try{fxApply(a,pre,same)}catch(_){}}}
-{const _s=sheet;sheet=function(h){const o=$('#sheet'),pre=o&&h?fxSnap(o):null;_s.apply(this,arguments);if(pre)try{fxApply($('#sheet'),pre,true)}catch(_){}}}
+{RMW.push(function(next){const a=$('#app'),c=fxCtx(),same=c===FXCTX,pre=same?fxSnap(a):null;next();FXCTX=c;try{fxApply(a,pre,same)}catch(_){}});}
+{SMW.push(function(next,h){const o=$('#sheet'),pre=o&&h?fxSnap(o):null;next(h);if(pre)try{fxApply($('#sheet'),pre,true)}catch(_){}});}
 if(typeof awr==='function'){const _w=awr;awr=function(){const o=$('#aw'),pre=o?fxSnap(o):null;_w.apply(this,arguments);if(pre)try{fxApply($('#aw'),pre,true)}catch(_){}}}
 /* moments: a tick burst where you tapped whenever something is added or recorded */
 const FXADD=/^(addm|smyes|usem|adde|addx2?|addw|savt|gsave|grec|gyes2|awsave|egsave|estuse|conf2?|lxadd|reqsave|fin|edone|nyes)$/;

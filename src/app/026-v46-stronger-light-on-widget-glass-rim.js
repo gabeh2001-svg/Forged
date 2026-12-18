@@ -8,7 +8,7 @@
 /* contrast: pick dark or white text for anything filled with your main colour */
 function inkFor(c){const [r,g,b]=glRGB(c).map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)}),L=.2126*r+.7152*g+.0722*b;return (L+.05)/(.0118+.05)>(1.05)/(L+.05)?'#10131c':'#fff'}
 let INKSIG='';function inkSet(){const c=S.p||'#2f6bff';if(c===INKSIG)return;INKSIG=c;document.documentElement.style.setProperty('--on1',inkFor(c))}
-{const _r=render;render=function(){_r.apply(this,arguments);try{inkSet()}catch(_){}}}
+{RMW.push(function(next){next();try{inkSet()}catch(_){}});}
 if(typeof applyLights==='function'){const _al2=applyLights;applyLights=function(){const r=_al2.apply(this,arguments);try{inkSet()}catch(_){}return r}}
 try{inkSet()}catch(_){}
 /* glint: brighter peak, wider swing, and a soft sheen that drifts across the glass. Content still never moves */

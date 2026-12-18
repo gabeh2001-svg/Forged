@@ -122,4 +122,4 @@ function wHero(){const t=today();let p=null,d=null;try{p=activePlan();d=dayWork(
 // shopping: the count sits beside the label instead of a line at the bottom
 {const _wd=wd;wd=function(l){let h=_wd.apply(this,arguments);if(!l||l.id!=='shop'||!S.nat||!NAT[S.nat]||typeof h!=='string')return h;try{const vis=(h.match(/class="wi"/g)||[]).length,mm=h.match(/>and (\d+) more<\/span>/),n=vis+(mm?+mm[1]:0);
  h=h.replace(/<span class="sm" style="margin:auto 0 0">and \d+ more<\/span>/,'');if(n)h=h.replace(/(<div class="fpw"><div class="wl">[\s\S]*?<\/span>)/,`$1<em>${n} to get</em>`)}catch(_){}return h}}
-{const _r=render;render=function(){const r=_r.apply(this,arguments);try{hdrDress()}catch(_){}return r}}
+{RMW.push(function(next){const r=next();try{hdrDress()}catch(_){}return r});}

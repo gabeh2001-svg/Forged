@@ -113,9 +113,9 @@ function spDraw(S2,Y,fade){const {c,q,K}=S2,x=c.getContext('2d'),cw=c.width,ch=c
   const o=i*4;for(let ch2=0;ch2<3;ch2++){let v=T[ch2]+(B[ch2]-T[ch2])*dp;v=v+(255-v)*hi*.85;D[o+ch2]=v*(1-sh)}D[o+3]=(a*.86+hi*.14)*255*fade}
  x.putImageData(im,x0,y0)}
 // stop the spill whenever you leave Home or open a page or sheet
-{const _r=render;render=function(){const r=_r.apply(this,arguments);try{if(SP){if(tab!=='home'||$('#fs'))spillStop();else if(!SP.src.isConnected){const n=$(`#app [data-liquid="${SP.k}"]`);n?SP.src=n.closest('.wd'):spillStop()}}}catch(_){}return r}}
+{RMW.push(function(next){const r=next();try{if(SP){if(tab!=='home'||$('#fs'))spillStop();else if(!SP.src.isConnected){const n=$(`#app [data-liquid="${SP.k}"]`);n?SP.src=n.closest('.wd'):spillStop()}}}catch(_){}return r});}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)spillStop()});
-{const _r=render;render=function(){const r=_r.apply(this,arguments);try{if(tab==='home'){lqBind();lqCheck()}}catch(_){}return r}}
+{RMW.push(function(next){const r=next();try{if(tab==='home'){lqBind();lqCheck()}}catch(_){}return r});}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)lqKick()});
 // the water and caffeine pages can switch the liquid widgets off
 /* a settingsSheet() wrapper, now a row in src/views/settings.js (2.0 Phase 7) */

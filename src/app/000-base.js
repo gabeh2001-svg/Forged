@@ -1,3 +1,5 @@
+/* the steps around a redraw, in the order they were added (2.0 Phase 7; see render below) */
+const RMW=[],SMW=[];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 SWL.ui.motion.install(); // code animations honour Reduce Motion (src/ui/motion.js)
@@ -350,7 +352,10 @@ const TOUR=[
  {t:'timer',q:'[data-a=tnew]',h:'Your timers',p:'Save the sets and rest for an exercise. Tap one to run it, Edit to change it, or swipe left to delete.'}];
 /* tourShow(): an older copy, replaced later (removed in 2.0 Phase 7) */
 let RCOUNT=0; // counts full redraws (2.0 Phase 3)
-function render(){RCOUNT++;applyBg();syncCur();const a=$('#app');if(!S.user||!S.setup.done)a.innerHTML=onb();else a.innerHTML=hdr2()+({home,diet,plan:planner,timer})[tab]()+nav2();
+// 2.0 Phase 7: what happens around a redraw is one ordered list (RMW, declared at the top of this file). Each step is
+// function(next){...next()...}; the last one added runs outermost, exactly as the old chain of render wrappers did.
+function render(){let i=RMW.length;const call=()=>i===0?render0():RMW[--i](call);return call()}
+function render0(){RCOUNT++;applyBg();syncCur();const a=$('#app');if(!S.user||!S.setup.done)a.innerHTML=onb();else a.innerHTML=hdr2()+({home,diet,plan:planner,timer})[tab]()+nav2();
  a.classList.toggle('dv',tab==='diet'&&!!S.user&&!!S.setup.done);a.classList.toggle('wv',tab==='plan'&&!D&&!!S.user&&!!S.setup.done); // Diet's styles hang off this (was set by dietDress)
  a.querySelectorAll('input[type=number]').forEach(i=>{const k=i.dataset.b||'',int=i.dataset.rt||/^(X\.(s|v|v1|v2|ro)|N\.(s|m|c)|W\.(rm|rs)|D\.(total|perWeek)|setup\.(freq|thr|k))$/.test(k);i.setAttribute('inputmode',int?'numeric':'decimal');if(int)i.setAttribute('pattern','[0-9]*')});
  tourShow()}
@@ -617,7 +622,10 @@ function workPanel(){const t=today(),r=realToday(),d=dayWork(t),fd=!!(S.fd||{})[
 /* planner(): now src/views/workout.js (2.0 Phase 7) */
 /* ---------- v15: saved meals, editable goals, Coming up, macros rings, goals ---------- */
 let GF=null,SMI=null;
-function sheet(h){let o=$('#sheet');if(!h){o&&o.remove();return}if(!o){o=document.createElement('div');o.id='sheet';document.body.appendChild(o)}o.innerHTML=`<div class="mwb" data-a="shx"></div><div class="card mwc" role="dialog">${h}</div>`}
+// 2.0 Phase 7: what happens around opening a sheet is one ordered list (SMW, at the top of this file); each step is
+// function(next,h){...next(h)...}, the last added runs outermost, as the old chain of sheet wrappers did
+function sheet(h){let i=SMW.length;const call=x=>i===0?sheet0(x):SMW[--i](call,x);return call(h)}
+function sheet0(h){let o=$('#sheet');if(!h){o&&o.remove();return}if(!o){o=document.createElement('div');o.id='sheet';document.body.appendChild(o)}o.innerHTML=`<div class="mwb" data-a="shx"></div><div class="card mwc" role="dialog">${h}</div>`}
 const dLbl=d=>d===realToday()?'today':d===addDays(realToday(),-1)?'yesterday':'on '+new Date(d+'T12:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'short'});
 const fD=d=>new Date(d+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'});
 function savedCard(){const L=S.saved||[];

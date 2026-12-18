@@ -30,9 +30,9 @@ html[data-look] .cal .cday{min-height:104px}html[data-look] .cal.c1 .cday{min-he
 .brcard .on,.brcard [aria-pressed=true]{color:#141412}
 `;document.head.appendChild(st)})();
 {const _w=wHero;wHero=function(){let h=_w.apply(this,arguments);try{if(/class="wfit/.test(h))h=h.replace(/class="whero/,'class="whero fit')}catch(_){}return h}}
-{const _r=render;render=function(){const r=_r.apply(this,arguments);try{const A=$('#app');if(A){
+{RMW.push(function(next){const r=next();try{const A=$('#app');if(A){
   const c=A.querySelector('.cal');if(c)c.classList.toggle('c1',!c.querySelector('.cw7 .mpc'));
   const hs=[...A.querySelectorAll(':scope>h3.dsec')];hs.forEach(h=>{let n=h.nextElementSibling;while(n&&(n.offsetParent===null&&!n.matches('.nav,.navfade')))n=n.nextElementSibling;h.classList.toggle('emp',!n||n.matches('h3.dsec,.nav,.navfade'))});
   if(!document.querySelector('.navfade')){const f=document.createElement('div');f.className='navfade';document.body.appendChild(f)}
-  const nf=document.querySelector('.navfade'),nv=A.querySelector(':scope>.nav');if(nf)nf.style.display=nv&&getComputedStyle(nv).display!=='none'?'':'none'}}catch(_){}return r}}
+  const nf=document.querySelector('.navfade'),nv=A.querySelector(':scope>.nav');if(nf)nf.style.display=nv&&getComputedStyle(nv).display!=='none'?'':'none'}}catch(_){}return r});}
 

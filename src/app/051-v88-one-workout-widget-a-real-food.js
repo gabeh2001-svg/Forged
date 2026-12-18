@@ -59,7 +59,7 @@ layFix();
  if(l.w===1)h=h.replace(/<div class="ex">[\s\S]*?<\/div><\/div><\/div>$/,'</div></div>').replace(/<p>[^<]*<\/p>/,'');
  else if(l.h===1)h=h.replace(/<div class="ex">[\s\S]*?<\/div><\/div><\/div>$/,'</div></div>');
  return h}}
-{const _r=render;render=function(){const r=_r.apply(this,arguments);try{if(tab==='home')document.querySelectorAll('#app .wd[data-id=work]').forEach(w=>w.classList.toggle('hw',!!w.querySelector('.whero')))}catch(_){}return r}}
+{RMW.push(function(next){const r=next();try{if(tab==='home')document.querySelectorAll('#app .wd[data-id=work]').forEach(w=>w.classList.toggle('hw',!!w.querySelector('.whero')))}catch(_){}return r});}
 // 2. the Food plan widget: your week of meals
 NM.food='Food plan';
 WIS.cal7=WIS.cal7||'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>';
@@ -88,7 +88,7 @@ function wGallery(){const on=new Set(S.lay.map(l=>l.id)),groups={};wAvail().filt
   return`<div class="wgi ${inn?'in':''}"><span class="ic">${WIS[d[2]]||''}</span><b>${esc(d[0])}</b><p>${esc(d[1])}${inn?' Already on Home.':''}</p>${inn?'':`<div class="sz">${WSZ.map(z=>`<button class="${s===z.t?'on':''}" data-a="wgsz" data-i="${k}|${z.t}" aria-label="${{S:'Small',M:'Wide',L:'Large'}[z.t]}">${z.t}</button>`).join('')}<button class="add" data-a="wgadd" data-i="${k}">Add</button></div>`}</div>`}).join('')}`).join('')}${ord.some(g=>groups[g])?'':'<p class="sm">Everything’s already on Home.</p>'}${onl.length?`<h3>On Home</h3><p class="sm" style="margin:0 2px">${esc(andL(onl))}. Tap − on a widget to take it off.</p>`:''}</div><button class="btn big" data-a="shx" style="margin-top:12px">Done</button>`)}
 function edBar(){const lk=`<div class="edlk">${[].concat(Object.entries(NAT).map(([k,L])=>[k,L.n,L.tone,L.p])).map(([k,n,a,b])=>`<button class="${(S.nat||'')===k?'on':''}" data-a="edlook" data-i="${k}"><i style="background:linear-gradient(135deg,${a} 55%,${b} 55%)"></i>${esc(n)}</button>`).join('')}</div>`;
  return`<div class="edbar"><b>Edit Home</b><button class="btn on" data-a="wgal">+ Add widget</button></div>${lk}`}
-{const _r=render;render=function(){layFix();const r=_r.apply(this,arguments);try{if(ED&&tab==='home'&&!$('#app .edbar'))$('#app').insertAdjacentHTML('afterbegin',edBar())}catch(_){}try{if(ED&&tab==='home')document.querySelectorAll('#app .wd').forEach(w=>{if(w.querySelector('.wsz'))return;const L=S.lay.find(l=>l.id===w.dataset.id);if(!L)return;w.insertAdjacentHTML('beforeend',`<button class="wsz" data-a="wszc" data-i="${L.id}" aria-label="Change size">${wszOf(L)}</button>`)})}catch(_){}return r}}
+{RMW.push(function(next){layFix();const r=next();try{if(ED&&tab==='home'&&!$('#app .edbar'))$('#app').insertAdjacentHTML('afterbegin',edBar())}catch(_){}try{if(ED&&tab==='home')document.querySelectorAll('#app .wd').forEach(w=>{if(w.querySelector('.wsz'))return;const L=S.lay.find(l=>l.id===w.dataset.id);if(!L)return;w.insertAdjacentHTML('beforeend',`<button class="wsz" data-a="wszc" data-i="${L.id}" aria-label="Change size">${wszOf(L)}</button>`)})}catch(_){}return r});}
 function edAct(el){const a=el.dataset.a;
  if(a==='wgal')return wGallery();
  if(a==='wgsz'){const [k,t]=el.dataset.i.split('|');WGS[k]=t;return wGallery()}

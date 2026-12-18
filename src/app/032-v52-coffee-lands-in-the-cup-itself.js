@@ -29,7 +29,7 @@ btLoop=function(now){BTraf=0;const t=now/1000,tg=btTarget(),rm=MRM();let busy=fa
  if(rm||document.hidden)return;if(busy||vis)BTraf=requestAnimationFrame(btLoop);else BTto=setTimeout(()=>{BTto=0;btGo()},1500)};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)btGo()});
 document.addEventListener('scroll',()=>btGo(),{capture:true,passive:true});
-{const _r=render;render=function(){_r.apply(this,arguments);btGo()}}
+{RMW.push(function(next){next();btGo()});}
 
 /* ---------- the opening: the word fills with water, settles into the icon, and hands over to the app ---------- */
 // Timing follows the usual motion rules for launch screens: get to the app in about 3 seconds, enter with ease-out,
@@ -92,7 +92,7 @@ function spRun2(d,finish,rm){
 }
 {const _fk=fxKey;fxKey=function(el){if(el.matches&&el.matches('.wd[data-id]'))return'wd|'+el.dataset.id;return _fk.apply(this,arguments)}}
 // paint water bottles straight after each render, so a new bottle never shows empty for a frame
-{const _r=render;render=function(){_r.apply(this,arguments);try{const tg=btTarget();document.querySelectorAll('svg.btl').forEach(svg=>{const id=svg.dataset.b,b=BT[id]||(BT[id]={lv:tg,v:0,tilt:0,tv:0,amp:.6,bub:[]});btPaint(svg,b,performance.now()/1000)})}catch(_){}}}
+{RMW.push(function(next){next();try{const tg=btTarget();document.querySelectorAll('svg.btl').forEach(svg=>{const id=svg.dataset.b,b=BT[id]||(BT[id]={lv:tg,v:0,tilt:0,tv:0,amp:.6,bub:[]});btPaint(svg,b,performance.now()/1000)})}catch(_){}});}
 // every caffeine log can be undone from its toast, like water
 {const _ca=cafAdd;cafAdd=function(x){const d=today(),nm=(S.meals&&S.meals[d]||[]).length;_ca.apply(this,arguments);const L=cafLog(d),e=L[L.length-1],tot=L.reduce((a,y)=>a+y.mg,0),lim=cafLim();
  

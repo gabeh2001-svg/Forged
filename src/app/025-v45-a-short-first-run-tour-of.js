@@ -11,7 +11,7 @@ const tourSet=list=>{TOUR.length=0;list.forEach(x=>TOUR.push(x))};
 let TOURESS=false;if(!S.tourDone&&ESS.length>=6){tourSet(ESS);TOURESS=true}
 // once the short tour is done, or when someone asks to replay it, the full tour is back in place
 window.addEventListener('click',e=>{if(e.target.closest('[data-a=tour]')&&TOURESS){tourSet(FULLTOUR);TOURESS=false}},true);
-{const _r=render;render=function(){if(TOURESS&&S.tourDone&&TU==null){tourSet(FULLTOUR);TOURESS=false;S.tourAt=Date.now();save()}_r.apply(this,arguments);try{tipCheck()}catch(_){}}}
+{RMW.push(function(next){if(TOURESS&&S.tourDone&&TU==null){tourSet(FULLTOUR);TOURESS=false;S.tourAt=Date.now();save()}next();try{tipCheck()}catch(_){}});}
 /* one-off tips: shown once, only when the thing they describe is on screen and nothing else is open */
 const TIPS=[
  {id:'move',t:'home',q:'.hdr,.cal2,.calw',ok:()=>!!activePlan(),h:'Move a workout',p:'Hold a workout in your week and drag it onto another day to move it.'},

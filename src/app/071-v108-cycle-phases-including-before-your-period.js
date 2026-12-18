@@ -121,7 +121,7 @@ function cyTApply(){try{if(!S.setup||!S.setup.done)return;const g=S.setup,T=S.cy
  const A=cyAdjToday(),a=A?A.a:0,X=SWL.cycle.shift(T.b,a),nk=X.k,nc=X.c,nf=X.f;
  T.adj=a;T.ph=A?A.ph:null;
  if(num(g.k)!==nk||num(g.c)!==nc||num(g.f)!==nf){if(T.b.k)g.k=nk;if(T.b.c)g.c=nc;if(T.b.f)g.f=nf;T.a={k:num(g.k),f:num(g.f),c:num(g.c)};save()}}catch(_){}}
-{const _r=render;render=function(){cyTApply();return _r.apply(this,arguments)}}
+{RMW.push(function(next){cyTApply();return next()});}
 
 /* ---------- 4. foods to have, by phase ---------- */
 const CYFOOD={

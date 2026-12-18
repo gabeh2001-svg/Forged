@@ -46,7 +46,7 @@ function bigMacros(){const m=S.macros[today()]||{},g=S.setup,has=['k','p','f','c
  let h=_wd.apply(this,arguments);
  if(l&&l.h===2&&l.id==='bring'&&/Nothing to bring/.test(h))h=`<h2 style="font-size:15px;color:var(--dim);font-weight:500">Gym bag</h2><div class="wbig"><div class="wic">${WI.bag}</div><b class="t">Nothing to bring today</b><p class="sm">Add kit to a plan day, like shoes or a belt, and it shows up here on the day.</p></div>`;
  return h}}
-{const _r=render;render=function(){_r.apply(this,arguments);try{document.querySelectorAll('#app .grid .wd').forEach(w=>{const L=S.lay.find(x=>x.id===w.dataset.id);w.classList.toggle('tall',!!L&&L.h===2)})}catch(_){}}}
+{RMW.push(function(next){next();try{document.querySelectorAll('#app .grid .wd').forEach(w=>{const L=S.lay.find(x=>x.id===w.dataset.id);w.classList.toggle('tall',!!L&&L.h===2)})}catch(_){}});}
 /* edit mode only edits: taps on anything other than Done, remove and add are ignored, and Done gives a little nudge */
 const ED_OK='[data-a=edone],[data-a=rmw],[data-a=addw],.mn,#sheet,#tour,#wn,.ftip,.sw-pill';
 let EDQUIET=0;

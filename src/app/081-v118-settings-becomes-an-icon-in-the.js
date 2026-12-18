@@ -13,8 +13,8 @@
 .hdr .hrt{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:none}
 .hdr .hrt .stkb{padding:0!important}`;document.head.appendChild(st)})();
 const GEAR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>';
-{const _r=render;render=function(){const r=_r.apply(this,arguments);try{if(tab==='home'&&S.user&&S.setup.done){const R=$('#app>.hdr>.row');if(R&&!R.querySelector('.gearb')){const s=R.querySelector('.stkb'),td=R.querySelector('.today2');const box=document.createElement('div');box.className='hrt';box.innerHTML=`<button class="gearb" data-a="settings" aria-label="Settings">${GEAR}</button>`;
-  if(td){R.insertBefore(box,td);box.appendChild(td)}else if(s){R.insertBefore(box,s)}else R.appendChild(box);if(s)box.appendChild(s)}}}catch(_){}return r}}
+{RMW.push(function(next){const r=next();try{if(tab==='home'&&S.user&&S.setup.done){const R=$('#app>.hdr>.row');if(R&&!R.querySelector('.gearb')){const s=R.querySelector('.stkb'),td=R.querySelector('.today2');const box=document.createElement('div');box.className='hrt';box.innerHTML=`<button class="gearb" data-a="settings" aria-label="Settings">${GEAR}</button>`;
+  if(td){R.insertBefore(box,td);box.appendChild(td)}else if(s){R.insertBefore(box,s)}else R.appendChild(box);if(s)box.appendChild(s)}}}catch(_){}return r});}
 // Reports, inside Settings
 /* a settingsSheet() wrapper, now a row in src/views/settings.js (2.0 Phase 7) */
 /* (group placement now in src/views/settings.js) (2.0 Phase 7) */

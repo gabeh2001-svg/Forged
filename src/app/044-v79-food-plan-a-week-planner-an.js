@@ -195,7 +195,7 @@ let FPE=null,RCP='';
 document.addEventListener('change',e=>{const t=e.target;if(t.matches&&t.matches('[data-fpsd]')){SHD().day=t.value===''?null:+t.value;SHD().ws=null;save();fpRoll();fsr()}},true);
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches&&e.target.matches('[data-fpq]')){e.preventDefault();const b=$('#fs [data-a=fpaddi]');b&&b.click()}});
 document.addEventListener('input',e=>{const t=e.target;if(!FPE||FPE.it==null||!t.matches)return;const st=fpCur(),x=st.items[FPE.it];if(!x)return;if(t.matches('[data-fpin]')){x.n=t.value.slice(0,50);save()}if(t.matches('[data-fpip]')){const v=numIn(t.value);x.p=t.value===''||isNaN(v)?null:Math.max(0,Math.min(999,v));shRemember(st.id,x);save()}});
-{const _sh=sheet;sheet=function(h){const r=_sh.apply(this,arguments);if(!h&&FS==='food'){FPE=null;setTimeout(()=>{if(FS==='food'&&!$('#sheet'))fsr()},260)}return r}}
+{SMW.push(function(next,h){const r=next(h);if(!h&&FS==='food'){FPE=null;setTimeout(()=>{if(FS==='food'&&!$('#sheet'))fsr()},260)}return r});}
 // the old list sheet now opens the Food plan list
 {const _s=shSheet;shSheet=function(id){if(FS==='food'||SHO&&SHO.fp){SHD().cur=id;sheet(null);SHO=null;FPT='list';if(FS!=='food')fsOpen('food');else fsr();return}return _s.apply(this,arguments)}}
 // drag a recipe onto a day
@@ -253,7 +253,7 @@ window.addEventListener('click',e=>{const el=e.target.closest('[data-a=rcsadd],[
  if(el.dataset.a==='rcsadd'){const q=$('#sheet [data-rcsq]'),v=q?q.value.trim():'';if(!v)return;RCD.steps.push(usUk(v).s);q.value='';rcStPaint();q.focus({preventScroll:true})}else{RCD.steps.splice(+el.dataset.i,1);rcStPaint()}},true);
 // saving keeps steps and the recipe's id; the plan and the list update
 let PRS=null;window.addEventListener('pointerdown',e=>{const el=e.target.closest('[data-a=rcsave]');if(!el||!RCD)return;const i=RCD.i;PRS={st:(RCD.steps||[]).map(x=>String(x).trim()).filter(Boolean),i,id:i!=null&&S.recipes[i]?rcId(S.recipes[i]):null,n:(S.recipes||[]).length,at:Date.now()}},true);
-{const _r=render;render=function(){const r=_r.apply(this,arguments);if(PRS&&Date.now()-PRS.at<4000&&!RCD){const P=PRS;PRS=null;const L=S.recipes||[],x=P.i!=null?L[P.i]:L.length>P.n?L[L.length-1]:null;if(x){x.steps=P.st;if(P.id)x.id=P.id;rcId(x);save();if(FS==='food'){fpSync();setTimeout(fsr,0)}}}return r}}
+{RMW.push(function(next){const r=next();if(PRS&&Date.now()-PRS.at<4000&&!RCD){const P=PRS;PRS=null;const L=S.recipes||[],x=P.i!=null?L[P.i]:L.length>P.n?L[L.length-1]:null;if(x){x.steps=P.st;if(P.id)x.id=P.id;rcId(x);save();if(FS==='food'){fpSync();setTimeout(fsr,0)}}}return r});}
 // the recipe view shows its method
 {const _l=rcLogSheet;rcLogSheet=function(i){_l.apply(this,arguments);try{const r=S.recipes[i];if(r&&(r.steps||[]).length){const b=$('#sheet [data-a=rclog]');if(b)b.insertAdjacentHTML('beforebegin',`<p class="sm" style="margin:12px 2px 0"><b>Method</b></p><ol class="rcmeth" style="margin-bottom:14px">${r.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`)}
  const b2=$('#sheet [data-a=rcedit]');if(b2)b2.insertAdjacentHTML('afterend',`<button class="btn big" data-a="fpopen" data-i="plan">Add to my week</button>`)}catch(_){}}}

@@ -113,7 +113,7 @@ let FSCO=null;
 function fscSync(){let b=$('.fsc');const want=tab==='diet'&&S.nat&&NAT[S.nat]&&!$('#fs')&&!$('#bcs')&&!$('#rt');if(!want){if(b)b.remove();const m=$('.fscm');m&&m.remove();if(FSCO){FSCO.disconnect();FSCO=null}return}
  if(!b){document.body.insertAdjacentHTML('beforeend',`<button class="fsc" aria-label="Log food or drink. Hold for the scanners"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>`);b=$('.fsc')}
  const t=$('#app .lgbox'); /* 2.0 Phase 4: appears once the Log box has scrolled away */if(FSCO)FSCO.disconnect();if(!t){b.classList.add('on');return}FSCO=new IntersectionObserver(es=>{const e=es[0];b.classList.toggle('on',!e.isIntersecting&&e.boundingClientRect.top<0)});FSCO.observe(t)}
-{const _r=render;render=function(){const r=_r.apply(this,arguments);try{fscSync()}catch(_){}return r}}
+{RMW.push(function(next){const r=next();try{fscSync()}catch(_){}return r});}
 {let H=null,held=false;
  window.addEventListener('pointerdown',e=>{const b=e.target.closest('.fsc');if(!b)return;held=false;H=setTimeout(()=>{held=true;try{navigator.vibrate&&navigator.vibrate(10)}catch(_){}const m=$('.fscm');m&&m.remove();document.body.insertAdjacentHTML('beforeend',`<div class="fscm"><button data-fs="rt">${ico(FSCI.rt)}Rate a product</button><button data-fs="lb">${ico(FSCI.lb)}Scan label</button><button data-fs="bc">${ico(FSCI.bc)}Scan barcode</button></div>`)},450)},true);
  window.addEventListener('pointerup',e=>{clearTimeout(H)},true);

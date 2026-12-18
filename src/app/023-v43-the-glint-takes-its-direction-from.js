@@ -16,6 +16,6 @@ function glPaint(la,lo){const [r,g,b]=GLS.rgb,t=.25,mix=v=>Math.round(255*(1-t)+
 function glRefresh(){const sig=JSON.stringify([S.lights,S.p,S.s,S.gi]);if(sig===GLSIG)return;GLSIG=sig;GLS=glSource();if(!GL.raf)glPaint(GLS.a-GL.x*2.2+GL.y*1.1,.22+.3*Math.min(1,Math.hypot(GL.x,GL.y)/26))}
 /* glTick: an older version, replaced outright later (removed in 2.0 Phase 7) */
 /* glStop: an older version, replaced outright later (removed in 2.0 Phase 7) */
-{const _r=render;render=function(){_r.apply(this,arguments);try{glRefresh()}catch(_){}}}
+{RMW.push(function(next){next();try{glRefresh()}catch(_){}});}
 if(typeof applyLights==='function'){const _al=applyLights;applyLights=function(){const r=_al.apply(this,arguments);try{glRefresh()}catch(_){}return r}}
 try{glRefresh()}catch(_){}

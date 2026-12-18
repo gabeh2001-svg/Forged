@@ -30,7 +30,7 @@ document.addEventListener('change',e=>{if(e.target.closest&&e.target.closest('.w
 const CHEV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10l4-4 4 4M8 14l4 4 4-4"/></svg>';
 function selWrap(){document.querySelectorAll('.wkst>label>select:not([data-sw])').forEach(s=>{s.dataset.sw=1;const w=document.createElement('span');w.className='selw';s.parentNode.insertBefore(w,s);w.appendChild(s);
  const v=document.createElement('span');v.className='selv';w.insertBefore(v,s);w.insertAdjacentHTML('beforeend',CHEV);const upd=()=>{const o=s.options[s.selectedIndex];v.textContent=o?o.textContent:''};upd();s.addEventListener('change',upd)})}
-{const _r=render;render=function(){const r=_r.apply(this,arguments);try{selWrap()}catch(_){}return r}}
+{RMW.push(function(next){const r=next();try{selWrap()}catch(_){}return r});}
 
 /* ---------- 3. wording that matches the phone ---------- */
 const DEV=(()=>{const u=navigator.userAgent||'',ios=/iPhone|iPad|iPod/.test(u)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1,and=/Android/.test(u),sam=/SM-|Samsung/i.test(u);return{ios,and,sam,health:ios?'the Health app':sam?'Samsung Health':and?'Google Fit or Health Connect':'your phone’s health or fitness app'}})();

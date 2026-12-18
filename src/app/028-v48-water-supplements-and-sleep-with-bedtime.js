@@ -244,7 +244,7 @@ function bedWake(){const sl=SLP(),st=sl.on,en=Date.now();sl.on=null;save();bedHi
  let a=Math.round((st-base)/6e4),b=Math.round((en-base)/6e4);a=Math.max(0,Math.min(SM-30,a));b=Math.max(a+30,Math.min(SM,b));
  S.sleep=S.sleep||{};S.sleep[key]={...(S.sleep[key]||{}),a,b};save();render();
  setTimeout(()=>sheet(`<h2>Morning${S.user?', '+esc(S.user):''}</h2><p class="sm" style="margin:0 0 14px">You slept about ${durTxt(b-a)}, from ${hm12f(SB+a)} to ${hm12f(wake.getHours()*60+wake.getMinutes())}. If you lay awake for a while, adjust it on the Sleep screen.</p><p style="margin:0 0 8px;font-weight:600">How did you sleep?</p><div class="qg">${['Rough','Okay','Good','Great'].map((t,i)=>`<button class="chip" data-a="sqm" data-i="${i+1}">${t}</button>`).join('')}</div><button class="btn big" data-a="shx" style="margin-top:14px">Skip</button>`),MRM()?0:380)}
-{const _r=render;render=function(){_r.apply(this,arguments);try{if(SLP().on&&Date.now()-SLP().on<20*36e5&&!$('#bed,#splash'))bedShow();else if(SLP().on&&Date.now()-SLP().on>=20*36e5){SLP().on=null;save()}}catch(_){}}}
+{RMW.push(function(next){next();try{if(SLP().on&&Date.now()-SLP().on<20*36e5&&!$('#bed,#splash'))bedShow();else if(SLP().on&&Date.now()-SLP().on>=20*36e5){SLP().on=null;save()}}catch(_){}});}
 
 /* ---------- widgets ---------- */
 function newW(l){const id=l.id;
@@ -267,8 +267,8 @@ function newW(l){const id=l.id;
  return null}
 {const _wd=wd;wd=function(l){if(l&&(l.id==='water'||l.id==='supp'||l.id==='sleep'||l.id==='caf')){try{return newW(l)||''}catch(_){return''}}return _wd.apply(this,arguments)}}
 // people who already use Swell get the new widgets added once, at the end; they can remove them like any other
-{const _r=render;render=function(){if(S.user&&S.lay&&!S.v48lay){S.v48lay=1;[{id:'water',w:2,h:1},{id:'sleep',w:1,h:1},{id:'supp',w:1,h:1}].forEach(x=>{if(!S.lay.some(l=>l.id===x.id))S.lay.push(x)});save()}
- _r.apply(this,arguments);try{btGo()}catch(_){}}}
+{RMW.push(function(next){if(S.user&&S.lay&&!S.v48lay){S.v48lay=1;[{id:'water',w:2,h:1},{id:'sleep',w:1,h:1},{id:'supp',w:1,h:1}].forEach(x=>{if(!S.lay.some(l=>l.id===x.id))S.lay.push(x)});save()}
+ next();try{btGo()}catch(_){}});}
 // tap a widget (not a button on it) to open its page
 let WTD=0;window.addEventListener('pointerdown',e=>{if(e.target.closest('#app .grid .wd'))WTD=Date.now()},true);
 document.addEventListener('click',e=>{const w=e.target.closest('#app .grid:not(.edit) .wd');if(!w||ED||e.target.closest('button,input,a')||e.target.closest('[data-a]')&&!e.target.closest('.mn,.hd'))return;if(Date.now()-WTD>450)return;const id=w.dataset.id;
@@ -586,10 +586,10 @@ window.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el
  impgo:()=>{if(!IMPD)return;const d=IMPD.d;if(IMPD.k==='plan'){const id='p'+Date.now().toString(36);S.plans.push({...d,id,cur:0,perWeek:d.perWeek||3,days:d.days.map(y=>({...y,ex:(y.ex||[]).map(z=>({...z}))}))});save();sheet(null);tab='plan';D=null;render();toast(`${d.name} added. Tap its circle to make it your active plan.`)}
   else{S.saved=S.saved||[];S.saved.push({n:d.n,k:d.k,p:d.p,f:d.f,c:d.c});save();sheet(null);render();toast(`${d.n} added to your saved meals.`)}IMPD=null}};
  if(H[a]){e.stopImmediatePropagation();e.preventDefault();H[a]()}},true);
-{const _r=render;render=function(){_r.apply(this,arguments);try{
+{RMW.push(function(next){next();try{
  if(tab==='plan'&&D&&D.eid){const c=$('#app [data-a=xdelp]')||$('#app [data-a=cancel]');if(c&&!$('#app [data-a=shp]'))c.insertAdjacentHTML('beforebegin','<button class="btn big" data-a="shp">Share as an image</button>')}
- if(tab==='plan'&&!D){const b=$('#app [data-a=imp]');if(b&&!$('#app [data-a=impimg]'))b.insertAdjacentHTML('afterend','<button class="btn big" data-a="impimg">Add from an image</button>')}}catch(_){}}}
-{const _sh=sheet;sheet=function(h){if(h&&/data-a="smyes" data-i="(\d+)"/.test(h)&&!h.includes('data-a="shm"')){const i=h.match(/data-a="smyes" data-i="(\d+)"/)[1];h=h.replace(/(<button class="glink dng" data-a="xdels")/,`<button class="btn big" data-a="shm" data-i="${i}">Share as an image</button>$1`);if(!h.includes('data-a="shm"'))h+=`<button class="btn big" data-a="shm" data-i="${i}">Share as an image</button>`}return _sh.call(this,h)}}
+ if(tab==='plan'&&!D){const b=$('#app [data-a=imp]');if(b&&!$('#app [data-a=impimg]'))b.insertAdjacentHTML('afterend','<button class="btn big" data-a="impimg">Add from an image</button>')}}catch(_){}});}
+{SMW.push(function(next,h){if(h&&/data-a="smyes" data-i="(\d+)"/.test(h)&&!h.includes('data-a="shm"')){const i=h.match(/data-a="smyes" data-i="(\d+)"/)[1];h=h.replace(/(<button class="glink dng" data-a="xdels")/,`<button class="btn big" data-a="shm" data-i="${i}">Share as an image</button>$1`);if(!h.includes('data-a="shm"'))h+=`<button class="btn big" data-a="shm" data-i="${i}">Share as an image</button>`}return next(h)});}
 
 /* ---------- reports: water, sleep and supplements ---------- */
 DAYKEYS.push('water','sleep','supl');

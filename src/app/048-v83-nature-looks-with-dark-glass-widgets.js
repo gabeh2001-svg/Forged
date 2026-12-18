@@ -40,7 +40,7 @@ html[data-ground=l] .card,html[data-ground=l] .wd,html[data-ground=l] #sheet,htm
 function natApply(){const R=document.documentElement,L=S.nat&&NAT[S.nat];if(!L){delete R.dataset.look;delete R.dataset.ground;return}
  R.dataset.look=S.nat;R.dataset.ground=L.g;R.style.setProperty('--ac',L.ac);R.style.setProperty('--on-ac',L.on);R.style.setProperty('--cg',L.cg)}
 function natSet(id){if(!NAT[id])id='basalt'; /* no classic look since 2.0 */const L=NAT[id];S.nat=id;S.p=L.p;S.s=L.s;S.tone=L.tone;S.lights=null;save();natApply();try{applyBg()}catch(_){}try{applyLights()}catch(_){}render()}
-{const _r=render;render=function(){natApply();return _r.apply(this,arguments)}}
+{RMW.push(function(next){natApply();return next()});}
 function natSheet(){sheet(`<h2>Look</h2><p class="sm" style="margin:-2px 0 12px">Each look comes from something in nature. Your widgets stay dark glass.</p><div class="natl">${Object.entries(NAT).map(([k,L])=>`<button class="${S.nat===k?'on':''}" data-a="natpick" data-i="${k}"><span class="sw"><i style="background:${L.tone}"></i><i style="background:${L.p}"></i><i style="background:${L.s}"></i></span><b>${L.n}</b><small>${L.from}</small></button>`).join('')}</div>
  <button class="btn big" data-a="natcu" style="margin-top:12px">Make your own colours</button><button class="btn big on" data-a="shx">Done</button>`)}
 window.addEventListener('click',e=>{const el=e.target.closest('[data-a=natpick],[data-a=natopen]');if(!el)return;e.stopImmediatePropagation();e.preventDefault();if(el.dataset.a==='natopen')return natSheet();natSet(el.dataset.i||null);natSheet()},true);

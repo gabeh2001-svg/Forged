@@ -23,7 +23,7 @@ body.scrolled .sbar{opacity:1}
 #aw .fx-glow::after,#aw.fx-glow::after{display:none!important}
 body:has(#aw) .fx-burst,body:has(#aw) .fx-float{display:none!important}`;document.head.appendChild(st)})();
 addEventListener('scroll',()=>document.body.classList.toggle('scrolled',scrollY>6),{passive:true});
-{const _r=render;render=function(){_r.apply(this,arguments);document.body.classList.toggle('scrolled',scrollY>6)}}
+{RMW.push(function(next){next();document.body.classList.toggle('scrolled',scrollY>6)});}
 const WIS={lift:WI.lift,bag:WI.bag,plate:WI.plate,moon:WI.moon,
  cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>',
  flag:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>'};

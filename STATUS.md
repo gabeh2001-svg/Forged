@@ -48,6 +48,8 @@ Last updated 17/12/2026. Live: 12 Dec release (v144). Pending: version 2.0 (Phas
 
 - Phase 7 step 7 (full-screen pages): Water, Caffeine, Sleep and Supplements built in one place, `src/views/pages.js`: base views with 11 wrappers folded in, then fsDress/v114 applied to a detached copy (pageDress), so pages arrive finished; fsr only adds the entrance and gauge. 17 pieces removed. Golden `pagesx` (8 situations) identical; screenshots pixel-identical. Render patches: 50.
 
+- Phase 7 step 8 (motion, part 1): every render wrapper (50) is now a step in one ordered list, RMW, and every sheet wrapper (12) a step in SMW (`tools/flatten-hooks.mjs`, acorn). Same code, same order (last added runs outermost); render() and sheet() run the lists around render0/sheet0. No wrappers of render or sheet remain. All checks unchanged.
+
 ## Next
 - Phase 4 rest: Diet drawn once as a view (29 layers today: mostly text edits into the page's HTML, so it goes card by card against the `diet` structure pin).
 - Phase 3 rest: the shared sheet, list row and fold pieces in `src/ui`, used as screens are rebuilt in Phases 4 to 6; the 6 remaining every-screen problems (cycle buttons wrap, food-goal chips wrap, two contrast).

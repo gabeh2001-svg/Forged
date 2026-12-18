@@ -192,7 +192,7 @@ window.addEventListener('click',e=>{if(!e.target.closest('[data-a=sease]'))retur
 function useTick(){if(!S.user)return;const d=realToday(),h=new Date().getHours();S.useD=S.useD||{};const k=d+'|'+h;if(S.useD[k])return;S.useD[k]=1;
  const ks=Object.keys(S.useD);if(ks.length>400)ks.sort().slice(0,ks.length-400).forEach(x=>delete S.useD[x]);save()}
 useTick();document.addEventListener('visibilitychange',()=>{if(!document.hidden)useTick()});setInterval(useTick,20*60e3);
-{let last=null;const _r=render;render=function(){_r.apply(this,arguments);try{const d=realToday(),n=((S.meals||{})[d]||[]).filter(m=>!m.caf).length;if(last!=null&&n>last&&today()===d){S.mealT=S.mealT||{};S.mealT[d]=nowMin();S.logH=S.logH||[];S.logH.push(new Date().getHours());if(S.logH.length>120)S.logH=S.logH.slice(-120);save()}last=n}catch(_){}}}
+{let last=null;RMW.push(function(next){next();try{const d=realToday(),n=((S.meals||{})[d]||[]).filter(m=>!m.caf).length;if(last!=null&&n>last&&today()===d){S.mealT=S.mealT||{};S.mealT[d]=nowMin();S.logH=S.logH||[];S.logH.push(new Date().getHours());if(S.logH.length>120)S.logH=S.logH.slice(-120);save()}last=n}catch(_){}});}
 function usage(){const L=S.logH||[],eve=L.filter(h=>h>=17),cnt={};eve.forEach(h=>cnt[h]=(cnt[h]||0)+1);const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0];
  const days=new Set(Object.keys(S.useD||{}).map(k=>k.split('|')[0])).size,mid=Object.keys(S.useD||{}).filter(k=>{const h=+k.split('|')[1];return h>=11&&h<17}).length;
  return{n:L.length,days,batch:L.length>=10&&eve.length/L.length>=.7,logHour:top&&top[1]>=4?+top[0]:null,midday:days?mid/days:0}}

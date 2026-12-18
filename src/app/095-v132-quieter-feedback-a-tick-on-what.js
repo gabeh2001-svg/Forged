@@ -57,8 +57,8 @@ hdrLine=function(t){const r=realToday(),out=[];if(t!==r)out.push(new Date(t+'T12
 let TDRG=null;
 document.addEventListener('pointerup',e=>{const l=document.querySelector('#app .cal .chipw.lift,#app .cal .mpc.lift');if(!l)return;const k=l.classList.contains('mpc')?'mpc':'chipw',r=l.getBoundingClientRect();
  l.style.pointerEvents='none';const t=document.elementFromPoint(e.clientX,e.clientY);l.style.pointerEvents='';const c=t&&t.closest('.cday');if(c)TDRG={k,d:c.dataset.date,x:r.left+r.width/2,y:r.top+r.height/2,at:Date.now()}},true);
-{const _r=render;render=function(){const r=_r.apply(this,arguments);try{if(TDRG&&Date.now()-TDRG.at<700&&!MRM()){const D=TDRG;TDRG=null;requestAnimationFrame(()=>{const el=document.querySelector(`#app .cal .cw7:not(.cwn) .cday[data-date="${D.d}"] .${D.k}`);if(!el)return;const b=el.getBoundingClientRect();
-  el.animate([{transform:`translate(${D.x-(b.left+b.width/2)}px,${D.y-(b.top+b.height/2)}px) scale(1.12)`},{transform:'none'}],{duration:420,easing:'cubic-bezier(.3,1.35,.5,1)'})})}}catch(_){}return r}}
+{RMW.push(function(next){const r=next();try{if(TDRG&&Date.now()-TDRG.at<700&&!MRM()){const D=TDRG;TDRG=null;requestAnimationFrame(()=>{const el=document.querySelector(`#app .cal .cw7:not(.cwn) .cday[data-date="${D.d}"] .${D.k}`);if(!el)return;const b=el.getBoundingClientRect();
+  el.animate([{transform:`translate(${D.x-(b.left+b.width/2)}px,${D.y-(b.top+b.height/2)}px) scale(1.12)`},{transform:'none'}],{duration:420,easing:'cubic-bezier(.3,1.35,.5,1)'})})}}catch(_){}return r});}
 
 /* ---------- 5. Nutrients widget: what you've hit today, live ---------- */
 {const _wd=wd;wd=function(l){if(!l||l.id!=='micro')return _wd.apply(this,arguments);try{const t=today(),R=miRange([t]),rows=mnRows(R.per),nm=k=>MN[k][0].replace(/ \(.*\)/,'');

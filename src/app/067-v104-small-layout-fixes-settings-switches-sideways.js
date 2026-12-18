@@ -18,4 +18,4 @@ html[data-look] .wd .fpw .wl{margin-bottom:2px!important}`;document.head.appendC
 let LKFROM=false;
 window.addEventListener('pointerdown',e=>{if(e.target.closest('#sheet .setv:not(.lkv) [data-a=natopen],#sheet .setv:not(.lkv) [data-a=lxopen]'))LKFROM=true},true);
 window.addEventListener('click',e=>{const el=e.target.closest('#sheet .lkv [data-a=shx],#sheet .lkv .sx');if(!el||!LKFROM)return;e.stopImmediatePropagation();e.preventDefault();LKFROM=false;settingsSheet()},true);
-{const _s=sheet;sheet=function(h){if(!h)LKFROM=LKFROM&&!!$('#sheet .lkv');return _s.apply(this,arguments)}}
+{SMW.push(function(next,h){if(!h)LKFROM=LKFROM&&!!$('#sheet .lkv');return next(h)});}
