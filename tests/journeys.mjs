@@ -142,6 +142,11 @@ J.progress=async({p})=>{await p.evaluate(()=>{S.pr={'bench press':{w:90,e1:105},
  ok(await act(p,'achopen',null,'#app'),'no Progress button on Workout');await wait(700);const r=await p.evaluate(()=>{const h=[...document.querySelectorAll('h1')].map(x=>x.textContent);const rows=[...document.querySelectorAll('.prg .card .row3 b')].map(x=>x.textContent);return{h,rows,lift:document.querySelectorAll('.prg .lift').length,more:!!document.querySelector('.prg details summary')}});
  ok(r.h.includes('Progress'),'Progress view didn’t open');ok(r.lift===2,`expected bench and deadlift levels, saw ${r.lift}`);ok(r.rows[0]==='deadlift'||/deadlift/i.test(r.rows[0]),`strongest first, got ${r.rows[0]}`);ok(r.more,'six bests should fold after five')};
 
+// the body's battery budget: it stops drawing once it has settled (8 s after the last touch), instead of swaying forever
+J.bodyidle=async({p})=>{await p.evaluate(()=>{M3S.seen=Date.now();tab='plan';render();document.querySelector('.mucard .m3').scrollIntoView({block:'center'});window.__paints=0;const g=WebGLRenderingContext.prototype.drawElements;WebGLRenderingContext.prototype.drawElements=function(){window.__paints++;return g.apply(this,arguments)}});
+ await wait(1200);ok(await p.evaluate(()=>window.__paints)>0,'the body never drew');await wait(9500);await p.evaluate(()=>window.__paints=0);await wait(2500);
+ const n=await p.evaluate(()=>window.__paints);ok(n===0,`still drawing ${n} frames while idle`)};
+
 // ---- runner
 const want=process.argv.slice(2);let pass=0,failN=0;const t0=Date.now();
 for(const [name,fn] of Object.entries(J)){if(want.length&&!want.includes(name))continue;const a=await open({seed:seedUser()});

@@ -96,24 +96,30 @@ m3Start=function(el){if(el.dataset.i)return;const c=el.querySelector('canvas');l
  if(XR.data)go();else xrLoad().then(go).catch(e=>{console.warn('Swell body: model not loaded',e);el.dataset.i='';const n=c.cloneNode();c.replaceWith(n);delete el.dataset.i;m3Start0(el)})};
 function xrRun(el,c,R){const ln=el.querySelector('.muxln'),rm=MRM();
  const I={el,c,W:0,H:0,dpr:1,v:null,t:null,drag:null,vel:0,vis:false,raf:0,peel:0,scan:-1,scanT:0,labels:[],t0:performance.now(),dirty:true,lab:0};M3S.inst=I;
- const size=()=>{I.W=el.clientWidth;I.H=el.clientHeight;I.dpr=Math.min(2.5,window.devicePixelRatio||1);c.width=Math.round(I.W*I.dpr);c.height=Math.round(I.H*I.dpr);const yaw=I.v?I.v.yaw:M3S.yaw;I.v=m3View(I.W,I.H);I.v.yaw=yaw;I.t=m3Target(I);if(M3S.sel){Object.assign(I.v,{z:I.t.z,X:I.t.X,Y:I.t.Y,f:I.t.f.slice(),yaw:I.t.yaw,pitch:I.t.pitch});I.peel=1;el.classList.add('zm')}ln.setAttribute('viewBox',`0 0 ${I.W} ${I.H}`);I.dirty=true;I.ink=xrLight()};
+ const size=()=>{I.W=el.clientWidth;I.H=el.clientHeight;I.dpr=Math.min(I.lite?1.25:2.5,window.devicePixelRatio||1);c.width=Math.round(I.W*I.dpr);c.height=Math.round(I.H*I.dpr);const yaw=I.v?I.v.yaw:M3S.yaw;I.v=m3View(I.W,I.H);I.v.yaw=yaw;I.t=m3Target(I);if(M3S.sel){Object.assign(I.v,{z:I.t.z,X:I.t.X,Y:I.t.Y,f:I.t.f.slice(),yaw:I.t.yaw,pitch:I.t.pitch});I.peel=1;el.classList.add('zm')}ln.setAttribute('viewBox',`0 0 ${I.W} ${I.H}`);I.dirty=true;I.ink=xrLight()};
  size();
  if(Date.now()-M3S.seen>90000&&!rm){M3S.sel=null;el.classList.remove('zm');I.t=m3Target(I);I.scan=100;I.pending=true}
  const paint=(M,o)=>{m3Sync();xrDraw(R,M3,I.W,I.H,I.dpr,I.v,M.m,Object.assign({ink:I.ink},o))};
+ // 2.0 Phase 5: a performance budget. The idle sway stops 8 s after the last touch, so nothing is drawn while you just
+ // look; a phone that can't keep frames under about 28 ms (or is low on battery and not charging) gets the light mode:
+ // lower resolution, no sway (Chrome's web performance guidance: idle pages shouldn't animate; RAIL, 16 ms a frame).
+ I.touch=performance.now();I.lite=false;I.ft=[];window.__m3perf=I;
+ try{navigator.getBattery&&navigator.getBattery().then(b=>{if(b.level<.2&&!b.charging){I.lite=true;size();I.kick()}}).catch(()=>{})}catch(_){}
+ const budget=now=>{if(I.lite||I.drag)return;if(I.lastF&&now-I.lastF<100)I.ft.push(now-I.lastF);I.lastF=now;if(I.ft.length>=45){const avg=I.ft.reduce((a,b)=>a+b,0)/I.ft.length;I.ft=[];if(avg>28){I.lite=true;size()}}};
  const frame=now=>{I.raf=0;if(!el.isConnected){try{R.gl.getExtension('WEBGL_lose_context')?.loseContext()}catch(_){}return}const v=I.v,t=I.t,M=muLoad();let moving=false;
   if(I.pending){paint(M,{scan:100});if(I.vis){I.pending=false;I.scanT=now;M3S.seen=Date.now();try{navigator.vibrate&&navigator.vibrate(6)}catch(_){}}I.raf=requestAnimationFrame(frame);return}
   if(I.scanT){const p=Math.min(1,(now-I.scanT)/1600),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;I.scan=101-102*e;if(p>=1){I.scan=-1;I.scanT=0;I.lab=0}moving=true}
-  if(I.drag){moving=true}else{const sway=!rm&&!M3S.sel?Math.sin((now-I.t0)/2600)*.13:0,ty=t.yaw+sway,k=rm?1:.12;
+  if(I.drag){moving=true}else{const sway=!rm&&!M3S.sel&&!I.lite&&now-I.touch<8000?Math.sin((now-I.t0)/2600)*.13*Math.min(1,(8000-(now-I.touch))/1500):0,ty=t.yaw+sway,k=rm?1:.12;
    if(Math.abs(I.vel)>.0005){t.yaw=M3S.base=m3Wrap(t.yaw+I.vel);I.vel*=.92;v.yaw=m3Wrap(v.yaw+I.vel);moving=true}else{const d=m3Wrap(ty-v.yaw);v.yaw=m3Wrap(v.yaw+d*k);if(Math.abs(d)>.002)moving=true}
    ['z','X','Y','pitch'].forEach(q=>{const d=t[q]-v[q];v[q]+=d*k;if(Math.abs(d)>(q==='z'||q==='pitch'?.002:.3))moving=true});for(let i=0;i<3;i++){const d=t.f[i]-v.f[i];v.f[i]+=d*k;if(Math.abs(d)>.05)moving=true}
    const pt=M3S.sel&&Math.abs(t.z-v.z)<t.z*.25?1:0;if(I.peel!==pt){I.peel+=Math.sign(pt-I.peel)*(rm?1:.03);I.peel=Math.max(0,Math.min(1,I.peel));moving=true}
-   if(sway||!rm&&!M3S.sel)moving=true}
-  M3S.yaw=v.yaw;paint(M,{sel:M3S.sel,side:M3S.sel?M3S.ss:0,peel:I.peel,scan:I.scan});m3Labels(I,M,now);
+   if(sway)moving=true}
+  M3S.yaw=v.yaw;budget(now);paint(M,{sel:M3S.sel,side:M3S.sel?M3S.ss:0,peel:I.peel,scan:I.scan});m3Labels(I,M,now);
   if(I.vis&&(moving||I.dirty)){I.dirty=false;I.raf=requestAnimationFrame(frame)}};
  I.kick=()=>{if(!I.raf)I.raf=requestAnimationFrame(frame)};
  if('IntersectionObserver'in window){new IntersectionObserver(es=>{I.vis=es.some(e=>e.isIntersecting&&e.intersectionRatio>.35);if(I.vis)I.kick()},{threshold:[0,.35,.6]}).observe(el)}else I.vis=true;
  c.addEventListener('webglcontextlost',e=>{e.preventDefault()});
- c.addEventListener('pointerdown',e=>{I.drag={x:e.clientX,y:e.clientY,yaw:I.v.yaw,mv:0,lx:e.clientX,lt:performance.now(),lock:0};I.vel=0});
+ c.addEventListener('pointerdown',e=>{I.touch=performance.now();I.drag={x:e.clientX,y:e.clientY,yaw:I.v.yaw,mv:0,lx:e.clientX,lt:performance.now(),lock:0};I.vel=0});
  c.addEventListener('pointermove',e=>{const d=I.drag;if(!d)return;const dx=e.clientX-d.x,dy=e.clientY-d.y;if(!d.lock){if(Math.abs(dx)<7&&Math.abs(dy)<7)return;d.lock=Math.abs(dx)>Math.abs(dy)?1:2;if(d.lock===1){try{c.setPointerCapture(e.pointerId)}catch(_){}el.classList.add('drag');if(!S.m3h){S.m3h=1;try{save()}catch(_){}const h=el.querySelector('.m3hint');h&&h.remove()}}}
   if(d.lock!==1)return;d.mv=1;const now=performance.now();I.v.yaw=m3Wrap(d.yaw+dx*.012);I.vel=(e.clientX-d.lx)*.012*Math.min(1,16/Math.max(1,now-d.lt));d.lx=e.clientX;d.lt=now;I.kick()});
  const up=e=>{const d=I.drag;if(!d)return;I.drag=null;el.classList.remove('drag');
