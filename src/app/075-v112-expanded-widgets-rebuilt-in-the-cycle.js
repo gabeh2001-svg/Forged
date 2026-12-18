@@ -85,7 +85,7 @@ function gzGo(k,p){requestAnimationFrame(()=>requestAnimationFrame(()=>{document
 const fhero=(k,p,o,big,l1,l2)=>`<div class="card fhero"><div class="fh1">${gzSVG(k,p,o)}<div class="fht"><b class="big">${big}</b>${l1?`<p class="l1">${l1}</p>`:''}${l2?`<p class="l2">${l2}</p>`:''}</div></div><div class="fha"></div></div>`;
 
 /* ---------- 3. the week ---------- */
-function fweek(title,right,vals,goal,col,tiles,fmtv,G){const t=realToday(),days=[...Array(7)].map((_,i)=>addDays(t,i-6)),mx=Math.max(goal||0,...vals,1)*1.08;
+function fweek(title,right,vals,goal,col,tiles,fmtv,G){if(!vals.some(v=>v>0))return`<div class="card fwk fwk0"><h2>${title}</h2><p class="sm">Nothing logged in the last 7 days. Your week shows here as you log.</p></div>`; /* 2.0 Phase 6: an empty week is one line, not an empty chart and dashes */const t=realToday(),days=[...Array(7)].map((_,i)=>addDays(t,i-6)),mx=Math.max(goal||0,...vals,1)*1.08;
  return`<div class="card fwk" style="--fc:${col}"><h2>${title}<span>${right||''}</span></h2><div class="fwb">${goal?`<i class="gl" style="bottom:calc(${(goal/mx*100).toFixed(1)}% * (96 - 17) / 96 + 17px)"></i>`:''}${vals.map((v,i)=>`<div class="c ${(G?v>=G[i]&&v>0:goal&&v>=goal)?'hit':''} ${i===6?'now':''}" title="${fmtv?fmtv(v):v}"><i style="height:${Math.max(4,(v/mx)*79).toFixed(1)}px"></i><span>${'SMTWTFS'[new Date(days[i]+'T12:00').getDay()]}</span></div>`).join('')}</div>
  <div class="ftl">${tiles.map(([b,s])=>`<div><b>${b}</b><small>${s}</small></div>`).join('')}</div></div>`}
 const wk7=f=>{const t=realToday();return[...Array(7)].map((_,i)=>f(addDays(t,i-6)))};
@@ -109,7 +109,7 @@ function fsDress(){const k=FS,o=$('#fs'),w=o&&o.querySelector('.fsw');if(!w||!/^
   const plan=[...w.querySelectorAll(':scope>.card')].find(c=>/Your plan for today/.test(c.textContent));(plan||hero).insertAdjacentHTML('afterend',fweek('This week',`Guide ${lim} mg`,vals,lim,'#d9a874',[[`${Math.round(av)} mg`,'Average on days you had some'],[`${over}`,'Days over your guide'],[`${dn}/7`,'Days with caffeine']],v=>v+' mg'))}
  if(k==='sleep'){const old=[...w.querySelectorAll(':scope>.card')].find(c=>c.querySelector('.slt'));const sl=SLP(),goal=+sl.goal||480,Lt=slpLast(),mins=Lt&&Lt.n.b>Lt.n.a?Lt.n.b-Lt.n.a:0;p=goal?mins/goal:0;
   const dur=old.querySelector('.dur')?.textContent||'',tm=old.querySelector('.tm')?.textContent||'',gd=old.querySelector('.gd')?.textContent||'';
-  old.insertAdjacentHTML('beforebegin',fhero(k,p,{liq:0,c1:'#9b9cff',arc:'#9b9cff',mid:Math.round(Math.min(p,9.99)*100)+'%',midS:'OF GOAL'},mins?esc(dur).replace(/(\d+)h\s*(\d+)m/,'$1<small>h</small> $2<small>m</small>'):'—',mins?esc(tm):'Nothing logged for last night',esc(gd)));
+  old.insertAdjacentHTML('beforebegin',fhero(k,p,{liq:0,c1:'#9b9cff',arc:'#9b9cff',mid:Math.round(Math.min(p,9.99)*100)+'%',midS:'OF GOAL'},mins?esc(dur).replace(/(\d+)h\s*(\d+)m/,'$1<small>h</small> $2<small>m</small>'):'<small>Last night</small>',mins?esc(tm):'Not logged yet',mins?esc(gd):''));
   hero=old.previousElementSibling;const A=hero.querySelector('.fha');mv(old,A,':scope>.sbar2,:scope>.sticks,:scope>.slh');old.remove();
   const wkc=[...w.querySelectorAll(':scope>.card')].find(c=>/This week/.test(c.querySelector('h2')?.textContent||''));
   const vals=wk7(d=>{const x=(S.sleep||{})[d];return x&&x.b>x.a?x.b-x.a:0}),dn=vals.filter(v=>v>0),av=dn.length?dn.reduce((a,b)=>a+b,0)/dn.length:0,hm=v=>`${Math.floor(v/60)}h ${String(Math.round(v%60)).padStart(2,'0')}m`;

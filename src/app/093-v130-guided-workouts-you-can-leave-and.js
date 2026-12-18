@@ -115,8 +115,7 @@ const achName=k=>{for(const p of S.plans||[])for(const d of p.days||[])for(const
 const achDate=d=>new Date(d+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'});
 // the Achievements page is now the Progress view: src/views/progress.js (2.0 Phase 5)
 const ACHIC='<path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>';
-{const _ss=settingsSheet;settingsSheet=function(){const r=_ss.apply(this,arguments);try{const L=$('#sheet .setl');if(L&&!L.querySelector('[data-a=achopen]')){const rp=L.querySelector('[data-a=reports]');const h=`<button data-a="achopen">${ico(ACHIC)}<span>Progress<small>Strength, personal bests and workouts</small></span></button>`;
-  if(rp)rp.insertAdjacentHTML('beforebegin',h);else L.insertAdjacentHTML('beforeend',h);try{setDress()}catch(_){}}}catch(_){}return r}}
+// (Progress is no longer a Settings row: it opens from the Workout page and Home; 2.0 Phase 6)
 {const _k=stkSheet;stkSheet=function(){const r=_k.apply(this,arguments);try{const c=$('#sheet .mwc');if(c&&!c.querySelector('[data-a=achopen]')){const b=c.querySelector('.btn.big');const h=`<button class="btn big" data-a="achopen" style="margin-top:10px">See your progress</button>`;if(b)b.insertAdjacentHTML('beforebegin',h);else c.insertAdjacentHTML('beforeend',h)}}catch(_){}return r}}
 window.addEventListener('click',e=>{const el=e.target.closest('[data-a=achopen]');if(!el)return;e.stopImmediatePropagation();e.preventDefault();sheet(null);fsOpen('ach')},true);
 

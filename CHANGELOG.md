@@ -8,6 +8,9 @@
 - Behind the scenes (Phase 2): one store for all saving; the maths for recovery, streaks, cycle, food targets, nutrients, scan scores and reminders moved into tested modules with the same answers as before. Restoring a backup or putting back a copy is safer.
 - Nutrients at a glance: the week first, only what's low or too high, the rest one tap away.
 - One way to log a drink: pick it, then the size; it counts towards water, caffeine and calories together.
+- Timer: rest timer first with sets inside it, Undo instead of Minus one, the new-timer form only when asked.
+- Sleep, Water, Caffeine: an empty week says so in one line. Sleep's top no longer repeats "not logged".
+- Settings: nothing cut off; Reminders and Tips together; Progress row gone (it's on Workout and Home).
 - One Reminders page: every reminder in one place with when it next comes; Swell's own nudges capped at one a day (reminders you set always come). Settings row renamed Reminders.
 - Plans without a weekly target no longer say "undefined per week".
 - The recovery body rests when you're not touching it (kinder to the battery), and goes lighter on slower phones.

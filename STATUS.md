@@ -31,6 +31,8 @@ Last updated 17/12/2026. Live: 12 Dec release (v144). Pending: version 2.0 (Phas
 
 - Phase 6 step 1, Reminders: one page (`src/views/reminders.js`) replaces the Notifications sheet and its four patches. Rows grouped as set by you (always come), Swell's nudges (at most one a day, `onePerDay` in `src/lib/reminders.js`, unit-tested) and while you train; each row shows its next time from the same planner the server uses. Golden `reminders` re-recorded: across winter and both clock changes, nothing moved time; only same-day extra nudges dropped. Journey `reminders`; taps check on the page.
 
+- Phase 6 step 2: Timer is one view (`src/views/timer.js`; replaced base timer()/timer0(), v113 tmDress, v135 Breathe injection, v39 Delete injection); journey `timer`, taps `timer`. Sleep: an empty week is one line (shared `fweek`, so Water and Caffeine too) and the hero no longer repeats itself. Settings: subtitles wrap, Reminders and Tips grouped, Progress row removed. Goal screen check now uses a real goal (it opened nothing before). Fading Undo pills ignore taps. Settings' full rebuild (about 12 layers) moves to Phase 7 with the Diet layers; Calm and Goal looked right and were left alone.
+
 ## Next
 - Phase 4 rest: Diet drawn once as a view (29 layers today: mostly text edits into the page's HTML, so it goes card by card against the `diet` structure pin).
 - Phase 3 rest: the shared sheet, list row and fold pieces in `src/ui`, used as screens are rebuilt in Phases 4 to 6; the 6 remaining every-screen problems (cycle buttons wrap, food-goal chips wrap, two contrast).

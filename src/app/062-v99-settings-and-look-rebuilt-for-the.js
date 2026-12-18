@@ -20,7 +20,7 @@ html[data-look] #sheet .setv .sgrp>button:first-child{border-top:0!important}
 html[data-look] #sheet .setv .sgrp>button:active{background:rgba(255,255,255,.06)!important}
 html[data-look] #sheet .setv .sgrp>button>svg{width:34px!important;height:34px!important;padding:7px;border-radius:10px;background:color-mix(in srgb,var(--ac) 22%,transparent);color:color-mix(in srgb,var(--ac) 80%,#fff);box-sizing:border-box}
 html[data-look] #sheet .setv .sgrp>button>span{display:flex;flex-direction:column;gap:1px;font-size:15.5px;font-weight:500;min-width:0}
-html[data-look] #sheet .setv .sgrp>button>span>small{font-size:12.5px;color:rgba(243,241,236,.55);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[data-look] #sheet .setv .sgrp>button>span>small{font-size:12.5px;color:rgba(243,241,236,.55);text-wrap:pretty}
 html[data-look] #sheet .setv .sgrp>button::after{content:"";width:7px;height:7px;border-right:2px solid rgba(243,241,236,.35);border-top:2px solid rgba(243,241,236,.35);transform:rotate(45deg)}
 html[data-look] #sheet .setv .sgrp>button.tog::after{display:none}
 html[data-look] #sheet .setv .sgrp>button.tog>span>small{display:none}

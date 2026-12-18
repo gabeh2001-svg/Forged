@@ -54,7 +54,7 @@ function wSug(id){const days=k=>Object.keys(S[k]||{}).length;try{
 
 /* ---------- 5. Settings grouped under headings, with short status lines ---------- */
 // Grouping by task ("what am I trying to change?") follows card-sorting practice; status lines say the current value only.
-const SETG=[['Your plan and goals',['estopen','trsheet','wkend','setunit']],['Look and feel',['lxopen','glint','tipst']],['Notifications',['npopen']],['Your data',['bkup','rspick','impimg']],['Help',['tour']]];
+const SETG=[['Your plan and goals',['estopen','trsheet','wkend','setunit']],['Look and feel',['lxopen','glint']],['Reminders and tips',['npopen','tipst']],['Your data',['bkup','rspick','impimg']],['Help',['tour']]];
 function setGroup(){try{const L=document.querySelector('#sheet .setl');if(!L)return;L.querySelectorAll(':scope > p.setg').forEach(x=>x.remove());
  const btn=a=>L.querySelector(`:scope > [data-a="${a}"]`),used=new Set(),frag=document.createDocumentFragment();
  SETG.forEach(([t,ids])=>{const bs=ids.map(btn).filter(Boolean);if(!bs.length)return;const hd=document.createElement('p');hd.className='setg';hd.textContent=t;frag.appendChild(hd);bs.forEach(b=>{used.add(b);frag.appendChild(b)})});
