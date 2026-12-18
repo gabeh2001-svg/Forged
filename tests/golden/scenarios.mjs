@@ -119,7 +119,21 @@ const DIET_RUN=String(function(){
   out.push([e.tagName.toLowerCase(),[...e.classList].filter(c=>!/^(fhid|shut|fd|glide2)$/.test(c)).sort().join('.'),(e.matches('h3')?e.dataset.t||e.textContent:h?h.textContent:'').trim().replace(/\s+/g,' ').slice(0,40)])});
  const acts=[...new Set([...document.querySelectorAll('#app [data-a]')].map(e=>e.dataset.a))].sort();
  return{cards:out,actions:acts,hero:(document.querySelector('#app .dp')||{}).textContent.replace(/\s+/g,' ').trim().slice(0,200)}});
+
+const TRAIN_RUN=String(function(){
+ let s=71;const rnd=()=>(s=(s*16807)%2147483647)/2147483647,pick=a=>a[Math.floor(rnd()*a.length)];const t=realToday(),out={plans:[],pr:[],st:null,e1:[]};
+ const EQ=['Barbell','Dumbbell','Machine','Cable','Body Weight','Kettlebell','Smith machine','Cardio'],TY=['Rep Range','Target Reps','Reps','Until Failure','Time Under Tension'];
+ for(const unit of ['kg','lb']){S.setup.u=unit;S.xh={};S.pr={};
+  for(let i=0;i<30;i++){const n=pick(['Bench press','Back squat','Deadlift','Overhead press','Barbell row','Incline dumbbell press','Lat pulldown','Leg press','Bicep curl','Romanian deadlift'])+' '+i;
+   const e={n,eq:pick(EQ),t:pick(TY),s:1+Math.floor(rnd()*5),w:Math.round(rnd()*80),v:pick(['8-12','10','6 - 8','12','45',''])};if(e.t==='Until Failure'&&rnd()<.6){e.flo=8;e.fhi=12}
+   const k=n.toLowerCase();S.xh[k]=[];for(let j=0;j<Math.floor(rnd()*3);j++){const d=addDays(t,-(j*3+1)-Math.floor(rnd()*3)),lw=Math.round(rnd()*60)+10;S.xh[k].push({d,s:Array.from({length:1+Math.floor(rnd()*5)},()=>({w:rnd()<.8?lw:lw-5,r:6+Math.floor(rnd()*8)}))})}
+   if(rnd()<.2)S.xh[k].push({d:t,s:[{w:50,r:5}]});S.xh[k].sort((a,b)=>a.d<b.d?-1:1);
+   const p=xPlan(e);out.plans.push([unit,e.t,e.eq,e.v,p.w,p.r,p.sug,p.need??null,p.last?p.last.d:null,xTop(e),xStep(e),xLastTxt(e)])}
+  AW={};for(let i=0;i<25;i++){const ex={n:pick(['Bench press','Squat','Deadlift','Overhead press','Pull up'])};const set={w:rnd()<.2?0:Math.round(rnd()*120),r:1+Math.floor(rnd()*15)};const k=ex.n.toLowerCase();S.xh[k]=S.xh[k]||[{d:addDays(t,-5),s:[{w:40,r:5}]}];delete AW.prm;prCheck(ex,set);out.pr.push([unit,ex.n,set,AW.prm||null,JSON.parse(JSON.stringify(S.pr[k]))])}
+  S.setup.w=unit==='lb'?180:80;S.setup.sex=unit==='lb'?'f':'m';out['st_'+unit]=[stBest(),stSection().replace(/\s+/g,' ').slice(0,1500)]}
+ [[100,1],[100,5],[100,10],[100,12],[100,13],[0,5],[60,0]].forEach(([w,r])=>out.e1.push(e1rm(w,r)));AW=null;return out});
 export const AREAS={
+ training:[{name:'winter',clock:'2026-12-17T10:30:00Z',run:TRAIN_RUN}],
  diet:[{name:'a day with food',clock:'2026-12-17T13:10:00Z',run:DIET_RUN},{name:'sections folded',clock:'2026-12-17T13:10:00Z',run:DIET_RUN.replace("S.fold={'diet:Nutrition':0,'diet:Body and habits':0}","S.fold={}")}],
  reminders:[
   {name:'winter morning',clock:'2026-12-17T07:10:00Z',run:REMIND_RUN},

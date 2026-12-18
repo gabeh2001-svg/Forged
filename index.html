@@ -307,6 +307,7 @@ var SWL = (() => {
     recovery: () => recovery_exports,
     reminders: () => reminders_exports,
     streaks: () => streaks_exports,
+    training: () => training_exports,
     ui: () => ui_exports,
     units: () => units_exports
   });
@@ -668,15 +669,15 @@ var SWL = (() => {
   }
   function streak(today, counts) {
     const rest = /* @__PURE__ */ new Set();
-    let d = counts(today) ? today : addDays(today, -1), n = 0, last = null;
+    let d = counts(today) ? today : addDays(today, -1), n = 0, last2 = null;
     for (let i = 0; i < 1200; i++) {
       if (counts(d)) n++;
       else {
         if (n === 0 && !counts(addDays(d, -1))) break;
-        if (last && dayGap(last, d) < 7) break;
+        if (last2 && dayGap(last2, d) < 7) break;
         if (!counts(addDays(d, -1))) break;
         rest.add(d);
-        last = d;
+        last2 = d;
       }
       d = addDays(d, -1);
     }
@@ -715,9 +716,9 @@ var SWL = (() => {
       const n = dd(P[i - 1].s, P[i].s);
       if (n >= 15 && n <= 60) L.push(n);
     }
-    const last = L.slice(-6), len = last.length >= 1 ? Math.round(median(last)) : +c.len || 28, pls = P.filter((x) => x.e).slice(-6).map((x) => dd(x.s, x.e) + 1), pl = pls.length ? Math.round(median(pls)) : +c.plen || 5;
-    const sd = last.length >= 3 ? Math.sqrt(last.reduce((a, x) => a + (x - len) ** 2, 0) / last.length) : 0;
-    return { len, pl, L: last, n: last.length, sd, P };
+    const last2 = L.slice(-6), len = last2.length >= 1 ? Math.round(median(last2)) : +c.len || 28, pls = P.filter((x) => x.e).slice(-6).map((x) => dd(x.s, x.e) + 1), pl = pls.length ? Math.round(median(pls)) : +c.plen || 5;
+    const sd = last2.length >= 3 ? Math.sqrt(last2.reduce((a, x) => a + (x - len) ** 2, 0) / last2.length) : 0;
+    return { len, pl, L: last2, n: last2.length, sd, P };
   }
   function pmsLen(c) {
     let v = 5;
@@ -1747,6 +1748,100 @@ var SWL = (() => {
     return { water: d.g === "alcohol" ? 0 : ml, mg: Math.round((d.mg100 || 0) * f), food, units: d.units ? r1(d.units * ml / 1e3) : 0, sw: !!d.sw };
   }
   var sizeName = (key, ml) => ({ 330: "Can", 568: "Pint", 125: "Small glass", 175: "Medium glass", 250: key === "wine" ? "Large glass" : "Glass", 500: "Bottle", 750: "Big bottle" })[ml] || `${ml} ml`;
+
+  // src/lib/training.js
+  var training_exports = {};
+  __export(training_exports, {
+    EQ: () => EQ,
+    LEVELS: () => LEVELS,
+    LIFTS: () => LIFTS,
+    best: () => best2,
+    e1rm: () => e1rm,
+    fmtW: () => fmtW,
+    group: () => group,
+    last: () => last,
+    level: () => level,
+    lifts: () => lifts,
+    plan: () => plan2,
+    step: () => step,
+    top: () => top,
+    weighted: () => weighted
+  });
+  var EQ = { Barbell: "Bar", "EZ bar": "Bar", "EZ Bar": "Bar", Dumbbell: "Free Weights", Dumbbells: "Free Weights", Kettlebell: "Free Weights", Cable: "Machine", Smith: "Machine", "Smith machine": "Machine" };
+  var group = (e, guess = "") => EQ[e && e.eq] || e && e.eq || guess || "";
+  var weighted = (g) => ["Bar", "Free Weights", "Machine"].includes(g);
+  function last(hist, today) {
+    for (let i = hist.length - 1; i >= 0; i--) {
+      if (hist[i].d !== today && (hist[i].s || []).length) return hist[i];
+    }
+    return null;
+  }
+  function top(e) {
+    if (e && e.t === "Until Failure" && +e.flo > 0 && +e.fhi >= +e.flo) return { lo: +e.flo, hi: +e.fhi, range: 1, fail: 1 };
+    if (e.t === "Rep Range") {
+      const m = String(e.v || "").match(/(\d+)\s*[-–]\s*(\d+)/);
+      return m ? { lo: +m[1], hi: +m[2], range: 1 } : null;
+    }
+    if (e.t === "Target Reps" || e.t === "Reps") {
+      const n = parseInt(e.v, 10);
+      return n ? { lo: n, hi: n, range: 0 } : null;
+    }
+    return null;
+  }
+  var step = (g, unit) => unit === "lb" ? 5 : g === "Free Weights" ? 2 : 2.5;
+  function plan2(e, hist, today, unit, g) {
+    const L = last(hist, today), tp = top(e), w0 = +e.w || 0;
+    if (!L) return { w: w0, r: tp ? tp.lo : 0, last: null, sug: null };
+    const sets = L.s, lw = Math.max(...sets.map((x) => +x.w || 0)), need = tp ? tp.range ? tp.hi : tp.hi + 1 : null;
+    const hit = need != null && weighted(g) && lw > 0 && sets.length >= (+e.s || 1) && sets.every((x) => (+x.r || 0) >= need && (+x.w || 0) >= lw);
+    const sug = hit ? Math.round((lw + step(g, unit)) * 100) / 100 : null;
+    return { w: sug || lw || w0, r: tp ? tp.lo : +sets[0].r || 0, last: L, sug, need, tp };
+  }
+  var e1rm = (w, r) => w > 0 && r > 0 && r <= 12 ? w * (1 + r / 30) : 0;
+  var fmtW = (w) => (Math.round(w * 100) / 100).toString();
+  function best2(cur2, set, name, unit) {
+    cur2 = { w: 0, e1: 0, r: 0, ...cur2 || {} };
+    const e1 = e1rm(set.w, set.r), msg = [];
+    if (set.w > 0) {
+      if (set.w > cur2.w + 1e-9) {
+        msg.push(`Heaviest ${name} yet: ${fmtW(set.w)}${unit}`);
+        cur2.w = set.w;
+      }
+      if (e1 > cur2.e1 + 0.5) {
+        if (!msg.length) msg.push(`Best ${name} set yet: ${fmtW(set.w)}${unit} × ${set.r}`);
+        cur2.e1 = Math.round(e1 * 10) / 10;
+      }
+    } else if (set.r > cur2.r) {
+      msg.push(`Most ${name} reps yet: ${set.r}`);
+      cur2.r = set.r;
+    }
+    return { cur: cur2, msg: msg[0] || null };
+  }
+  var LIFTS = [
+    ["bench", "Bench press", /bench press|^bench$/, /incline|decline|close|dumbbell|db\b/, [0.5, 0.75, 1, 1.5, 2]],
+    ["squat", "Squat", /squat/, /split|goblet|front|hack|bulgarian|jump|sissy|pistol/, [0.75, 1.25, 1.5, 2.25, 2.75]],
+    ["dead", "Deadlift", /deadlift/, /romanian|rdl|stiff|single/, [1, 1.5, 2, 2.5, 3]],
+    ["ohp", "Overhead press", /overhead press|military|shoulder press|\bohp\b/, /dumbbell|db\b|seated|machine/, [0.35, 0.55, 0.75, 1, 1.25]],
+    ["row", "Barbell row", /barbell row|bent.?over row|pendlay/, /dumbbell|db\b/, [0.5, 0.75, 1, 1.5, 1.75]]
+  ];
+  var LEVELS = ["Beginner", "Novice", "Intermediate", "Advanced", "Elite"];
+  function lifts(pr) {
+    const out = {};
+    Object.entries(pr || {}).forEach(([k, v]) => {
+      LIFTS.forEach(([id, , re, no]) => {
+        if (re.test(k) && !no.test(k) && v && v.e1 > 0 && (!out[id] || v.e1 > out[id].e1)) out[id] = { e1: v.e1, k };
+      });
+    });
+    return out;
+  }
+  function level(id, e1, bw, female) {
+    const th = LIFTS.find((x) => x[0] === id)[4].map((x) => x * (female ? 0.65 : 1)), r = bw ? e1 / bw : 0;
+    let lv = 0;
+    th.forEach((x, i) => {
+      if (r >= x) lv = i;
+    });
+    return { lv, r, pos: bw ? Math.max(0, Math.min(100, r / th[4] * 100)) : 0 };
+  }
   return __toCommonJS(index_exports);
 })();
 const $=s=>document.querySelector(s);
@@ -6283,19 +6378,16 @@ addEventListener('resize',()=>{try{dscFit()}catch(_){}});
 
 /* ===== A. guided workouts: log weight and reps, last time's numbers, a suggestion to add weight ===== */
 const xKey=e=>String((e&&(e.n||e.act))||'').trim().toLowerCase().replace(/\s+/g,' ');
-const EQN=e=>({Barbell:'Bar','EZ bar':'Bar','EZ Bar':'Bar',Dumbbell:'Free Weights',Dumbbells:'Free Weights',Kettlebell:'Free Weights',Cable:'Machine',Smith:'Machine','Smith machine':'Machine'}[e&&e.eq]||(e&&e.eq)||(typeof kind==='function'?kind((e&&e.n)||''):''));
-const WEQ=e=>['Bar','Free Weights','Machine'].includes(EQN(e));
+// the training maths lives in src/lib/training.js (2.0 Phase 5); these are the app's handles on it
+const EQN=e=>SWL.training.group(e,typeof kind==='function'?kind((e&&e.n)||''):'');
+const WEQ=e=>SWL.training.weighted(EQN(e));
 const xHist=e=>((S.xh=S.xh||{})[xKey(e)]=S.xh[xKey(e)]||[]);
-function xLast(e){const h=xHist(e),t=today();for(let i=h.length-1;i>=0;i--){if(h[i].d!==t&&(h[i].s||[]).length)return h[i]}return null}
-function xTop(e){if(e.t==='Rep Range'){const m=String(e.v||'').match(/(\d+)\s*[-–]\s*(\d+)/);return m?{lo:+m[1],hi:+m[2],range:1}:null}
- if(e.t==='Target Reps'||e.t==='Reps'){const n=parseInt(e.v,10);return n?{lo:n,hi:n,range:0}:null}return null}
-function xStep(e){const lb=U()==='lb';if(EQN(e)==='Free Weights')return lb?5:2;return lb?5:2.5}
+function xLast(e){return SWL.training.last(xHist(e),today())}
+function xTop(e){return SWL.training.top(e)}
+function xStep(e){return SWL.training.step(EQN(e),U())}
 // the weight to use today: the suggestion if there is one, otherwise last time's, otherwise the plan's
-function xPlan(e){const L=xLast(e),tp=xTop(e),w0=+e.w||0;if(!L)return{w:w0,r:tp?tp.lo:0,last:null,sug:null};
- const sets=L.s,lw=Math.max(...sets.map(x=>+x.w||0)),need=tp?(tp.range?tp.hi:tp.hi+1):null;
- const hit=need!=null&&WEQ(e)&&lw>0&&sets.length>=(+e.s||1)&&sets.every(x=>(+x.r||0)>=need&&(+x.w||0)>=lw);
- const sug=hit?Math.round((lw+xStep(e))*100)/100:null;return{w:sug||lw||w0,r:tp?tp.lo:(+sets[0].r||0),last:L,sug,need,tp}}
-const fmtW=w=>(Math.round(w*100)/100).toString();
+function xPlan(e){return SWL.training.plan(e,xHist(e),today(),U(),EQN(e))}
+const fmtW=SWL.training.fmtW;
 function xLastTxt(e){const L=xLast(e);if(!L)return'';const u=U(),ws=[...new Set(L.s.map(x=>+x.w||0))];
  const reps=L.s.map(x=>x.r).join(', ');const when=L.d===addDays(today(),-1)?'yesterday':fD(L.d);
  return ws.length===1?(ws[0]?`Last time (${when}): ${fmtW(ws[0])}${u} × ${reps}`:`Last time (${when}): ${reps} reps`):`Last time (${when}): ${L.s.map(x=>`${fmtW(+x.w||0)}×${x.r}`).join(', ')}`}
@@ -6325,12 +6417,10 @@ window.addEventListener('click',e=>{const el=e.target.closest('#aw [data-a=awn]'
  const set={w:WEQ(ex)||+c.w>0?+c.w||0:0,r:+c.r||0};s.s.push(set);prCheck(ex,set);save()},true);
 
 /* ===== B. personal bests ===== */
-const e1rm=(w,r)=>w>0&&r>0&&r<=12?w*(1+r/30):0;
+const e1rm=SWL.training.e1rm;
 function prCheck(ex,set){const k=xKey(ex),P=(S.pr=S.pr||{}),h=xHist(ex),had=h.filter(x=>x.d!==today()).length>0||(h.length>1);
- const cur=P[k]||{w:0,e1:0,r:0},e1=e1rm(set.w,set.r),msg=[];
- if(set.w>0){if(set.w>cur.w+1e-9){msg.push(`Heaviest ${ex.n} yet: ${fmtW(set.w)}${U()}`);cur.w=set.w}if(e1>cur.e1+0.5){if(!msg.length)msg.push(`Best ${ex.n} set yet: ${fmtW(set.w)}${U()} × ${set.r}`);cur.e1=Math.round(e1*10)/10}}
- else if(set.r>cur.r){msg.push(`Most ${ex.n} reps yet: ${set.r}`);cur.r=set.r}
- P[k]=cur;if(had&&msg.length){AW.prm=msg[0];AW.prt=Date.now();try{navigator.vibrate&&navigator.vibrate([12,60,12])}catch(_){}try{boom&&window.confetti&&confetti({particleCount:70,spread:70,origin:{y:.3},scalar:.9})}catch(_){}}}
+ const B=SWL.training.best(P[k],set,ex.n,U()),msg=B.msg?[B.msg]:[];
+ P[k]=B.cur;if(had&&msg.length){AW.prm=msg[0];AW.prt=Date.now();try{navigator.vibrate&&navigator.vibrate([12,60,12])}catch(_){}try{boom&&window.confetti&&confetti({particleCount:70,spread:70,origin:{y:.3},scalar:.9})}catch(_){}}}
 {const _w=awr;awr=function(){_w.apply(this,arguments);const o=$('#aw');if(!o||!AW||!AW.prm||Date.now()-AW.prt>4000)return;
  if(!o.querySelector('.prb')){const b=document.createElement('div');b.className='prb';b.textContent=AW.prm;o.appendChild(b);if(!MRM())b.animate([{opacity:0,transform:'translate(-50%,-10px) scale(.9)'},{opacity:1,transform:'translate(-50%,0) scale(1)'}],{duration:420,easing:'cubic-bezier(.2,1.4,.4,1)'});
   setTimeout(()=>{if(b.isConnected)b.animate([{opacity:1},{opacity:0}],{duration:400,fill:'forwards'}).onfinish=()=>b.remove()},3400)}}}
@@ -10894,7 +10984,7 @@ window.addEventListener('click',e=>{if(!e.target.closest('[data-a=addx2]')||type
 const failAim=e=>e&&e.t==='Until Failure'&&+e.flo>0&&+e.fhi>=+e.flo?{lo:+e.flo,hi:+e.fhi}:null;
 // (repTxt is a const, so the aim is added to it in place at its definition)
 // progression treats an aimed failure set like a rep range
-{const _t=xTop;xTop=function(e){const a=failAim(e);if(a)return{lo:a.lo,hi:a.hi,range:1,fail:1};return _t.apply(this,arguments)}}
+// an aimed failure set counts as a rep range for progression: now part of top() in src/lib/training.js
 
 /* ---------- 2. the guided set: log reps if you like, and see what to beat ---------- */
 const failLastSet=(e,n)=>{try{const L=xLast(e);if(!L||!L.s.length)return null;const s=L.s[Math.min(n-1,L.s.length-1)];return s&&+s.r>0?s:null}catch(_){return null}};
@@ -12047,13 +12137,12 @@ setInterval(()=>{try{const b=$('#app [data-fstl]');if(b&&FST().on){const N=fstNo
 {const _rs=remSig;remSig=function(){let v='';try{v=JSON.stringify(S.fast||{})}catch(_){}return _rs.apply(this,arguments)+v}}
 
 /* ---------- 2. strength standards ---------- */
-const LIFTS=[['bench','Bench press',/bench press|^bench$/,/incline|decline|close|dumbbell|db\b/,[.5,.75,1,1.5,2]],['squat','Squat',/squat/,/split|goblet|front|hack|bulgarian|jump|sissy|pistol/,[.75,1.25,1.5,2.25,2.75]],
- ['dead','Deadlift',/deadlift/,/romanian|rdl|stiff|single/,[1,1.5,2,2.5,3]],['ohp','Overhead press',/overhead press|military|shoulder press|\bohp\b/,/dumbbell|db\b|seated|machine/,[.35,.55,.75,1,1.25]],['row','Barbell row',/barbell row|bent.?over row|pendlay/,/dumbbell|db\b/,[.5,.75,1,1.5,1.75]]];
-const LVL=['Beginner','Novice','Intermediate','Advanced','Elite'];
-function stBest(){const P=S.pr||{},out={};Object.entries(P).forEach(([k,v])=>{LIFTS.forEach(([id,,re,no])=>{if(re.test(k)&&!no.test(k)&&v&&v.e1>0&&(!out[id]||v.e1>out[id].e1))out[id]={e1:v.e1,k}})});return out}
+// the lifts, levels and best estimated maxes live in src/lib/training.js (2.0 Phase 5)
+const LIFTS=SWL.training.LIFTS,LVL=SWL.training.LEVELS;
+function stBest(){return SWL.training.lifts(S.pr)}
 function stSection(){const B=stBest(),bw=+S.setup.w||0,f=S.setup.sex==='f'?.65:1;const L=LIFTS.filter(x=>B[x[0]]);
  if(!L.length)return'<h3>Strength</h3><div class="card stg"><p class="sm" style="margin:0">Log weights and reps for bench, squat, deadlift, overhead press or barbell rows in a guided workout, and your estimated one-rep max and level show here.</p></div>';
- return`<h3>Strength</h3><div class="card stg">${L.map(([id,n,,,th])=>{const e1=B[id].e1,r=bw?e1/bw:0,T=th.map(x=>x*f);let lv=0;T.forEach((x,i)=>{if(r>=x)lv=i});const pos=bw?Math.max(0,Math.min(100,r/T[4]*100)):0;
+ return`<h3>Strength</h3><div class="card stg">${L.map(([id,n,,,th])=>{const e1=B[id].e1,{lv,r,pos}=SWL.training.level(id,e1,bw,f<1);
   return`<div class="lift"><div class="t"><b>${n}</b><em>about ${fmtW(Math.round(e1))}${U()} for one rep</em></div>${bw?`<div class="scale"><i style="left:calc(${pos}% - 2px)"></i></div><div class="lv">${LVL.map((x,i)=>`<span style="${i===lv?'color:#F3F1EC;font-weight:800':''}">${x}</span>`).join('')}</div><small class="sm" style="display:block;margin-top:4px">${(Math.round(r*100)/100)} × your body weight</small>`:'<small class="sm">Add your weight in Body metrics to see your level.</small>'}</div>`}).join('')}
  <p class="sm" style="margin:10px 0 0">One-rep max is estimated from your best set (Epley formula, most accurate under 10 reps). Levels are a rough guide${S.setup.sex==='f'?', scaled for women':''}.</p></div>`}
 {const _a=FSX.ach;FSX.ach=function(){const h=_a.apply(this,arguments);try{return h.replace('<h3>Recent</h3>',stSection()+'<h3>Recent</h3>')}catch(_){return h}}}

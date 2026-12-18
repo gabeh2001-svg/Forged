@@ -311,19 +311,16 @@ addEventListener('resize',()=>{try{dscFit()}catch(_){}});
 
 /* ===== A. guided workouts: log weight and reps, last time's numbers, a suggestion to add weight ===== */
 const xKey=e=>String((e&&(e.n||e.act))||'').trim().toLowerCase().replace(/\s+/g,' ');
-const EQN=e=>({Barbell:'Bar','EZ bar':'Bar','EZ Bar':'Bar',Dumbbell:'Free Weights',Dumbbells:'Free Weights',Kettlebell:'Free Weights',Cable:'Machine',Smith:'Machine','Smith machine':'Machine'}[e&&e.eq]||(e&&e.eq)||(typeof kind==='function'?kind((e&&e.n)||''):''));
-const WEQ=e=>['Bar','Free Weights','Machine'].includes(EQN(e));
+// the training maths lives in src/lib/training.js (2.0 Phase 5); these are the app's handles on it
+const EQN=e=>SWL.training.group(e,typeof kind==='function'?kind((e&&e.n)||''):'');
+const WEQ=e=>SWL.training.weighted(EQN(e));
 const xHist=e=>((S.xh=S.xh||{})[xKey(e)]=S.xh[xKey(e)]||[]);
-function xLast(e){const h=xHist(e),t=today();for(let i=h.length-1;i>=0;i--){if(h[i].d!==t&&(h[i].s||[]).length)return h[i]}return null}
-function xTop(e){if(e.t==='Rep Range'){const m=String(e.v||'').match(/(\d+)\s*[-–]\s*(\d+)/);return m?{lo:+m[1],hi:+m[2],range:1}:null}
- if(e.t==='Target Reps'||e.t==='Reps'){const n=parseInt(e.v,10);return n?{lo:n,hi:n,range:0}:null}return null}
-function xStep(e){const lb=U()==='lb';if(EQN(e)==='Free Weights')return lb?5:2;return lb?5:2.5}
+function xLast(e){return SWL.training.last(xHist(e),today())}
+function xTop(e){return SWL.training.top(e)}
+function xStep(e){return SWL.training.step(EQN(e),U())}
 // the weight to use today: the suggestion if there is one, otherwise last time's, otherwise the plan's
-function xPlan(e){const L=xLast(e),tp=xTop(e),w0=+e.w||0;if(!L)return{w:w0,r:tp?tp.lo:0,last:null,sug:null};
- const sets=L.s,lw=Math.max(...sets.map(x=>+x.w||0)),need=tp?(tp.range?tp.hi:tp.hi+1):null;
- const hit=need!=null&&WEQ(e)&&lw>0&&sets.length>=(+e.s||1)&&sets.every(x=>(+x.r||0)>=need&&(+x.w||0)>=lw);
- const sug=hit?Math.round((lw+xStep(e))*100)/100:null;return{w:sug||lw||w0,r:tp?tp.lo:(+sets[0].r||0),last:L,sug,need,tp}}
-const fmtW=w=>(Math.round(w*100)/100).toString();
+function xPlan(e){return SWL.training.plan(e,xHist(e),today(),U(),EQN(e))}
+const fmtW=SWL.training.fmtW;
 function xLastTxt(e){const L=xLast(e);if(!L)return'';const u=U(),ws=[...new Set(L.s.map(x=>+x.w||0))];
  const reps=L.s.map(x=>x.r).join(', ');const when=L.d===addDays(today(),-1)?'yesterday':fD(L.d);
  return ws.length===1?(ws[0]?`Last time (${when}): ${fmtW(ws[0])}${u} × ${reps}`:`Last time (${when}): ${reps} reps`):`Last time (${when}): ${L.s.map(x=>`${fmtW(+x.w||0)}×${x.r}`).join(', ')}`}
@@ -353,12 +350,10 @@ window.addEventListener('click',e=>{const el=e.target.closest('#aw [data-a=awn]'
  const set={w:WEQ(ex)||+c.w>0?+c.w||0:0,r:+c.r||0};s.s.push(set);prCheck(ex,set);save()},true);
 
 /* ===== B. personal bests ===== */
-const e1rm=(w,r)=>w>0&&r>0&&r<=12?w*(1+r/30):0;
+const e1rm=SWL.training.e1rm;
 function prCheck(ex,set){const k=xKey(ex),P=(S.pr=S.pr||{}),h=xHist(ex),had=h.filter(x=>x.d!==today()).length>0||(h.length>1);
- const cur=P[k]||{w:0,e1:0,r:0},e1=e1rm(set.w,set.r),msg=[];
- if(set.w>0){if(set.w>cur.w+1e-9){msg.push(`Heaviest ${ex.n} yet: ${fmtW(set.w)}${U()}`);cur.w=set.w}if(e1>cur.e1+0.5){if(!msg.length)msg.push(`Best ${ex.n} set yet: ${fmtW(set.w)}${U()} × ${set.r}`);cur.e1=Math.round(e1*10)/10}}
- else if(set.r>cur.r){msg.push(`Most ${ex.n} reps yet: ${set.r}`);cur.r=set.r}
- P[k]=cur;if(had&&msg.length){AW.prm=msg[0];AW.prt=Date.now();try{navigator.vibrate&&navigator.vibrate([12,60,12])}catch(_){}try{boom&&window.confetti&&confetti({particleCount:70,spread:70,origin:{y:.3},scalar:.9})}catch(_){}}}
+ const B=SWL.training.best(P[k],set,ex.n,U()),msg=B.msg?[B.msg]:[];
+ P[k]=B.cur;if(had&&msg.length){AW.prm=msg[0];AW.prt=Date.now();try{navigator.vibrate&&navigator.vibrate([12,60,12])}catch(_){}try{boom&&window.confetti&&confetti({particleCount:70,spread:70,origin:{y:.3},scalar:.9})}catch(_){}}}
 {const _w=awr;awr=function(){_w.apply(this,arguments);const o=$('#aw');if(!o||!AW||!AW.prm||Date.now()-AW.prt>4000)return;
  if(!o.querySelector('.prb')){const b=document.createElement('div');b.className='prb';b.textContent=AW.prm;o.appendChild(b);if(!MRM())b.animate([{opacity:0,transform:'translate(-50%,-10px) scale(.9)'},{opacity:1,transform:'translate(-50%,0) scale(1)'}],{duration:420,easing:'cubic-bezier(.2,1.4,.4,1)'});
   setTimeout(()=>{if(b.isConnected)b.animate([{opacity:1},{opacity:0}],{duration:400,fill:'forwards'}).onfinish=()=>b.remove()},3400)}}}

@@ -77,13 +77,12 @@ setInterval(()=>{try{const b=$('#app [data-fstl]');if(b&&FST().on){const N=fstNo
 {const _rs=remSig;remSig=function(){let v='';try{v=JSON.stringify(S.fast||{})}catch(_){}return _rs.apply(this,arguments)+v}}
 
 /* ---------- 2. strength standards ---------- */
-const LIFTS=[['bench','Bench press',/bench press|^bench$/,/incline|decline|close|dumbbell|db\b/,[.5,.75,1,1.5,2]],['squat','Squat',/squat/,/split|goblet|front|hack|bulgarian|jump|sissy|pistol/,[.75,1.25,1.5,2.25,2.75]],
- ['dead','Deadlift',/deadlift/,/romanian|rdl|stiff|single/,[1,1.5,2,2.5,3]],['ohp','Overhead press',/overhead press|military|shoulder press|\bohp\b/,/dumbbell|db\b|seated|machine/,[.35,.55,.75,1,1.25]],['row','Barbell row',/barbell row|bent.?over row|pendlay/,/dumbbell|db\b/,[.5,.75,1,1.5,1.75]]];
-const LVL=['Beginner','Novice','Intermediate','Advanced','Elite'];
-function stBest(){const P=S.pr||{},out={};Object.entries(P).forEach(([k,v])=>{LIFTS.forEach(([id,,re,no])=>{if(re.test(k)&&!no.test(k)&&v&&v.e1>0&&(!out[id]||v.e1>out[id].e1))out[id]={e1:v.e1,k}})});return out}
+// the lifts, levels and best estimated maxes live in src/lib/training.js (2.0 Phase 5)
+const LIFTS=SWL.training.LIFTS,LVL=SWL.training.LEVELS;
+function stBest(){return SWL.training.lifts(S.pr)}
 function stSection(){const B=stBest(),bw=+S.setup.w||0,f=S.setup.sex==='f'?.65:1;const L=LIFTS.filter(x=>B[x[0]]);
  if(!L.length)return'<h3>Strength</h3><div class="card stg"><p class="sm" style="margin:0">Log weights and reps for bench, squat, deadlift, overhead press or barbell rows in a guided workout, and your estimated one-rep max and level show here.</p></div>';
- return`<h3>Strength</h3><div class="card stg">${L.map(([id,n,,,th])=>{const e1=B[id].e1,r=bw?e1/bw:0,T=th.map(x=>x*f);let lv=0;T.forEach((x,i)=>{if(r>=x)lv=i});const pos=bw?Math.max(0,Math.min(100,r/T[4]*100)):0;
+ return`<h3>Strength</h3><div class="card stg">${L.map(([id,n,,,th])=>{const e1=B[id].e1,{lv,r,pos}=SWL.training.level(id,e1,bw,f<1);
   return`<div class="lift"><div class="t"><b>${n}</b><em>about ${fmtW(Math.round(e1))}${U()} for one rep</em></div>${bw?`<div class="scale"><i style="left:calc(${pos}% - 2px)"></i></div><div class="lv">${LVL.map((x,i)=>`<span style="${i===lv?'color:#F3F1EC;font-weight:800':''}">${x}</span>`).join('')}</div><small class="sm" style="display:block;margin-top:4px">${(Math.round(r*100)/100)} × your body weight</small>`:'<small class="sm">Add your weight in Body metrics to see your level.</small>'}</div>`}).join('')}
  <p class="sm" style="margin:10px 0 0">One-rep max is estimated from your best set (Epley formula, most accurate under 10 reps). Levels are a rough guide${S.setup.sex==='f'?', scaled for women':''}.</p></div>`}
 {const _a=FSX.ach;FSX.ach=function(){const h=_a.apply(this,arguments);try{return h.replace('<h3>Recent</h3>',stSection()+'<h3>Recent</h3>')}catch(_){return h}}}

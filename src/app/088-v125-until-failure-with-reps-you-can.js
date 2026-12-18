@@ -26,7 +26,7 @@ window.addEventListener('click',e=>{if(!e.target.closest('[data-a=addx2]')||type
 const failAim=e=>e&&e.t==='Until Failure'&&+e.flo>0&&+e.fhi>=+e.flo?{lo:+e.flo,hi:+e.fhi}:null;
 // (repTxt is a const, so the aim is added to it in place at its definition)
 // progression treats an aimed failure set like a rep range
-{const _t=xTop;xTop=function(e){const a=failAim(e);if(a)return{lo:a.lo,hi:a.hi,range:1,fail:1};return _t.apply(this,arguments)}}
+// an aimed failure set counts as a rep range for progression: now part of top() in src/lib/training.js
 
 /* ---------- 2. the guided set: log reps if you like, and see what to beat ---------- */
 const failLastSet=(e,n)=>{try{const L=xLast(e);if(!L||!L.s.length)return null;const s=L.s[Math.min(n-1,L.s.length-1)];return s&&+s.r>0?s:null}catch(_){return null}};

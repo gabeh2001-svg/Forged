@@ -1,0 +1,1740 @@
+{
+ "winter": {
+  "plans": [
+   [
+    "kg",
+    "Until Failure",
+    "Machine",
+    "12",
+    66,
+    8,
+    null,
+    null,
+    null,
+    {
+     "lo": 8,
+     "hi": 12,
+     "range": 1,
+     "fail": 1
+    },
+    2.5,
+    ""
+   ],
+   [
+    "kg",
+    "Time Under Tension",
+    "Dumbbell",
+    "45",
+    43,
+    11,
+    null,
+    null,
+    "2026-12-15",
+    null,
+    2,
+    "Last time (15 Dec): 43kg × 11, 12"
+   ],
+   [
+    "kg",
+    "Reps",
+    "Body Weight",
+    "12",
+    63,
+    12,
+    null,
+    null,
+    null,
+    {
+     "lo": 12,
+     "hi": 12,
+     "range": 0
+    },
+    2.5,
+    ""
+   ],
+   [
+    "kg",
+    "Target Reps",
+    "Machine",
+    "6 - 8",
+    56,
+    6,
+    null,
+    7,
+    "2026-12-15",
+    {
+     "lo": 6,
+     "hi": 6,
+     "range": 0
+    },
+    2.5,
+    "Last time (15 Dec): 56kg × 8, 12"
+   ],
+   [
+    "kg",
+    "Time Under Tension",
+    "Dumbbell",
+    "8-12",
+    52,
+    0,
+    null,
+    null,
+    null,
+    null,
+    2,
+    ""
+   ],
+   [
+    "kg",
+    "Target Reps",
+    "Machine",
+    "45",
+    69,
+    45,
+    null,
+    46,
+    "2026-12-15",
+    {
+     "lo": 45,
+     "hi": 45,
+     "range": 0
+    },
+    2.5,
+    "Last time (15 Dec): 69×6, 69×12, 64×7, 64×11, 69×8"
+   ],
+   [
+    "kg",
+    "Until Failure",
+    "Body Weight",
+    "",
+    35,
+    8,
+    null,
+    null,
+    null,
+    {
+     "lo": 8,
+     "hi": 12,
+     "range": 1,
+     "fail": 1
+    },
+    2.5,
+    ""
+   ],
+   [
+    "kg",
+    "Rep Range",
+    "Cable",
+    "12",
+    63,
+    9,
+    null,
+    null,
+    "2026-12-15",
+    null,
+    2.5,
+    "Last time (15 Dec): 63kg × 9, 7"
+   ],
+   [
+    "kg",
+    "Target Reps",
+    "Smith machine",
+    "10",
+    23,
+    10,
+    null,
+    11,
+    "2026-12-15",
+    {
+     "lo": 10,
+     "hi": 10,
+     "range": 0
+    },
+    2.5,
+    "Last time (15 Dec): 18×9, 23×6, 18×10"
+   ],
+   [
+    "kg",
+    "Reps",
+    "Smith machine",
+    "8-12",
+    65,
+    8,
+    null,
+    null,
+    null,
+    {
+     "lo": 8,
+     "hi": 8,
+     "range": 0
+    },
+    2.5,
+    ""
+   ],
+   [
+    "kg",
+    "Time Under Tension",
+    "Kettlebell",
+    "10",
+    70,
+    6,
+    null,
+    null,
+    "2026-12-14",
+    null,
+    2,
+    "Last time (14 Dec): 70kg × 6, 12"
+   ],
+   [
+    "kg",
+    "Target Reps",
+    "Barbell",
+    "8-12",
+    22,
+    8,
+    null,
+    null,
+    null,
+    {
+     "lo": 8,
+     "hi": 8,
+     "range": 0
+    },
+    2.5,
+    ""
+   ],
+   [
+    "kg",
+    "Rep Range",
+    "Body Weight",
+    "12",
+    59,
+    7,
+    null,
+    null,
+    "2026-12-16",
+    null,
+    2.5,
+    "Last time (yesterday): 59kg × 7"
+   ],
+   [
+    "kg",
+    "Until Failure",
+    "Body Weight",
+    "",
+    37,
+    0,
+    null,
+    null,
+    null,
+    null,
+    2.5,
+    ""
+   ],
+   [
+    "kg",
+    "Time Under Tension",
+    "Body Weight",
+    "",
+    56,
+    7,
+    null,
+    null,
+    "2026-12-16",
+    null,
+    2.5,
+    "Last time (yesterday): 56kg × 7, 8, 13"
+   ],
+   [
+    "kg",
+    "Time Under Tension",
+    "Kettlebell",
+    "12",
+    26,
+    11,
+    null,
+    null,
+    "2026-12-14",
+    null,
+    2,
+    "Last time (14 Dec): 26kg × 11, 9, 7, 9, 10"
+   ],
+   [
+    "kg",
+    "Rep Range",
+    "Cardio",
+    "45",
+    14,
+    11,
+    null,
+    null,
+    "2026-12-16",
+    null,
+    2.5,
+    "Last time (yesterday): 14×11, 14×9, 14×10, 14×8, 9×11"
+   ],
+   [
+    "kg",
+    "Rep Range",
+    "Kettlebell",
+    "8-12",
+    12,
+    8,
+    null,
+    12,
+    "2026-12-14",
+    {
+     "lo": 8,
+     "hi": 12,
+     "range": 1
+    },
+    2,
+    "Last time (14 Dec): 7×10, 7×8, 12×11, 12×11"
+   ],
+   [
+    "kg",
+    "Target Reps",
+    "Dumbbell",
+    "12",
+    17,
+    12,
+    null,
+    null,
+    null,
+    {
+     "lo": 12,
+     "hi": 12,
+     "range": 0
+    },
+    2,
+    ""
+   ],
+   [
+    "kg",
+    "Reps",
+    "Cable",
+    "8-12",
+    48,
+    8,
+    null,
+    9,
+    "2026-12-16",
+    {
+     "lo": 8,
+     "hi": 8,
+     "range": 0
+    },
+    2.5,
+    "Last time (yesterday): 48×7, 48×8, 48×9, 43×7"
+   ],
+   [
+    "kg",
+    "Reps",
+    "Kettlebell",
+    "12",
+    55,
+    12,
+    null,
+    13,
+    "2026-12-16",
+    {
+     "lo": 12,
+     "hi": 12,
+     "range": 0
+    },
+    2,
+    "Last time (yesterday): 55kg × 9, 13, 12, 12"
+   ],
+   [
+    "kg",
+    "Rep Range",
+    "Kettlebell",
+    "10",
+    58,
+    0,
+    null,
+    null,
+    null,
+    null,
+    2,
+    ""
+   ],
+   [
+    "kg",
+    "Until Failure",
+    "Smith machine",
+    "12",
+    76,
+    8,
+    null,
+    null,
+    null,
+    {
+     "lo": 8,
+     "hi": 12,
+     "range": 1,
+     "fail": 1
+    },
+    2.5,
+    ""
+   ],
+   [
+    "kg",
+    "Reps",
+    "Cable",
+    "8-12",
+    54.5,
+    8,
+    54.5,
+    9,
+    "2026-12-15",
+    {
+     "lo": 8,
+     "hi": 8,
+     "range": 0
+    },
+    2.5,
+    "Last time (15 Dec): 52kg × 13"
+   ],
+   [
+    "kg",
+    "Rep Range",
+    "Machine",
+    "10",
+    33,
+    0,
+    null,
+    null,
+    null,
+    null,
+    2.5,
+    ""
+   ],
+   [
+    "kg",
+    "Target Reps",
+    "Machine",
+    "12",
+    68,
+    12,
+    null,
+    null,
+    null,
+    {
+     "lo": 12,
+     "hi": 12,
+     "range": 0
+    },
+    2.5,
+    ""
+   ],
+   [
+    "kg",
+    "Reps",
+    "Kettlebell",
+    "8-12",
+    41,
+    8,
+    null,
+    9,
+    "2026-12-15",
+    {
+     "lo": 8,
+     "hi": 8,
+     "range": 0
+    },
+    2,
+    "Last time (15 Dec): 41kg × 11, 8, 10, 8, 13"
+   ],
+   [
+    "kg",
+    "Rep Range",
+    "Cardio",
+    "8-12",
+    38,
+    8,
+    null,
+    12,
+    "2026-12-14",
+    {
+     "lo": 8,
+     "hi": 12,
+     "range": 1
+    },
+    2.5,
+    "Last time (14 Dec): 38kg × 11, 7, 6, 10, 6"
+   ],
+   [
+    "kg",
+    "Time Under Tension",
+    "Barbell",
+    "6 - 8",
+    73,
+    0,
+    null,
+    null,
+    null,
+    null,
+    2.5,
+    ""
+   ],
+   [
+    "kg",
+    "Rep Range",
+    "Kettlebell",
+    "12",
+    75,
+    0,
+    null,
+    null,
+    null,
+    null,
+    2,
+    ""
+   ],
+   [
+    "lb",
+    "Until Failure",
+    "Cable",
+    "",
+    32,
+    0,
+    null,
+    null,
+    null,
+    null,
+    5,
+    ""
+   ],
+   [
+    "lb",
+    "Time Under Tension",
+    "Barbell",
+    "12",
+    67,
+    8,
+    null,
+    null,
+    "2026-12-15",
+    null,
+    5,
+    "Last time (15 Dec): 67lb × 8, 10, 7"
+   ],
+   [
+    "lb",
+    "Rep Range",
+    "Dumbbell",
+    "45",
+    48,
+    9,
+    null,
+    null,
+    "2026-12-16",
+    null,
+    5,
+    "Last time (yesterday): 48×9, 43×12"
+   ],
+   [
+    "lb",
+    "Target Reps",
+    "Cable",
+    "12",
+    51,
+    12,
+    null,
+    13,
+    "2026-12-16",
+    {
+     "lo": 12,
+     "hi": 12,
+     "range": 0
+    },
+    5,
+    "Last time (yesterday): 51lb × 10"
+   ],
+   [
+    "lb",
+    "Time Under Tension",
+    "Body Weight",
+    "6 - 8",
+    21,
+    6,
+    null,
+    null,
+    "2026-12-15",
+    null,
+    5,
+    "Last time (15 Dec): 21lb × 6, 9"
+   ],
+   [
+    "lb",
+    "Rep Range",
+    "Kettlebell",
+    "12",
+    31,
+    0,
+    null,
+    null,
+    null,
+    null,
+    5,
+    ""
+   ],
+   [
+    "lb",
+    "Target Reps",
+    "Cable",
+    "",
+    28,
+    6,
+    null,
+    null,
+    "2026-12-14",
+    null,
+    5,
+    "Last time (14 Dec): 28lb × 6"
+   ],
+   [
+    "lb",
+    "Target Reps",
+    "Cardio",
+    "12",
+    14,
+    12,
+    null,
+    13,
+    "2026-12-14",
+    {
+     "lo": 12,
+     "hi": 12,
+     "range": 0
+    },
+    5,
+    "Last time (14 Dec): 14lb × 9"
+   ],
+   [
+    "lb",
+    "Reps",
+    "Smith machine",
+    "6 - 8",
+    32,
+    6,
+    null,
+    7,
+    "2026-12-14",
+    {
+     "lo": 6,
+     "hi": 6,
+     "range": 0
+    },
+    5,
+    "Last time (14 Dec): 32×10, 27×8, 32×11"
+   ],
+   [
+    "lb",
+    "Target Reps",
+    "Dumbbell",
+    "45",
+    20,
+    45,
+    null,
+    46,
+    "2026-12-15",
+    {
+     "lo": 45,
+     "hi": 45,
+     "range": 0
+    },
+    5,
+    "Last time (15 Dec): 15×10, 20×9, 15×11"
+   ],
+   [
+    "lb",
+    "Time Under Tension",
+    "Smith machine",
+    "6 - 8",
+    58,
+    11,
+    null,
+    null,
+    "2026-12-14",
+    null,
+    5,
+    "Last time (14 Dec): 53×11, 58×13, 53×11, 58×6"
+   ],
+   [
+    "lb",
+    "Rep Range",
+    "Smith machine",
+    "45",
+    18,
+    13,
+    null,
+    null,
+    "2026-12-15",
+    null,
+    5,
+    "Last time (15 Dec): 18lb × 13"
+   ],
+   [
+    "lb",
+    "Rep Range",
+    "Machine",
+    "8-12",
+    21,
+    8,
+    null,
+    12,
+    "2026-12-16",
+    {
+     "lo": 8,
+     "hi": 12,
+     "range": 1
+    },
+    5,
+    "Last time (yesterday): 21lb × 8, 11"
+   ],
+   [
+    "lb",
+    "Until Failure",
+    "Dumbbell",
+    "8-12",
+    50,
+    8,
+    null,
+    12,
+    "2026-12-14",
+    {
+     "lo": 8,
+     "hi": 12,
+     "range": 1,
+     "fail": 1
+    },
+    5,
+    "Last time (14 Dec): 50lb × 8, 12, 7, 6"
+   ],
+   [
+    "lb",
+    "Rep Range",
+    "Cable",
+    "12",
+    46,
+    13,
+    null,
+    null,
+    "2026-12-15",
+    null,
+    5,
+    "Last time (15 Dec): 41×13, 46×8, 46×6, 46×8, 46×6"
+   ],
+   [
+    "lb",
+    "Target Reps",
+    "Barbell",
+    "6 - 8",
+    39,
+    6,
+    null,
+    7,
+    "2026-12-16",
+    {
+     "lo": 6,
+     "hi": 6,
+     "range": 0
+    },
+    5,
+    "Last time (yesterday): 39lb × 8, 12, 6"
+   ],
+   [
+    "lb",
+    "Reps",
+    "Machine",
+    "8-12",
+    44,
+    8,
+    null,
+    9,
+    "2026-12-15",
+    {
+     "lo": 8,
+     "hi": 8,
+     "range": 0
+    },
+    5,
+    "Last time (15 Dec): 44lb × 10, 8, 8"
+   ],
+   [
+    "lb",
+    "Time Under Tension",
+    "Machine",
+    "45",
+    54,
+    11,
+    null,
+    null,
+    "2026-12-15",
+    null,
+    5,
+    "Last time (15 Dec): 54lb × 11, 11"
+   ],
+   [
+    "lb",
+    "Target Reps",
+    "Cable",
+    "6 - 8",
+    26,
+    6,
+    26,
+    7,
+    "2026-12-15",
+    {
+     "lo": 6,
+     "hi": 6,
+     "range": 0
+    },
+    5,
+    "Last time (15 Dec): 21lb × 9, 12, 11, 12, 12"
+   ],
+   [
+    "lb",
+    "Rep Range",
+    "Body Weight",
+    "8-12",
+    25,
+    8,
+    null,
+    12,
+    "2026-12-15",
+    {
+     "lo": 8,
+     "hi": 12,
+     "range": 1
+    },
+    5,
+    "Last time (15 Dec): 25lb × 6, 10"
+   ],
+   [
+    "lb",
+    "Target Reps",
+    "Body Weight",
+    "10",
+    20,
+    10,
+    null,
+    11,
+    "2026-12-16",
+    {
+     "lo": 10,
+     "hi": 10,
+     "range": 0
+    },
+    5,
+    "Last time (yesterday): 20lb × 11, 9"
+   ],
+   [
+    "lb",
+    "Reps",
+    "Kettlebell",
+    "12",
+    51,
+    12,
+    null,
+    null,
+    null,
+    {
+     "lo": 12,
+     "hi": 12,
+     "range": 0
+    },
+    5,
+    ""
+   ],
+   [
+    "lb",
+    "Until Failure",
+    "Machine",
+    "8-12",
+    4,
+    8,
+    null,
+    null,
+    null,
+    {
+     "lo": 8,
+     "hi": 12,
+     "range": 1,
+     "fail": 1
+    },
+    5,
+    ""
+   ],
+   [
+    "lb",
+    "Time Under Tension",
+    "Machine",
+    "",
+    56,
+    11,
+    null,
+    null,
+    "2026-12-15",
+    null,
+    5,
+    "Last time (15 Dec): 56×11, 51×12"
+   ],
+   [
+    "lb",
+    "Until Failure",
+    "Barbell",
+    "10",
+    68,
+    12,
+    null,
+    null,
+    "2026-12-16",
+    null,
+    5,
+    "Last time (yesterday): 68×12, 63×9, 68×10, 68×9, 68×8"
+   ],
+   [
+    "lb",
+    "Time Under Tension",
+    "Body Weight",
+    "10",
+    31,
+    6,
+    null,
+    null,
+    "2026-12-16",
+    null,
+    5,
+    "Last time (yesterday): 26×6, 31×12, 31×9, 31×10"
+   ],
+   [
+    "lb",
+    "Rep Range",
+    "Kettlebell",
+    "12",
+    34,
+    11,
+    null,
+    null,
+    "2026-12-15",
+    null,
+    5,
+    "Last time (15 Dec): 34lb × 11"
+   ],
+   [
+    "lb",
+    "Until Failure",
+    "Machine",
+    "10",
+    31,
+    8,
+    null,
+    12,
+    "2026-12-15",
+    {
+     "lo": 8,
+     "hi": 12,
+     "range": 1,
+     "fail": 1
+    },
+    5,
+    "Last time (15 Dec): 31×6, 31×7, 26×7, 31×6"
+   ],
+   [
+    "lb",
+    "Until Failure",
+    "Machine",
+    "",
+    69,
+    8,
+    null,
+    12,
+    "2026-12-15",
+    {
+     "lo": 8,
+     "hi": 12,
+     "range": 1,
+     "fail": 1
+    },
+    5,
+    "Last time (15 Dec): 64×7, 69×8, 69×6"
+   ],
+   [
+    "lb",
+    "Until Failure",
+    "Dumbbell",
+    "6 - 8",
+    24,
+    8,
+    null,
+    null,
+    null,
+    {
+     "lo": 8,
+     "hi": 12,
+     "range": 1,
+     "fail": 1
+    },
+    5,
+    ""
+   ]
+  ],
+  "pr": [
+   [
+    "kg",
+    "Squat",
+    {
+     "w": 41,
+     "r": 8
+    },
+    "Heaviest Squat yet: 41kg",
+    {
+     "w": 41,
+     "e1": 51.9,
+     "r": 0
+    }
+   ],
+   [
+    "kg",
+    "Bench press",
+    {
+     "w": 103,
+     "r": 2
+    },
+    "Heaviest Bench press yet: 103kg",
+    {
+     "w": 103,
+     "e1": 109.9,
+     "r": 0
+    }
+   ],
+   [
+    "kg",
+    "Overhead press",
+    {
+     "w": 44,
+     "r": 1
+    },
+    "Heaviest Overhead press yet: 44kg",
+    {
+     "w": 44,
+     "e1": 45.5,
+     "r": 0
+    }
+   ],
+   [
+    "kg",
+    "Squat",
+    {
+     "w": 0,
+     "r": 11
+    },
+    "Most Squat reps yet: 11",
+    {
+     "w": 41,
+     "e1": 51.9,
+     "r": 11
+    }
+   ],
+   [
+    "kg",
+    "Squat",
+    {
+     "w": 105,
+     "r": 2
+    },
+    "Heaviest Squat yet: 105kg",
+    {
+     "w": 105,
+     "e1": 112,
+     "r": 11
+    }
+   ],
+   [
+    "kg",
+    "Pull up",
+    {
+     "w": 59,
+     "r": 9
+    },
+    "Heaviest Pull up yet: 59kg",
+    {
+     "w": 59,
+     "e1": 76.7,
+     "r": 0
+    }
+   ],
+   [
+    "kg",
+    "Overhead press",
+    {
+     "w": 97,
+     "r": 10
+    },
+    "Heaviest Overhead press yet: 97kg",
+    {
+     "w": 97,
+     "e1": 129.3,
+     "r": 0
+    }
+   ],
+   [
+    "kg",
+    "Squat",
+    {
+     "w": 13,
+     "r": 2
+    },
+    null,
+    {
+     "w": 105,
+     "e1": 112,
+     "r": 11
+    }
+   ],
+   [
+    "kg",
+    "Overhead press",
+    {
+     "w": 0,
+     "r": 10
+    },
+    "Most Overhead press reps yet: 10",
+    {
+     "w": 97,
+     "e1": 129.3,
+     "r": 10
+    }
+   ],
+   [
+    "kg",
+    "Squat",
+    {
+     "w": 64,
+     "r": 10
+    },
+    null,
+    {
+     "w": 105,
+     "e1": 112,
+     "r": 11
+    }
+   ],
+   [
+    "kg",
+    "Deadlift",
+    {
+     "w": 0,
+     "r": 11
+    },
+    "Most Deadlift reps yet: 11",
+    {
+     "w": 0,
+     "e1": 0,
+     "r": 11
+    }
+   ],
+   [
+    "kg",
+    "Squat",
+    {
+     "w": 70,
+     "r": 6
+    },
+    null,
+    {
+     "w": 105,
+     "e1": 112,
+     "r": 11
+    }
+   ],
+   [
+    "kg",
+    "Overhead press",
+    {
+     "w": 40,
+     "r": 12
+    },
+    null,
+    {
+     "w": 97,
+     "e1": 129.3,
+     "r": 10
+    }
+   ],
+   [
+    "kg",
+    "Squat",
+    {
+     "w": 71,
+     "r": 6
+    },
+    null,
+    {
+     "w": 105,
+     "e1": 112,
+     "r": 11
+    }
+   ],
+   [
+    "kg",
+    "Overhead press",
+    {
+     "w": 41,
+     "r": 6
+    },
+    null,
+    {
+     "w": 97,
+     "e1": 129.3,
+     "r": 10
+    }
+   ],
+   [
+    "kg",
+    "Bench press",
+    {
+     "w": 47,
+     "r": 6
+    },
+    null,
+    {
+     "w": 103,
+     "e1": 109.9,
+     "r": 0
+    }
+   ],
+   [
+    "kg",
+    "Bench press",
+    {
+     "w": 33,
+     "r": 3
+    },
+    null,
+    {
+     "w": 103,
+     "e1": 109.9,
+     "r": 0
+    }
+   ],
+   [
+    "kg",
+    "Squat",
+    {
+     "w": 97,
+     "r": 6
+    },
+    "Best Squat set yet: 97kg × 6",
+    {
+     "w": 105,
+     "e1": 116.4,
+     "r": 11
+    }
+   ],
+   [
+    "kg",
+    "Pull up",
+    {
+     "w": 77,
+     "r": 7
+    },
+    "Heaviest Pull up yet: 77kg",
+    {
+     "w": 77,
+     "e1": 95,
+     "r": 0
+    }
+   ],
+   [
+    "kg",
+    "Squat",
+    {
+     "w": 44,
+     "r": 10
+    },
+    null,
+    {
+     "w": 105,
+     "e1": 116.4,
+     "r": 11
+    }
+   ],
+   [
+    "kg",
+    "Overhead press",
+    {
+     "w": 20,
+     "r": 7
+    },
+    null,
+    {
+     "w": 97,
+     "e1": 129.3,
+     "r": 10
+    }
+   ],
+   [
+    "kg",
+    "Overhead press",
+    {
+     "w": 12,
+     "r": 15
+    },
+    null,
+    {
+     "w": 97,
+     "e1": 129.3,
+     "r": 10
+    }
+   ],
+   [
+    "kg",
+    "Overhead press",
+    {
+     "w": 44,
+     "r": 12
+    },
+    null,
+    {
+     "w": 97,
+     "e1": 129.3,
+     "r": 10
+    }
+   ],
+   [
+    "kg",
+    "Deadlift",
+    {
+     "w": 20,
+     "r": 2
+    },
+    "Heaviest Deadlift yet: 20kg",
+    {
+     "w": 20,
+     "e1": 21.3,
+     "r": 11
+    }
+   ],
+   [
+    "kg",
+    "Squat",
+    {
+     "w": 114,
+     "r": 14
+    },
+    "Heaviest Squat yet: 114kg",
+    {
+     "w": 114,
+     "e1": 116.4,
+     "r": 11
+    }
+   ],
+   [
+    "lb",
+    "Deadlift",
+    {
+     "w": 13,
+     "r": 2
+    },
+    "Heaviest Deadlift yet: 13lb",
+    {
+     "w": 13,
+     "e1": 13.9,
+     "r": 0
+    }
+   ],
+   [
+    "lb",
+    "Deadlift",
+    {
+     "w": 67,
+     "r": 3
+    },
+    "Heaviest Deadlift yet: 67lb",
+    {
+     "w": 67,
+     "e1": 73.7,
+     "r": 0
+    }
+   ],
+   [
+    "lb",
+    "Squat",
+    {
+     "w": 32,
+     "r": 14
+    },
+    "Heaviest Squat yet: 32lb",
+    {
+     "w": 32,
+     "e1": 0,
+     "r": 0
+    }
+   ],
+   [
+    "lb",
+    "Overhead press",
+    {
+     "w": 99,
+     "r": 1
+    },
+    "Heaviest Overhead press yet: 99lb",
+    {
+     "w": 99,
+     "e1": 102.3,
+     "r": 0
+    }
+   ],
+   [
+    "lb",
+    "Squat",
+    {
+     "w": 46,
+     "r": 14
+    },
+    "Heaviest Squat yet: 46lb",
+    {
+     "w": 46,
+     "e1": 0,
+     "r": 0
+    }
+   ],
+   [
+    "lb",
+    "Overhead press",
+    {
+     "w": 87,
+     "r": 10
+    },
+    "Best Overhead press set yet: 87lb × 10",
+    {
+     "w": 99,
+     "e1": 116,
+     "r": 0
+    }
+   ],
+   [
+    "lb",
+    "Bench press",
+    {
+     "w": 3,
+     "r": 1
+    },
+    "Heaviest Bench press yet: 3lb",
+    {
+     "w": 3,
+     "e1": 3.1,
+     "r": 0
+    }
+   ],
+   [
+    "lb",
+    "Overhead press",
+    {
+     "w": 2,
+     "r": 12
+    },
+    null,
+    {
+     "w": 99,
+     "e1": 116,
+     "r": 0
+    }
+   ],
+   [
+    "lb",
+    "Pull up",
+    {
+     "w": 55,
+     "r": 13
+    },
+    "Heaviest Pull up yet: 55lb",
+    {
+     "w": 55,
+     "e1": 0,
+     "r": 0
+    }
+   ],
+   [
+    "lb",
+    "Bench press",
+    {
+     "w": 0,
+     "r": 14
+    },
+    "Most Bench press reps yet: 14",
+    {
+     "w": 3,
+     "e1": 3.1,
+     "r": 14
+    }
+   ],
+   [
+    "lb",
+    "Deadlift",
+    {
+     "w": 40,
+     "r": 3
+    },
+    null,
+    {
+     "w": 67,
+     "e1": 73.7,
+     "r": 0
+    }
+   ],
+   [
+    "lb",
+    "Pull up",
+    {
+     "w": 56,
+     "r": 9
+    },
+    "Heaviest Pull up yet: 56lb",
+    {
+     "w": 56,
+     "e1": 72.8,
+     "r": 0
+    }
+   ],
+   [
+    "lb",
+    "Pull up",
+    {
+     "w": 34,
+     "r": 1
+    },
+    null,
+    {
+     "w": 56,
+     "e1": 72.8,
+     "r": 0
+    }
+   ],
+   [
+    "lb",
+    "Deadlift",
+    {
+     "w": 79,
+     "r": 1
+    },
+    "Heaviest Deadlift yet: 79lb",
+    {
+     "w": 79,
+     "e1": 81.6,
+     "r": 0
+    }
+   ],
+   [
+    "lb",
+    "Deadlift",
+    {
+     "w": 78,
+     "r": 13
+    },
+    null,
+    {
+     "w": 79,
+     "e1": 81.6,
+     "r": 0
+    }
+   ],
+   [
+    "lb",
+    "Deadlift",
+    {
+     "w": 5,
+     "r": 4
+    },
+    null,
+    {
+     "w": 79,
+     "e1": 81.6,
+     "r": 0
+    }
+   ],
+   [
+    "lb",
+    "Squat",
+    {
+     "w": 3,
+     "r": 14
+    },
+    null,
+    {
+     "w": 46,
+     "e1": 0,
+     "r": 0
+    }
+   ],
+   [
+    "lb",
+    "Bench press",
+    {
+     "w": 65,
+     "r": 8
+    },
+    "Heaviest Bench press yet: 65lb",
+    {
+     "w": 65,
+     "e1": 82.3,
+     "r": 14
+    }
+   ],
+   [
+    "lb",
+    "Pull up",
+    {
+     "w": 0,
+     "r": 11
+    },
+    "Most Pull up reps yet: 11",
+    {
+     "w": 56,
+     "e1": 72.8,
+     "r": 11
+    }
+   ],
+   [
+    "lb",
+    "Squat",
+    {
+     "w": 81,
+     "r": 3
+    },
+    "Heaviest Squat yet: 81lb",
+    {
+     "w": 81,
+     "e1": 89.1,
+     "r": 0
+    }
+   ],
+   [
+    "lb",
+    "Deadlift",
+    {
+     "w": 29,
+     "r": 14
+    },
+    null,
+    {
+     "w": 79,
+     "e1": 81.6,
+     "r": 0
+    }
+   ],
+   [
+    "lb",
+    "Pull up",
+    {
+     "w": 96,
+     "r": 3
+    },
+    "Heaviest Pull up yet: 96lb",
+    {
+     "w": 96,
+     "e1": 105.6,
+     "r": 11
+    }
+   ],
+   [
+    "lb",
+    "Bench press",
+    {
+     "w": 11,
+     "r": 4
+    },
+    null,
+    {
+     "w": 65,
+     "e1": 82.3,
+     "r": 14
+    }
+   ],
+   [
+    "lb",
+    "Deadlift",
+    {
+     "w": 88,
+     "r": 1
+    },
+    "Heaviest Deadlift yet: 88lb",
+    {
+     "w": 88,
+     "e1": 90.9,
+     "r": 0
+    }
+   ],
+   [
+    "lb",
+    "Squat",
+    {
+     "w": 67,
+     "r": 5
+    },
+    null,
+    {
+     "w": 81,
+     "e1": 89.1,
+     "r": 0
+    }
+   ]
+  ],
+  "st": null,
+  "e1": [
+   103.33333333333334,
+   116.66666666666667,
+   133.33333333333331,
+   140,
+   0,
+   0,
+   0
+  ],
+  "st_kg": [
+   {
+    "squat": {
+     "e1": 116.4,
+     "k": "squat"
+    },
+    "bench": {
+     "e1": 109.9,
+     "k": "bench press"
+    },
+    "ohp": {
+     "e1": 129.3,
+     "k": "overhead press"
+    },
+    "dead": {
+     "e1": 21.3,
+     "k": "deadlift"
+    }
+   },
+   "<h3>Strength</h3><div class=\"card stg\"><div class=\"lift\"><div class=\"t\"><b>Bench press</b><em>about 110kg for one rep</em></div><div class=\"scale\"><i style=\"left:calc(68.6875% - 2px)\"></i></div><div class=\"lv\"><span style=\"\">Beginner</span><span style=\"\">Novice</span><span style=\"color:#F3F1EC;font-weight:800\">Intermediate</span><span style=\"\">Advanced</span><span style=\"\">Elite</span></div><small class=\"sm\" style=\"display:block;margin-top:4px\">1.37 × your body weight</small></div><div class=\"lift\"><div class=\"t\"><b>Squat</b><em>about 116kg for one rep</em></div><div class=\"scale\"><i style=\"left:calc(52.909090909090914% - 2px)\"></i></div><div class=\"lv\"><span style=\"\">Beginner</span><span style=\"color:#F3F1EC;font-weight:800\">Novice</span><span style=\"\">Intermediate</span><span style=\"\">Advanced</span><span style=\"\">Elite</span></div><small class=\"sm\" style=\"display:block;margin-top:4px\">1.46 × your body weight</small></div><div class=\"lift\"><div class=\"t\"><b>Deadlift</b><em>about 21kg for one rep</em></div><div class=\"scale\"><i style=\"left:calc(8.875% - 2px)\"></i></div><div class=\"lv\"><span style=\"color:#F3F1EC;font-weight:800\">Beginner</span><span style=\"\">Novice</span><span style=\"\">Intermediate</span><span style=\"\">Advanced</span><span style=\"\">Elite</span></div><small class=\"sm\" style=\"display:block;margin-top:4px\">0.27 × your body weight</small></div><div class=\"lift\"><div class=\"t\"><b>Overhead press</b><em>about 129kg for one rep</em></div><div class=\"scale\"><i style=\""
+  ],
+  "st_lb": [
+   {
+    "dead": {
+     "e1": 90.9,
+     "k": "deadlift"
+    },
+    "squat": {
+     "e1": 89.1,
+     "k": "squat"
+    },
+    "ohp": {
+     "e1": 116,
+     "k": "overhead press"
+    },
+    "bench": {
+     "e1": 82.3,
+     "k": "bench press"
+    }
+   },
+   "<h3>Strength</h3><div class=\"card stg\"><div class=\"lift\"><div class=\"t\"><b>Bench press</b><em>about 82lb for one rep</em></div><div class=\"scale\"><i style=\"left:calc(35.17094017094017% - 2px)\"></i></div><div class=\"lv\"><span style=\"color:#F3F1EC;font-weight:800\">Beginner</span><span style=\"\">Novice</span><span style=\"\">Intermediate</span><span style=\"\">Advanced</span><span style=\"\">Elite</span></div><small class=\"sm\" style=\"display:block;margin-top:4px\">0.46 × your body weight</small></div><div class=\"lift\"><div class=\"t\"><b>Squat</b><em>about 89lb for one rep</em></div><div class=\"scale\"><i style=\"left:calc(27.69230769230769% - 2px)\"></i></div><div class=\"lv\"><span style=\"color:#F3F1EC;font-weight:800\">Beginner</span><span style=\"\">Novice</span><span style=\"\">Intermediate</span><span style=\"\">Advanced</span><span style=\"\">Elite</span></div><small class=\"sm\" style=\"display:block;margin-top:4px\">0.5 × your body weight</small></div><div class=\"lift\"><div class=\"t\"><b>Deadlift</b><em>about 91lb for one rep</em></div><div class=\"scale\"><i style=\"left:calc(25.897435897435894% - 2px)\"></i></div><div class=\"lv\"><span style=\"color:#F3F1EC;font-weight:800\">Beginner</span><span style=\"\">Novice</span><span style=\"\">Intermediate</span><span style=\"\">Advanced</span><span style=\"\">Elite</span></div><small class=\"sm\" style=\"display:block;margin-top:4px\">0.51 × your body weight</small></div><div class=\"lift\"><div class=\"t\"><b>Overhead press</b><em>about 116lb for one rep</em></div><div class"
+  ]
+ }
+}
