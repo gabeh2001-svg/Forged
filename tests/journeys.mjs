@@ -154,6 +154,7 @@ J.reminders=async({p})=>{await p.evaluate(()=>{S.eat=[{n:'Lunch',t:'12:30'}];S.n
  await fake(p,'settings');await wait(300);ok(await act(p,'npopen',null,'#sheet'),'no Reminders row in Settings');await wait(300);
  ok(await p.evaluate(()=>document.querySelector('#sheet h2').textContent==='Reminders'),'Reminders page didn’t open');
  const rows=await p.evaluate(()=>[...document.querySelectorAll('#sheet .rmr')].map(r=>({k:r.querySelector('.tg').dataset.i,on:r.querySelector('.tg').classList.contains('on'),nx:!!r.querySelector('.rmnx')})));
+ ok(await p.evaluate(()=>document.querySelector('#sheet .tg[data-i=meal]').closest('.rmr').querySelector('b').textContent==='Meal times'),'meal row misnamed');
  ok(rows.find(r=>r.k==='meal').nx&&rows.find(r=>r.k==='water').nx,'meal or water has no Next line');
  ok(rows.some(r=>r.k==='cyc')&&rows.some(r=>r.k==='pms'),'cycle heads-ups missing while tracking');
  await act(p,'rmt','water','#sheet');await wait(200);

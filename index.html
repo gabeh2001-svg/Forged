@@ -13520,7 +13520,7 @@ try{if(typeof WDESC!=='undefined'&&WDESC.ach){WDESC.ach[0]='Progress';WDESC.ach[
 
 const RM_SET=[
  ['workout','Workout days',()=>!!activePlan(),()=>S.trainAt&&S.trainAt!=='varies'?`Before your usual ${TRB[S.trainAt][0].toLowerCase()} session.`:'At 8am on days with a planned workout.','workout','Change training time'],
- ['meal','Change times',()=>true,()=>(S.eat||[]).length?'At each time in your eating schedule.':'Add your usual meal times first.','meal','Change times'],
+ ['meal','Meal times',()=>true,()=>(S.eat||[]).length?'At each time in your eating schedule.':'Add your usual meal times first.','meal','Change times'],
  ['water','Water',()=>true,()=>'Through the day until you reach your goal.','water','Change times'],
  ['supp','Supplements and medicines',()=>true,()=>'At each one’s time, unless you’ve ticked it off. Medicines are never named on the lock screen.','supp','Change times'],
  ['bed','Bedtime',()=>true,()=>SLP().bed?'A nudge before your bedtime.':'Set a bedtime on the Sleep page first.','sleep','Change bedtime'],
