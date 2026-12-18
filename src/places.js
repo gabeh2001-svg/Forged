@@ -24,7 +24,7 @@ export const PLACES=[
  {id:'calm-list',name:'Calm: what do you need?',tab:'timer',act:'bropen'},
  {id:'calm-session',name:'Calm session',tab:'timer',js:"brOpen('sigh',1)"},
  {id:'widgets',name:'Add a widget',tab:'home',act:'wgal'},
- {id:'goal',name:'Goal',tab:'home',act:'gopen'},
+ {id:'goal',name:'Goal',tab:'home',js:"S.goal2={type:'Lose weight',name:'Lose 5 kg',sd:addDays(today(),-30),due:addDays(today(),60),sv:85,tv:80};goalSheet()"},
  {id:'reports',name:'Reports',tab:'home',act:'reports'},
  {id:'about',name:'About Swell',tab:'home',act:'aboutsw'},
  {id:'kept',name:'Kept on this phone',tab:'home',act:'datakeep'},

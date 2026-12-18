@@ -16,7 +16,7 @@ J.tabs=async({p})=>{for(const t of ['home','diet','plan','timer']){await p.evalu
 
 J.water=async({p})=>{const before=await p.evaluate(()=>+((S.water||{})[today()]||0));ok(await act(p,'wadd',null,'#app .wd[data-id=water]'),'no add button on the Water widget');await wait(300);
  const after=await p.evaluate(()=>+((S.water||{})[today()]||0));ok(after>before,`water didn't go up (${before} -> ${after})`);
- const undo=await p.evaluate(()=>{const t=document.querySelector('.sw-pill.u button');if(t){t.click();return true}return false});ok(undo,'no Undo pill after adding water');await wait(300);
+ const undo=await p.evaluate(()=>{const t=document.querySelector('.sw-pill.u:not(.out) button');if(t){t.click();return true}return false});ok(undo,'no Undo pill after adding water');await wait(300);
  ok(await p.evaluate(()=>+((S.water||{})[today()]||0))===before,'Undo didn’t take the water back off')};
 
 // since 2.0 Phase 4 a meal is described in the one Log box: tap it, type a sentence, press Enter
@@ -97,7 +97,7 @@ J.home=async({p})=>{const q=sel=>p.evaluate(s=>document.querySelectorAll('#app '
  await p.evaluate(()=>{ED=true;render()});await wait(300);ok(await q('.grid.edit')===1,'edit mode grid');ok(await p.evaluate(()=>!!document.querySelector('[data-a=edone]')),'no Done in edit mode');
  ok(await q('.awrc')===0&&await q('.motc')===0,'no cards in edit mode');
  await p.evaluate(()=>document.querySelector('#app [data-a=rmw][data-i=goal]').click());await wait(300);ok(await p.evaluate(()=>!S.lay.some(l=>l.id==='goal')),'widget not removed');
- ok(await p.evaluate(()=>{const b=document.querySelector('.sw-pill.u button');if(b)b.click();return!!b}),'no Undo after removing a widget');await wait(300);
+ ok(await p.evaluate(()=>{const b=document.querySelector('.sw-pill.u:not(.out) button');if(b)b.click();return!!b}),'no Undo after removing a widget');await wait(300);
  ok(await p.evaluate(()=>S.lay.findIndex(l=>l.id==='goal')===2),'Undo didn’t put the widget back where it was');await p.evaluate(()=>{ED=false;render()})};
 
 // a new person's Home is chosen from their goal (four widgets); the sign-up journey itself is pinned in Phase 6
@@ -116,7 +116,7 @@ J.log=async({p})=>{await p.evaluate(()=>{const d=addDays(realToday(),-1);S.meals
  await p.evaluate(()=>document.querySelector('#sheet [data-a=lgma]').click());await wait(300);ok(await p.evaluate(()=>!!document.querySelector('#sheet [data-a=mfadd]')),'Amount should offer portions');await p.evaluate(()=>logOpen('porr'));await wait(200);
  const n0=await p.evaluate(()=>((S.meals||{})[today()]||[]).length);await p.evaluate(()=>document.querySelector('#sheet .lgr[data-a=lgm]').click());await wait(300);
  ok(await p.evaluate(()=>((S.meals||{})[today()]||[]).length)===n0+1,'one tap didn’t log it');ok(await p.evaluate(()=>!!document.querySelector('.sw-pill.u')),'no Undo after logging');
- await p.evaluate(()=>document.querySelector('.sw-pill.u button').click());await wait(300);ok(await p.evaluate(()=>((S.meals||{})[today()]||[]).length)===n0,'Undo didn’t remove it')};
+ await p.evaluate(()=>document.querySelector('.sw-pill.u:not(.out) button').click());await wait(300);ok(await p.evaluate(()=>((S.meals||{})[today()]||[]).length)===n0,'Undo didn’t remove it')};
 // the brief's measure: logging a usual food takes at most 3 taps from Home (Diet tab, Log box, the food)
 J.threetaps=async({p})=>{await p.evaluate(()=>{const d=addDays(realToday(),-1);S.meals=S.meals||{};S.meals[d]=[{n:'Porridge with banana',k:380,p:12,f:8,c:60,h:new Date().getHours()}];tab='home';render()});await wait(300);
  const n0=await p.evaluate(()=>((S.meals||{})[today()]||[]).length);let taps=0;const tap=async sel=>{const el=await p.$(sel);ok(el,'nothing to tap: '+sel);await el.click();taps++;await wait(350)};
@@ -128,7 +128,7 @@ J.drinks=async({p})=>{const st=()=>p.evaluate(()=>({w:watOn(today()),caf:((S.caf
  await p.evaluate(()=>{tab='diet';render();logOpen('cola')});await wait(200);ok(await p.evaluate(()=>!!document.querySelector('#sheet [data-a=dkopen][data-i=cola]')),'typing cola doesn’t offer the drink');
  await p.evaluate(()=>document.querySelector('#sheet [data-a=dkopen][data-i=cola]').click());await wait(250);await p.evaluate(()=>document.querySelector('#sheet [data-a=dkadd][data-i="cola|330"]').click());await wait(300);
  const a=await st();ok(a.w===b.w+330&&a.caf===b.caf+1&&a.m===b.m+1,`a can of cola should count three ways, got ${JSON.stringify([b,a])}`);
- await p.evaluate(()=>document.querySelector('.sw-pill.u button').click());await wait(300);ok(JSON.stringify(await st())===JSON.stringify(b),'Undo didn’t take it all back');
+ await p.evaluate(()=>document.querySelector('.sw-pill.u:not(.out) button').click());await wait(300);ok(JSON.stringify(await st())===JSON.stringify(b),'Undo didn’t take it all back');
  await p.evaluate(()=>{drinkOpen('wine')});await wait(200);await p.evaluate(()=>document.querySelector('#sheet [data-a=dkadd][data-i="wine|175"]').click());await wait(300);const w=await st();ok(w.w===b.w&&w.m===b.m+1,'wine should be calories, not water')};
 
 // nutrients, overview first: the week, only what stands out, the rest behind Show all
@@ -162,6 +162,22 @@ J.reminders=async({p})=>{await p.evaluate(()=>{S.eat=[{n:'Lunch',t:'12:30'}];S.n
  ok(await p.evaluate(()=>!document.querySelector('#sheet .tg[data-i=water]').closest('.rmr').querySelector('.rmnx')),'water still shows a Next line when off');
  await act(p,'rmc','pms','#sheet');await wait(200);ok(await p.evaluate(()=>S.cyc.pmsr===false&&S.cyc.rem!==false),'PMS switch changed the wrong setting');
  await act(p,'rmgo','water','#sheet');await wait(500);ok(await p.evaluate(()=>!document.querySelector('#sheet')&&FS==='water'),'Change times didn’t open Water')};
+// Timer: one rest card with sets inside, Undo for +1 set, presets, stopwatch, a saved timer made, run, edited, deleted
+J.timer=async({p})=>{await p.evaluate(()=>{tab='timer';render()});await wait(300);const t=()=>p.evaluate(()=>(S.tal||{})[today()]||0);
+ ok(await p.evaluate(()=>!!document.querySelector('#app .tmrest [data-a=tal]')&&!document.querySelector('#app [data-a=talm]')),'sets not inside the rest card');
+ await act(p,'tal');await wait(200);ok(await t()===1,'+1 set didn’t count');ok(await p.evaluate(()=>!!document.querySelector('.sw-pill.u:not(.out) button')),'no Undo after +1 set');
+ await p.evaluate(()=>document.querySelector('.sw-pill.u:not(.out) button').click());await wait(200);ok(await t()===0,'Undo didn’t take the set back');
+ await act(p,'auto');await wait(150);await act(p,'tal');await wait(150);ok(await p.evaluate(()=>T.r.run===true),'rest didn’t start after a set with auto on');await act(p,'rrs');await wait(100);
+ await act(p,'tmpre','120');await wait(150);ok(await p.evaluate(()=>T.r.ms===120000),'2:00 preset didn’t set the rest');
+ await act(p,'rgo');await wait(150);ok(await p.evaluate(()=>T.r.run&&document.querySelector('#app [data-a=rgo]').textContent==='Pause'),'rest didn’t start');await act(p,'rgo');await wait(100);ok(await p.evaluate(()=>!T.r.run),'rest didn’t pause');
+ await act(p,'sgo');await wait(250);ok(await p.evaluate(()=>T.sw.run),'stopwatch didn’t start');await act(p,'srs');await wait(100);
+ ok(await p.evaluate(()=>!document.querySelector('#app [data-a=savt]')),'form shows before New timer');
+ await act(p,'tnew');await wait(200);await p.evaluate(()=>{const s=(k,v)=>{const i=document.querySelector(`#app [data-b="N.${k}"]`);i.value=v;i.dispatchEvent(new Event('input',{bubbles:true}));i.dispatchEvent(new Event('change',{bubbles:true}))};s('n','Squat');s('s','4');s('m','2');s('c','30')});
+ await act(p,'savt');await wait(250);ok(await p.evaluate(()=>(S.timers||[]).length===1&&S.timers[0].r===150000&&!document.querySelector('#app [data-a=savt]')),'timer didn’t save or form stayed open');
+ await act(p,'runt','0');await wait(200);ok(await p.evaluate(()=>!!document.querySelector('#app .tmrun')&&TR.sets===4),'saved timer didn’t run');await act(p,'tend');await wait(150);
+ await act(p,'edt','0');await wait(200);ok(await p.evaluate(()=>!!document.querySelector('#app [data-a=xdelt]')),'no Delete while editing');
+ await act(p,'xdelt');await wait(250);ok(await p.evaluate(()=>(S.timers||[]).length===0),'timer not deleted');
+ await p.evaluate(()=>document.querySelector('.sw-pill.u:not(.out) button').click());await wait(200);ok(await p.evaluate(()=>(S.timers||[]).length===1),'Undo didn’t bring the timer back: '+await p.evaluate(()=>JSON.stringify(S.timers)+[...document.querySelectorAll('.sw-pill')].map(x=>x.className+':'+x.textContent).join(' | ')))};
 for(const [name,fn] of Object.entries(J)){if(want.length&&!want.includes(name))continue;const a=await open({seed:seedUser()});
  try{await fn(a);ok(!a.errs.length,'errors on the page: '+a.errs.slice(0,3).join(' | '));pass++;console.log(`  pass  ${name}`)}
  catch(e){failN++;console.log(`  FAIL  ${name}: ${e.message}`);try{fs.mkdirSync(path.join(os.tmpdir(),'swell-fail'),{recursive:true});await a.p.screenshot({path:path.join(os.tmpdir(),'swell-fail',name+'.png')})}catch(_){}}

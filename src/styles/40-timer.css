@@ -1,0 +1,19 @@
+/* Timer view (2.0 Phase 6): sets inside the rest card, saved timers as plain rows, the form only on request */
+#app .tmrest .tmsets{display:flex;align-items:center;gap:16px;margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.1)}
+#app .tmrest .tmsets>div{flex:1;min-width:0}
+#app .tmrest .tmsets small{display:block;color:var(--sw-text-3);font-size:13px;font-weight:600}
+#app .tmrest .tmsets b{display:block;font-family:'Archivo',system-ui,sans-serif;font-size:40px;font-weight:900;font-stretch:72%;line-height:1;font-variant-numeric:tabular-nums}
+#app .tmrest .tmsets .btn{flex:none;margin:0;min-width:132px}
+#app .tmrest .tmauto{margin-top:12px;padding:0;border:0}
+#app .tmsw .tdig{font-size:62px;text-align:center;margin:10px 0 4px}
+#app .tmlist{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+#app .tmrow{display:flex;align-items:center;gap:12px}
+#app .tmrow .ic{width:28px;flex:none;color:var(--ac)}
+#app .tmrow .tx{flex:1;min-width:0}#app .tmrow .tx b{display:block}#app .tmrow .tx small{color:var(--sw-text-3)}
+#app .tmrow .btn{flex:none;margin:0;padding:8px 14px}
+#app .tmnone{margin:0 2px 10px}
+#app .tmnew{width:100%;margin:0 0 14px}
+#app .tmform label{display:block;margin-bottom:8px}
+#app .tmform .tmdel{width:100%;margin-top:10px}
+#app .tmrun .tmact,#app .tmform .tmact{margin-top:12px}
+#app .brcard>.sm{margin:0 0 6px}

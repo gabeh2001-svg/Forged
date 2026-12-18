@@ -90,7 +90,6 @@ window.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el
 // visible delete buttons where you edit things
 {const _r=render;render=function(){_r.apply(this,arguments);try{
  if(tab==='plan'&&D&&D.eid){const c=$('#app [data-a=cancel]');if(c&&!$('#app [data-a=xdelp]'))c.insertAdjacentHTML('afterend','<button class="btn big dng" data-a="xdelp">Delete this plan</button>')}
- if(tab==='timer'&&N&&N.ei!=null){const s2=$('#app [data-a=savt]');if(s2&&!$('#app [data-a=xdelt]'))s2.insertAdjacentHTML('afterend','<button class="btn dng" data-a="xdelt" style="margin-left:8px">Delete timer</button>')}
  document.querySelectorAll('#app p.sm').forEach(p=>{if(/Swipe left to delete\.$/.test(p.textContent)&&!p.dataset.dl){p.dataset.dl=1;p.textContent=p.textContent.replace('Swipe left to delete.','Swipe left, or open it, to delete.')}})}catch(_){}}}
 {const _sh=sheet;sheet=function(h){if(h&&/data-a="smyes" data-i="(\d+)"/.test(h)){const i=h.match(/data-a="smyes" data-i="(\d+)"/)[1];h+=`<button class="glink dng" data-a="xdels" data-i="${i}" style="margin-top:10px">Delete this saved meal</button>`}return _sh.call(this,h)}}
 RELEASES.push({v:'2026.11.22',date:'22 Nov',items:[

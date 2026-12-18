@@ -21,7 +21,7 @@ const TIPS=[
  {id:'eat',t:'diet',q:'[data-a=adde]',ok:()=>Object.keys(S.meals||{}).length>=3&&!(S.eat||[]).length,h:'Eating schedule',p:'Add your usual meal times and Swell can remind you when it’s time to eat.'},
  {id:'paste',t:'plan',q:'[data-a=imp]',ok:()=>!(S.plans||[]).length,h:'Already have a plan?',p:'Tap Paste a plan and Swell builds it from your text, so you don’t have to type it all in.'},
  {id:'timer',t:'timer',q:'[data-a=tal]',ok:()=>true,h:'Counting sets',p:'Tap +1 set after each set. Turn on Auto-start rest and your rest timer begins on its own.'},
- {id:'stimer',t:'timer',q:'[data-a=savt]',ok:()=>(S.timers||[]).length===0&&(S.tal&&Object.keys(S.tal).length>0),h:'Saved timers',p:'Save your sets and rest as a timer, like an alarm, and run it in one tap next time.'}];
+ {id:'stimer',t:'timer',q:'[data-a=tnew]',ok:()=>(S.timers||[]).length===0&&(S.tal&&Object.keys(S.tal).length>0),h:'Saved timers',p:'Save your sets and rest as a timer, like an alarm, and run it in one tap next time.'}];
 let TIPT=0,TIPGAP=180000;
 function tipCheck(){if(!S.user||!S.setup||!S.setup.done||!S.tourDone||TU!=null||ED||AW||$('.ftip')||$('#sheet,#wn,#req,#lx2,#wr,#aw,#sc,#splash,#imp,#tour'))return;if(Date.now()-TIPT<20000||Date.now()-(S.tourAt||0)<TIPGAP)return;
  S.tips=S.tips||{};const tp=TIPS.find(x=>!S.tips[x.id]&&x.t===tab&&(()=>{try{return x.ok()&&document.querySelector(x.q)}catch(_){return false}})());if(!tp)return;

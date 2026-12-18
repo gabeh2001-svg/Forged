@@ -187,13 +187,10 @@ function scanFx(src){const o=document.createElement('div');o.id='sc';o.innerHTML
 const fmt=ms=>{ms=Math.max(0,Math.floor(ms));return`${String(Math.floor(ms/6e4)).padStart(2,'0')}:${String(Math.floor(ms%6e4/1e3)).padStart(2,'0')}.${String(ms%1e3).padStart(3,'0')}`};
 const swNow=()=>T.sw.acc+(T.sw.run?performance.now()-T.sw.t0:0);
 const rLeft=()=>T.r.run?Math.max(0,T.r.end-performance.now()):(T.r.left??T.r.ms);
-function timer0(){const n=(S.tal=S.tal||{})[today()]||0,r=T.r,rt=(k,l,v)=>`<label>${l}<input type="number" min="0" data-rt="${k}" value="${v}"></label>`;
- return`<h1>Timer</h1><div class="card"><h2>Sets today</h2><div class="num">${n}</div><button class="btn big on" data-a="tal">+1 set</button><div class="row"><button class="btn" data-a="talm">Minus one</button><button class="chip ${T.auto?'on':''}" data-a="auto">Auto-start rest</button></div></div>
- <div class="card"><h2>Rest timer</h2><div class="num" id="rst">${fmt(rLeft())}</div><div class="row">${rt('m','Min',Math.floor(r.ms/6e4))}${rt('s','Sec',Math.floor(r.ms%6e4/1e3))}${rt('ms','Ms',r.ms%1e3)}</div><div class="row"><button class="btn on" data-a="rgo">${r.run?ico(IC.pause):'Start rest'}</button><button class="btn" data-a="rrs">Reset</button></div></div>
- <div class="card"><h2>Stopwatch</h2><div class="num" id="swt">${fmt(swNow())}</div><div class="row"><button class="btn on" data-a="sgo">${T.sw.run?ico(IC.pause):'Start'}</button><button class="btn" data-a="srs">Reset</button></div></div>`}
+// timer0() and timer() now live in src/views/timer.js (2.0 Phase 6)
 (function tick(){const a=$('#swt'),b=$('#rst');if(a)a.textContent=fmt(swNow());if(b){b.textContent=fmt(rLeft());if(T.r.run&&rLeft()<=0){T.r.run=false;T.r.left=0;navigator.vibrate&&navigator.vibrate([200,100,200]);render()}}requestAnimationFrame(tick)})();
 document.addEventListener('change',e=>{const el=e.target;if(el.id==='fi'&&el.files&&el.files[0]){scanFx(URL.createObjectURL(el.files[0]));el.value=''}
- if(el.dataset.rt){const q=k=>+($('[data-rt='+k+']').value)||0;T.r.ms=q('m')*6e4+q('s')*1e3+q('ms');T.r.run=false;T.r.left=undefined;render()}});
+ if(el.dataset.rt){const q=k=>+(($('[data-rt='+k+']')||{}).value)||0;T.r.ms=q('m')*6e4+q('s')*1e3+q('ms');T.r.run=false;T.r.left=undefined;render()}});
 document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;const a=el.dataset.a,i=+el.dataset.i,t=today(),now=performance.now(),r=T.r;S.meals=S.meals||{};const ml=S.meals[t]=S.meals[t]||[];
  if(a==='scan'){$('#fi').click();return}
  else if(a==='msv')M.sv=!M.sv;
@@ -229,11 +226,7 @@ const hdr=()=>{const t=today(),r=realToday(),L=t===r?'Today':t===addDays(r,-1)?'
 function render(){applyBg();const a=$('#app');if(!S.user||!S.setup.done)a.innerHTML=onb();else a.innerHTML=hdr()+({home,diet,plan:planner,timer})[tab]()+nav2()}
 const mmss=ms=>`${Math.floor(ms/6e4)}:${String(Math.floor(ms%6e4/1e3)).padStart(2,'0')}`;
 const trLeft=()=>TR.run?Math.max(0,TR.end-performance.now()):TR.left;
-function timer(){let run='';
- if(TR)run=`<div class="card"><h2>${esc(TR.n||'Timer')}</h2><small>Set ${TR.set} of ${TR.sets}</small>${TR.ph==='rest'?`<div class="num" id="trt">${fmt(trLeft())}</div><small>Rest</small><div class="row"><button class="btn on" data-a="tpause" aria-label="Pause">${ico(TR.run?IC.pause:IC.play)}</button><button class="btn" data-a="tskip">Skip rest</button><button class="btn" data-a="tend">End</button></div>`:`<div class="num">Go</div><div class="row"><button class="btn on" data-a="tdone">Set done</button><button class="btn" data-a="tend">End</button></div>`}</div>`;
- const list=(S.timers||[]).map((t,i)=>`<div class="sr"><div class="del" data-a="delt" data-i="${i}">Delete</div><div class="in" data-a="runt" data-i="${i}" style="display:flex;align-items:center;gap:12px"><span style="width:28px;flex:none">${ico(IC.timer)}</span><div style="flex:1"><b>${esc(t.n||'Timer')}</b><div class="sm">${t.s} sets</div></div><span class="num" style="margin:0;font-size:30px">${mmss(t.r)}</span><button class="btn" style="margin:0;padding:8px 12px" data-a="edt" data-i="${i}">Edit</button></div></div>`).join('');
- const f=(k,l)=>`<label>${l}<input type="number" inputmode="numeric" min="0" data-b="N.${k}" value="${esc(N[k])}"></label>`;
- return run+timer0()+`<h2 style="margin:4px 2px 8px">Saved timers</h2>${list||'<p class="sm">None yet. Create one below.</p>'}<div class="card"><h2>${N.ei!=null?'Edit timer':'Create a new timer'}</h2><input placeholder="Name (e.g. Bench press)" data-b="N.n" value="${esc(N.n)}"><div class="row">${f('s','Sets')}${f('m','Rest min')}${f('c','Rest sec')}</div><button class="btn on" data-a="savt">Save timer</button></div>`}
+// (timer() moved to src/views/timer.js)
 function scanFx(src){const o=document.createElement('div');o.id='sc';o.innerHTML=`<div class="scw"><img src="${src}" alt="Label"><i class="ln"></i></div><div style="margin-top:22px">${$('#ov .ringw').outerHTML}</div><div class="hero">Looking for a label…</div>`;document.body.appendChild(o);
  const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=96;c.height=128;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,96,128);const d=x.getImageData(0,0,96,128).data,g=i=>d[i]*.3+d[i+1]*.59+d[i+2]*.11;let e=0,n=0;for(let j=0;j<127;j++)for(let i=0;i<95;i++){const p=(j*96+i)*4;if(Math.abs(g(p)-g(p+4))>45||Math.abs(g(p)-g(p+384))>45)e++;n++}
   const ok=e/n>.07;setTimeout(()=>{if(ok){o.remove();M={...M,n:M.n||'Scanned item'};render()}else{o.innerHTML='<div class="hero">Label not found. Try again?</div><div class="row" style="justify-content:center"><button class="btn on" id="rt">Try again</button><button class="btn" id="cl">Close</button></div>';$('#rt').onclick=()=>{o.remove();$('#fi').click()};$('#cl').onclick=()=>o.remove()}},2000)};im.src=src}
@@ -404,8 +397,8 @@ const TOUR=[
  {t:'plan',q:'.card',h:'Start any workout',p:'Pick a plan and day, then follow the guided session. Set the rest between sets here. It’s saved with that day.'},
  {t:'plan',q:'[data-a=newp]',h:'Your plans',p:'Build a plan with as many days as you like. Tap the circle to make a plan active, and it fills your week on Home. Tap a plan to edit it, swipe left to delete.'},
  {t:'timer',q:'.card',h:'Set counter',p:'Tap +1 after each set. Turn on auto-start rest and your rest timer begins on its own.'},
- {t:'timer',q:'.card',n:1,h:'Rest timer',p:'Set minutes, seconds and milliseconds. The pause icon holds it if you get interrupted.'},
- {t:'timer',q:'[data-a=savt]',h:'Saved timers',p:'Save sets and rest as a timer, like an alarm. Tap one to run it, tap Edit to tweak, swipe left to delete.'}];
+ {t:'timer',q:'.card',n:1,h:'Rest timer',p:'Tap a preset or set your own time under Custom. Pause holds it if you get interrupted.'},
+ {t:'timer',q:'[data-a=tnew]',h:'Your timers',p:'Save the sets and rest for an exercise. Tap one to run it, Edit to change it, or swipe left to delete.'}];
 function tourShow(){let o=$('#tour');if(TU==null||!S.user||!S.setup.done){o&&o.remove();return}
  if(!o){o=document.createElement('div');o.id='tour';document.body.appendChild(o)}
  if(TU>=TOUR.length){if(tab!=='home'){tab='home';return render()}o.innerHTML=`<div class="tbk" style="background:rgba(4,6,12,.76)"></div><div class="tcard" style="top:30vh"><h2>You’re all set</h2><p>Put your plan in once and Swell does the rest. You can replay this tour from the bottom of Home.</p><button class="btn big on" data-a="tdone2">Start using Forge</button></div>`;return}
@@ -490,8 +483,8 @@ TOUR.length=0;TOUR.push(
  {t:'plan',q:'.card',h:'Start any workout',p:'Pick a plan and day, then choose Guided or Solo. Set the rest between sets here. It’s saved with that day.'},
  {t:'plan',q:'[data-a=newp]',h:'Your plans',p:'Build a plan with as many days as you like. Tap the circle to make a plan active, and it fills your week on Home. Tap a plan to edit it, swipe left to delete.'},
  {t:'timer',q:'[data-a=tal]',h:'Your turn',p:'Tap +1 set to count a set.',base:()=>(S.tal||{})[today()]||0,ok:b=>((S.tal||{})[today()]||0)>b},
- {t:'timer',q:'.card',n:1,h:'Rest timer',p:'Set minutes, seconds and milliseconds. The pause icon holds it if you get interrupted.'},
- {t:'timer',q:'[data-a=savt]',h:'Saved timers',p:'Save sets and rest as a timer, like an alarm. Tap one to run it, tap Edit to tweak, swipe left to delete.'});
+ {t:'timer',q:'.card',n:1,h:'Rest timer',p:'Tap a preset or set your own time under Custom. Pause holds it if you get interrupted.'},
+ {t:'timer',q:'[data-a=tnew]',h:'Your timers',p:'Save the sets and rest for an exercise. Tap one to run it, Edit to change it, or swipe left to delete.'});
 function tourShow(){let o=$('#tour');if(TU==null||!S.user||!S.setup.done){o&&o.remove();TEL=null;return}
  if(!o){o=document.createElement('div');o.id='tour';document.body.appendChild(o)}
  if(TU>=TOUR.length){TEL=null;if(tab!=='home'){tab='home';return render()}o.innerHTML=`<div class="tbk" style="background:rgba(4,6,12,.76)"></div><div class="tcard" style="top:30vh"><h2>You’re all set</h2><p>Put your plan in once and Swell does the rest. You can replay this tour from the bottom of Home.</p><button class="btn big on" data-a="tdone2">Start using Swell</button></div>`;return}
@@ -837,8 +830,8 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!
  {t:'plan',q:'[data-a=newp]',h:'Your plans',p:'Build a plan with strength or cardio exercises and supersets. Tap the circle to make a plan active and it fills your week on Home. Tap a plan to edit it, swipe left to delete.'},
  {t:'plan',q:'[data-a=imp]',h:'Paste a plan',p:'Already have a plan written out? Paste it here and Swell builds it for you.'},
  {t:'timer',q:'[data-a=tal]',h:'Your turn',p:'Tap +1 set to count a set. Turn on auto-start rest and your rest timer begins on its own.',base:()=>(S.tal||{})[today()]||0,ok:b=>((S.tal||{})[today()]||0)>b},
- {t:'timer',q:'.card',n:1,h:'Rest timer',p:'Set minutes, seconds and milliseconds. The pause icon holds it if you get interrupted.'},
- {t:'timer',q:'[data-a=savt]',h:'Saved timers',p:'Save sets and rest as a timer, like an alarm. Tap one to run it, tap Edit to tweak, swipe left to delete.'})})();
+ {t:'timer',q:'.card',n:1,h:'Rest timer',p:'Tap a preset or set your own time under Custom. Pause holds it if you get interrupted.'},
+ {t:'timer',q:'[data-a=tnew]',h:'Your timers',p:'Save the sets and rest for an exercise. Tap one to run it, Edit to change it, or swipe left to delete.'})})();
 /* ---------- v17: height, required info prompt, food estimates ---------- */
 let EST=null;
 function hField(){const hu=S.setup.hu||'cm',h=+S.setup.h||0,ti=SWL.units.cmToFtIn(h).total;

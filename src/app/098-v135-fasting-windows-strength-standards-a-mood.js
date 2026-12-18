@@ -132,8 +132,7 @@ window.addEventListener('click',e=>{const el=e.target.closest('[data-a=bropen],[
  if(a==='bropen')return brSheet();if(a==='brdur'){S.brDur=+el.dataset.i;save();if($('#sheet .brl'))brSheet();else render();return}if(a==='brgo')return brOpen(el.dataset.i);if(a==='brx')return brClose();if(a==='brpow')return brPower();
  if(a==='brmd'){const t=today();S.mood=S.mood||{};(S.mood[t]=S.mood[t]||{}).m=+el.dataset.i;save();document.querySelectorAll('#br [data-a=brmd]').forEach(b=>b.classList.toggle('on',b===el));return}
  if(a==='awbr'){const k=el.dataset.i||'sigh';AW=null;awr();brOpen(k,3)}},true);
-// the Timer tab: a breathing card
-{const _r=render;render=function(){const r=_r.apply(this,arguments);try{if(tab==='timer'&&!$('#app .brcard')){const A=$('#app'),nav=A.querySelector(':scope>.nav');const h=`<div class="card brcard"><h2>Breathe</h2><p class="sm" style="margin:0 0 6px">Guided breathing to calm down, focus or wind down for sleep.</p>${brList()}</div>`;if(nav)nav.insertAdjacentHTML('beforebegin',h);else A.insertAdjacentHTML('beforeend',h)}}catch(_){}return r}}
+// the Timer tab's Breathe card is drawn by src/views/timer.js (2.0 Phase 6)
 // end of a workout: offer it, and make it the main button if the day is set to finish with breathing
 {const _d=awDoneDress;awDoneDress=function(o){_d.apply(this,arguments);try{const q=o.querySelector('.awq');if(!q||q.querySelector('[data-a=awbr]'))return;const on=AW&&AW.d&&AW.d.brth;const done=q.querySelector('[data-a=awx]');
   q.insertAdjacentHTML('beforeend',`<button class="btn big ${on?'on':''}" data-a="awbr" data-i="${on||'sigh'}">${on?'Start your breathing':'Wind down: 3 minutes of breathing'}</button>`);if(on&&done)done.classList.remove('on')}catch(_){}}}

@@ -27,5 +27,5 @@
 .sw-pill:not(.u){padding:12px 18px;justify-content:center;text-align:center}
 .sw-pill span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}.sw-pill.u span{white-space:nowrap}
 .sw-pill button{flex:none;min-height:36px;padding:8px 18px;border:0;border-radius:var(--sw-pill);background:var(--sw-text);color:#141412;font:inherit;font-weight:800;cursor:pointer}
-.sw-pill.out{animation:sw-pill-out var(--sw-dur) var(--sw-ease) forwards}
+.sw-pill.out{animation:sw-pill-out var(--sw-dur) var(--sw-ease) forwards;pointer-events:none}
 @keyframes sw-pill-in{from{opacity:0;transform:translateY(12px)}}@keyframes sw-pill-out{to{opacity:0;transform:translateY(12px)}}
