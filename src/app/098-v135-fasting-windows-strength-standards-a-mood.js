@@ -71,7 +71,7 @@ window.addEventListener('click',e=>{const el=e.target.closest('[data-a^=fst]');i
  if(a==='fstset')return fstSheet();if(a==='fstpl'){F.on=1;F.plan=el.dataset.i;F.long=null}if(a==='fstlg'){F.on=1;F.long={st:Date.now(),h:+el.dataset.i}}if(a==='fstrem')F.rem=F.rem?0:1;if(a==='fstoff'){F.on=0;F.long=null;sheet(null)}if(a==='fstend'){F.long=null;if(!F.plan)F.on=0}
  save();try{remSync&&remSync()}catch(_){}render();if($('#sheet .fstsh'))fstSheet();try{navigator.vibrate&&navigator.vibrate(6)}catch(_){}},true);
 document.addEventListener('change',e=>{if(e.target.matches&&e.target.matches('[data-fsts]')){FST().start=e.target.value||'12:00';save();try{remSync&&remSync()}catch(_){}render();fstSheet()}});
-{const _r=render;render=function(){const r=_r.apply(this,arguments);try{if(tab==='diet'&&!$('#app .fstc')){const a=$('#app>.mpdc')||$('#app>.fpc');if(a)a.insertAdjacentHTML('afterend',fstCard())}}catch(_){}return r}}
+/* Diet: arranged by src/views/diet.js (2.0 Phase 4) */
 setInterval(()=>{try{const b=$('#app [data-fstl]');if(b&&FST().on){const N=fstNow();if(N.left<=0)render();else b.textContent=fdur(N.left)}}catch(_){}},30000);
 // reminders for fasting reminders: now part of src/lib/reminders.js (2.0 Phase 2)
 {const _rs=remSig;remSig=function(){let v='';try{v=JSON.stringify(S.fast||{})}catch(_){}return _rs.apply(this,arguments)+v}}

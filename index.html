@@ -8971,11 +8971,7 @@ function mfCard(){const t=MFT.t,R=S.recipes||[],ML=mfMeals(),PL=mfProds();let ro
  return`<div class="card mfc"><div class="mfh"><span>My foods</span><div class="seg"><button class="${t==='meals'?'on':''}" data-a="mft" data-i="meals">Meals</button><button class="${t==='rec'?'on':''}" data-a="mft" data-i="rec">Recipes</button><button class="${t==='prod'?'on':''}" data-a="mft" data-i="prod">Products</button></div></div>
  ${rows||`<p class="mfe">${empty}</p>`}${more}${t==='rec'?'<div class="mfb"><button class="btn on" data-a="rcnew">New recipe</button><button class="btn" data-a="rcpaste">Paste a recipe</button></div>':''}${t==='prod'?'<div class="mfb"><button class="btn" data-a="bcgo">Scan a barcode</button></div>':''}</div>`}
 // put it on the page, in the new order
-{const _r=render;render=function(){const r=_r.apply(this,arguments);try{if(tab==='diet'&&S.nat&&NAT[S.nat]){const A=$('#app');if(A&&!A.querySelector('.mfc')){const lc=A.querySelector(':scope>.logc')||A.querySelector('.dadd');[...A.querySelectorAll(':scope>.card')].forEach(c=>{const h=c.querySelector(':scope>h2');if(h&&h.textContent.trim()==='Saved meals')c.classList.add('svd')});
- /* 2.0 Phase 4: My foods lives in the Log sheet now (search your meals, recipes and products as you type) */
- // food plan before nutrients
- const fp=A.querySelector(':scope>.fpc'),mn=A.querySelector(':scope>.mnc'),hs=[...A.querySelectorAll(':scope>.dsec')],hN=hs.find(h=>h.textContent==='Nutrition'),hP=hs.find(h=>h.textContent==='Plan ahead');
- if(fp&&hP&&mn&&hN){A.insertBefore(hP,hN);A.insertBefore(fp,hN)}}}}catch(e){}return r}}
+/* Diet: arranged by src/views/diet.js (2.0 Phase 4) */
 function mfRe(){const c=$('#app .mfc');if(c)c.outerHTML=mfCard()}
 // logging from the library
 function logFood(x,msg){const t=today();S.meals=S.meals||{};(S.meals[t]=S.meals[t]||[]).push(x);addTot(x,1);save();render();try{evalDay()}catch(_){}toast(msg||`${x.n} added to ${dLbl(t)}.`)}
@@ -11141,7 +11137,7 @@ function mpDietCard(){const t=today(),np=nextPrepFrom(t),T=tonight(t),n=tnIds(T)
  const line=np?`${np===t?'Prep today':'Next prep '+whenLbl(np).replace(/^T/,'t')}${P&&P.L.length?` · ${P.L.length} recipe${P.L.length===1?'':'s'}, ${P.portions} portions`:''}${n?` · ${n} job${n===1?'':'s'} tonight`:''}.`:'Pick a day to batch cook, and Swell lists what to make from your food plan.';
  return`<div class="card fpc mpdc"><h2>Meal prep</h2><p class="sm" style="margin:0">${line}</p><div class="fpq"><button class="btn ${np===t?'on':''}" data-a="mpopen">${np?'Open meal prep':'Set a prep day'}</button></div></div>`}
 {const _d=diet;diet=function(){const h=_d.apply(this,arguments);try{const T=document.createElement('template');T.innerHTML=h;const c=T.content.querySelector('.card.fpc');if(!c)return h;c.insertAdjacentHTML('afterend',mpDietCard());return T.innerHTML}catch(_){return h}}}
-{const _r=render;render=function(){const r=_r.apply(this,arguments);try{if(tab==='diet'){const m=$('#app>.mpdc'),f=$('#app>.fpc:not(.mpdc)');if(m&&f&&f.nextElementSibling!==m)f.after(m)}}catch(_){}return r}}
+/* Diet: arranged by src/views/diet.js (2.0 Phase 4) */
 
 /* ---------- 6. what's new ---------- */
 {const R=RELEASES.find(r=>r.v===APP_VER);if(R){const it=R.items.find(x=>x.h==='Meal prep days');if(it)it.p='Tap a free day on the calendar, then “+ Prep”, or drag a Prep tag to move it. The Meal prep widget shows what to cook and anything to do tonight, like overnight oats or defrosting.';
@@ -12045,7 +12041,7 @@ window.addEventListener('click',e=>{const el=e.target.closest('[data-a^=fst]');i
  if(a==='fstset')return fstSheet();if(a==='fstpl'){F.on=1;F.plan=el.dataset.i;F.long=null}if(a==='fstlg'){F.on=1;F.long={st:Date.now(),h:+el.dataset.i}}if(a==='fstrem')F.rem=F.rem?0:1;if(a==='fstoff'){F.on=0;F.long=null;sheet(null)}if(a==='fstend'){F.long=null;if(!F.plan)F.on=0}
  save();try{remSync&&remSync()}catch(_){}render();if($('#sheet .fstsh'))fstSheet();try{navigator.vibrate&&navigator.vibrate(6)}catch(_){}},true);
 document.addEventListener('change',e=>{if(e.target.matches&&e.target.matches('[data-fsts]')){FST().start=e.target.value||'12:00';save();try{remSync&&remSync()}catch(_){}render();fstSheet()}});
-{const _r=render;render=function(){const r=_r.apply(this,arguments);try{if(tab==='diet'&&!$('#app .fstc')){const a=$('#app>.mpdc')||$('#app>.fpc');if(a)a.insertAdjacentHTML('afterend',fstCard())}}catch(_){}return r}}
+/* Diet: arranged by src/views/diet.js (2.0 Phase 4) */
 setInterval(()=>{try{const b=$('#app [data-fstl]');if(b&&FST().on){const N=fstNow();if(N.left<=0)render();else b.textContent=fdur(N.left)}}catch(_){}},30000);
 // reminders for fasting reminders: now part of src/lib/reminders.js (2.0 Phase 2)
 {const _rs=remSig;remSig=function(){let v='';try{v=JSON.stringify(S.fast||{})}catch(_){}return _rs.apply(this,arguments)+v}}
@@ -13183,6 +13179,19 @@ setTimeout(()=>{try{xrLoad().catch(()=>{})}catch(_){}},2500);
 {const r=RELEASES.find(x=>x.v===APP_VER);if(r)r.items.splice(1,0,{i:'<path d="M4 6h16M4 12h10M4 18h7"/>',h:'A calmer Home',p:'One suggestion at a time, steadier taps with no flicker, and Undo when you take a widget off Home.'})}
 // the classic look is retired (data version 2): anyone still on it is told once, in What's new
 {const r=RELEASES.find(x=>x.v===APP_VER);if(r)r.items.splice(2,0,{i:'<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18"/>',h:'Classic Swell retired',p:'If you were on the classic look, you’re now on Basalt. Pick any look, or your own colours, in Customise look.'})}
+/* ===== src/views/diet.js: Diet, being drawn in one place (2.0 Phase 4). Step 1: one arranging step after drawing,
+   replacing three patches that each moved or inserted a card (v98 marks Saved meals, v127 keeps Meal prep under the
+   Food plan, v135 adds the Fasting card). The page's order is pinned by tests/golden (area diet); later steps move the
+   cards' own drawing here, one at a time. ===== */
+function dietArrange(){const A=$('#app');if(!A||tab!=='diet'||!S.user||!S.setup||!S.setup.done)return;
+ [...A.querySelectorAll(':scope>.card')].forEach(c=>{const h=c.querySelector(':scope>h2');if(h&&h.textContent.trim()==='Saved meals')c.classList.add('svd')});
+ {const fp=A.querySelector(':scope>.fpc'),mn=A.querySelector(':scope>.mnc'),hs=[...A.querySelectorAll(':scope>.dsec')],ttl=h=>h.dataset.t||h.textContent.trim(),hN=hs.find(h=>ttl(h)==='Nutrition'),hP=hs.find(h=>ttl(h)==='Plan ahead');if(fp&&hP&&mn&&hN){A.insertBefore(hP,hN);A.insertBefore(fp,hN)}}
+ const m=A.querySelector(':scope>.mpdc'),f=A.querySelector(':scope>.fpc:not(.mpdc)');if(m&&f&&f.nextElementSibling!==m)f.after(m);
+ if(!A.querySelector('.fstc')){const at=A.querySelector(':scope>.mpdc')||A.querySelector(':scope>.fpc');if(at)try{at.insertAdjacentHTML('afterend',fstCard())}catch(_){}}
+ // a heading with nothing visible under it is hidden (as v137 does on every page; here after the moves above, before folding)
+ A.querySelectorAll(':scope>h3.dsec').forEach(h=>{let n=h.nextElementSibling;while(n&&(n.offsetParent===null&&!n.classList.contains('fhid')&&!n.matches('.nav,.navfade')))n=n.nextElementSibling; /* folded cards still count as content */h.classList.toggle('emp',!n||n.matches('h3.dsec,.nav,.navfade'))})
+ try{foldApply()}catch(_){}} // folding last, so cards added here fold with their section
+{const _r=render;render=function(){const r=_r.apply(this,arguments);try{dietArrange()}catch(_){}return r}}
 /* ===== src/views/drinks.js: one way to log a drink (2.0 Phase 4). A drink is logged once and counts towards water,
    caffeine and food as it should (src/lib/drinks.js). Coffee, tea and energy drinks open the coffee builder, which
    already counts all three. Two taps for anything else: the drink, then its size; Undo takes it all back.

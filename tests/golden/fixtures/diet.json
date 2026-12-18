@@ -133,5 +133,140 @@
    "wrm"
   ],
   "hero": "Left today1,300800 of 2,100 kcalProtein52 / 140gFat26 / 70gCarbs75 / 230gNo sugar figures yet today. Food you scan or describe adds them.Fibre6 / 30gEdit goalsWork out my goals"
+ },
+ "sections folded": {
+  "cards": [
+   [
+    "div",
+    "hdr",
+    ""
+   ],
+   [
+    "h1",
+    "",
+    ""
+   ],
+   [
+    "div",
+    "card.dp",
+    "Left today"
+   ],
+   [
+    "h3",
+    "dsec",
+    "Today"
+   ],
+   [
+    "div",
+    "card.dadd",
+    "Add food"
+   ],
+   [
+    "div",
+    "card.svd2",
+    "Saved for later"
+   ],
+   [
+    "div",
+    "card.logc",
+    "Today’s food · 2"
+   ],
+   [
+    "h3",
+    "dsec.emp",
+    "Plan ahead"
+   ],
+   [
+    "h3",
+    "dsec",
+    "Nutrition"
+   ],
+   [
+    "div",
+    "card.mnc",
+    "Nutrients"
+   ],
+   [
+    "div",
+    "card.fpc",
+    "Food plan"
+   ],
+   [
+    "div",
+    "card.fpc.mpdc",
+    "Meal prep"
+   ],
+   [
+    "div",
+    "card.fstc",
+    "Fasting"
+   ],
+   [
+    "div",
+    "card.rcl",
+    "Recipes"
+   ],
+   [
+    "div",
+    "card.svd",
+    "Saved meals"
+   ],
+   [
+    "h3",
+    "dsec",
+    "Body and habits"
+   ],
+   [
+    "div",
+    "card",
+    "Diet reports"
+   ],
+   [
+    "div",
+    "card.dacc",
+    "Body metrics"
+   ],
+   [
+    "div",
+    "card.dacc.eat",
+    "Eating schedule"
+   ]
+  ],
+  "actions": [
+   "adde",
+   "addm",
+   "bcgo",
+   "delm",
+   "dels",
+   "dgoals",
+   "dscgo",
+   "dsclr",
+   "eostart",
+   "estopen",
+   "fpopen",
+   "fpskip",
+   "fstset",
+   "ics",
+   "lgcam",
+   "lgopen",
+   "mnv",
+   "mpopen",
+   "msv",
+   "pgset",
+   "rcnew",
+   "rcpick",
+   "rtgo",
+   "rtsvopen",
+   "scan",
+   "smask",
+   "smpic",
+   "stk",
+   "sugx",
+   "tab",
+   "vd",
+   "wkpn",
+   "wrm"
+  ],
+  "hero": "Left today1,300800 of 2,100 kcalProtein52 / 140gFat26 / 70gCarbs75 / 230gNo sugar figures yet today. Food you scan or describe adds them.Fibre6 / 30gEdit goalsWork out my goals"
  }
 }

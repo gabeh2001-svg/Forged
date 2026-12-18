@@ -59,11 +59,7 @@ function mfCard(){const t=MFT.t,R=S.recipes||[],ML=mfMeals(),PL=mfProds();let ro
  return`<div class="card mfc"><div class="mfh"><span>My foods</span><div class="seg"><button class="${t==='meals'?'on':''}" data-a="mft" data-i="meals">Meals</button><button class="${t==='rec'?'on':''}" data-a="mft" data-i="rec">Recipes</button><button class="${t==='prod'?'on':''}" data-a="mft" data-i="prod">Products</button></div></div>
  ${rows||`<p class="mfe">${empty}</p>`}${more}${t==='rec'?'<div class="mfb"><button class="btn on" data-a="rcnew">New recipe</button><button class="btn" data-a="rcpaste">Paste a recipe</button></div>':''}${t==='prod'?'<div class="mfb"><button class="btn" data-a="bcgo">Scan a barcode</button></div>':''}</div>`}
 // put it on the page, in the new order
-{const _r=render;render=function(){const r=_r.apply(this,arguments);try{if(tab==='diet'&&S.nat&&NAT[S.nat]){const A=$('#app');if(A&&!A.querySelector('.mfc')){const lc=A.querySelector(':scope>.logc')||A.querySelector('.dadd');[...A.querySelectorAll(':scope>.card')].forEach(c=>{const h=c.querySelector(':scope>h2');if(h&&h.textContent.trim()==='Saved meals')c.classList.add('svd')});
- /* 2.0 Phase 4: My foods lives in the Log sheet now (search your meals, recipes and products as you type) */
- // food plan before nutrients
- const fp=A.querySelector(':scope>.fpc'),mn=A.querySelector(':scope>.mnc'),hs=[...A.querySelectorAll(':scope>.dsec')],hN=hs.find(h=>h.textContent==='Nutrition'),hP=hs.find(h=>h.textContent==='Plan ahead');
- if(fp&&hP&&mn&&hN){A.insertBefore(hP,hN);A.insertBefore(fp,hN)}}}}catch(e){}return r}}
+/* Diet: arranged by src/views/diet.js (2.0 Phase 4) */
 function mfRe(){const c=$('#app .mfc');if(c)c.outerHTML=mfCard()}
 // logging from the library
 function logFood(x,msg){const t=today();S.meals=S.meals||{};(S.meals[t]=S.meals[t]||[]).push(x);addTot(x,1);save();render();try{evalDay()}catch(_){}toast(msg||`${x.n} added to ${dLbl(t)}.`)}

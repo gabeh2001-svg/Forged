@@ -117,7 +117,7 @@ function mpDietCard(){const t=today(),np=nextPrepFrom(t),T=tonight(t),n=tnIds(T)
  const line=np?`${np===t?'Prep today':'Next prep '+whenLbl(np).replace(/^T/,'t')}${P&&P.L.length?` · ${P.L.length} recipe${P.L.length===1?'':'s'}, ${P.portions} portions`:''}${n?` · ${n} job${n===1?'':'s'} tonight`:''}.`:'Pick a day to batch cook, and Swell lists what to make from your food plan.';
  return`<div class="card fpc mpdc"><h2>Meal prep</h2><p class="sm" style="margin:0">${line}</p><div class="fpq"><button class="btn ${np===t?'on':''}" data-a="mpopen">${np?'Open meal prep':'Set a prep day'}</button></div></div>`}
 {const _d=diet;diet=function(){const h=_d.apply(this,arguments);try{const T=document.createElement('template');T.innerHTML=h;const c=T.content.querySelector('.card.fpc');if(!c)return h;c.insertAdjacentHTML('afterend',mpDietCard());return T.innerHTML}catch(_){return h}}}
-{const _r=render;render=function(){const r=_r.apply(this,arguments);try{if(tab==='diet'){const m=$('#app>.mpdc'),f=$('#app>.fpc:not(.mpdc)');if(m&&f&&f.nextElementSibling!==m)f.after(m)}}catch(_){}return r}}
+/* Diet: arranged by src/views/diet.js (2.0 Phase 4) */
 
 /* ---------- 6. what's new ---------- */
 {const R=RELEASES.find(r=>r.v===APP_VER);if(R){const it=R.items.find(x=>x.h==='Meal prep days');if(it)it.p='Tap a free day on the calendar, then “+ Prep”, or drag a Prep tag to move it. The Meal prep widget shows what to cook and anything to do tonight, like overnight oats or defrosting.';

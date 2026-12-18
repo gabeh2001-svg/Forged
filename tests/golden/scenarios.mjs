@@ -120,7 +120,7 @@ const DIET_RUN=String(function(){
  const acts=[...new Set([...document.querySelectorAll('#app [data-a]')].map(e=>e.dataset.a))].sort();
  return{cards:out,actions:acts,hero:(document.querySelector('#app .dp')||{}).textContent.replace(/\s+/g,' ').trim().slice(0,200)}});
 export const AREAS={
- diet:[{name:'a day with food',clock:'2026-12-17T13:10:00Z',run:DIET_RUN}],
+ diet:[{name:'a day with food',clock:'2026-12-17T13:10:00Z',run:DIET_RUN},{name:'sections folded',clock:'2026-12-17T13:10:00Z',run:DIET_RUN.replace("S.fold={'diet:Nutrition':0,'diet:Body and habits':0}","S.fold={}")}],
  reminders:[
   {name:'winter morning',clock:'2026-12-17T07:10:00Z',run:REMIND_RUN},
   {name:'late evening',clock:'2026-12-17T23:30:00Z',run:REMIND_RUN},
