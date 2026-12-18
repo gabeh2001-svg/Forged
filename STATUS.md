@@ -21,8 +21,8 @@ Last updated 17/12/2026. Live: 12 Dec release (v144). Pending: version 2.0 (Phas
 ## Decisions
 See CLAUDE.md, "Version 2.0 overhaul (decided 17/12/2026)".
 
-## Every-screen check, first full run (17/12/2026)
-360 screens, no page errors, 60 distinct problems for Phase 3 onwards. Biggest: section headings and their folded summaries are 2.9:1 contrast in the four light looks (matcha, coconut, flamingo, pistachio); "Make this a meal prep day" 3.5:1 and wraps; "Drag to turn" 4.0:1; 36 lines leave one word alone; several buttons wrap at 375 px (cycle "My period started today", food-goal chips).
+## Every-screen check (18/12/2026)
+The first run's light-look contrast failures were a test artifact: the test named a look without setting its page colour (the app always does both). Fixed in `tests/lib/app.mjs`. Real full run: 56 distinct problems, none of them page errors: mostly single words left alone on a line, buttons wrapping at 375 px (cycle "My period started today", food-goal chips), "Make this a meal prep day" contrast. Seen by eye in the light looks and missed by the check: the tip bubble's title is dark on dark, and the bottom bar's labels are faint.
 
 ## Known issues
 - The recovering-muscles warning (v136) is built but never shown: only nature looks use the workout card, and the Home widget drops the warning. To fix in Phase 5.

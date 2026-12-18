@@ -25,5 +25,7 @@ export async function open({viewport={width:390,height:844},seed=seedUser(),prev
  const p=await ctx.newPage();if(clock)await p.clock.setFixedTime(new Date(clock));p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error'&&!/Failed to load resource|ERR_|net::/.test(m.text()))errs.push('console: '+m.text())});
  await p.goto(host+'/');await p.waitForTimeout(1800);
  // clear anything that pops up on open (what's new, questions, offers) so journeys start on a calm Home
+ // a look is picked the way the app picks it (natSet also sets the page tone and colours), not just named
+ await p.evaluate(()=>{try{if(S.nat&&typeof NAT!=='undefined'&&NAT[S.nat]&&!S.tone)natSet(S.nat)}catch(_){}});
  await p.evaluate(()=>{document.querySelectorAll('#wn,#req,#splash').forEach(e=>e.remove());document.body.classList.remove('spon');try{sheet(null)}catch(_){}});await p.waitForTimeout(300);
  return {browser,ctx,p,errs,host,async close(){if(browser)await browser.close()}}}
