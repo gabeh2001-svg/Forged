@@ -92,48 +92,8 @@ const wk7=f=>{const t=realToday();return[...Array(7)].map((_,i)=>f(addDays(t,i-6
 
 /* ---------- 4. dressing each page ---------- */
 let FSLAST=null;
-function fsDress(){const k=FS,o=$('#fs'),w=o&&o.querySelector('.fsw');if(!w||!/^(water|caf|sleep|supp)$/.test(k)||w.dataset.v112)return;w.dataset.v112=1;w.classList.add('fsp');
- const mv=(from,to,sel)=>{from.querySelectorAll(sel).forEach(e=>{if(e.parentElement===from||from.contains(e))to.appendChild(e)})};
- let hero=null,p=0;
- try{
- if(k==='water'){const old=w.querySelector('.wtop'),g=watGoal(),ml=watOn();p=g?ml/g:0;
-  old.insertAdjacentHTML('beforebegin',fhero(k,p,{liq:1,c1:'#7cc4ff',c2:'#2f63d6',arc:'#7cc4ff',mid:Math.round(Math.min(p,9.99)*100)+'%'},`${L1(ml)}<small>of ${L1(g)} L</small>`,esc(watLeft()),ml>g?`${L1(ml-g)} L over your goal`:''));
-  hero=old.previousElementSibling;const A=hero.querySelector('.fha');mv(old,A,':scope>.rowm,:scope>.chips');old.remove();
-  const vals=wk7(d=>+((S.water||{})[d]||0)+(d===today()?Math.max(0,ml-+((S.water||{})[d]||0)):0)),gs=wk7(d=>watGoal(d)),hit=vals.filter((v,i)=>v>=gs[i]).length,av=vals.reduce((a,b)=>a+b,0)/7;
-  hero.insertAdjacentHTML('afterend',fweek('This week',`${hit} of 7 on goal`,vals,g,'#7cc4ff',[[`${L1(av)} L`,'Average a day'],[`${L1(Math.max(...vals))} L`,'Best day'],[`${hit}/7`,'Days on goal']],v=>L1(v)+' L',gs))}
- if(k==='caf'){const old=[...w.querySelectorAll(':scope>.card')].find(c=>c.querySelector('.cafw'));const L=cafLog(today()),tot=L.reduce((a,x)=>a+x.mg,0),lim=cafLim()||400;p=tot/lim;
-  const sp=[...old.querySelectorAll('.ct>span')].map(s=>s.textContent);
-  old.insertAdjacentHTML('beforebegin',fhero(k,p,{liq:1,c1:'#b07a50',c2:'#4a2814',crema:'#d9b48a',arc:'#d9a874',mid:Math.round(Math.min(p,9.99)*100)+'%'},`${Math.round(tot)}<small>of ${lim} mg</small>`,esc(sp[0]||''),esc(sp[1]||'')));
-  hero=old.previousElementSibling;const A=hero.querySelector('.fha');mv(old,A,':scope>.rowm,:scope>.glink');old.remove();
-  const vals=wk7(d=>cafLog(d).reduce((a,x)=>a+x.mg,0)),over=vals.filter(v=>v>lim).length,dn=vals.filter(v=>v>0).length,av=dn?vals.reduce((a,b)=>a+b,0)/dn:0;
-  const plan=[...w.querySelectorAll(':scope>.card')].find(c=>/Your plan for today/.test(c.textContent));(plan||hero).insertAdjacentHTML('afterend',fweek('This week',`Guide ${lim} mg`,vals,lim,'#d9a874',[[`${Math.round(av)} mg`,'Average on days you had some'],[`${over}`,'Days over your guide'],[`${dn}/7`,'Days with caffeine']],v=>v+' mg'))}
- if(k==='sleep'){const old=[...w.querySelectorAll(':scope>.card')].find(c=>c.querySelector('.slt'));const sl=SLP(),goal=+sl.goal||480,Lt=slpLast(),mins=Lt&&Lt.n.b>Lt.n.a?Lt.n.b-Lt.n.a:0;p=goal?mins/goal:0;
-  const dur=old.querySelector('.dur')?.textContent||'',tm=old.querySelector('.tm')?.textContent||'',gd=old.querySelector('.gd')?.textContent||'';
-  old.insertAdjacentHTML('beforebegin',fhero(k,p,{liq:0,c1:'#9b9cff',arc:'#9b9cff',mid:Math.round(Math.min(p,9.99)*100)+'%',midS:'OF GOAL'},mins?esc(dur).replace(/(\d+)h\s*(\d+)m/,'$1<small>h</small> $2<small>m</small>'):'<small>Last night</small>',mins?esc(tm):'Not logged yet',mins?esc(gd):''));
-  hero=old.previousElementSibling;const A=hero.querySelector('.fha');mv(old,A,':scope>.sbar2,:scope>.sticks,:scope>.slh');old.remove();
-  const wkc=[...w.querySelectorAll(':scope>.card')].find(c=>/This week/.test(c.querySelector('h2')?.textContent||''));
-  const vals=wk7(d=>{const x=(S.sleep||{})[d];return x&&x.b>x.a?x.b-x.a:0}),dn=vals.filter(v=>v>0),av=dn.length?dn.reduce((a,b)=>a+b,0)/dn.length:0,hm=v=>`${Math.floor(v/60)}h ${String(Math.round(v%60)).padStart(2,'0')}m`;
-  const nw=document.createElement('div');nw.innerHTML=fweek('This week',av?`Average ${hm(av)}`:'',vals,goal,'#9b9cff',[[av?hm(av):'—','Average a night'],[`${vals.filter(v=>v>=goal).length}/7`,'Nights on goal'],[dn.length?hm(Math.max(...dn)):'—','Longest']],hm);
-  if(wkc)wkc.replaceWith(nw.firstElementChild);else hero.after(nw.firstElementChild)}
- if(k==='supp'){const d=today(),due=supDue(d),tk=supTaken(d),n=due.filter(x=>tk.includes(x.id)).length;p=due.length?n/due.length:0;const nxt=due.find(x=>!tk.includes(x.id));
-  const list=[...w.querySelectorAll(':scope>.card')].find(c=>c.querySelector('.sprow'));
-  (list||w.querySelector('h1')).insertAdjacentHTML(list?'beforebegin':'afterend',fhero(k,p,{liq:0,c1:'var(--ac)',arc:'var(--ac)',mid:due.length?`${n}/${due.length}`:'0'},due.length?`${n}<small>of ${due.length} taken</small>`:'Nothing due',due.length?(n===due.length?'All done for today.':nxt?`Next: ${esc(nxt.n)}${supTime(nxt)?' at '+esc(hm12(toMin(supTime(nxt)))):''}`:''):'Add what you take and Swell keeps track.',''));
-  hero=(list||w.querySelector('h1')).nextElementSibling===null?null:(list?list.previousElementSibling:w.querySelector('h1').nextElementSibling);
-  const ab=w.querySelector(':scope>[data-a=spadd]');if(ab&&list){ab.classList.remove('big');ab.style.margin='12px 0 0';ab.classList.add('spadd2');list.appendChild(ab)}
-  const vals=wk7(dd=>{const du=supDue(dd).length;return du?((S.supl||{})[dd]||[]).filter(id=>supDue(dd).some(x=>x.id===id)).length/du*100:0}),full=vals.filter(v=>v>=100).length;let sk=0;for(let i=6;i>=0;i--){if(vals[i]>=100)sk++;else if(i<6)break}
-  const sub=w.querySelector(':scope>.sub2');sub&&sub.remove();
-  const anchor=list||hero;anchor&&anchor.insertAdjacentHTML('afterend',fweek('This week',`${full} of 7 complete`,vals,100,'var(--ac)',[[`${Math.round(vals.reduce((a,b)=>a+b,0)/7)}%`,'Taken this week'],[`${full}/7`,'Full days'],[`${sk}`,sk===1?'Day in a row':'Days in a row']],v=>Math.round(v)+'%'))}
- }catch(err){console.warn('fsDress',err)}
- // settings: gathered into one card
- const keepCard=c=>/How did you sleep|What’s caffeine for today/.test(c.querySelector('h2')?.textContent||'');
- const S2=[...w.querySelectorAll(':scope>.card.fset')].filter(c=>!keepCard(c));
- if(S2.length){const box=document.createElement('div');box.className='card fset fset2';S2.forEach(c=>{const g=document.createElement('div');g.className='fg';const h=c.querySelector(':scope>h2');if(h){const h3=document.createElement('h3');h3.textContent=h.textContent;g.appendChild(h3);h.remove()}while(c.firstChild)g.appendChild(c.firstChild);box.appendChild(g)});
-  const lab=document.createElement('p');lab.className='fsec';lab.textContent='Settings';S2[0].before(lab);lab.after(box);S2.forEach(c=>c.remove());
-  const bg=w.querySelector(':scope>[data-a=bedgo]');if(bg&&hero){bg.classList.remove('big');bg.style.margin='14px 0 0';bg.style.width='100%';hero.querySelector('.fha').appendChild(bg)}}
- // long helper text: two lines, tap for the rest
- w.querySelectorAll('.card p.sm, .npr small').forEach(e=>{if(e.closest('.fhero,.fwk'))return;if((e.textContent||'').length>80)e.classList.add('clp')});
- if(FSLAST!==k&&!MRM())w.classList.add('fsin');FSLAST=k;gzGo(k,p)}
-{const _f=fsr;fsr=function(){const r=_f.apply(this,arguments);try{fsDress()}catch(e){console.warn(e)}return r}}
+/* fsDress(): now src/views/pages.js (2.0 Phase 7) */
+/* (pages arrive finished; fsr does the entrance) (2.0 Phase 7) */
 {const _c=fsClose;fsClose=function(){FSLAST=null;return _c.apply(this,arguments)}}
 document.addEventListener('click',e=>{const c=e.target.closest('#fs .clp');if(c&&!e.target.closest('button,a,input')){c.classList.toggle('open')}});
 

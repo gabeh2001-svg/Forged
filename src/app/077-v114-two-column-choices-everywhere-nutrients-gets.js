@@ -43,12 +43,7 @@ function chipGrid(root){(root||document).querySelectorAll('.chips:not([data-g2])
 {let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;try{chipGrid()}catch(_){}})}).observe(document.body,{childList:true,subtree:true})}
 
 /* ---------- 2. hero actions: equal buttons; water and caffeine ---------- */
-{const _d=fsDress;fsDress=function(){const r=_d.apply(this,arguments);try{const w=$('#fs .fsw');if(!w)return r;
- if(FS==='water'){const A=w.querySelector('.fhero .fha'),ch=A&&A.querySelector('.chips'),mb=A&&A.querySelector('.mbtn');if(ch&&mb&&!ch.querySelector('[data-tk1]')){const b=document.createElement('button');b.className='chip';b.dataset.a=mb.dataset.a;b.dataset.i=mb.dataset.i;b.dataset.tk1=1;b.textContent='Take one off';const em=ch.querySelector('[data-a=wempty]');em?ch.insertBefore(b,em):ch.appendChild(b)}
-  const el=w.querySelector('.card.elc');if(el&&!el.classList.contains('elc2')){el.classList.add('elc2');el.querySelectorAll(':scope>p.sm').forEach(p=>p.remove());const h=el.querySelector('h2');h&&h.insertAdjacentHTML('afterend','<p class="elx">Long or sweaty session, or a hot day? A little salt in your drink helps your body hold on to the water.</p>');const sb=el.querySelector('[data-a=elxscan]');if(sb){sb.textContent='Scan a pack'}}}
- if(FS==='caf'){const A=w.querySelector('.fhero .fha'),gl=A&&A.querySelector('.glink'),mb=A&&A.querySelector('.mbtn');if(gl&&!gl.classList.contains('as-btn')){gl.classList.add('as-btn');gl.textContent='+ Tea, pre-workout or other'}
-  if(mb&&!A.querySelector('[data-rmlast]')){A.insertAdjacentHTML('beforeend',`<button class="glink" data-rmlast="1" data-a="${mb.dataset.a}" style="display:block;margin:10px auto 0;font-size:14px">Remove the last drink</button>`)}}
- chipGrid(w)}catch(e){console.warn(e)}return r}}
+/* a page wrapper, now part of src/views/pages.js (2.0 Phase 7) */
 
 /* ---------- 3. shops: one wide bar, a small add pill ---------- */
 {const fix=()=>{document.querySelectorAll('.fpst [data-a=shnew],.shc [data-a=shnew]').forEach(b=>{if(!b.classList.contains('addst')){b.classList.add('addst');b.textContent='+ Add shop'}})};new MutationObserver(()=>{try{fix()}catch(_){}}).observe(document.body,{childList:true,subtree:true})}

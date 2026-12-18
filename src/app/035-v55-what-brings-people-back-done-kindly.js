@@ -106,8 +106,7 @@ const DVOL={espresso:[30],americano:[250,350],flatwhite:[180],latte:[300,380],ca
 {const _ca=cafAdd;cafAdd=function(x){_ca.apply(this,arguments);try{if(x&&x.ml){const L=cafLog(today()),e=L[L.length-1];if(e&&!e.ml){e.ml=x.ml;save();render();if(FS)fsr()}}}catch(_){}}}
 const cafWat=d=>WAT().cafw===false?0:cafLog(d||today()).reduce((a,x)=>a+(+x.ml||0),0);
 {const _w=watOn;watOn=d=>_w(d)+cafWat(d)}
-{const _wv=waterV;waterV=function(){const h=_wv.apply(this,arguments),c=cafWat(),on=WAT().cafw!==false;
- return h+`<div class="card fset"><div class="npr"><div><b>Count coffee and tea</b><small>${on?(c?`Today’s total includes ${L1(c)} L from coffee and tea.`:'Coffee and tea you log will count towards your water.'):'Only water you log counts.'} Moderate coffee hydrates about as well as water.</small></div><button class="tg ${on?'on':''}" data-a="cafw" role="switch" aria-checked="${on}" aria-label="Count coffee and tea towards water"></button></div></div>`}}
+/* a page wrapper, now part of src/views/pages.js (2.0 Phase 7) */
 window.addEventListener('click',e=>{const el=e.target.closest('[data-a=cafw]');if(!el)return;e.stopImmediatePropagation();const w=WAT();w.cafw=w.cafw===false?true:false;save();render();if(FS)fsr()},true);
 
 /* ---------- the right moment for each: after the opening, one at a time, never over something else ---------- */

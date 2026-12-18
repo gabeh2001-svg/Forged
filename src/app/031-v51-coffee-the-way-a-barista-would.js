@@ -100,11 +100,7 @@ window.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el
 // one tap for your regular, on the widget and on the page
 {const _nw=newW;newW=function(l){let h=_nw.apply(this,arguments);if(l.id!=='caf')return h;const r=CAFP().reg;if(!r)return h;const nm=DRK[r.type]?DRK[r.type].n:'Coffee';
  return h.replace('<button class="btn on" data-a="dago" data-i="coffee">+ Coffee</button>',`<button class="btn on" data-a="careg">+ ${esc(nm)}</button>`).replace('<span>Last caffeine by ','<span>Last by ')}}
-{const _cv=cafV;cafV=function(){let h=_cv.apply(this,arguments);const r=CAFP().reg;
- if(r){const v=daCalc({...r});h=h.replace('<div class="row2" style="margin-top:14px"><button class="btn on" data-a="dago" data-i="coffee">+ Coffee</button><button class="btn" data-a="dago" data-i="energy">+ Energy drink</button></div><button class="glink" data-a="dago" data-i="other" style="margin-top:6px">Tea, pre-workout or something else</button>',
-  `<div class="row2" style="margin-top:14px"><button class="btn on" data-a="careg">+ ${esc(DRK[r.type].n)}</button><button class="btn" data-a="dago" data-i="coffee">Other drink</button></div><p class="sm" style="margin:8px 2px 0">Your regular: ${esc(v.n.toLowerCase())}, ${v.mg} mg. Tea and energy drinks are under Other drink.</p><button class="glink" data-a="caregc" style="margin-top:6px">Change my regular</button>`)}
- // the sleep-friendly label sits inside its band instead of over the line
- return h}}
+/* a page wrapper, now part of src/views/pages.js (2.0 Phase 7) */
 
 /* ---------- reminder switches only ask about themselves ---------- */
 function pushNeed(){const st=pushState();if(st==='on')return;const msg={off:'Allow notifications so Swell can send this reminder.',blocked:'Notifications are switched off for Swell in your phone’s settings. Turn them on there and this reminder will start.',home:'Add Swell to your Home Screen and open it from there to get reminders.',none:'This phone or browser can’t show notifications. iPhones need iOS 16.4 or later.'}[st];
@@ -118,7 +114,7 @@ function pushNeed(){const st=pushState();if(st==='on')return;const msg={off:'All
  let left=lim-L.reduce((a,x)=>a+x.mg,0);
  P.forEach(p=>{if(p.done||p.skip)return;if(p.t<now-60){p.missed=1;return}p.mg=Math.min(p.mg,Math.max(0,left));if(p.mg<40){p.skip=1;p.why='You’ve already had most of today’s caffeine, so skip this one.'}else left-=p.mg});
  return P}}
-{const _cv=cafV;cafV=function(){let h=_cv.apply(this,arguments);return h.replace(/<text x="4" y="[\d.-]+" font-size="9.5" fill="rgba\(199,214,255,.75\)">Sleep-friendly level<\/text>/,'').replace('Solid line: what you’ve had. Dashed: your plan for the rest of the day.','Solid line: what you’ve had. Dashed: your plan for the rest of the day. Below the blue band is little enough not to affect sleep.')}}
+/* a page wrapper, now part of src/views/pages.js (2.0 Phase 7) */
 
 // (closing the sheet after a one-off reminder is set now lives on the Reminders page)
 

@@ -92,7 +92,7 @@ function supMissed(){const t=realToday();if(today()!==t)return null;const y=addD
  return SUP().list.find(x=>x.days&&x.days.length&&x.days.length<7&&x.days.includes(dy)&&!x.days.includes(dt)&&!tk.includes(x.id)&&!skip.includes(x.id)&&!((S.supmk||{})[t]||[]).includes(x.id))||null}
 const smkRow=x=>`<div class="smk"><span><b>Missed ${esc(x.n)} yesterday</b>Take it today instead?</span><button class="btn on" data-a="smktake" data-i="${x.id}">Take today</button><button class="x" data-a="smkskip" data-i="${x.id}" aria-label="No thanks">×</button></div>`;
 {const _sd=supDue;supDue=function(d){const L=_sd.apply(this,arguments),mk=(S.supmk||{})[d]||[];SUP().list.forEach(x=>{if(mk.includes(x.id)&&!L.includes(x))L.push(x)});return L}}
-{const _sv=suppV;suppV=function(){const h=_sv.apply(this,arguments),mk=supMissed();return mk?h.replace('<div class="card">',`<div class="card">${smkRow(mk)}`):h}}
+/* a page wrapper, now part of src/views/pages.js (2.0 Phase 7) */
 // days and own-time switch change in place, so the sheet doesn't jump
 function seRefresh(){const c=$('#sheet .mwc');if(!c||!SE)return seSheet();const tmp=document.createElement('div');const _s=sheet;
  sheet=h=>{tmp.innerHTML=h};try{seSheet()}finally{sheet=_s}c.innerHTML=tmp.innerHTML}

@@ -226,7 +226,7 @@ function elxCard(){const E=ELX(),L=E.log[today()]||[],tot=L.reduce((a,x)=>{a.na+
  ${E.p.length?`<div class="elp">${E.p.map(x=>`<button data-a="elxp" data-i="${x.id}">${esc(x.n)}<small>Per ${ELU[x.u||'sachet'][0]}: ${elxDesc(x)}</small></button>`).join('')}</div>`:''}
  <div class="row2"><button class="btn" data-a="elxscan">${ico('<path d="M4 6v12M7 6v12M10 6v12M14 6v12M16 6v12M20 6v12"/>')} Scan a pack or tub</button><button class="btn" data-a="elxman">Add by hand</button></div>
  <p class="sm" style="margin:8px 2px 0">Worth it after long or very sweaty sessions. For under an hour, water does the job. The drink still counts towards your water.</p></div>`}
-{const _w=waterV;waterV=function(){const h=_w.apply(this,arguments);try{const k=h.indexOf('<div class="card fset"><h2>Your goal</h2>');if(k>=0)return h.slice(0,k)+elxCard()+h.slice(k)}catch(_){}return h+elxCard()}}
+/* a page wrapper, now part of src/views/pages.js (2.0 Phase 7) */
 let ELD=null;// the product being added or edited
 const elxGuess=p=>{const s=`${p.n||''} ${p.ss||''} ${p.q||''}`.toLowerCase();return/tab/.test(s)?'tab':/sachet|stick|pouch/.test(s)?'sachet':/tub|powder|\d+\s*g\b/.test(s)?'scoop':'sachet'};
 function elxFrom(p){const sg=+p.sg||0,a=p.mi100||{},s=p.mis||{},per=k=>s[k]!=null?s[k]:a[k]!=null&&sg?a[k]*sg/100:null,k=p.ks!=null?p.ks:p.k100!=null&&sg?p.k100*sg/100:0;
@@ -275,7 +275,7 @@ const trainDay=d=>{try{ensureSched()}catch(_){}return!!(activePlan()&&S.sch&&S.s
 window.addEventListener('pointerdown',e=>{const el=e.target.closest('#sheet [data-a=seday]');if(!el||!SE||!SE.x.train)return;SE.x.train=false;const t=$('#sheet [data-a=setr]');if(t){t.classList.remove('on');t.setAttribute('aria-pressed','false')}},true);
 window.addEventListener('click',e=>{const el=e.target.closest('#sheet [data-a=setr]');if(!el||!SE)return;e.stopImmediatePropagation();e.preventDefault();SE.x.train=!SE.x.train;if(SE.x.train)SE.x.days=[];seSheet()},true);
 // the list says "Training days" for these
-{const _v=suppV;suppV=function(){let h=_v.apply(this,arguments);try{SUP().list.forEach(x=>{if(x.train)h=h.replace(new RegExp(`(data-a="sped" data-i="${x.id}"><b>[^<]*</b><small>)([^<]*)`),(m,a,b)=>a+(/Every day/.test(b)?b.replace('Every day','Training days'):b?b+' · Training days':'Training days'))})}catch(_){}return h}}
+/* a page wrapper, now part of src/views/pages.js (2.0 Phase 7) */
 
 {const R=RELEASES.find(r=>r.v===APP_VER);if(R)R.items.push(
  {i:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/>',h:'A clearer Macros widget',p:'The small Macros widget now shows nested rings with a key beside them, and the wide one sits centred.'},

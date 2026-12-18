@@ -133,31 +133,7 @@ function cafInsights(){const o=[],k=slpKey(),n=(S.sleep||{})[k],d=today(),L=cafL
  const P=cafPlan(d),pre=P.find(p=>p.k==='pre');if(pre&&pre.skip)o.push('Evening session: it’s too late for a full pre-workout dose to clear before bed. A decaf, or a small dose earlier, is the trade-off.');
  if(!S.trainAt&&(c.goal==='train'||c.goal==='both'))o.push('Tell Swell when you usually train, below, so it can time your pre-workout dose.');
  return o}
-function cafV(){const c=CAFP(),d=today(),L=cafLog(d),tot=L.reduce((a,x)=>a+x.mg,0),lim=cafLim(),now=d===realToday()?nowMin():null,inb=now!=null?Math.round(inBody(L,now)):null,P=cafPlan(d),P2=npGet(),cut=cutoffFor(100),ins=cafInsights(),kg=kgNow();
- const done=p=>p.done;
- return`<h1>Caffeine</h1><p class="sub2">${d===realToday()?'Today':esc(dLbl(d))}</p>
- <div class="card"><div class="cafw" style="height:auto">${cupSVG(tot/lim,'f',74)}<div class="ct"><b>${tot} <span>of ${lim} mg</span></b><span>${inb!=null?`About ${inb} mg in your system now`:`${L.length} drink${L.length===1?'':'s'}`}</span><span>Last caffeine by ${hm12f(cut)}</span></div></div>
- <div class="row2" style="margin-top:14px"><button class="btn on" data-a="dago" data-i="coffee">+ Coffee</button><button class="btn" data-a="dago" data-i="energy">+ Energy drink</button></div><button class="glink" data-a="dago" data-i="other" style="margin-top:6px">Tea, pre-workout or something else</button></div>
- <div class="card"><h2>Your plan for today</h2><div class="cpl">${P.map(p=>`<div class="r ${done(p)?'done':''}"><span class="tm">${p.skip&&!p.done?'Skip':hm12(p.t)}</span><div><b>${p.h}${p.skip?'':` · ${p.mg} mg`}</b><small>${p.why}</small></div></div>`).join('')}
- <div class="r cut"><span class="tm">${hm12(cut)}</span><div><b>Last caffeine</b><small>After this, a coffee is still in you at bedtime (${hm12(bedMin())}). Caffeine halves about every ${Math.round(cafHL()/6)/10} hours.</small></div></div></div>
- ${cafChart()}<p class="sm" style="margin:6px 0 0">Solid line: what you’ve had. Dashed: your plan for the rest of the day.</p></div>
- ${ins.length?`<div class="card"><h2>Swell noticed</h2>${ins.map(t=>`<div class="cins"><i></i><span>${esc(t)}</span></div>`).join('')}</div>`:''}
- <div class="card fset"><h2>What’s caffeine for today?</h2><div class="chips">${Object.entries(cafGoalTxt).map(([k,[n]])=>`<button class="chip ${c.goal===k?'on':''}" data-a="cgoal" data-i="${k}">${n}</button>`).join('')}</div><p class="sm" style="margin:0">${cafGoalTxt[c.goal][1]} There’s no single best setting: more caffeine buys alertness and costs sleep, so pick what today needs.</p></div>
- <div class="card fset"><h2>Your day</h2>
- <p class="sm" style="margin:0">When do you usually train?</p><div class="chips">${[['morning','Morning'],['afternoon','Afternoon'],['evening','Evening'],['varies','It varies']].map(([k,n])=>`<button class="chip ${S.trainAt===k?'on':''}" data-a="trat" data-i="${k}">${n}</button>`).join('')}</div>
- <p class="sm" style="margin:4px 0 0">When can you have your first coffee?</p><div class="chips"><button class="chip ${c.first?'':'on'}" data-a="cfirst" data-i="auto">Best window for me</button><button class="chip ${c.first?'on':''}" data-a="cfirst" data-i="set">At a set time</button></div>
- ${c.first?`<input type="time" data-k="cft" data-cft="1" value="${c.first}">`:''}
- <p class="sm" style="margin:4px 0 0">How does caffeine affect you?</p><div class="chips">${[['sensitive','Hits me hard'],['normal','Normal'],['tolerant','I barely notice it']].map(([k,n])=>`<button class="chip ${c.sens===k?'on':''}" data-a="csens" data-i="${k}">${n}</button>`).join('')}</div>
- <label class="sm">Daily guide (mg)<input type="number" data-k="clim" data-clim="1" value="${c.lim||''}" placeholder="${lim} (worked out for ${Math.round(kg)} kg)"></label></div>
- <div class="card fset"><div class="npr"><div><b>Reminders</b><small>Off unless you turn them on. When your first-coffee window opens, your pre-workout dose, and a last call before your cutoff.</small></div><button class="tg ${P2.caf?'on':''}" data-a="crem" role="switch" aria-checked="${!!P2.caf}" aria-label="Caffeine reminders"></button></div></div>
- ${L.length?`<div class="card clog"><h2>Today’s drinks</h2>${L.map((x,i)=>`<div class="sprow"><span class="spn" style="pointer-events:none"><b>${esc(x.n)}</b><small>${hm12(x.t)} · ${x.mg} mg${x.k>=5?` · ${x.k} kcal`:''}</small></span><button class="x" data-a="cdel" data-i="${i}" aria-label="Remove ${esc(x.n)}">×</button></div>`).join('')}</div>`:''}
- <details class="card csc"><summary>The science, in plain English</summary><ul class="csci" style="margin-top:12px">
- <li><b>How much:</b> up to 400 mg a day is considered safe for most healthy adults (about 5.7 mg per kg), and up to 200 mg at once. Pregnancy: 200 mg a day. Under 18s: much less.</li>
- <li><b>For training:</b> 3 to 6 mg per kg about an hour before exercise reliably helps strength and endurance. Doses around 9 mg per kg add side effects, not performance.</li>
- <li><b>For sleep:</b> a 2023 review of 24 studies found caffeine cuts about 45 minutes of sleep. To avoid that, have a coffee at least 8.8 hours before bed, and a typical pre-workout at least 13.2 hours before.</li>
- <li><b>Waiting 90 minutes after waking:</b> a popular idea, but it has never been properly tested, and a 2024 sports nutrition review found no real basis for it. If waiting suits you, great. If you need coffee earlier, have it.</li>
- <li><b>Everyone is different:</b> genes like CYP1A2 change how fast you clear caffeine, which is why Swell asks how it affects you.</li>
- <li><b>The bottom line:</b> as the International Society of Sports Nutrition puts it, you can’t out-caffeinate poor sleep.</li></ul></details>`}
+/* cafV(): now src/views/pages.js (2.0 Phase 7) */
 // the cup: fills with coffee as you get closer to your daily guide
 function cupSVG(f,id,size){f=Math.max(0,Math.min(1,f||0));const lv=78-f*48,s=size||60;
  return`<svg viewBox="0 0 80 90" width="${s}" height="${s*90/80}" aria-hidden="true"><defs><clipPath id="cc${id}"><path d="M10 26h48v34a16 16 0 0 1-16 16H26a16 16 0 0 1-16-16z"/></clipPath><linearGradient id="cg${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c98a55"/><stop offset="1" stop-color="#6b3b1f"/></linearGradient></defs>
@@ -208,10 +184,7 @@ function bedEff(){const sl=SLP();if(!sl.bed){const av=slpAvgBed();return av!=nul
  // move the step at most once a week, and only earlier once they're managing the current one
  if(st==null||!sl.stepAt||addDays(sl.stepAt,7)<=wk){const nx=st==null?Math.max(goal,Math.round((av-15)/5)*5):(av<=st+15?Math.max(goal,st-15):st);sl.step=nx;sl.stepAt=wk;save()}
  return sl.step%1440}
-{const _sv=sleepV;sleepV=function(){let h=_sv.apply(this,arguments);const sl=SLP();if(!sl.bed||BDE)return h;const eff=bedEff(),goal=toMin(sl.bed);
- const note=eff!==goal%1440&&sl.ease!==false?`<div class="adp"><b>Easing you in</b><span>You’ve been going to sleep around ${hm12f(slpAvgBed()%1440)}. Rather than jump straight to ${hm12f(goal)}, Swell nudges you to ${hm12f(eff)} this week, and moves 15 minutes earlier each week you manage it.</span><button class="glink" data-a="sease" style="align-self:flex-start">Use my goal straight away</button></div>`:sl.ease===false?`<div class="adp"><span>Reminders use your goal of ${hm12f(goal)} every night.</span><button class="glink" data-a="sease" style="align-self:flex-start">Ease me in gradually instead</button></div>`:'';
- if(note&&eff!==goal%1440&&sl.ease!==false&&sl.lead!=null){const was=sl.lead?`, at ${hm12f(goal-sl.lead)}`:'';h=h.replace(was?`before${was}</small>`:'Reminder at bedtime</small>',sl.lead?`before, at ${hm12f(eff-sl.lead)} this week</small>`:`Reminder at ${hm12f(eff)} this week</small>`)}
- return h.replace('<button class="glink" data-a="bdset">Change time</button>','<button class="glink" data-a="bdset">Change time</button>'+note)}}
+/* a page wrapper, now part of src/views/pages.js (2.0 Phase 7) */
 window.addEventListener('click',e=>{if(!e.target.closest('[data-a=sease]'))return;e.stopImmediatePropagation();const sl=SLP();sl.ease=sl.ease===false;sl.step=null;sl.stepAt=null;save();fsr();try{remSync(true)}catch(_){}},true);
 
 /* ---------- reminders that fit how you use Swell ---------- */

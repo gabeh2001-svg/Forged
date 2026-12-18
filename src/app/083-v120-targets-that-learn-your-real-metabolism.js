@@ -54,7 +54,7 @@ window.addEventListener('click',e=>{const b=e.target.closest('[data-a=semed],[da
 // contraception flag carries over to the cycle settings when saved
 window.addEventListener('click',e=>{if(!e.target.closest('[data-a=sesave]')||!SE)return;const hc=!!(SE.x.med&&SE.x.hc);setTimeout(()=>{try{if(hc){CYC().hc='y';save()}}catch(_){}},0)});
 // the list: a small tag; the button says what it does
-{const _v=suppV;suppV=function(){let h=_v.apply(this,arguments);try{SUP().list.forEach(x=>{if(x.med)h=h.replace(new RegExp(`(data-a="sped" data-i="${x.id}"><b>)([^<]*)(</b>)`),`$1$2<span class="medt">Medicine</span>$3`)});h=h.replace('>Add a supplement<','>Add a supplement or medicine<')}catch(_){}return h}}
+/* a page wrapper, now part of src/views/pages.js (2.0 Phase 7) */
 // lock screen: never a medicine's name
 // reminders for medicines never named on the lock screen: now part of src/lib/reminders.js (2.0 Phase 2)
 // the doctor report: medicines and how often they were taken

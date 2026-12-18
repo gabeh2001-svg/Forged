@@ -138,6 +138,8 @@ function fsr(){if(!FS)return;let o=$('#fs');const fresh=!o;
  const top=o.scrollTop,ae=document.activeElement,keep=ae&&o.contains(ae)&&ae.matches('input')?ae.dataset.k:null;
  const v={water:waterV,supp:suppV,sleep:sleepV,caf:cafV}[FS];o.setAttribute('aria-label',NM[FS]);
  o.innerHTML=`<div class="fsw"><div class="fsh"><button class="fsx" data-a="fsx">Close</button></div>${v()}</div>`;o.scrollTop=top;
+ // 2.0 Phase 7: the page arrives finished (src/views/pages.js); only its entrance and gauge run here
+ {const w=o.querySelector('.fsw');if(w){w.classList.add('fsp');if(FSLAST!==FS&&!MRM())w.classList.add('fsin');FSLAST=FS;gzGo(FS,FSP[FS]||0)}}
  if(keep){const i=o.querySelector(`input[data-k="${keep}"]`);i&&i.focus()}
  btGo();if(FS==='sleep')sbarSync()}
 addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('#bcs')){bcClose();return}if($('#sheet'))return;if(FS)fsClose()});
@@ -175,18 +177,7 @@ function watAdd(ml){S.water=S.water||{};const d=today(),g=watGoal(d),was=watOn(d
  const now=watOn(d);render();if(FS==='water')fsr();
  if(was<g&&now>=g){toast('Water goal reached. Nicely done.');try{remSync(true)}catch(_){}}
  else if(ml>0)toastUndo(`${ml>=1000?L1(ml)+' L':ml+' ml'} added.`,()=>{S.water[d]=Math.max(0,(+S.water[d]||0)-ml);btKick(-1);if(FS==='water')setTimeout(fsr,0)})}
-function waterV(){const w=WAT(),g=watGoal(),ml=watOn(),auto=!w.goal,wk=isWorkDay(today()),P=npGet(),tdy=today()===realToday();
- const gl=[0,1500,2000,2500,3000];
- return`<h1>Water</h1>${tdy?'':`<p class="sub2">${esc(dLbl(today()))}</p>`}
- <div class="card wtop">${btl('f',120,217)}<div class="wnum">${L1(ml)}<span> of ${L1(g)} L</span></div><p class="sm">${watLeft()}</p>
- <div class="row2"><button class="btn on" data-a="wadd" data-i="${w.glass}">+ Glass</button><button class="btn" data-a="wadd" data-i="${w.btl.ml}">+ ${esc(w.btl.n)}</button></div>
- <div class="chips"><button class="chip" data-a="wadd" data-i="100">+100 ml</button><button class="chip" data-a="wadd" data-i="330">+330 ml</button><button class="chip" data-a="wadd" data-i="500">+500 ml</button>${ml?`<button class="chip" data-a="wadd" data-i="-${w.glass}">Take off a glass</button>`:''}</div></div>
- <div class="card fset"><h2>Your goal</h2><p class="sm" style="margin:0">${auto?`${L1(watBase())} L a day from drinks, based on EFSA guidance, plus 500 ml on workout days.${wk?' Today’s a workout day.':''}`:`${L1(w.goal)} L every day, set by you.`}</p>
- <div class="chips">${gl.map(v=>`<button class="chip ${(w.goal||0)===v?'on':''}" data-a="wgoal" data-i="${v}">${v?L1(v)+' L':'Automatic'}</button>`).join('')}</div></div>
- <div class="card fset"><h2>Your bottle</h2><p class="sm" style="margin:0">The one you carry most, so it’s one tap to add. A glass counts as ${w.glass} ml.</p>
- <div class="inl"><label>Name<input data-k="wbn" data-wb="n" value="${esc(w.btl.n)}" maxlength="20"></label><label>Size (ml)<input data-k="wbm" data-wb="ml" type="number" inputmode="numeric" value="${w.btl.ml}"></label></div></div>
- <div class="card fset"><div class="npr"><div><b>Reminders</b><small>Off unless you turn them on. They stop for the day once you hit your goal.</small></div><button class="tg ${P.water?'on':''}" data-a="wrem" role="switch" aria-checked="${!!P.water}" aria-label="Water reminders"></button></div>
- ${P.water?`<div class="chips">${[1,2,3].map(h=>`<button class="chip ${w.ev===h?'on':''}" data-a="wev" data-i="${h}">${h===1?'Every hour':`Every ${h} hours`}</button>`).join('')}</div><div class="inl"><label>From<input type="time" data-k="wf" data-wt="from" value="${w.from}"></label><label>Until<input type="time" data-k="wu" data-wt="to" value="${w.to}"></label></div>`:''}</div>`}
+/* waterV(): now src/views/pages.js (2.0 Phase 7) */
 
 /* ---------- supplements ---------- */
 const SUP=()=>{S.sup=S.sup||{};S.sup.t=S.sup.t||'08:00';S.sup.list=S.sup.list||[];return S.sup};
@@ -196,14 +187,7 @@ const supTaken=d=>((S.supl||{})[d]||[]);
 const daysTxt=x=>!x.days||!x.days.length||x.days.length===7?'Every day':x.days.length===5&&[1,2,3,4,5].every(n=>x.days.includes(n))?'Weekdays':x.days.slice().sort((a,b)=>((a+6)%7)-((b+6)%7)).map(n=>WK7[n].slice(0,3)).join(', ');
 function supToggle(id){S.supl=S.supl||{};const d=today(),l=S.supl[d]=supTaken(d).slice(),i=l.indexOf(id);if(i>=0)l.splice(i,1);else l.push(id);save();try{navigator.vibrate&&navigator.vibrate(8)}catch(_){}
  render();if(FS==='supp')fsr();const due=supDue(d);if(i<0&&due.length&&due.every(x=>S.supl[d].includes(x.id)))toast('All your supplements are done for today.')}
-function suppV(){const sp=SUP(),d=today(),due=supDue(d),tk=supTaken(d),not=sp.list.filter(x=>!due.includes(x)),P=npGet();
- const row=(x,off)=>`<div class="sprow ${off?'off':''}">${off?'<span class="spck" aria-hidden="true"><i></i></span>':`<button class="spck ${tk.includes(x.id)?'on':''}" data-a="sptk" data-i="${x.id}" role="checkbox" aria-checked="${tk.includes(x.id)}" aria-label="${esc(x.n)} taken"><i>${TICK}</i></button>`}<button class="spn" data-a="sped" data-i="${x.id}"><b>${esc(x.n)}</b><small>${[x.dose,off?daysTxt(x):hm12(toMin(supTime(x)))+(x.t?'':''),].filter(Boolean).map(esc).join(' · ')}</small></button></div>`;
- return`<h1>Supplements</h1><p class="sub2">${due.length?`${today()===realToday()?'Today':esc(dLbl(d))}: ${due.filter(x=>tk.includes(x.id)).length} of ${due.length} taken`:'Keep track of what you take and when.'}</p>
- <div class="card">${due.length?due.map(x=>row(x)).join(''):`<p class="sm" style="margin:0">${sp.list.length?'Nothing due today.':'Nothing added yet. Add what you take, and tick it off each day.'}</p>`}
- ${not.length?`<p class="sm" style="margin:12px 0 0">Not today</p>${not.map(x=>row(x,1)).join('')}`:''}</div>
- <button class="btn big on" data-a="spadd" style="margin:0 0 14px">Add a supplement</button>
- <div class="card fset"><h2>Your usual time</h2><p class="sm" style="margin:0">Everything uses this time unless you give it its own.</p><input type="time" data-k="sut" data-sut="1" value="${sp.t}"></div>
- <div class="card fset"><div class="npr"><div><b>Reminders</b><small>A nudge at each time, only for the ones you haven’t ticked off.</small></div><button class="tg ${P.supp?'on':''}" data-a="sprem" role="switch" aria-checked="${!!P.supp}" aria-label="Supplement reminders"></button></div></div>`}
+/* suppV(): now src/views/pages.js (2.0 Phase 7) */
 let SE=null;
 function seSheet(){const x=SE.x,own=!!x.t,dd=x.days&&x.days.length?x.days:[];
  sheet(`<h2>${SE.id?'Edit supplement':'Add a supplement'}</h2>
@@ -224,25 +208,7 @@ function slpLast(){const k=slpKey(),sl=S.sleep||{};return sl[k]?{k,n:sl[k]}:null
 let SBE=null; // the night being shown on the bar
 function sbVals(){const L=slpLast();return L?{a:L.n.a,b:L.n.b,has:true}:{a:150,b:630,has:false}}
 const gdTxt=len=>{const g=SLP().goal,df=g-len;return df>0?`${Math.floor(df/60)?Math.floor(df/60)+'h ':''}${df%60?df%60+'m ':''}under your ${g/60}h goal`:df===0?`Right on your ${g/60}h goal`:`${Math.floor(-df/60)?Math.floor(-df/60)+'h ':''}${-df%60?(-df%60)+'m ':''}over your ${g/60}h goal`};
-function sleepV(){const sl=SLP(),L=slpLast(),v=sbVals(),q=L&&L.n.q,P=npGet(),k=slpKey();
- const wk=[];for(let i=6;i>=0;i--){const d=addDays(k,-i),n=(S.sleep||{})[d];wk.push({d,m:n?n.b-n.a:0})}
- const mx=Math.max(sl.goal+60,...wk.map(x=>x.m)),avg=wk.filter(x=>x.m).reduce((a,x,_,A)=>a+x.m/A.length,0);
- const ticks=[0,240,480,720,960].map(m=>`<span>${hm12(SB+m)}</span>`).join('');
- const bedT=sl.bed?toMin(sl.bed):null;
- const rem=sl.bed&&!BDE?`<div class="npr"><div><b>Bedtime ${hm12f(bedT)}</b><small>${sl.lead?`Reminder ${sl.lead} minutes before, at ${hm12f(bedT-sl.lead)}`:'Reminder at bedtime'}</small></div><button class="tg ${P.bed?'on':''}" data-a="bdtg" role="switch" aria-checked="${!!P.bed}" aria-label="Bedtime reminder"></button></div><button class="glink" data-a="bdset">Change time</button>`
-  :BDE?`<h2>Bedtime reminder</h2><div class="inl"><label>Bedtime<input type="time" data-k="bdt" data-bd="t" value="${BDE.t}"></label></div><p class="sm" style="margin:0">Remind me</p><div class="chips">${[0,15,30,60].map(n=>`<button class="chip ${BDE.lead===n?'on':''}" data-a="bdlead" data-i="${n}">${n?n===60?'An hour before':n+' min before':'At bedtime'}</button>`).join('')}</div><div class="row2"><button class="btn on" data-a="bdsave">Save reminder</button><button class="btn" data-a="bdcan">Cancel</button></div>`
-  :`<h2>Bedtime reminder</h2><p class="sm" style="margin:0">Get a nudge when it’s time to wind down. Nothing is sent until you set it up.</p><button class="btn" data-a="bdset" style="align-self:flex-start">Set up a reminder</button>`;
- return`<h1>Sleep</h1>
- <div class="card"><div class="slt"><span class="k">${k===realToday()?'Last night':'Night before '+esc(dLbl(k))}</span><b class="dur">${durTxt(v.b-v.a)}</b><span class="tm">${hm12f(SB+v.a)} to ${hm12f(SB+v.b)}</span><span class="gd">${v.has?gdTxt(v.b-v.a):'Not logged yet'}</span></div>
- <div class="sbar2" data-sbar><div class="trk"></div><div class="fil" data-h="m"></div><button class="hnd" data-h="a" aria-label="Bedtime"></button><button class="hnd" data-h="b" aria-label="Wake time"></button></div>
- <div class="sticks">${ticks}</div><p class="slh">${v.has?'Slide the bar to move your night, or drag an end.':'Drag the ends to log last night.'}</p></div>
- ${v.has?`<div class="card fset"><h2>How did you sleep?</h2><div class="qg">${['Rough','Okay','Good','Great'].map((t,i)=>`<button class="chip ${q===i+1?'on':''}" data-a="sq" data-i="${i+1}">${t}</button>`).join('')}</div></div>`:''}
- <div class="card"><div class="row" style="justify-content:space-between;align-items:baseline;margin:0 0 10px"><h2 style="margin:0">This week</h2><span class="sm">${avg?'Average '+durTxt(avg):''}</span></div>
- <div class="swk"><i class="gl" style="bottom:${(sl.goal/mx*96).toFixed(1)}px"></i>${wk.map((x,i)=>`<i class="${i===6?'now':''}" style="height:${(x.m/mx*96).toFixed(1)}px"></i>`).join('')}</div>
- <div class="swl">${wk.map(x=>`<span>${WK7[new Date(x.d+'T12:00').getDay()].slice(0,1)}</span>`).join('')}</div></div>
- <div class="card fset">${rem}</div>
- <div class="card fset"><h2>Your sleep goal</h2><div class="chips">${[420,450,480,510,540].map(m=>`<button class="chip ${sl.goal===m?'on':''}" data-a="sgoal" data-i="${m}">${m%60?Math.floor(m/60)+'½':m/60} hours</button>`).join('')}</div></div>
- <button class="btn big on" data-a="bedgo" style="margin:0">Going to bed</button>`}
+/* sleepV(): now src/views/pages.js (2.0 Phase 7) */
 let BDE=null;
 // the bar: thin track, small round ends with big invisible touch areas, and text that never changes size
 function sbarSync(a,b){const el=$('#fs [data-sbar]');if(!el)return;const v=sbVals();a=a??v.a;b=b??v.b;const P=m=>(m/SM*100).toFixed(3)+'%';

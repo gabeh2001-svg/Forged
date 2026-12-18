@@ -174,7 +174,16 @@ const WORKX_AREA=[
  {name:'past day',clock:'2026-12-17T10:30:00Z',run:wx(WX_DAY+"VD=addDays(realToday(),-1);")},
  {name:'heavy user, sections open',clock:'2026-12-17T10:30:00Z',run:wx(WX_DAY+"S.plans.push({id:'p2',name:'Full body',days:[{name:'Full',ex:[{n:'Deadlift',s:3,r:'5',w:100}]}],perWeek:3});S.clog={};S.clog[addDays(t,-1)]=[{k:'run',m:30,e:6}];S.wlog=[{n:'Upper',done:3,of:3,d:addDays(t,-2)}];S.fold={'plan:Your plans':0,'plan:Reports':0,'plan:Today':0,'plan:Recovery':0};")},
  {name:'no plans, sections open',clock:'2026-12-17T10:30:00Z',run:wx("S.plans=[];S.active=null;S.sch={};S.fold={'plan:Your plans':0,'plan:Reports':0,'plan:Today':0};")}];
+
+// Full-screen pages in depth (2.0 Phase 7): Water, Caffeine, Sleep and Supplements, empty and in use
+const FS_DUMP=String.raw`;await new Promise(r=>setTimeout(r,300));const W=document.querySelector('#fs .fsw');const out=[];[...W.children].forEach(e=>{const cs=getComputedStyle(e);if(cs.display==='none')return;
+ out.push({el:e.tagName.toLowerCase()+'.'+[...e.classList].filter(c=>!/^(fx|in|on|open)$/.test(c)).sort().join('.'),text:(e.innerText||'').replace(/\s+/g,' ').trim().slice(0,500),acts:[...new Set([...e.querySelectorAll('[data-a]')].filter(x=>getComputedStyle(x).display!=='none').map(x=>x.dataset.a+(x.dataset.i!=null?':'+x.dataset.i:'')))].sort()})});return out`;
+const fx=(k,body)=>String(async function(){/*B*/}).replace('/*B*/',body+"fsOpen('"+k+"');"+FS_DUMP);
+const FS_USE="const t=realToday();S.water={};S.water[t]=1250;S.water[addDays(t,-1)]=2100;S.water[addDays(t,-3)]=1800;S.sleep={};S.sleep[t]={a:23*60-1440,b:7*60};S.sleep[addDays(t,-1)]={a:-60,b:6.5*60};S.slp={bed:'23:00',lead:30,goal:480};S.cafl={};S.cafl[t]=[{mg:95,t:Date.now()-3*36e5,n:'Flat white'}];S.sup={list:[{id:'a',n:'Vitamin D',dose:'1000 IU',t:'08:00',days:[0,1,2,3,4,5,6]},{id:'b',n:'Creatine',dose:'5 g',t:'12:00',days:[0,1,2,3,4,5,6]}],taken:{}};S.sup.taken[t]=['a'];";
+const FSX_AREA=[];
+for(const k of ['water','caf','sleep','supp']){FSX_AREA.push({name:k+' empty',clock:'2026-12-17T13:10:00Z',run:fx(k,"")},{name:k+' in use',clock:'2026-12-17T13:10:00Z',run:fx(k,FS_USE)})}
 export const AREAS={
+ pagesx:FSX_AREA,
  workoutx:WORKX_AREA,
  settingsx:SETX_AREA,
  dietx:DIETX_AREA,

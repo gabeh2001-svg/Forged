@@ -29,14 +29,10 @@ function cafRemove(i){const d=today(),L=cafLog(d);if(!L.length)return;if(i==null
  const M=(S.meals||{})[d]||[];let mi=-1;for(let j=M.length-1;j>=0;j--)if(M[j].caf&&M[j].n===x.n&&Math.round(M[j].k)===Math.round(x.k||0)){mi=j;break}const m=mi>=0?M.splice(mi,1)[0]:null;if(m&&d===today())addTot({k:m.k,p:m.p||0,f:m.f||0,c:m.c||0},-1);
  save();render();if(FS==='caf')fsr();
  toastUndo(`${x.n} removed.`,()=>{(S.cafl[d]=S.cafl[d]||[]).splice(i,0,x);if(m){(S.meals[d]=S.meals[d]||[]).splice(mi,0,m);addTot({k:m.k,p:m.p||0,f:m.f||0,c:m.c||0},1)}save();render();if(FS==='caf')setTimeout(fsr,0)})}
-{const _cv=cafV;cafV=function(){const h=_cv.apply(this,arguments),n=cafLog(today()).length;
- return h.replace('<div class="row2" style="margin-top:14px">',`<div class="rowm" style="margin-top:14px"><button class="btn mbtn" data-a="cafrm" aria-label="Remove the last drink" ${n?'':'disabled'}>−</button>`)}}
+/* a page wrapper, now part of src/views/pages.js (2.0 Phase 7) */
 
 /* ---------- water: take some off, or empty it ---------- */
-{const _wv=waterV;waterV=function(){let h=_wv.apply(this,arguments);const w=WAT(),raw=+((S.water||{})[today()]||0);
- h=h.replace(`<div class="row2"><button class="btn on" data-a="wadd" data-i="${w.glass}">+ Glass</button>`,`<div class="rowm"><button class="btn mbtn" data-a="wadd" data-i="-${Math.min(w.glass,raw)||w.glass}" aria-label="Take off a glass" ${raw?'':'disabled'}>−</button><button class="btn on" data-a="wadd" data-i="${w.glass}">+ Glass</button>`);
- h=h.replace(/<button class="chip" data-a="wadd" data-i="-\d+">Take off a glass<\/button>/,raw?`<button class="chip" data-a="wempty">Empty it</button>`:'');
- return h}}
+/* a page wrapper, now part of src/views/pages.js (2.0 Phase 7) */
 window.addEventListener('click',e=>{const el=e.target.closest('[data-a=cafrm],[data-a=wempty]');if(!el)return;e.stopImmediatePropagation();e.preventDefault();
  if(el.dataset.a==='cafrm')return cafRemove();
  const d=today(),was=+((S.water||{})[d]||0);if(!was)return;S.water[d]=0;save();try{btKick(-1)}catch(_){}render();if(FS==='water')fsr();
