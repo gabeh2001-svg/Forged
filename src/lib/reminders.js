@@ -39,19 +39,20 @@ export function plan(ctx){const {P,today:t,now}=ctx,L=[];
   if(P.week&&dow===(ctx.wkEnd==null?0:+ctx.wkEnd))R.push({k:'week|'+d,t:'week',at:at(d,'10:00')});
   if(P.water&&i<2&&!(i===0&&x.water.on>=x.water.goal)){const w=ctx.water,a=toMin(w.from),b=toMin(w.to);for(let m=a;m<=b;m+=w.ev*60)R.push({k:'water|'+d+'|'+m,t:'water',at:at(d,pad2(Math.floor(m/60))+':'+pad2(m%60))})}
   if(P.supp&&i<3){const tk=i===0?x.sup.taken:[],by={};x.sup.due.filter(s=>!tk.includes(s.id)).forEach(s=>{(by[s.t]=by[s.t]||[]).push(s.n)});Object.entries(by).forEach(([tm,ns])=>R.push({k:'supp|'+d+'|'+tm+'|'+ns.join(','),t:'supp',at:at(d,tm),p:{n:ns.slice(0,3).join(', ')}}))}
-  if(P.bed&&ctx.sleep.bed){const m=toMin(ctx.sleep.bed)-ctx.sleep.lead;R.push({k:'bed|'+d+'|'+m,t:'bed',at:at(d,pad2(Math.floor(((m+1440)%1440)/60))+':'+pad2(((m%60)+60)%60)),p:{n:hm12f(toMin(ctx.sleep.bed))}})}});
- R=soon(R,now).sort((a,b)=>a.at-b.at).slice(0,40);
+  // bedtime (fixed in 2.0): the time is worked out once, from the eased-in bedtime, on the right night. A bedtime after
+  // midnight belongs to the next calendar day, so tonight's nudge is no longer lost.
+  if(P.bed&&ctx.sleep.bed){const bm=ctx.sleep.eff??toMin(ctx.sleep.bed),m=bm-ctx.sleep.lead,dd=(((m%1440)+1440)%1440)<12*60?addDays(d,1):d;R.push({k:'bed|'+d+'|'+m,t:'bed',at:at(dd,hhmm(m)),p:{n:hm12f(bm)}})}});
+ R=soon(R,now).sort((a,b)=>a.at-b.at);
  // 3. bedtime follows the eased-in time; workouts only on workout days, before your usual training time; evening
  //    loggers get one nudge instead of one per meal; caffeine windows and the last call (v50)
  const u=ctx.usage||{},on=ctx.adapt;
- R=R.map(x=>{if(x.t!=='bed')return x;const m=(ctx.sleep.eff??toMin(ctx.sleep.bed))-ctx.sleep.lead,d=x.k.split('|')[1],dd=(((m%1440)+1440)%1440)<12*60?addDays(d,1):d;return{...x,k:'bed|'+d+'|'+m,at:at(dd,hhmm(m)),p:{n:hm12f(ctx.sleep.eff??toMin(ctx.sleep.bed))}}});
  R=R.filter(x=>x.t!=='workout'||(ctx.days.find(y=>y.d===x.k.split('|')[1])||{}).sch!=null);
  if(ctx.trainAt&&ctx.trainAt!=='varies')R=R.map(x=>{if(x.t!=='workout')return x;const d=x.k.split('|')[1],st=(ctx.days.find(y=>y.d===d)||{}).trainStart??TRAIN[ctx.trainAt][1],m=ctx.trainAt==='morning'?Math.max(6*60+30,st-30):st-90;return{...x,at:at(d,hhmm(m))}});
  if(on&&u.batch){const days=new Set();R=R.filter(x=>{if(x.t==='meal'&&x.at.getHours()<17){days.add(x.k.split('|')[1]);return false}return true});
   days.forEach(d=>R.push({k:'mealb|'+d,t:'mealb',at:at(d,hhmm((u.logHour??20)*60))}))}
  if(on&&u.logHour!=null)R=R.map(x=>x.t==='log'?{...x,at:at(x.k.split('|')[1],hhmm(Math.max(u.logHour,18)*60+30))}:x);
  if(P.caf){for(let i=0;i<2;i++){const d=addDays(t,i);(ctx.days[i].caf||[]).filter(p=>!p.skip&&!p.done).forEach(p=>R.push({k:'caf|'+d+'|'+p.k+'|'+p.t,t:p.k==='pre'?'cafp':'cafw',at:at(d,hhmm(p.t)),p:{n:p.mg+' mg'}}));const c=ctx.cafCutoff;R.push({k:'cafl|'+d+'|'+c,t:'cafl',at:at(d,hhmm(c-30)),p:{n:hm12(c)}})}}
- R=soon(R,now).sort((a,b)=>a.at-b.at).slice(0,40);
+ R=soon(R,now).sort((a,b)=>a.at-b.at);
  // 4. a period heads-up two days before (v77) and a PMS heads-up (v111), worded discreetly by the server
  const cy=ctx.cycle;
  if(cy&&cy.heads){const n=cy.now;if(n&&n.ph!=='period'&&n.toNext>=2){const d=addDays(n.next,-2),x=at(d,'09:00');if(x.getTime()>now)R.push({k:'cyc|'+d,t:'cyc',at:x,p:{}})}}
@@ -61,4 +62,9 @@ export function plan(ctx){const {P,today:t,now}=ctx,L=[];
  // 6. fasting: the eating window opening, or a long fast's end (v135)
  const F=ctx.fast;if(F&&F.on&&F.rem){if(F.long){const end=F.long.st+F.long.h*36e5;if(end>now)R.push({k:'fastl|'+end,t:'fastl',at:new Date(end),p:{h:F.long.h}})}
   else for(let i=0;i<2;i++){const d=addDays(t,i),x=at(d,F.start);if(x.getTime()>now)R.push({k:'fast|'+d,t:'fast',at:x,p:{plan:F.plan}})}}
+ // never more than 40 (the server takes the first 40): when there are more, the least important go first (water, then
+ // coffee, meal and log nudges, latest first), so period, PMS, fasting, medicine and workout reminders always get through
+ // (fixed in 2.0: they used to be added last and could be cut)
+ if(R.length>40){const rank={water:0,cafw:1,cafp:1,cafl:1,mealb:2,meal:2,log:3,miss:3,week:4,wrap:4,bed:5,supp:6,workout:7,cyc:8,pms:8,fast:8,fastl:8};
+  R=R.map((x,i)=>({x,i})).sort((a,b)=>(rank[b.x.t]??5)-(rank[a.x.t]??5)||a.x.at-b.x.at||a.i-b.i).slice(0,40).sort((a,b)=>a.i-b.i).map(o=>o.x)}
  return R}

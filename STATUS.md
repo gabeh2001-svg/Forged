@@ -10,10 +10,10 @@ Last updated 17/12/2026. Live: 12 Dec release (v144). Pending: version 2.0 (Phas
 
 - New recovery body (v146) on `pending`: `body/body-1.json` (431 KB, built by `tools/mkbody.py` from MakeHuman CC0 files) drawn with WebGL in `src/app/110-v146-...js`; the v140 canvas figure stays as the fallback. New `body` journey.
 - Phase 2 (store and logic) on `pending`: `src/store.js` is the only code touching storage; the maths for recovery, streaks and winning days, cycle, food targets (estimate and learned maintenance), units, vitamins and minerals, scan scores and reminders lives in `src/lib` with 80 unit tests. 11 override layers removed (cycNow ×2, calcEst ×2, remPlan ×6, showed ×1) plus two dead copies (the base calcEst and estForm). Before-and-after checks across winter, midnight and both clock changes give the same answers as the old code in every area. Restores now hold saves (a stray save could previously overwrite data being put back) and a Put back that runs out of room leaves the old data intact. No visible change.
+- Fixes from Phase 2 (v147, agreed 18/12/2026): reminders capped at 40 by priority (water and coffee give way; period, PMS, fasting, medicine and workouts always kept); a bedtime after midnight keeps tonight's nudge; recovery compares local dates (a summer session after midnight no longer counts twice); an overdue period stays the expected one ("due today", "2 days late"), "before your period" for 3 days then "late", rolling on as before after a month. Before-and-after fixtures for reminders and cycle re-recorded after checking the only differences were these.
 
 ## Next
 - Phase 2 step 6: run `node tests/migrate/run.mjs` on the testers' backups when they arrive (Sarah, Mum, Gabe).
-- Decide with Gabe on the bugs Phase 2 found (Known issues) before fixing them.
 - Publish Phase 0 when Gabe says "send it" (the new billing cycle starts 22/12).
 - Before Phase 1: testers send backups (Settings > Back up my data).
 - Then Phases 2 to 7 per the overhaul brief: store and logic, design system and Home, Diet (one Log sheet, drinks), Workout and Progress, everything else and one Reminders page, tidy and lighten.
@@ -30,10 +30,5 @@ See CLAUDE.md, "Version 2.0 overhaul (decided 17/12/2026)".
 - The first move from the live version to 2.0 still takes two opens (the live version has no Update line). From 2.0 on, one open and one tap, or one cold open.
 - The move to 2.0 clears the old offline copy, so the food table and OCR download once more the first time they're used.
 - The body's muscle areas come from simple rules on the model's skeleton, so edges are approximate (good enough for a heat map, not an anatomy atlas).
-- Found in Phase 2, pinned as they are until Gabe agrees a fix:
-  - Reminder lists can pass 40 (many water reminders), and the server takes only the first 40 sent, so the period, PMS and fasting reminders (added last) can be dropped.
-  - A bedtime after midnight (or eased to before midnight from one) loses tonight's wind-down reminder; it starts from tomorrow night.
-  - Recovery: in summer time, a session between midnight and 1am can count twice when the workout is also ticked as finished (a UTC date is compared with a local one).
-  - On day 29 to 31 of a 28-day cycle with no new period logged, the phase shows as follicular rather than late (late only from day 32).
 - WebKit (iPhone-like) tests aren't possible until Playwright's browser download is allowed.
 - The What's new pop-up after this update lists the 12 Dec items too for anyone who missed it (about 52 items).

@@ -24,10 +24,15 @@ export function pmsLen(c){let v=5;const P=(c.p||[]).map(x=>x.s).sort(),D=c.d||{}
  if(B.length>=2)v=Math.max(3,Math.min(10,Math.round(median(B))));return v}
 
 // where day d sits: day of cycle, next period, ovulation, phase (period, follicular, ovulation, luteal, pms, late)
-export function now(c,d,pmsL=pmsLen(c)){const st=stats(c),P=st.P.filter(x=>x.s<=d);if(!P.length)return null;const cur=P[P.length-1],day=dd(cur.s,d)+1,next=addDays(cur.s,st.len*Math.max(1,Math.ceil(day/st.len))),ov=addDays(next,-14);
+// Overdue (fixed in 2.0): once the usual length has passed with no new period logged, the next period stays the one that
+// was expected, so the app can say "due today" or "2 days late"; it used to jump to the following cycle and call it
+// follicular. Within 3 days of the usual length it's still "before your period" (cycles vary by a few days, NHS),
+// after that "late". Past a month overdue (logging stopped), the forecast rolls on as before.
+export function now(c,d,pmsL=pmsLen(c)){const st=stats(c),P=st.P.filter(x=>x.s<=d);if(!P.length)return null;const cur=P[P.length-1],day=dd(cur.s,d)+1,over=day>st.len&&day<=st.len+30,next=over?addDays(cur.s,st.len):addDays(cur.s,st.len*Math.max(1,Math.ceil(day/st.len))),ov=addDays(next,-14);
  const inP=cur.e?d<=cur.e:day<=Math.max(st.pl,1),ongoing=!cur.e&&day<=10,ovd=dd(d,ov),toNext=dd(d,next);
  let ph=inP||ongoing&&day<=st.pl?'period':Math.abs(ovd)<=1?'ovulation':ovd>1?'follicular':'luteal';if(day>st.len+3)ph='late';
  if(ph==='luteal')ph=toNext>=0&&toNext<=pmsL?'pms':'luteal';
+ if(over&&!inP&&!(ongoing&&day<=st.pl))ph=day>st.len+3?'late':'pms';
  return{day,next,ov,ph,cur,st,toNext,ongoing:!cur.e}}
 
 // the phase of any calendar day, past or forecast (period, o, pms, l, f), or null when too far to say

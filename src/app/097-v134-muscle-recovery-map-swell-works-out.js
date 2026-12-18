@@ -45,7 +45,7 @@ function muLoad(){const now=Date.now(),seen=new Set(),sess=[];const t0=addDays(r
  const tsOf=(h)=>h.sid&&+h.sid>1e12?+h.sid:new Date(h.d+'T18:00').getTime();
  (S.plans||[]).forEach(p=>(p.days||[]).forEach(d=>(d.ex||[]).forEach(e=>{const k=xKey(e);if(!k||seen.has(k))return;seen.add(k);let h=[];try{h=xHist(e)}catch(_){}h.filter(x=>x.d>=t0).forEach(x=>add(e,tsOf(x),(x.s||[]).length,e.t==='Until Failure'))})));
  // finished workouts whose exercises weren't logged set by set
- Object.keys(S.fd||{}).filter(d=>d>=t0&&S.fd[d]).forEach(d=>{let w=null;try{w=dayWork(d)}catch(_){}if(!w)return;(w.ex||[]).forEach(e=>{if(sess.some(x=>xKey(x.e)===xKey(e)&&new Date(x.t).toISOString().slice(0,10)===d))return;add(e,new Date(d+'T18:00').getTime(),+e.s||3,e.t==='Until Failure')})});
+ Object.keys(S.fd||{}).filter(d=>d>=t0&&S.fd[d]).forEach(d=>{let w=null;try{w=dayWork(d)}catch(_){}if(!w)return;(w.ex||[]).forEach(e=>{if(sess.some(x=>xKey(x.e)===xKey(e)&&iso(new Date(x.t))===d))return;/* local date (fixed in 2.0: was UTC, so a session after midnight in summer counted twice) */add(e,new Date(d+'T18:00').getTime(),+e.s||3,e.t==='Until Failure')})});
  return SWL.recovery.levels(sess,now)}
 const muCol=SWL.recovery.colour;
 const muReady=ms=>SWL.recovery.readyText(ms);

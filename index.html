@@ -687,11 +687,12 @@ var SWL = (() => {
   function now(c, d, pmsL = pmsLen(c)) {
     const st = stats(c), P = st.P.filter((x) => x.s <= d);
     if (!P.length) return null;
-    const cur = P[P.length - 1], day2 = dd(cur.s, d) + 1, next = addDays(cur.s, st.len * Math.max(1, Math.ceil(day2 / st.len))), ov = addDays(next, -14);
+    const cur = P[P.length - 1], day2 = dd(cur.s, d) + 1, over = day2 > st.len && day2 <= st.len + 30, next = over ? addDays(cur.s, st.len) : addDays(cur.s, st.len * Math.max(1, Math.ceil(day2 / st.len))), ov = addDays(next, -14);
     const inP = cur.e ? d <= cur.e : day2 <= Math.max(st.pl, 1), ongoing = !cur.e && day2 <= 10, ovd = dd(d, ov), toNext = dd(d, next);
     let ph = inP || ongoing && day2 <= st.pl ? "period" : Math.abs(ovd) <= 1 ? "ovulation" : ovd > 1 ? "follicular" : "luteal";
     if (day2 > st.len + 3) ph = "late";
     if (ph === "luteal") ph = toNext >= 0 && toNext <= pmsL ? "pms" : "luteal";
+    if (over && !inP && !(ongoing && day2 <= st.pl)) ph = day2 > st.len + 3 ? "late" : "pms";
     return { day: day2, next, ov, ph, cur, st, toNext, ongoing: !cur.e };
   }
   function phaseOf(c, d, today, pmsL = pmsLen(c)) {
@@ -1442,6 +1443,7 @@ var SWL = (() => {
     }
     let R = soon(L, now2);
     ctx.days.forEach((x, i) => {
+      var _a;
       const d = x.d, dow = (/* @__PURE__ */ new Date(d + "T12:00")).getDay();
       if (P.week && dow === (ctx.wkEnd == null ? 0 : +ctx.wkEnd)) R.push({ k: "week|" + d, t: "week", at: at(d, "10:00") });
       if (P.water && i < 2 && !(i === 0 && x.water.on >= x.water.goal)) {
@@ -1456,18 +1458,12 @@ var SWL = (() => {
         Object.entries(by).forEach(([tm, ns]) => R.push({ k: "supp|" + d + "|" + tm + "|" + ns.join(","), t: "supp", at: at(d, tm), p: { n: ns.slice(0, 3).join(", ") } }));
       }
       if (P.bed && ctx.sleep.bed) {
-        const m = toMin(ctx.sleep.bed) - ctx.sleep.lead;
-        R.push({ k: "bed|" + d + "|" + m, t: "bed", at: at(d, pad2(Math.floor((m + 1440) % 1440 / 60)) + ":" + pad2((m % 60 + 60) % 60)), p: { n: hm12f(toMin(ctx.sleep.bed)) } });
+        const bm = (_a = ctx.sleep.eff) != null ? _a : toMin(ctx.sleep.bed), m = bm - ctx.sleep.lead, dd2 = (m % 1440 + 1440) % 1440 < 12 * 60 ? addDays(d, 1) : d;
+        R.push({ k: "bed|" + d + "|" + m, t: "bed", at: at(dd2, hhmm(m)), p: { n: hm12f(bm) } });
       }
     });
-    R = soon(R, now2).sort((a, b) => a.at - b.at).slice(0, 40);
+    R = soon(R, now2).sort((a, b) => a.at - b.at);
     const u = ctx.usage || {}, on = ctx.adapt;
-    R = R.map((x) => {
-      var _a, _b;
-      if (x.t !== "bed") return x;
-      const m = ((_a = ctx.sleep.eff) != null ? _a : toMin(ctx.sleep.bed)) - ctx.sleep.lead, d = x.k.split("|")[1], dd2 = (m % 1440 + 1440) % 1440 < 12 * 60 ? addDays(d, 1) : d;
-      return { ...x, k: "bed|" + d + "|" + m, at: at(dd2, hhmm(m)), p: { n: hm12f((_b = ctx.sleep.eff) != null ? _b : toMin(ctx.sleep.bed)) } };
-    });
     R = R.filter((x) => x.t !== "workout" || (ctx.days.find((y) => y.d === x.k.split("|")[1]) || {}).sch != null);
     if (ctx.trainAt && ctx.trainAt !== "varies") R = R.map((x) => {
       var _a;
@@ -1498,7 +1494,7 @@ var SWL = (() => {
         R.push({ k: "cafl|" + d + "|" + c, t: "cafl", at: at(d, hhmm(c - 30)), p: { n: hm12(c) } });
       }
     }
-    R = soon(R, now2).sort((a, b) => a.at - b.at).slice(0, 40);
+    R = soon(R, now2).sort((a, b) => a.at - b.at);
     const cy = ctx.cycle;
     if (cy && cy.heads) {
       const n = cy.now;
@@ -1532,6 +1528,13 @@ var SWL = (() => {
         const d = addDays(t, i), x = at(d, F.start);
         if (x.getTime() > now2) R.push({ k: "fast|" + d, t: "fast", at: x, p: { plan: F.plan } });
       }
+    }
+    if (R.length > 40) {
+      const rank = { water: 0, cafw: 1, cafp: 1, cafl: 1, mealb: 2, meal: 2, log: 3, miss: 3, week: 4, wrap: 4, bed: 5, supp: 6, workout: 7, cyc: 8, pms: 8, fast: 8, fastl: 8 };
+      R = R.map((x, i) => ({ x, i })).sort((a, b) => {
+        var _a, _b;
+        return ((_a = rank[b.x.t]) != null ? _a : 5) - ((_b = rank[a.x.t]) != null ? _b : 5) || a.x.at - b.x.at || a.i - b.i;
+      }).slice(0, 40).sort((a, b) => a.i - b.i).map((o) => o.x);
     }
     return R;
   }
@@ -11701,7 +11704,7 @@ function muLoad(){const now=Date.now(),seen=new Set(),sess=[];const t0=addDays(r
  const tsOf=(h)=>h.sid&&+h.sid>1e12?+h.sid:new Date(h.d+'T18:00').getTime();
  (S.plans||[]).forEach(p=>(p.days||[]).forEach(d=>(d.ex||[]).forEach(e=>{const k=xKey(e);if(!k||seen.has(k))return;seen.add(k);let h=[];try{h=xHist(e)}catch(_){}h.filter(x=>x.d>=t0).forEach(x=>add(e,tsOf(x),(x.s||[]).length,e.t==='Until Failure'))})));
  // finished workouts whose exercises weren't logged set by set
- Object.keys(S.fd||{}).filter(d=>d>=t0&&S.fd[d]).forEach(d=>{let w=null;try{w=dayWork(d)}catch(_){}if(!w)return;(w.ex||[]).forEach(e=>{if(sess.some(x=>xKey(x.e)===xKey(e)&&new Date(x.t).toISOString().slice(0,10)===d))return;add(e,new Date(d+'T18:00').getTime(),+e.s||3,e.t==='Until Failure')})});
+ Object.keys(S.fd||{}).filter(d=>d>=t0&&S.fd[d]).forEach(d=>{let w=null;try{w=dayWork(d)}catch(_){}if(!w)return;(w.ex||[]).forEach(e=>{if(sess.some(x=>xKey(x.e)===xKey(e)&&iso(new Date(x.t))===d))return;/* local date (fixed in 2.0: was UTC, so a session after midnight in summer counted twice) */add(e,new Date(d+'T18:00').getTime(),+e.s||3,e.t==='Until Failure')})});
  return SWL.recovery.levels(sess,now)}
 const muCol=SWL.recovery.colour;
 const muReady=ms=>SWL.recovery.readyText(ms);
@@ -12972,6 +12975,15 @@ m3Still=function(c){const W=c.clientWidth,H=c.clientHeight;if(!W||!H)return;if(!
 setTimeout(()=>{try{xrLoad().catch(()=>{})}catch(_){}},2500);
 // what's new: the body leads this update's notes
 {const r=RELEASES.find(x=>x.v===APP_VER);if(r)r.items.unshift({i:'<circle cx="12" cy="4.5" r="2"/><path d="M8 9l4-1 4 1M12 8v6M9 21l3-7 3 7M6 13l2-4M18 13l-2-4"/>',h:'A new recovery body',p:'Recovery now shows a real anatomical body that glows where you’re still recovering. Drag to turn it, tap a muscle to look closer.'})}
+/* ===== v147: fixes found while moving the maths into tested modules (2.0 Phase 2). The changes themselves live in
+   src/lib/cycle.js, src/lib/reminders.js and the v134 block; this adds the note to What's new ===== */
+// Research notes:
+// - A period counts as late a few days after it was expected; cycles vary by a few days from month to month (NHS,
+//   "Periods: irregular periods", from memory), so Swell says "due" for up to 3 days, then "late".
+// - Reminders that arrive at the right moment are the ones that work (implementation intentions, Gollwitzer and
+//   Sheeran 2006, from memory), so when there are more than the 40 Swell can schedule, the ones with a fixed moment
+//   (period, fasting, medicine, workout) are kept over the gentle all-day ones (water, coffee).
+{const r=RELEASES.find(x=>x.v===APP_VER);if(r)r.items.push({i:'<path d="M5 12l4 4 10-10"/>',h:'Small fixes',p:'A bedtime after midnight gets tonight’s wind-down reminder, a late period now says so, and important reminders always arrive.'})}
 /* ===== v84: the Claude preview is a test bench: no intro, tips or pop-ups, every feature switched on, demo data ===== */
 // The live site is unaffected (PREVIEW is false on netlify.app and localhost).
 if(PREVIEW){
