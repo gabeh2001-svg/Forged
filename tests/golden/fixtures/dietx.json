@@ -36,11 +36,9 @@
    "text": "ADD FOOD Search or describe it Enter numbers",
    "acts": [
     "addm",
-    "bcgo",
     "dscgo",
     "lgcam",
-    "lgopen",
-    "scan"
+    "lgopen"
    ]
   },
   {
@@ -91,11 +89,9 @@
    "text": "ADD FOOD Search or describe it Enter numbers",
    "acts": [
     "addm",
-    "bcgo",
     "dscgo",
     "lgcam",
-    "lgopen",
-    "scan"
+    "lgopen"
    ]
   },
   {
@@ -201,11 +197,9 @@
    "text": "ADD FOOD Search or describe it Enter numbers",
    "acts": [
     "addm",
-    "bcgo",
     "dscgo",
     "lgcam",
-    "lgopen",
-    "scan"
+    "lgopen"
    ]
   },
   {
@@ -264,11 +258,9 @@
    "text": "ADD FOOD Search or describe it Enter numbers",
    "acts": [
     "addm",
-    "bcgo",
     "dscgo",
     "lgcam",
-    "lgopen",
-    "scan"
+    "lgopen"
    ]
   },
   {
@@ -390,11 +382,9 @@
    "text": "ADD FOOD Search or describe it Enter numbers",
    "acts": [
     "addm",
-    "bcgo",
     "dscgo",
     "lgcam",
-    "lgopen",
-    "scan"
+    "lgopen"
    ]
   },
   {
@@ -514,11 +504,9 @@
    "text": "ADD FOOD Search or describe it Enter numbers",
    "acts": [
     "addm",
-    "bcgo",
     "dscgo",
     "lgcam",
-    "lgopen",
-    "scan"
+    "lgopen"
    ]
   },
   {

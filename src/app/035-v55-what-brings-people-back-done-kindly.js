@@ -52,7 +52,7 @@ function usuals(){const t=today(),y=addDays(t,-1),now=new Date().getHours(),seen
 function qaHTML(){if(typeof M!=='undefined'&&M.n)return'';const U=usuals();if(!U.length)return'';
  return`<p class="sm" style="margin:2px 2px 8px">Your usuals <span style="opacity:.7">· tap to add</span></p><div class="qa">${U.map((o,i)=>`<button class="chip ${o.y?'yd':''}" data-a="qadd" data-i="${i}"><span>${esc(o.m.n)}</span><small>${Math.round(o.m.k)} kcal${o.y?' · yesterday':''}</small></button>`).join('')}</div>`}
 let QA=[];
-{const _d=diet;diet=function(){let h=_d.apply(this,arguments);QA=usuals();const q=qaHTML();return q?h.replace('<div class="card"><h2>Log a meal</h2>','<div class="card"><h2>Log a meal</h2>'+q):h}}
+/* (this diet() wrapper is now part of src/views/diet-build.js, 2.0 Phase 7) */
 window.addEventListener('click',e=>{const el=e.target.closest('[data-a=qadd]');if(!el)return;e.stopImmediatePropagation();e.preventDefault();const o=QA[+el.dataset.i];if(!o)return;
  const t=today(),x=o.m,m={n:x.n,k:+x.k||0,p:+x.p||0,f:+x.f||0,c:+x.c||0,h:new Date().getHours()};S.meals=S.meals||{};(S.meals[t]=S.meals[t]||[]).push(m);addTot(m,1);S.fd=S.fd||{};save();try{navigator.vibrate&&navigator.vibrate(8)}catch(_){}render();try{evalDay()}catch(_){}
  toastUndo(`${x.n} added to ${dLbl(t)}.`,()=>{const L=S.meals[t],i=L.lastIndexOf(m);if(i>=0){L.splice(i,1);addTot(m,-1)}save();render()})},true);

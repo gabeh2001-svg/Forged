@@ -157,11 +157,7 @@ const ZB=[['w','Weight (kg)'],['bf','Body fat %'],['smm','Skeletal muscle (kg)']
 function lastBM(k){const d=Object.keys(S.bm||{}).filter(x=>x<today()&&S.bm[x][k]!==undefined&&S.bm[x][k]!=='').sort();return d.length?S.bm[d.pop()][k]:''}
 function addTot(x,s){const t=today(),m=S.macros[t]=S.macros[t]||{};SZ.forEach(k=>m[k]=Math.max(0,(+m[k]||0)+s*x[k]))}
 const mi=(k,l)=>`<label>${l}<input type="number" inputmode="decimal" data-b="M.${k}" value="${esc(M[k])}"></label>`;
-function diet0(){const t=today(),ml=(S.meals=S.meals||{})[t]||[],m=S.macros[t]||{},rs=ragState(),b=(S.bm=S.bm||{})[t]||{};
- return`<h1>Diet</h1><div class="card"><h2>Today</h2>${SZ.map((k,i)=>`<div class="rag"><div class="dot ${['g','a','r'][rs[i]]||''}"></div><div>${LBL[k][0]}<button class="glink" data-a="editgoal" data-i="${k}">goal ${S.setup[k]||'-'} ${LBL[k][1]}</button></div><input type="number" inputmode="decimal" placeholder="0" data-b="macro.${k}" data-r value="${esc(m[k])}"></div>`).join('')}<p class="sm">Totals reset every day. Edit them to adjust by hand.</p></div>
- <div class="card"><h2>Log a meal</h2><button class="btn big scanb" data-a="scan">Scan label</button><input type="file" id="fi" accept="image/*" capture="environment" style="position:fixed;left:-9999px;top:0;opacity:0" tabindex="-1" aria-hidden="true"><input placeholder="Meal name" data-b="M.n" value="${esc(M.n)}"><div class="row">${mi('k','Calories')}${mi('p','Protein (g)')}</div><div class="row">${mi('f','Fat (g)')}${mi('c','Carbs (g)')}</div><div class="row"><button class="btn on" data-a="addm">Add meal</button><button class="chip ${M.sv?'on':''}" data-a="msv">Save for later</button></div></div>
- ${ml.length?`<div class="card logc"><h2>${today()===realToday()?'Logged today':'Logged this day'}</h2>`+ml.map((x,i)=>`<div class="sr"><div class="del" data-a="delm" data-i="${i}">Delete</div><div class="in"><b>${esc(x.n)}</b><div class="sm">${x.k} kcal, ${x.p}g protein, ${x.f}g fat, ${x.c}g carbs</div></div></div>`).join('')+`<p class="sm">Swipe left to delete.</p></div>`:''}
- ${bmCard()}`}
+/* diet0(): now src/views/diet-build.js (2.0 Phase 7) */
 const bi=(z,b)=>`<label>${z[1].replace('(kg)','('+(S.setup.u||'kg')+')')}<input type="number" inputmode="decimal" step="0.1" placeholder="${esc(lastBM(z[0]))}" data-b="B.${z[0]}" value="${esc(b[z[0]])}"></label>`;
 /* scanFx(): an older copy, replaced later (removed in 2.0 Phase 7) */
 const fmt=ms=>{ms=Math.max(0,Math.floor(ms));return`${String(Math.floor(ms/6e4)).padStart(2,'0')}:${String(Math.floor(ms%6e4/1e3)).padStart(2,'0')}.${String(ms%1e3).padStart(3,'0')}`};
@@ -625,7 +621,7 @@ const dLbl=d=>d===realToday()?'today':d===addDays(realToday(),-1)?'yesterday':'o
 const fD=d=>new Date(d+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'});
 function savedCard(){const L=S.saved||[];
  return`<div class="card"><h2>Saved meals</h2>${L.length?L.map((x,i)=>`<div class="sr"><div class="del" data-a="dels" data-i="${i}">Delete</div><div class="in smr" data-a="smask" data-i="${i}">${x.img?`<img src="${x.img}" alt="">`:`<span class="smph">${ico(IC.diet)}</span>`}<div class="smt"><b>${esc(x.n)}</b> <span>- ${Math.round(x.k)} kcal</span><div class="sm">${x.p}g protein, ${x.f}g fat, ${x.c}g carbs</div><button class="glink" data-a="smpic" data-i="${i}">${x.img?'Change picture':'Add picture'}</button></div></div></div>`).join('')+'<p class="sm">Tap a meal to add it to your day. Swipe left to delete.</p>':'<p class="sm">Turn on Save for later when you log a meal and it will appear here.</p>'}<input type="file" id="smfi" accept="image/*" style="position:fixed;left:-9999px;top:0;opacity:0" tabindex="-1" aria-hidden="true"></div>`}
-function diet15(){const t=today();return diet0().replace('<h1>Diet</h1>','<h1>Diet</h1>'+dietPanel()).replace('<div class="card"><h2>Today</h2>',`<div class="card"><h2>${t===realToday()?'Today’s totals':'Totals for this day'}</h2>`).replace('<div class="card"><h2>Body metrics</h2>',savedCard()+'<div class="card"><h2>Body metrics</h2>')+eatCard()}
+/* diet15(): now src/views/diet-build.js (2.0 Phase 7) */
 function shrink(file,cb){const im=new Image();im.onload=()=>{const m=360,r=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*r);c.height=Math.round(im.height*r);c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.72));URL.revokeObjectURL(im.src)};im.src=URL.createObjectURL(file)}
 document.addEventListener('change',e=>{if(e.target.id==='smfi'&&e.target.files&&e.target.files[0]&&SMI!=null){const i=SMI;shrink(e.target.files[0],u=>{if(S.saved[i]){S.saved[i].img=u;save();render()}});e.target.value=''}});
 /* Coming up */
@@ -766,7 +762,7 @@ const ACT=[['Mostly sitting, little exercise',1.2],['Light: 1 to 3 workouts a we
 /* estOpen(): an older copy, replaced later (removed in 2.0 Phase 7) */
 document.addEventListener('input',e=>{if(EST&&(e.target.matches('[data-est]')||e.target.matches('[data-hcm],[data-hft],[data-hin]'))&&$('#estres')){S.setup.age=+EST.age||S.setup.age;$('#estres').innerHTML=estRes(calcEst(EST))}});
 document.addEventListener('change',e=>{if(EST&&e.target.matches('select[data-est]'))$('#estres').innerHTML=estRes(calcEst(EST))});
-function diet(){return diet15().replace('Totals reset every day. Edit them to adjust by hand.</p></div>','Totals reset every day. Tap a goal to change it.</p><button class="btn" data-a="estopen">Work out my goals for me</button></div>')}
+/* diet(): now src/views/diet-build.js (2.0 Phase 7) */
 document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el){return}const a=el.dataset.a;
  if(a==='hunit'){S.setup.hu=el.dataset.i;save();document.querySelectorAll('#hbox').forEach(b=>b.innerHTML=hField());return}
  if(a==='reqsave'){if(REQS.every(r=>r.ok())){$('#req').remove();save();render();toast('Thanks, you’re all set.')}else{const er=$('#reqerr');er&&(er.hidden=false)}return}

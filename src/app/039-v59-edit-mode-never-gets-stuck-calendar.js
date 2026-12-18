@@ -221,11 +221,7 @@ document.addEventListener('pointerdown',e=>{if(tab!=='home'||ED||!S.user||e.butt
 {const _w=wkSheet;wkSheet=function(){const r=_w.apply(this,arguments);const c=$('#sheet .mwc');if(c){c.classList.add('wks');const ok=c.querySelector('[data-a=wkok]'),no=c.querySelector('[data-a=wkno]');if(ok&&no&&!ok.parentElement.classList.contains('wkft')){const f=document.createElement('div');f.className='wkft';ok.before(f);f.append(ok,no)}c.querySelectorAll('.fopt small').forEach(s=>{s.textContent=s.textContent.replace(/^1 sessions/,'1 session')})}return r}}
 
 /* 5. Diet: one Today card. The totals card is folded into Today so far, with Edit goals and Work out my goals for me */
-{const _d=diet;diet=function(){const h=_d.apply(this,arguments);try{const T=document.createElement('template');T.innerHTML=h;
-  const kids=[...T.content.children],tot=kids.filter(c=>c.matches('.card')).find(c=>{const h=[...c.children].find(x=>x.tagName==='H2'),t=h?h.textContent:'';return/^(Today’s totals|Totals for this day)$/.test(t)});
-  const dp=kids.find(c=>c.matches('.card.dp'));
-  if(tot&&dp){tot.remove();const a=document.createElement('div');a.className='dpa';a.innerHTML=`<button class="btn" data-a="dgoals">${today()===realToday()?'Edit goals':'Edit totals'}</button><button class="btn" data-a="estopen">Work out my goals</button>`;dp.appendChild(a)}
-  return T.innerHTML}catch(_){return h}}}
+/* (this diet() wrapper is now part of src/views/diet-build.js, 2.0 Phase 7) */
 function dgSheet(){const g=S.setup,t=today(),m=S.macros[t]||{};const f=(k,v,a)=>`<label>${LBL[k][0]} (${LBL[k][1]})<input type="number" inputmode="decimal" ${a} value="${esc(v??'')}"></label>`;
  sheet(`<h2>Goals and totals</h2><p class="sm" style="margin:0 0 6px">Your daily goals</p><div class="gtl">${SZ.map(k=>f(k,g[k],`data-gl="${k}"`)).join('')}</div>
  <p class="sm" style="margin:14px 0 6px">Eaten ${t===realToday()?'today':dLbl(t)}. Meals you log add up here; change a number to correct it.</p><div class="gtl">${SZ.map(k=>f(k,m[k],`data-b="macro.${k}" placeholder="0"`)).join('')}</div>
@@ -243,7 +239,7 @@ window.addEventListener('click',e=>{const el=e.target.closest('[data-a=dgoals],[
 TIPS.forEach(x=>{if(x.q==='[data-a=editgoal]')x.q='[data-a=dgoals]'});
 
 /* 6. scan tiles: shorter lines that fit */
-{const _d=diet;diet=function(){return _d.apply(this,arguments).replace('Reads the nutrition table on your phone. Works offline.','Reads the nutrition table, even offline.').replace('Quickest. Needs a signal to look it up.','Quickest. Needs a signal.')}}
+/* (this diet() wrapper is now part of src/views/diet-build.js, 2.0 Phase 7) */
 
 /* 7. describe-a-meal example that fits the box: the longest one that fits is used */
 const DSCX=['Describe it: large bowl of chilli','Describe it: big bowl of chilli','e.g. large bowl of chilli','e.g. big bowl of chilli'];
@@ -421,13 +417,13 @@ window.addEventListener('click',e=>{const el=e.target.closest('[data-a=tgopen],[
 {const _w=wkSheet;wkSheet=function(){const r=_w.apply(this,arguments);try{const b=eBurn(),c=$('#sheet .mwc');if(b&&b.tdee&&c&&+S.setup.k){const T=tgTarget(b,S.tgoal||(+S.setup.k<b.tdee-150?'lose':+S.setup.k>b.tdee+150?'gain':'keep'));
   if(Math.abs(T-S.setup.k)>=100){const p=c.querySelector('.fopt');p&&p.insertAdjacentHTML('beforebegin',`<p class="sm" style="margin:8px 2px 0"><b>Your goal:</b> you burn about ${b.tdee.toLocaleString('en-GB')} kcal a day. <button class="glink" data-a="tgopen" style="display:inline;padding:0">Adjust to ${T.toLocaleString('en-GB')} kcal</button></p>`)}}}catch(_){}return r}}
 
-{const _d=diet;diet=function(){const h=_d.apply(this,arguments);try{const c=trCard();if(!c)return h;return h.includes('<div class="card eat">')?h.replace('<div class="card eat">',c+'<div class="card eat">'):h+c}catch(_){return h}}}
+/* (this diet() wrapper is now part of src/views/diet-build.js, 2.0 Phase 7) */
 
 /* ===== E. recipes ===== */
 let RCD=null;
 const rcTot=r=>r.items.reduce((a,x)=>{['k','p','f','c'].forEach(k=>a[k]+=+x[k]||0);if(x.fb!=null&&x.fb>=0)a.fb+=+x.fb;return a},{k:0,p:0,f:0,c:0,fb:0});
 function rcCard(){const L=S.recipes||[];return`<div class="card rcl"><h2>Recipes</h2>${L.length?L.map((r,i)=>{const t=rcTot(r),sv=+r.sv||1;return`<div class="rci" data-a="rcpick" data-i="${i}"><b>${esc(r.n)}</b><small>${Math.round(t.k/sv)} kcal a serving</small></div>`}).join(''):'<p class="sm">Build a meal you cook often from its ingredients, then log a portion in one tap.</p>'}<button class="btn" data-a="rcnew" style="width:100%">New recipe</button></div>`}
-{const _d=diet;diet=function(){const h=_d.apply(this,arguments);return h.includes('<div class="card"><h2>Saved meals</h2>')?h.replace('<div class="card"><h2>Saved meals</h2>',rcCard()+'<div class="card"><h2>Saved meals</h2>'):h.replace('<div class="card"><h2>Body metrics</h2>',rcCard()+'<div class="card"><h2>Body metrics</h2>')}}
+/* (this diet() wrapper is now part of src/views/diet-build.js, 2.0 Phase 7) */
 function rcItem(txt){const it=feEstimate(txt)[0];if(!it||!it.c.length)return null;const m=feMac(it),row=FE.rows[it.c[it.pick]];return{q:txt,nm:row[0],g:Math.round(it.g),k:m.k,p:m.p,f:m.f,c:m.c,fb:m.fb,ri:it.c[it.pick]}}
 function rcReg(x){const row=FE.rows&&FE.rows[x.ri];if(!row)return;const f=x.g/100;x.k=Math.round(row[1]*f);x.p=Math.round(row[2]*f*10)/10;x.f=Math.round(row[3]*f*10)/10;x.c=Math.round(row[4]*f*10)/10;x.fb=row[6]>=0?Math.round(row[6]*f*10)/10:null}
 function rcParts(r){const t=rcTot(r),sv=Math.max(1,+r.sv||1);
@@ -474,14 +470,13 @@ let FBP=null,FBT=0;
 window.addEventListener('pointerdown',e=>{const el=e.target.closest('[data-a=dsuse]');if(!el||!DSC)return;let fb=0,any=false;DSC.items.forEach(x=>{const y=feMacApp(x);if(y.fb!=null){fb+=y.fb;any=true}});FBP=any?Math.round(fb*10)/10:null;FBT=Date.now()},true);
 {const _r=render;render=function(){if(FBP!=null&&Date.now()-FBT<3000&&!DSC&&M&&M.k){M.fb=FBP;FBP=null}return _r.apply(this,arguments)}}
 // the meal form gets an optional fibre box
-{const _d=diet;diet=function(){const h=_d.apply(this,arguments);return h.replace(/(<label>Carbs \(g\)<input[^>]*data-b="M\.c"[^>]*><\/label>)(<\/div>)?/,(m,a,b)=>`${a}${b||''}<label class="sm" style="display:block">Fibre (g), optional<input type="number" inputmode="decimal" data-b="M.fb" value="${esc(M.fb??'')}"></label>`)}}
+/* (this diet() wrapper is now part of src/views/diet-build.js, 2.0 Phase 7) */
 Object.assign(NUMR,{'M.fb':[0,200]});
 // a meal added from the form or a barcode keeps its fibre
 {let before=0;window.addEventListener('click',e=>{const el=e.target.closest('[data-a=addm]');if(!el)return;before=((S.meals||{})[today()]||[]).length;const fb=numIn(M.fb);
  setTimeout(()=>{const L=(S.meals||{})[today()]||[];if(L.length===before+1&&fb!=null&&!isNaN(fb)&&fb>0){const x=L[L.length-1];if(x.fb==null){x.fb=fb;const m=S.macros[today()];m.fb=Math.round(((+m.fb||0)+fb)*10)/10;save();render()}}},0)},true)}
 // fibre on the Today card, against the UK's 30 g a day
-{const _d=diet;diet=function(){const h=_d.apply(this,arguments);try{const t=today();if(t>realToday())return h;const m=S.macros[t]||{},fb=+m.fb||0,any=Object.values(S.meals||{}).some(L=>(L||[]).some(x=>x.fb!=null));if(!any)return h;
-  const g=+S.setup.fb||30;return h.replace('<div class="dpa">',`<div style="margin-top:10px">${bar('Fibre',fb,g,'g',fb>=g?'var(--G)':'linear-gradient(90deg,#8fb4ff,#c9dbff)')}</div><div class="dpa">`)}catch(_){return h}}}
+/* (this diet() wrapper is now part of src/views/diet-build.js, 2.0 Phase 7) */
 
 /* ===== G. the add-button fill only when something was actually added ===== */
 {let snap=null;window.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(el&&FXADD.test(el.dataset.a)){try{snap=JSON.stringify(S)}catch(_){snap=null}}},true);
@@ -662,7 +657,7 @@ function clCard(){const d=today(),L=(S.clog||{})[d]||[];
 {const _p=planner;planner=function(){const h=_p.apply(this,arguments);if(D)return h;return h.replace('<h2 style="font-size:22px;margin:22px 2px 10px">Your plans</h2>',clCard()+'<h2 style="font-size:22px;margin:22px 2px 10px">Your plans</h2>')}}
 
 /* --- 3. burned today, alongside calories on the Today card --- */
-{const _d=diet;diet=function(){const h=_d.apply(this,arguments);try{const b=+((S.burn||{})[today()])||0;if(!b)return h;return h.replace(/(<b>Today so far<\/b><div class="sm">)([^<]*)(<\/div>)/,(m,a,t,c)=>`${a}${t} <span style="white-space:nowrap">· ${b} kcal burned in workouts</span>${c}`)}catch(_){return h}}}
+/* (this diet() wrapper is now part of src/views/diet-build.js, 2.0 Phase 7) */
 
 /* --- 4. the new icon: a one-time guide for people who added Swell before it changed (iPhone only) --- */
 const NI_STANDALONE=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true,NI_IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
@@ -747,7 +742,7 @@ function shCard(){const D0=SHD(),L=D0.stores;const cur=shStore(D0.cur)||L[0];
  if(!L.length)return`<div class="card shc"><h2>Shopping lists</h2><p class="sm">Keep a list for each shop you use. Scan barcodes as you go, add prices, and see what the week will cost before you get to the till.</p><button class="btn" data-a="shnew" style="width:100%">Add a shop</button></div>`;
  const t=shTot(cur);return`<div class="card shc"><h2>Shopping lists</h2><div class="chips">${L.map(s=>`<button class="chip ${s===cur?'on':''}" data-a="shpick" data-i="${s.id}">${esc(s.n)}</button>`).join('')}<button class="chip" data-a="shnew">+ Shop</button></div>
  <div class="shs"><span><b>${money(t.t)}</b> <span class="sm">for ${t.n} item${t.n===1?'':'s'}${t.miss?`, ${t.miss} without a price`:''}</span></span></div><button class="btn on" data-a="shopen" data-i="${cur.id}" style="width:100%">Open ${esc(cur.n)} list</button></div>`}
-{const _d=diet;diet=function(){const h=_d.apply(this,arguments);return h.includes('<div class="card rcl">')?h.replace('<div class="card rcl">',shCard()+'<div class="card rcl">'):h.replace('<div class="card"><h2>Saved meals</h2>',shCard()+'<div class="card"><h2>Saved meals</h2>')}}
+/* (this diet() wrapper is now part of src/views/diet-build.js, 2.0 Phase 7) */
 let SHO=null;
 function shItems(st){const L=(st.items||[]);if(!L.length)return'<p class="sm" style="margin:6px 0">Nothing on the list yet.</p>';
  const ord=[...L.keys()].sort((a,b)=>(L[a].done?1:0)-(L[b].done?1:0));

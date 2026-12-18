@@ -64,7 +64,7 @@ function mnCard(){const t=today(),wk=[...Array(7)].map((_,i)=>addDays(t,-i)).fil
 .mntip{display:flex;flex-direction:column;gap:8px;background:rgba(255,255,255,.06);border-radius:14px;padding:10px 12px;margin:0 0 12px;font-size:13.5px}.mntip .chip{align-self:flex-start;margin:0}
 .mnw{margin-top:12px;display:flex;flex-direction:column;gap:6px}.mnw>b{font-size:14px}.mnw p{margin:0;font-size:13px;color:var(--dim);line-height:1.4}.mnw p span{color:#fff;font-weight:700;margin-right:6px}
 .mnwg{display:flex;flex-direction:column;gap:6px;height:100%;align-items:stretch;text-align:left}.mnwg .wl{justify-content:flex-start;align-self:flex-start}.mnwg .mnl{gap:2px}.mnwg .chips{margin:0}`;document.head.appendChild(st)})();
-{const _d=diet;diet=function(){const h=_d.apply(this,arguments);try{if(today()>realToday())return h;const k=h.indexOf('<div class="card shc">')>=0?h.indexOf('<div class="card shc">'):h.indexOf('<div class="card rcl">');if(k>=0)return h.slice(0,k)+mnCard()+h.slice(k)}catch(_){}return h}}
+/* (this diet() wrapper is now part of src/views/diet-build.js, 2.0 Phase 7) */
 window.addEventListener('click',e=>{const el=e.target.closest('[data-a=mnv],[data-a=mninfo],[data-a=mnshop]');if(!el)return;e.stopImmediatePropagation();e.preventDefault();const a=el.dataset.a,k=el.dataset.i;
  if(a==='mnv'){MNV=k;const c=el.closest('.mnc');if(c){c.outerHTML=mnCard()}return}
  if(a==='mninfo'){const m=MN[k],t=today(),d=miRange([t]),w=miRange([...Array(7)].map((_,i)=>addDays(t,-i)).filter(x=>x<=realToday()));

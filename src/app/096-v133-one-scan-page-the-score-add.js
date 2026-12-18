@@ -95,8 +95,7 @@ let RTLOG=0;
 {const _d=bcDone;bcDone=function(p){try{if(!RTLOG&&BC&&BC.mode==='food'&&p&&p.rt){const code=BC.code;bcClose();rtOpen({R:{...p.rt},code,log:true,p});return}}catch(_){}return _d.apply(this,arguments)}}
 window.addEventListener('pointerdown',e=>{const el=e.target.closest('#rt [data-a=rtlog]');if(!el)return;RTLOG=1;setTimeout(()=>RTLOG=0,1500)},true);
 // the Diet page: things you saved for later
-{const _d=diet;diet=function(){const h=_d.apply(this,arguments);try{const L=S.rsave||[];if(!L.length)return h;const T=document.createElement('template');T.innerHTML=h;const at=T.content.querySelector('.card.mfc')||T.content.querySelector('.card.fpc');if(!at)return h;
-  at.insertAdjacentHTML('afterend',`<div class="card svd2"><h2>Saved for later</h2>${L.slice(0,6).map((x,i)=>{const [,bc]=RTBAND(x.s);return`<button class="row3" data-a="rtsvopen" data-i="${i}" style="width:100%;background:none;border:0;color:inherit;font:inherit;text-align:left"><span class="sc" style="background:${bc}">${x.s}</span><span><b>${esc(x.n)}</b>${x.b?`<small>${esc(x.b)}</small>`:''}</span><span class="sm" style="margin:0">›</span></button>`}).join('')}</div>`);return T.innerHTML}catch(_){return h}}}
+/* (this diet() wrapper is now part of src/views/diet-build.js, 2.0 Phase 7) */
 window.addEventListener('click',e=>{const el=e.target.closest('[data-a=rtsvopen]');if(!el)return;e.stopImmediatePropagation();e.preventDefault();const x=(S.rsave||[])[+el.dataset.i];if(x)rtOpen({R:x.R,code:x.c,log:!!x.p,p:x.p})},true);
 // the Claude preview: sample swaps (it can't reach Open Food Facts)
 const RTSWAP={snack:[['Oat and nut bar',380,9,15,3.1,12,6,.1,58],['Fruit and nut bar, no added sugar',400,10,20,4,18,6,.02,79],['Protein bar, low sugar',360,30,12,5,3,9,.4,82],['Rice cakes, dark chocolate',470,7,22,13,20,3,.1,55]],

@@ -89,12 +89,7 @@ const OFFMI={na:['sodium',1e3],kp:['potassium',1e3],ca:['calcium',1e3],mg:['magn
 // the Today card: carbs opens to show sugar
 let SUGX=false;
 const sugToday=()=>{let s=0,any=false;((S.meals||{})[today()]||[]).forEach(x=>{if(x.sug!=null&&!isNaN(+x.sug)){s+=+x.sug;any=true}});return any?s:null};
-{const _d=diet;diet=function(){let h=_d.apply(this,arguments);try{const i=h.indexOf('<div class="pb"><div class="pbl"><span>Carbs</span>');if(i<0)return h;
- const chev='<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
- h=h.slice(0,i)+`<div class="pb sugx ${SUGX?'open':''}" data-a="sugx" role="button" tabindex="0" aria-expanded="${SUGX}" aria-controls="sugp"><div class="pbl"><span>Carbs${chev}</span>`+h.slice(i+'<div class="pb"><div class="pbl"><span>Carbs</span>'.length);
- const s=sugToday(),RI=90,body=s==null?`<p class="sm" style="margin:0 2px">No sugar figures yet today. Food you scan or describe adds them.</p>`:`${bar('Of which sugars',s,RI,'g',s>RI?'linear-gradient(90deg,#ffb36b,#ffd8a8)':'linear-gradient(90deg,#b99cff,#e2d6ff)')}<p class="sm">90 g is the reference intake on food labels, for all sugars. The NHS suggests keeping free sugars, the kind added to food plus honey, syrups and juice, under 30 g a day.</p>`;
- const panel=`<div class="sugp ${SUGX?'open':''}" id="sugp"><div><div class="in">${body}</div></div></div>`;
- const j=h.indexOf('<div style="margin-top:10px"><div class="pb"><div class="pbl"><span>Fibre'),k=j>=0?j:h.indexOf('<div class="dpa">',i);if(k>=0)h=h.slice(0,k)+panel+h.slice(k)}catch(_){}return h}}
+/* (this diet() wrapper is now part of src/views/diet-build.js, 2.0 Phase 7) */
 window.addEventListener('click',e=>{const el=e.target.closest('[data-a=sugx]');if(!el)return;e.stopImmediatePropagation();SUGX=!SUGX;el.classList.toggle('open',SUGX);el.setAttribute('aria-expanded',SUGX);const p=$('#sugp');if(p)p.classList.toggle('open',SUGX)},true);
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[data-a=sugx]')){e.preventDefault();e.target.click()}});
 

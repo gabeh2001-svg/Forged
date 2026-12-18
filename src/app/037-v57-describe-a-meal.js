@@ -96,7 +96,7 @@ function dscHTML(){let h=`<div class="dsc"><input data-dsc placeholder="Describe
  <p class="dscr">Food data: McCance and Widdowson’s (UK CoFID), CIQUAL (ANSES), USDA, Health Canada${DSC.off?', Open Food Facts':''}. Estimates, so adjust if you know better.</p>`;
  return h}
 function dscPaint(){const c=$('#app .dscw');if(c){c.innerHTML=dscHTML();return true}return false}
-{const _d=diet;diet=function(){const h=_d.apply(this,arguments);return h.replace(/(<div class="card"><h2>Log a meal<\/h2>(?:<p class="sm"[^>]*>Your usuals[\s\S]*?<\/div>)?)/,`$1<div class="dscw">${dscHTML()}</div>`)}}
+/* (this diet() wrapper is now part of src/views/diet-build.js, 2.0 Phase 7) */
 async function dscRun(text){text=(text||'').trim();if(!text)return;DSC={text,st:'load'};dscPaint();
  try{await feReady()}catch(_){DSC.st='err';return dscPaint()}DSC={text,items:feEstimate(text)};dscPaint()}
 async function dscOff(){if(!DSC)return;const q=DSC.text.trim();if(!q)return;const now=Date.now(),qq=(S.offq||[]).filter(t=>now-t<60e3);

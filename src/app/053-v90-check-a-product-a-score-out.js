@@ -123,7 +123,7 @@ document.addEventListener('input',e=>{const t=e.target;if(!t.matches||!t.matches
 {const _s=bpSheet;bpSheet=function(){const r=_s.apply(this,arguments);try{const p=BPD&&BPD.p;if(p&&p.rt){const O=rtScore({...p.rt}),[bn,bc]=RTBAND(O.score),h=$('#sheet h2');h&&h.nextElementSibling&&h.nextElementSibling.insertAdjacentHTML('afterend',`<button class="rtmini" data-a="rtmini">${rtRing(O.score,bc,0)}<span><b>${bn}</b><small>${esc((O.neg[0]||O.pos[0]||{}).sub||'')}</small></span><span>See why</span></button>`)}}catch(_){}return r}}
 // Diet: a "Check a product" button under the scan tiles
 const RTIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 8.5 8.5"/><path d="M8.5 12.5l2.3 2.3 4.7-5"/></svg>';
-{const _d=diet;diet=function(){let h=_d.apply(this,arguments);try{const last=(S.rth||[])[0];h=h.replace(/(<div class="sctiles">[\s\S]*?<\/button><\/div>)/,`$1<button class="rtentry" data-a="rtgo">${RTIC}<span><b>Check a product</b><small>${last?`Last: ${esc(last.n.slice(0,28))}, ${last.s}/100`:'Scan food, drinks, protein powder or supplements for a score out of 100.'}</small></span></button>`)}catch(_){}return h}}
+/* (this diet() wrapper is now part of src/views/diet-build.js, 2.0 Phase 7) */
 // supplements: check one from the supplement sheet
 {const _ss=seSheet;seSheet=function(){const r=_ss.apply(this,arguments);try{const b=$('#sheet [data-a=bcgo][data-i=sup]');if(b&&!$('#sheet [data-a=rtgo]'))b.insertAdjacentHTML('afterend',`<button class="btn" data-a="rtgo" style="width:100%;margin:0 0 10px">${RTIC} Check how good it is</button>`)}catch(_){}return r}}
 // the scanner's words for this mode

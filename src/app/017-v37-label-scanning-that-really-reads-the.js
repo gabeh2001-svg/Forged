@@ -190,15 +190,7 @@ scanFx=function(src){$('#sc')&&$('#sc').remove();const o=document.createElement(
  img.src=src};
 const NMK={k:'calories',p:'protein',f:'fat',c:'carbs'};
 const andL=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
-{const _d=diet;diet=function(){let h=_d.apply(this,arguments);
- h=h.replace('<p class="sm">Swipe left to delete.</p>','<p class="sm">Tap a meal to edit it. Swipe left to delete.</p>');
- if(!SCAN)return h;const c=SCAN.cols[SCAN.sel],un=['k','p','f','c'].filter(k=>SCAN.u[k]);
- const chips=SCAN.cols.length>1?`<div class="chips">${SCAN.cols.map((x,i)=>`<button class="chip ${i===SCAN.sel?'on':''}" data-a="scsel" data-i="${i}">${esc(x.lab)}${x.kind!=='100'&&x.g&&!/\d/.test(x.lab)?` (${x.g}g)`:''}</button>`).join('')}</div>`:`<p class="sm" style="margin-top:4px">${esc(c.lab)}${c.kind!=='100'&&c.g&&!/\d/.test(c.lab)?` (${c.g}g)`:''}</p>`;
- const amt=c.kind==='100'?`<label>How much did you have? (g)<input type="number" inputmode="decimal" data-scamt placeholder="100" value="${esc(SCAN.amt)}"></label>`:'';
- const note=c.off?'The numbers don’t quite add up, so check them all against the label.':un.length?`Swell isn’t sure about <span class="unsk">${andL(un.map(k=>NMK[k]))}</span>, so ${un.length>1?'they’re':'it’s'} highlighted. Check against the label, and change anything that’s wrong.`:'Check the numbers match the label, then add it. You can still change them.';
- const box=`<div class="scbox"><b>Read from your label</b>${chips}${amt}<p class="sm">${note}</p><button class="glink" data-a="scclr">Clear</button></div>`;
- h=h.replace(/(data-a="scan">[^<]*<\/button>)/,'$1'+box);
- un.forEach(k=>{h=h.replace(`data-b="M.${k}"`,`data-b="M.${k}" data-uns`)});return h}}
+/* (this diet() wrapper is now part of src/views/diet-build.js, 2.0 Phase 7) */
 document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;const a=el.dataset.a;
  if(a==='scsel'&&SCAN){e.stopImmediatePropagation();SCAN.sel=+el.dataset.i;SCAN.amt='';scanApply();render();return}
  if(a==='scclr'){e.stopImmediatePropagation();SCAN=null;M={...M,k:'',p:'',f:'',c:''};render();return}

@@ -139,7 +139,7 @@ FSX.food=foodV;NM.food='Food plan';
 function fpCard(){const ws=fpWs(0),pl=fpDays(ws).filter(d=>fpOf(d).length).length,st=SHD().stores.length?fpCur():null,n=st?fpItems(st).n:0,sk=FP().skip[ws],sc=pl?fpScore(ws):null;
  const nudge=!pl&&!sk&&(S.recipes||[]).length;return`<div class="card fpc"><h2>Food plan</h2>${nudge?`<p class="sm" style="margin:0">Plan the week ahead? Drop a few recipes into days and Swell writes your shopping list in aisle order.</p>`:`<p class="sm" style="margin:0">${pl?`${pl} day${pl===1?'':'s'} planned${sc?` · balance ${sc.score}`:''}`:'Plan meals for the week, or just keep a shopping list.'}${n?` · ${n} thing${n===1?'':'s'} to get`:''}.</p>`}
  <div class="fpq"><button class="btn ${nudge?'on':''}" data-a="fpopen" data-i="plan">Plan the week</button><button class="btn ${!nudge&&n?'on':''}" data-a="fpopen" data-i="list">Shopping list</button></div>${nudge?'<button class="glink" data-a="fpskip" style="margin-top:8px">Not this week</button>':''}</div>`}
-{const _d=diet;diet=function(){let h=_d.apply(this,arguments);try{const i=h.indexOf('<div class="card shc">');if(i>=0){const j=h.indexOf('<div class="card rcl">',i);h=h.slice(0,i)+fpCard()+(j>=0?h.slice(j):'')}}catch(_){}return h}}
+/* (this diet() wrapper is now part of src/views/diet-build.js, 2.0 Phase 7) */
 /* --- widget --- */
 NM.shop='Shopping list';
 WIS.cart=WIS.cart||'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11h11L21 8H7"/><circle cx="9.5" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></svg>';

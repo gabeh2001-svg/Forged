@@ -85,7 +85,7 @@ window.addEventListener('click',e=>{const el=e.target.closest('[data-a^=eo]');if
 {const _p=eoPick;eoPick=function(){const R=REST(),hid={};for(const k in R.own)if(R.own[k].hide){hid[k]=R.own[k];delete R.own[k]}const h=_p.apply(this,arguments);Object.assign(R.own,hid);return h}}
 {const _e=eoPlace;eoPlace=function(id){const P=_e.apply(this,arguments);const x=P&&!P.own&&REST().own['x_'+id];if(x&&x.items.length&&!P.s.some(s=>s.n==='Your extras'))P.s=P.s.concat([{n:'Your extras',i:x.items}]);return P}}
 // the button sits with Describe a meal
-{const _d=diet;diet=function(){const h=_d.apply(this,arguments);return h.replace('<div class="dscw">','<button class="btn eobtn" data-a="eostart" style="width:100%;margin:0 0 10px">Eaten out? Pick the place</button><div class="dscw">')}}
+/* (this diet() wrapper is now part of src/views/diet-build.js, 2.0 Phase 7) */
 // describing a chain dish in the meal box also remembers the place
 {const R=RELEASES.find(r=>r.v===APP_VER);if(R)R.items.push({i:'<path d="M7 3v8M5 3v4a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 0-3 2-3 5s1 4 3 4v9"/>',h:'Eaten out?',p:'Pick the restaurant, then add what you had from its menu. Swell prompts for sides, drinks and dessert, remembers your places and last order for next time, and lets you build a menu for smaller places it doesn’t know.'})}
 

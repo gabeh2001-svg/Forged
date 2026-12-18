@@ -67,16 +67,6 @@
     "Fasting"
    ],
    [
-    "div",
-    "card.rcl",
-    "Recipes"
-   ],
-   [
-    "div",
-    "card.svd",
-    "Saved meals"
-   ],
-   [
     "h3",
     "dsec",
     "Body and habits"
@@ -100,13 +90,10 @@
   "actions": [
    "adde",
    "addm",
-   "bcgo",
    "delm",
-   "dels",
    "dgoals",
    "dscgo",
    "dsclr",
-   "eostart",
    "estopen",
    "fpopen",
    "fpskip",
@@ -116,15 +103,8 @@
    "lgopen",
    "mnv",
    "mpopen",
-   "msv",
    "pgset",
-   "rcnew",
-   "rcpick",
-   "rtgo",
    "rtsvopen",
-   "scan",
-   "smask",
-   "smpic",
    "stk",
    "sugx",
    "tab",
@@ -202,16 +182,6 @@
     "Fasting"
    ],
    [
-    "div",
-    "card.rcl",
-    "Recipes"
-   ],
-   [
-    "div",
-    "card.svd",
-    "Saved meals"
-   ],
-   [
     "h3",
     "dsec",
     "Body and habits"
@@ -235,13 +205,10 @@
   "actions": [
    "adde",
    "addm",
-   "bcgo",
    "delm",
-   "dels",
    "dgoals",
    "dscgo",
    "dsclr",
-   "eostart",
    "estopen",
    "fpopen",
    "fpskip",
@@ -251,15 +218,8 @@
    "lgopen",
    "mnv",
    "mpopen",
-   "msv",
    "pgset",
-   "rcnew",
-   "rcpick",
-   "rtgo",
    "rtsvopen",
-   "scan",
-   "smask",
-   "smpic",
    "stk",
    "sugx",
    "tab",
