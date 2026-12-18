@@ -31,3 +31,4 @@ window.addEventListener('click',e=>{const el=e.target.closest('[data-a=dkopen],[
  if(a==='dkpick'){DKO=DKO===i?null:i;const s=$('#sheet .dk');if(s){const y=$('#sheet').scrollTop;s.outerHTML=dkHTML();$('#sheet').scrollTop=y}return}
  if(a==='dkadd'){const [k,ml]=i.split('|');return drinkLog(k,+ml)}},true);
 {const r=RELEASES.find(x=>x.v===APP_VER);if(r)r.items.splice(1,0,{i:'<path d="M7 3h10l-1.5 17a2 2 0 0 1-2 1.8h-3a2 2 0 0 1-2-1.8z"/><path d="M7.5 8h9"/>',h:'One way to log a drink',p:'Pick the drink, then the size. It counts towards water, caffeine and calories in one go.'})}
+{const r=RELEASES.find(x=>x.v===APP_VER);if(r)r.items.push({i:'<path d="M4 18h16M7 18V9M12 18V5M17 18v-6"/>',h:'Nutrients at a glance',p:'Your week first, showing only what’s low or too high. Everything else is one tap away.'})}

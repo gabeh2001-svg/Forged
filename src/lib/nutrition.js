@@ -67,3 +67,8 @@ export function watch({meals=[],day:r,male,sweet=0,kg}){const out=[];let sug=0,s
  return out}
 // nutrients sorted lowest first, as a share of the reference intake
 export const rows=(per,male)=>MNK.map(k=>[k,per[k]||0]).sort((a,b)=>pct(a[0],a[1],male)-pct(b[0],b[1],male));
+// what stands out (2.0 Phase 4, overview first): low means under two thirds of the reference intake on average (about
+// the Estimated Average Requirement, v78 notes); high means over the safe upper level (EVM 2003). Everything else is
+// "at a good level" and folds away.
+export function standout(per,male){const low=[],high=[];let good=0;MNK.forEach(k=>{const v=per[k]||0,p=pct(k,v,male),ul=MN[k][3];
+ if(ul&&v>ul)high.push([k,v,p]);else if(p<67)low.push([k,v,p]);else good++});low.sort((a,b)=>a[2]-b[2]);high.sort((a,b)=>b[1]/MN[b[0]][3]-a[1]/MN[a[0]][3]);return{low,high,good}}

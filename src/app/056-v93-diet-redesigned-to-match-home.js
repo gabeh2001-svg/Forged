@@ -51,7 +51,7 @@ html[data-look] .logc .sr .in .sm{grid-column:1/-1;font-size:12.5px}
 html[data-look] .logc .sr .in em{font-style:normal;font-family:'Archivo',system-ui,sans-serif;font-weight:800;font-stretch:80%;font-size:16px;grid-row:1;grid-column:2}
 html[data-look] .logc>p.sm{font-size:12px;margin-top:8px}
 html[data-look] .mnc .mnh h2{font-size:10.5px!important;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(243,241,236,.62)}
-html[data-look] .mnc:not(.all) .mnl .mnb:nth-child(n+7){display:none}
+
 html[data-look] .mnmore{all:unset;cursor:pointer;display:block;margin:10px 2px 0;font-size:13.5px;font-weight:700;color:var(--ac)}
 html[data-look] .dacc>h2{cursor:pointer;display:flex;justify-content:space-between;align-items:center;margin:0}
 html[data-look] .dacc>h2::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);opacity:.7;transition:transform .2s}
@@ -92,7 +92,6 @@ function dietDress(){if(!S.nat||!NAT[S.nat]||tab!=='diet')return;const A=$('#app
  if(logc)logc.querySelectorAll('.sr .in').forEach(x=>{if(x.querySelector('em'))return;const s=x.querySelector('.sm');const mm=s&&s.textContent.match(/^(\d[\d,]*)\s*kcal,?\s*/);if(mm){x.insertAdjacentHTML('beforeend',`<em>${mm[1]}<small style="font-size:11px;font-weight:600;opacity:.6"> kcal</small></em>`);s.textContent=s.textContent.replace(mm[0],'').replace(/^./,c=>c.toUpperCase())}});
  if(logc){const h=logc.querySelector(':scope>h2');if(h)h.textContent=meals?`Today’s food · ${meals}`:'Today’s food'}
  // nutrients: the lowest six, with the rest a tap away
- if(mn&&!mn.querySelector('.mnmore')){if(DGO.mn)mn.classList.add('all');const n=mn.querySelectorAll('.mnl .mnb').length;if(n>6)mn.querySelector('.mnl').insertAdjacentHTML('afterend',`<button class="mnmore" data-a="mnmore">${DGO.mn?'Show fewer':`Show all ${n}`}</button>`)}
  // rarely changed: collapsed, with a one-line summary
  const acc=(c,id,sum)=>{if(!c)return;c.classList.add('dacc');c.dataset.acc=id;if(DGO.acc.has(id))c.classList.add('open');const h=c.querySelector(':scope>h2');if(h&&!c.querySelector('.dsum'))h.insertAdjacentHTML('afterend',`<p class="dsum">${esc(sum)}</p>`)};
  const bmd=(()=>{try{const ks=Object.keys(S.bm||{}).filter(k=>S.bm[k]&&S.bm[k].w).sort();if(ks.length){const k=ks[ks.length-1];return`Last weight ${S.bm[k].w} kg, ${new Date(k+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'})}`}}catch(_){}return'Weight, body fat and more'})();
@@ -104,5 +103,5 @@ function dietDress(){if(!S.nat||!NAT[S.nat]||tab!=='diet')return;const A=$('#app
  order.forEach(el=>A.insertBefore(el,nav||null))}
 {const _r=render;render=function(){const r=_r.apply(this,arguments);try{if(tab!=='diet')$('#app').classList.remove('dv');dietDress()}catch(e){}return r}}
 window.addEventListener('click',e=>{const h=e.target.closest('#app.dv .dacc>h2');if(h){const c=h.parentElement,id=c.dataset.acc;c.classList.toggle('open');c.classList.contains('open')?DGO.acc.add(id):DGO.acc.delete(id);return}
- const m=e.target.closest('[data-a=mnmore]');if(m){e.stopImmediatePropagation();e.preventDefault();DGO.mn=!DGO.mn;const c=m.closest('.mnc');c.classList.toggle('all',DGO.mn);m.textContent=DGO.mn?'Show fewer':`Show all ${c.querySelectorAll('.mnl .mnb').length}`}},true);
+ const m=e.target.closest('[data-a=mnmore]');if(m){e.stopImmediatePropagation();e.preventDefault();DGO.mn=!DGO.mn;const c=m.closest('.mnc');if(c)c.outerHTML=mnCard()}},true);
 {const R=RELEASES.find(r=>r.v===APP_VER);if(R)R.items.push({i:'<circle cx="12" cy="13" r="7"/><path d="M12 3v3"/>',h:'A cleaner Diet page',p:'What’s left today up top, four quick ways to add food, and the page grouped so you can find things at a glance.'})}

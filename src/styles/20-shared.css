@@ -12,3 +12,5 @@ html[data-ground="l"] #app .nav.nav{background:var(--grain,none),linear-gradient
    one line, rows balance when they wrap) */
 .cyb{display:flex;flex-wrap:wrap;gap:var(--sw-2)}.cyb .btn{flex:1 1 auto;white-space:nowrap;margin:0}
 .chips[style*="flex-wrap:wrap"] .chip{white-space:nowrap}
+/* nutrients: the Show all button sits under the list, full width */
+#app .mnc .mnl .mnmore{grid-column:1/-1;flex-basis:100%;width:100%;text-align:left}

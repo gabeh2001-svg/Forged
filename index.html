@@ -233,6 +233,8 @@ html[data-ground="l"] #app .nav.nav{background:var(--grain,none),linear-gradient
    one line, rows balance when they wrap) */
 .cyb{display:flex;flex-wrap:wrap;gap:var(--sw-2)}.cyb .btn{flex:1 1 auto;white-space:nowrap;margin:0}
 .chips[style*="flex-wrap:wrap"] .chip{white-space:nowrap}
+/* nutrients: the Show all button sits under the list, full width */
+#app .mnc .mnl .mnmore{grid-column:1/-1;flex-basis:100%;width:100%;text-align:left}
 
 /* Swell design tokens (2.0 Phase 3). Every new or rebuilt screen uses these; older blocks move over area by area.
    Research: one easing curve and short durations (150 to 250 ms) read as calm and responsive (Material motion,
@@ -940,6 +942,7 @@ var SWL = (() => {
     range: () => range,
     rni: () => rni,
     rows: () => rows,
+    standout: () => standout,
     supplement: () => supplement,
     sweetCount: () => sweetCount,
     watch: () => watch
@@ -1075,6 +1078,19 @@ var SWL = (() => {
     return out;
   }
   var rows = (per, male) => MNK.map((k) => [k, per[k] || 0]).sort((a, b) => pct(a[0], a[1], male) - pct(b[0], b[1], male));
+  function standout(per, male) {
+    const low = [], high = [];
+    let good = 0;
+    MNK.forEach((k) => {
+      const v = per[k] || 0, p = pct(k, v, male), ul = MN[k][3];
+      if (ul && v > ul) high.push([k, v, p]);
+      else if (p < 67) low.push([k, v, p]);
+      else good++;
+    });
+    low.sort((a, b) => a[2] - b[2]);
+    high.sort((a, b) => b[1] / MN[b[0]][3] - a[1] / MN[a[0]][3]);
+    return { low, high, good };
+  }
 
   // src/lib/product.js
   var product_exports = {};
@@ -7342,14 +7358,17 @@ function sweetToday(d){return{n:SWL.nutrition.sweetCount({meals:(S.meals||{})[d]
 {window.addEventListener('pointerdown',e=>{const el=e.target.closest('[data-a=dsuse]');if(!el||!DSC||!DSC.items)return;let sf=0,any=false;DSC.items.forEach(x=>{const ri=x.off?x.off.ri:x.c&&x.c[x.pick];const r=ri!=null&&FE.rows[ri];if(r&&r[8]>=0){sf+=r[8]*x.g/100;any=true}});if(MX)MX.sf=any?Math.round(sf*10)/10:null},true)}
 window.addEventListener('click',e=>{const el=e.target.closest('[data-a=addm]');if(!el||!MX||MX.sf==null)return;const before=((S.meals||{})[today()]||[]).length,sf=MX.sf,k=MX.k;setTimeout(()=>{const L=(S.meals||{})[today()]||[];if(L.length!==before+1)return;const x=L[L.length-1];if(x.sf==null)x.sf=Math.round(sf*(k>0?(+x.k||0)/k:1)*10)/10;save()},0)},true);
 // the Diet card
-let MNV='d';
+let MNV='w'; // 2.0 Phase 4: the week first (one day is noisy; the v78 notes judge gaps over the week)
 function mnRows(per){return SWL.nutrition.rows(per,male())}
 function mnCard(){const t=today(),wk=[...Array(7)].map((_,i)=>addDays(t,-i)).filter(d=>d<=realToday()),R=MNV==='w'?miRange(wk):miRange([t]);
  const rows=mnRows(R.per),low=rows.filter(([k,v])=>miPct(k,v)<67),cov=rows.length-low.length,W=MNV==='d'?watchList(t):[];
  const tip=low.length&&R.dn?low.find(([k])=>MNTIP[k]):null;
- const bars=rows.map(([k,v])=>{const p=miPct(k,v),c=p>=100?'var(--G)':p>=67?'#ffd27a':'#ff8f8f';return`<button class="mnb" data-a="mninfo" data-i="${k}"><span>${esc(MN[k][0])}</span><i><u style="width:${Math.min(100,p)}%;background:${c}"></u></i><b>${R.dn?p+'%':'–'}</b></button>`}).join('');
+ // 2.0 Phase 4, overview first: only what stands out (too low, or over the safe upper level); the rest folds away
+ const SO=SWL.nutrition.standout(R.per,male()),hiK=new Set(SO.high.map(x=>x[0])),all=typeof DGO!=='undefined'&&DGO.mn,show=all?rows:[...SO.high,...SO.low].map(([k,v])=>[k,v]);
+ const bar=([k,v])=>{const p=miPct(k,v),hi=hiK.has(k),c=hi?'#ff8f8f':p>=100?'var(--G)':p>=67?'#ffd27a':'#ff8f8f';return`<button class="mnb ${hi?'hi':''}" data-a="mninfo" data-i="${k}"><span>${esc(MN[k][0])}</span><i><u style="width:${Math.min(100,p)}%;background:${c}"></u></i><b>${R.dn?p+'%':'–'}</b></button>`};
+ const bars=R.dn?show.map(bar).join('')+(show.length<rows.length||all?`<button class="mnmore" data-a="mnmore">${all?'Show fewer':`Show all ${rows.length}`}</button>`:''):'';
  return`<div class="card mnc"><div class="mnh"><h2>Nutrients</h2><div class="seg"><button class="${MNV==='d'?'on':''}" data-a="mnv" data-i="d">Today</button><button class="${MNV==='w'?'on':''}" data-a="mnv" data-i="w">7 days</button></div></div>
- ${R.dn?`<p class="sm" style="margin:0 0 10px">${cov} of ${rows.length} at a good level${MNV==='w'?' on average':''}${low.length?`. Lowest: ${low.slice(0,3).map(([k])=>MN[k][0].replace(/ \(.*\)/,'')).join(', ')}.`:'.'}</p>`:'<p class="sm" style="margin:0 0 10px">Scan or describe your food and tick off supplements, and Swell shows your vitamins and minerals here.</p>'}
+ ${R.dn?`<p class="sm" style="margin:0 0 10px">${SO.good} of ${rows.length} at a good level${MNV==='w'?' on average':''}.${SO.high.length?` Above the safe level: ${SO.high.map(([k])=>MN[k][0].replace(/ \(.*\)/,'')).join(', ')}.`:''}${!SO.low.length&&!SO.high.length?' Nothing stands out.':''}</p>`:'<p class="sm" style="margin:0 0 10px">Scan or describe your food and tick off supplements, and Swell shows your vitamins and minerals here.</p>'}
  ${tip?`<div class="mntip"><span>Low on ${esc(MN[tip[0]][0].replace(/ \(.*\)/,''))}? ${esc(MNTIP[tip[0]][1].replace(/^./,c=>c.toUpperCase()))} would help.</span><button class="chip" data-a="mnshop" data-i="${tip[0]}">Add ${esc(MNTIP[tip[0]][0].toLowerCase())} to list</button></div>`:''}
  <div class="mnl">${bars}</div>
  ${W.length?`<div class="mnw"><b>Worth knowing</b>${W.map(([h,p])=>`<p><span>${esc(h)}</span>${esc(p)}</p>`).join('')}</div>`:''}
@@ -8611,7 +8630,7 @@ html[data-look] .logc .sr .in .sm{grid-column:1/-1;font-size:12.5px}
 html[data-look] .logc .sr .in em{font-style:normal;font-family:'Archivo',system-ui,sans-serif;font-weight:800;font-stretch:80%;font-size:16px;grid-row:1;grid-column:2}
 html[data-look] .logc>p.sm{font-size:12px;margin-top:8px}
 html[data-look] .mnc .mnh h2{font-size:10.5px!important;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(243,241,236,.62)}
-html[data-look] .mnc:not(.all) .mnl .mnb:nth-child(n+7){display:none}
+
 html[data-look] .mnmore{all:unset;cursor:pointer;display:block;margin:10px 2px 0;font-size:13.5px;font-weight:700;color:var(--ac)}
 html[data-look] .dacc>h2{cursor:pointer;display:flex;justify-content:space-between;align-items:center;margin:0}
 html[data-look] .dacc>h2::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);opacity:.7;transition:transform .2s}
@@ -8652,7 +8671,6 @@ function dietDress(){if(!S.nat||!NAT[S.nat]||tab!=='diet')return;const A=$('#app
  if(logc)logc.querySelectorAll('.sr .in').forEach(x=>{if(x.querySelector('em'))return;const s=x.querySelector('.sm');const mm=s&&s.textContent.match(/^(\d[\d,]*)\s*kcal,?\s*/);if(mm){x.insertAdjacentHTML('beforeend',`<em>${mm[1]}<small style="font-size:11px;font-weight:600;opacity:.6"> kcal</small></em>`);s.textContent=s.textContent.replace(mm[0],'').replace(/^./,c=>c.toUpperCase())}});
  if(logc){const h=logc.querySelector(':scope>h2');if(h)h.textContent=meals?`Today’s food · ${meals}`:'Today’s food'}
  // nutrients: the lowest six, with the rest a tap away
- if(mn&&!mn.querySelector('.mnmore')){if(DGO.mn)mn.classList.add('all');const n=mn.querySelectorAll('.mnl .mnb').length;if(n>6)mn.querySelector('.mnl').insertAdjacentHTML('afterend',`<button class="mnmore" data-a="mnmore">${DGO.mn?'Show fewer':`Show all ${n}`}</button>`)}
  // rarely changed: collapsed, with a one-line summary
  const acc=(c,id,sum)=>{if(!c)return;c.classList.add('dacc');c.dataset.acc=id;if(DGO.acc.has(id))c.classList.add('open');const h=c.querySelector(':scope>h2');if(h&&!c.querySelector('.dsum'))h.insertAdjacentHTML('afterend',`<p class="dsum">${esc(sum)}</p>`)};
  const bmd=(()=>{try{const ks=Object.keys(S.bm||{}).filter(k=>S.bm[k]&&S.bm[k].w).sort();if(ks.length){const k=ks[ks.length-1];return`Last weight ${S.bm[k].w} kg, ${new Date(k+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'})}`}}catch(_){}return'Weight, body fat and more'})();
@@ -8664,7 +8682,7 @@ function dietDress(){if(!S.nat||!NAT[S.nat]||tab!=='diet')return;const A=$('#app
  order.forEach(el=>A.insertBefore(el,nav||null))}
 {const _r=render;render=function(){const r=_r.apply(this,arguments);try{if(tab!=='diet')$('#app').classList.remove('dv');dietDress()}catch(e){}return r}}
 window.addEventListener('click',e=>{const h=e.target.closest('#app.dv .dacc>h2');if(h){const c=h.parentElement,id=c.dataset.acc;c.classList.toggle('open');c.classList.contains('open')?DGO.acc.add(id):DGO.acc.delete(id);return}
- const m=e.target.closest('[data-a=mnmore]');if(m){e.stopImmediatePropagation();e.preventDefault();DGO.mn=!DGO.mn;const c=m.closest('.mnc');c.classList.toggle('all',DGO.mn);m.textContent=DGO.mn?'Show fewer':`Show all ${c.querySelectorAll('.mnl .mnb').length}`}},true);
+ const m=e.target.closest('[data-a=mnmore]');if(m){e.stopImmediatePropagation();e.preventDefault();DGO.mn=!DGO.mn;const c=m.closest('.mnc');if(c)c.outerHTML=mnCard()}},true);
 {const R=RELEASES.find(r=>r.v===APP_VER);if(R)R.items.push({i:'<circle cx="12" cy="13" r="7"/><path d="M12 3v3"/>',h:'A cleaner Diet page',p:'What’s left today up top, four quick ways to add food, and the page grouped so you can find things at a glance.'})}
 /* ===== v94: sliding pill toggles, a cleaner scanner close, look previews with your own colours, coffee that looks like coffee ===== */
 // Research notes for this block:
@@ -13198,6 +13216,7 @@ window.addEventListener('click',e=>{const el=e.target.closest('[data-a=dkopen],[
  if(a==='dkpick'){DKO=DKO===i?null:i;const s=$('#sheet .dk');if(s){const y=$('#sheet').scrollTop;s.outerHTML=dkHTML();$('#sheet').scrollTop=y}return}
  if(a==='dkadd'){const [k,ml]=i.split('|');return drinkLog(k,+ml)}},true);
 {const r=RELEASES.find(x=>x.v===APP_VER);if(r)r.items.splice(1,0,{i:'<path d="M7 3h10l-1.5 17a2 2 0 0 1-2 1.8h-3a2 2 0 0 1-2-1.8z"/><path d="M7.5 8h9"/>',h:'One way to log a drink',p:'Pick the drink, then the size. It counts towards water, caffeine and calories in one go.'})}
+{const r=RELEASES.find(x=>x.v===APP_VER);if(r)r.items.push({i:'<path d="M4 18h16M7 18V9M12 18V5M17 18v-6"/>',h:'Nutrients at a glance',p:'Your week first, showing only what’s low or too high. Everything else is one tap away.'})}
 /* ===== src/views/home.js: Home, drawn once in reading order (2.0 Phase 3). It replaces the original home() and the
    13 layers that patched or rearranged it (v29, v48, v58, v59 ×2, v77, v82, v87, v126, v130; render patches v55,
    v119, v143). What each widget shows still comes from wd() until Diet and Workout are rebuilt (Phases 4 and 5). =====

@@ -22,3 +22,5 @@ test('score: missing sugar or salt caps at 60 and says so',()=>{const r=P.score(
 test('supplement doses from labels, including IU and commas',()=>{assert.deepEqual(P.supDoses('vitamin d 4000 IU'),{vd:100});assert.deepEqual(P.supDoses('zinc 15mg and b12 500mcg'),{b12:500,zn:15});assert.deepEqual(P.supDoses('calcium 1,2 mg'),{ca:1.2})});
 test('reading Open Food Facts: kJ only, sodium to salt, drink or not',()=>{const R=P.fromOFF({product_name:'Cola',brands:'Co,Other',categories_tags:['en:sodas'],nutriments:{energy_100g:418.4,sodium_100g:.1,sugars_100g:10}});
  assert.ok(Math.abs(R.kcal-100)<1e-9);assert.equal(R.salt,.25);assert.equal(R.kind,'drink');assert.equal(R.b,'Co')});
+test('what stands out: under two thirds is low, over the safe upper level is high, the rest are good',()=>{const per={};N.MNK.forEach(k=>per[k]=N.rni(k,false));per.vd=2;per.fe=5;per.mg=500;
+ const s=N.standout(per,false);assert.deepEqual(s.low.map(x=>x[0]),['vd','fe']);assert.deepEqual(s.high.map(x=>x[0]),['mg']);assert.equal(s.good,N.MNK.length-3)});

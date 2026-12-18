@@ -124,6 +124,12 @@ J.drinks=async({p})=>{const st=()=>p.evaluate(()=>({w:watOn(today()),caf:((S.caf
  await p.evaluate(()=>document.querySelector('.sw-pill.u button').click());await wait(300);ok(JSON.stringify(await st())===JSON.stringify(b),'Undo didn’t take it all back');
  await p.evaluate(()=>{drinkOpen('wine')});await wait(200);await p.evaluate(()=>document.querySelector('#sheet [data-a=dkadd][data-i="wine|175"]').click());await wait(300);const w=await st();ok(w.w===b.w&&w.m===b.m+1,'wine should be calories, not water')};
 
+// nutrients, overview first: the week, only what stands out, the rest behind Show all
+J.nutrients=async({p})=>{await p.evaluate(()=>{const t=today();S.meals=S.meals||{};S.meals[t]=[{n:'F',k:500,mi:Object.fromEntries(MNK.map(k=>[k,rni(k)*1.05]))}];S.meals[t][0].mi.vd=1;tab='diet';DGO.mn=false;render()});await wait(300);
+ const n=await p.evaluate(()=>document.querySelectorAll('#app .mnc .mnb').length);const which=await p.evaluate(()=>[...document.querySelectorAll('#app .mnc .mnb span')].map(x=>x.textContent).join());ok(n===1,`expected just vitamin D to stand out, saw ${which}`);
+ ok(await p.evaluate(()=>MNV==='w'),'should open on 7 days');await p.evaluate(()=>document.querySelector('#app .mnc [data-a=mnmore]').click());await wait(200);
+ ok(await p.evaluate(()=>document.querySelectorAll('#app .mnc .mnb').length===MNK.length),'Show all should list everything')};
+
 // ---- runner
 const want=process.argv.slice(2);let pass=0,failN=0;const t0=Date.now();
 for(const [name,fn] of Object.entries(J)){if(want.length&&!want.includes(name))continue;const a=await open({seed:seedUser()});

@@ -6,6 +6,7 @@
 - Swell keeps a copy of your data on the phone before each update. Settings > Your data > Put back my data restores it.
 - Settings shows the version (About Swell) and whether the phone has agreed to keep Swell's data.
 - Behind the scenes (Phase 2): one store for all saving; the maths for recovery, streaks, cycle, food targets, nutrients, scan scores and reminders moved into tested modules with the same answers as before. Restoring a backup or putting back a copy is safer.
+- Nutrients at a glance: the week first, only what's low or too high, the rest one tap away.
 - One way to log a drink: pick it, then the size; it counts towards water, caffeine and calories together.
 - One box to log food: search what you've had or describe a meal in a sentence; the camera reads barcodes and suggests the label when there's no barcode.
 - Classic Swell is retired: anyone on it moves to Basalt (any look can be picked in Customise look).

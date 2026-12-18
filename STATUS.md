@@ -19,8 +19,10 @@ Last updated 17/12/2026. Live: 12 Dec release (v144). Pending: version 2.0 (Phas
 
 - Drinks (Phase 4): `src/lib/drinks.js` (with tests) and the Log a drink sheet (`src/views/drinks.js`), from the Log sheet's Drink button or by typing a drink. Non-alcoholic drinks count as water (Beverage Hydration Index), sugary ones as food too, cola and energy drinks as caffeine; alcohol is calories only. One Undo takes all of it back. Coffee, tea and energy drinks open the existing coffee builder. Water and coffee widgets unchanged.
 
+- Nutrients overview-first (Phase 4): opens on 7 days; shows only what stands out (under two thirds of the reference intake, or over the safe upper level, named in the summary line); Show all for the rest (`SWL.nutrition.standout`, tested). Every-screen check: 0 problems.
+
 ## Next
-- Phase 4 rest: Diet drawn once as a view (29 layers today); nutrients overview-first; My foods card folded into the Log sheet.
+- Phase 4 rest: Diet drawn once as a view (29 layers today), with the My foods card folded into the Log sheet.
 - Phase 3 rest: the shared sheet, list row and fold pieces in `src/ui`, used as screens are rebuilt in Phases 4 to 6; the 6 remaining every-screen problems (cycle buttons wrap, food-goal chips wrap, two contrast).
 - Phase 2 step 6: run `node tests/migrate/run.mjs` on the testers' backups when they arrive (Sarah, Mum, Gabe).
 - Publish Phase 0 when Gabe says "send it" (the new billing cycle starts 22/12).

@@ -39,14 +39,17 @@ function sweetToday(d){return{n:SWL.nutrition.sweetCount({meals:(S.meals||{})[d]
 {window.addEventListener('pointerdown',e=>{const el=e.target.closest('[data-a=dsuse]');if(!el||!DSC||!DSC.items)return;let sf=0,any=false;DSC.items.forEach(x=>{const ri=x.off?x.off.ri:x.c&&x.c[x.pick];const r=ri!=null&&FE.rows[ri];if(r&&r[8]>=0){sf+=r[8]*x.g/100;any=true}});if(MX)MX.sf=any?Math.round(sf*10)/10:null},true)}
 window.addEventListener('click',e=>{const el=e.target.closest('[data-a=addm]');if(!el||!MX||MX.sf==null)return;const before=((S.meals||{})[today()]||[]).length,sf=MX.sf,k=MX.k;setTimeout(()=>{const L=(S.meals||{})[today()]||[];if(L.length!==before+1)return;const x=L[L.length-1];if(x.sf==null)x.sf=Math.round(sf*(k>0?(+x.k||0)/k:1)*10)/10;save()},0)},true);
 // the Diet card
-let MNV='d';
+let MNV='w'; // 2.0 Phase 4: the week first (one day is noisy; the v78 notes judge gaps over the week)
 function mnRows(per){return SWL.nutrition.rows(per,male())}
 function mnCard(){const t=today(),wk=[...Array(7)].map((_,i)=>addDays(t,-i)).filter(d=>d<=realToday()),R=MNV==='w'?miRange(wk):miRange([t]);
  const rows=mnRows(R.per),low=rows.filter(([k,v])=>miPct(k,v)<67),cov=rows.length-low.length,W=MNV==='d'?watchList(t):[];
  const tip=low.length&&R.dn?low.find(([k])=>MNTIP[k]):null;
- const bars=rows.map(([k,v])=>{const p=miPct(k,v),c=p>=100?'var(--G)':p>=67?'#ffd27a':'#ff8f8f';return`<button class="mnb" data-a="mninfo" data-i="${k}"><span>${esc(MN[k][0])}</span><i><u style="width:${Math.min(100,p)}%;background:${c}"></u></i><b>${R.dn?p+'%':'–'}</b></button>`}).join('');
+ // 2.0 Phase 4, overview first: only what stands out (too low, or over the safe upper level); the rest folds away
+ const SO=SWL.nutrition.standout(R.per,male()),hiK=new Set(SO.high.map(x=>x[0])),all=typeof DGO!=='undefined'&&DGO.mn,show=all?rows:[...SO.high,...SO.low].map(([k,v])=>[k,v]);
+ const bar=([k,v])=>{const p=miPct(k,v),hi=hiK.has(k),c=hi?'#ff8f8f':p>=100?'var(--G)':p>=67?'#ffd27a':'#ff8f8f';return`<button class="mnb ${hi?'hi':''}" data-a="mninfo" data-i="${k}"><span>${esc(MN[k][0])}</span><i><u style="width:${Math.min(100,p)}%;background:${c}"></u></i><b>${R.dn?p+'%':'–'}</b></button>`};
+ const bars=R.dn?show.map(bar).join('')+(show.length<rows.length||all?`<button class="mnmore" data-a="mnmore">${all?'Show fewer':`Show all ${rows.length}`}</button>`:''):'';
  return`<div class="card mnc"><div class="mnh"><h2>Nutrients</h2><div class="seg"><button class="${MNV==='d'?'on':''}" data-a="mnv" data-i="d">Today</button><button class="${MNV==='w'?'on':''}" data-a="mnv" data-i="w">7 days</button></div></div>
- ${R.dn?`<p class="sm" style="margin:0 0 10px">${cov} of ${rows.length} at a good level${MNV==='w'?' on average':''}${low.length?`. Lowest: ${low.slice(0,3).map(([k])=>MN[k][0].replace(/ \(.*\)/,'')).join(', ')}.`:'.'}</p>`:'<p class="sm" style="margin:0 0 10px">Scan or describe your food and tick off supplements, and Swell shows your vitamins and minerals here.</p>'}
+ ${R.dn?`<p class="sm" style="margin:0 0 10px">${SO.good} of ${rows.length} at a good level${MNV==='w'?' on average':''}.${SO.high.length?` Above the safe level: ${SO.high.map(([k])=>MN[k][0].replace(/ \(.*\)/,'')).join(', ')}.`:''}${!SO.low.length&&!SO.high.length?' Nothing stands out.':''}</p>`:'<p class="sm" style="margin:0 0 10px">Scan or describe your food and tick off supplements, and Swell shows your vitamins and minerals here.</p>'}
  ${tip?`<div class="mntip"><span>Low on ${esc(MN[tip[0]][0].replace(/ \(.*\)/,''))}? ${esc(MNTIP[tip[0]][1].replace(/^./,c=>c.toUpperCase()))} would help.</span><button class="chip" data-a="mnshop" data-i="${tip[0]}">Add ${esc(MNTIP[tip[0]][0].toLowerCase())} to list</button></div>`:''}
  <div class="mnl">${bars}</div>
  ${W.length?`<div class="mnw"><b>Worth knowing</b>${W.map(([h,p])=>`<p><span>${esc(h)}</span>${esc(p)}</p>`).join('')}</div>`:''}
