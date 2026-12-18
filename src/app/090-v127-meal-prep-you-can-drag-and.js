@@ -109,8 +109,7 @@ window.addEventListener('click',e=>{const el=e.target.closest('[data-a=mppm],[da
  if(el.dataset.a==='mpopen'){sheet(null);return fsOpen('prep')}
  const [id,k]=el.dataset.i.split('|'),r=rcById(id);if(!r)return;if(k==='b')delete r.pm;else r.pm=k;save();try{navigator.vibrate&&navigator.vibrate(6)}catch(_){}fsr();render()},true);
 // the cook list when everything planned is made another way
-{const _p=prepCard;prepCard=function(d){try{const P=prepList(d);if(!P.L.length&&(P.other||[]).length){const t=realToday(),lead=d===t?'Meal prep today':d===addDays(t,1)?'Meal prep tomorrow':'Meal prep · '+longDay(d);
-  return`<div class="card mprep"><div class="mph"><div><small>${lead}</small><h2>Nothing to batch cook</h2></div></div><p class="mptip" style="margin-top:8px">Everything planned until your next prep day is made the night before or fresh: ${P.other.map(o=>esc(o.r.n)).join(', ')}. Add batch recipes in your food plan.</p><div class="mpq"><button class="btn on" data-a="fpopen" data-i="plan">Food plan</button></div></div>`}}catch(_){}return _p.apply(this,arguments)}}
+/* prepCard: an older version, replaced outright later (removed in 2.0 Phase 7) */
 
 /* ---------- 5. the Diet page: a line and a way in ---------- */
 function mpDietCard(){const t=today(),np=nextPrepFrom(t),T=tonight(t),n=tnIds(T).filter(k=>!MPNT(t).includes(k)).length,P=np?prepList(np):null;

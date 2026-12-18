@@ -648,7 +648,7 @@ TIPS.push(
  {id:'wkend',t:'home',q:'.cal',ok:()=>S.wkEnd==null&&Object.keys(S.wins||{}).length>=3,h:'Your week, your way',p:'If your week doesn’t end on a Sunday, change it in Settings, then Week ends on.'});
 // at most two tips a day, so they help without nagging
 let TIPN=0;new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.classList&&n.classList.contains('ftip')){const d=realToday();if(S.tipD!==d){S.tipD=d;S.tipN=0}S.tipN++;save()}}).observe(document.body,{childList:true});
-{const _tc=tipCheck;tipCheck=function(){if(FS||$('#bed,#bcs'))return;if(!PREVIEW&&S.tipD===realToday()&&(S.tipN||0)>=2)return;return _tc.apply(this,arguments)}}
+/* tipCheck: an older version, replaced outright later (removed in 2.0 Phase 7) */
 // in the preview, show tips sooner and start fresh each visit, so you can see how they appear
 if(PREVIEW){TIPGAP=0;try{if(!sessionStorage.getItem('tips48')){sessionStorage.setItem('tips48','1');S.tips={};save()}}catch(_){}
  setInterval(()=>{if(TIPT&&Date.now()-TIPT>9000&&!$('.ftip')){TIPT=1;try{tipCheck()}catch(_){}}},1500)}

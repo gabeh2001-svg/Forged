@@ -44,6 +44,8 @@ Last updated 17/12/2026. Live: 12 Dec release (v144). Pending: version 2.0 (Phas
 
 - Phase 7 step 5 (Workout page): built in one place, `src/views/workout.js` (planner, workHdr via hdr2, the start card, plans, Recovery, Reports; `wv` set by render). Replaced the base planner, 2 wrappers, wkDress (v100) and its render patch, and v134's Recovery insertion. Pinned by golden `workoutx` (7 situations): identical for everyone with a plan. Fixed: with no plans, new people got the old unstyled page; now the same layout with a starting line and the New plan tiles under Today. Tour step Start any workout retargeted. Render patches left: 50.
 
+- Phase 7 step 6: `tools/dead-overrides.mjs` (acorn) finds override layers that can never run (replaced outright later, unconditionally, with nothing keeping or calling them in between); 18 removed (8 KB): older fsOpen/fsClose ×2 each, navGlide, glTick, glStop, tipCheck, spill, spillShake, natSheet, rtAltDone, rtOpen, hdrLine, prepCard, muFig, muBody, muCard. Part of check.sh (`--check`). Render patches: 50.
+
 ## Next
 - Phase 4 rest: Diet drawn once as a view (29 layers today: mostly text edits into the page's HTML, so it goes card by card against the `diet` structure pin).
 - Phase 3 rest: the shared sheet, list row and fold pieces in `src/ui`, used as screens are rebuilt in Phases 4 to 6; the 6 remaining every-screen problems (cycle buttons wrap, food-goal chips wrap, two contrast).

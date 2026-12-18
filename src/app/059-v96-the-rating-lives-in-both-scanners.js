@@ -22,8 +22,8 @@ function rtLabelR(){if(!SCAN||!SCAN.cols)return null;const c=SCAN.cols.find(x=>x
  return{n:'Scanned label',b:'From your label scan',img:'',cat:[],kind:'food',drink:false,kcal,kj:SWL.units.kcalToKj(kcal),prot:g('p'),fat:g('f'),carb:g('c'),sug:g('sug'),sf:g('sf'),salt:g('salt'),fib:null,fv:0,add:[],lab:'',ing:'',nm:'',sw:false,lbl:1}}
 /* (the label score button is built by src/views/diet-build.js) */
 // offline: say why there are no better choices yet
-{const _a=rtAltDone;rtAltDone=function(best){const r=_a.apply(this,arguments);try{if(!best||!best.length){const b=$('#rt [data-rtalt]');if(b&&!b.querySelector('.rtoff')&&(navigator.onLine===false||RTC&&RTC.R&&RTC.R.lbl)){b.querySelector('h3').insertAdjacentHTML('afterend',`<p class="rtlook rtoff" style="padding-left:15px">${RTC&&RTC.R&&RTC.R.lbl?'Scan the barcode as well to see better-rated products like this one.':'Better choices need a signal. Open this again when you’re back online.'}</p>`)}}}catch(_){}return r}}
-{const _o=rtOpen;rtOpen=function(o){const r=_o.apply(this,arguments);try{if(o&&o.R&&(o.R.lbl||navigator.onLine===false))rtAltDone(null)}catch(_){}return r}}
+/* rtAltDone: an older version, replaced outright later (removed in 2.0 Phase 7) */
+/* rtOpen: an older version, replaced outright later (removed in 2.0 Phase 7) */
 // the preview's sample yoghurt has a score too
 RTDEMO['5000159459228']={product_name:'Greek style yoghurt',brands:'Sample (preview)',categories_tags:['en:dairies','en:fermented-milk-products','en:yogurts','en:greek-style-yogurts'],nutriments:{'energy-kcal_100g':97,proteins_100g:5.7,fat_100g:6.7,'saturated-fat_100g':4.4,carbohydrates_100g:3.6,sugars_100g:3.6,salt_100g:.12},additives_tags:[],nova_group:1,serving_quantity:150,serving_size:'150 g pot',ingredients_text:'Whole milk, cream, live cultures'};
 // changing exercise: a plain, quick fade

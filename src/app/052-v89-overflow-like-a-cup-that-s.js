@@ -19,14 +19,9 @@ function flRects(src){const Y=scrollY,out=[];document.querySelectorAll('#app .wd
 // distance from a point to a rounded box, and the outward direction
 function flSDF(B,x,y){const dx=x-B.cx,dy=y-B.cy,ax=Math.abs(dx)-B.hw+B.R,ay=Math.abs(dy)-B.hh+B.R,sx=dx<0?-1:1,sy=dy<0?-1:1;
  if(ax>0&&ay>0){const l=Math.hypot(ax,ay)||1e-4;return[l-B.R,sx*ax/l,sy*ay/l]}if(ax>ay)return[ax-B.R,sx,0];return[ay-B.R,0,sy]}
-spill=function(el,k,amt){spillStop();const wd=el.closest('.wd')||el,r=wd.getBoundingClientRect(),left=r.left+r.width/2>innerWidth/2,Y=scrollY;
- const c=document.createElement('canvas');c.id='lqspill';document.body.appendChild(c);const q=FL.q;c.width=Math.ceil(innerWidth*q);c.height=Math.ceil(innerHeight*q);
- SP={c,q,k,K:LQK[k],src:wd,dir:left?-1:1,top:r.top+Y,x0:r.left,x1:r.right,left:Math.round(Math.min(FL.max,90+amt*60)),P:[],t:0,t0:performance.now(),R:[],img:null};
- document.documentElement.classList.add('lqrun');lqSplash(k,left?0:1,5);
- wd.animate([{transform:'none'},{transform:`translateY(-1px) rotate(${left?-.5:.5}deg)`},{transform:'none'}],{duration:420,easing:'cubic-bezier(.3,1.4,.5,1)'});
- SPRAF=requestAnimationFrame(spFrame)};
+/* spill: an older version, replaced outright later (removed in 2.0 Phase 7) */
 const _spStop=spillStop;spillStop=function(){_spStop();document.documentElement.classList.remove('lqrun')};
-spillShake=function(){if(!SP)return;SP.P.forEach(p=>{p.vx+=(Math.random()-.5)*10;p.vy-=2+Math.random()*4});SP.left=0;SP.shook=performance.now()};
+/* spillShake: an older version, replaced outright later (removed in 2.0 Phase 7) */
 spFrame=function(now){SPRAF=0;const S2=SP;if(!S2||document.hidden)return spillStop();const age=now-S2.t0;S2.t++;
  if(S2.t%12===1)S2.R=flRects(S2.src);
  // the water rises out of the top edge, more of it towards the side it's going to pour from

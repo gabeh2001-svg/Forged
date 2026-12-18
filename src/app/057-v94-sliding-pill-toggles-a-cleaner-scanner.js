@@ -74,7 +74,7 @@ document.addEventListener('input',e=>{const t=e.target;if(!t.matches||!t.matches
  window.addEventListener('click',e=>{const el=e.target.closest('[data-a=natcu],[data-a=natcusave]');if(!el)return;e.stopImmediatePropagation();e.preventDefault();if(el.dataset.a==='natcu'){if(!$('#sheet [data-cup]')){NCU=null;natCuSheet()}return}
   S.natc={...NCU};NAT.custom=natCustom(S.natc);sheet(null);natSet('custom');toast('Your colours are on.')},true)}
 // the Settings sheet too: no Classic, and a way in to your own colours
-{const _n=natSheet;natSheet=function(){_n.apply(this,arguments);try{const cu=$('#sheet .natl [data-i=custom] small');if(cu)cu.textContent='Your colours'}catch(_){}}}
+/* natSheet: an older version, replaced outright later (removed in 2.0 Phase 7) */
 // 4. coffee: opaque, a thick crema, no bubbles or light rays
 Object.assign(LQK.caf,{top:[96,58,34],mid:[60,34,18],bot:[28,14,6],crema:[198,152,104]});
 // 5. the Diet "Check it" tile says what it does

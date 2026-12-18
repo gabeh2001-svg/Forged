@@ -99,17 +99,15 @@ function muxSvg(B,L,layer){const id='mx'+(++MUXN),parts=Object.entries(B.parts),
  const heat=`<g class="heat"><g clip-path="url(#${id}c)"><g filter="url(#${id}b)" ${SX}>${hot.map(([k,d])=>{const lv=L[k].lv,c=muCol(lv),o=(.42+.58*lv).toFixed(2);return`<path d="${d}" fill="${c}" opacity="${o}"/><path d="${MIR(d)}" fill="${c}" opacity="${o}"/>`}).join('')}</g></g></g>`;
  const hit=layer==='heat'?`<g class="hitg" fill="transparent" ${SX}>${parts.map(([k,d])=>`<path d="${d}" data-mu="${k}" data-s="L"><title>${MUS[k][0]}</title></path><path d="${MIR(d)}" data-mu="${k}" data-s="R"><title>${MUS[k][0]}</title></path>`).join('')}</g>`:'';
  return`<svg viewBox="14 0 132 352" ${layer==='heat'?'class="ht"':'role="img" aria-label="Muscle recovery"'}>${defs}${layer==='heat'?'':layer==='all'?heat+base:base}${layer==='heat'?heat:''}${hit}</svg>`}
-muFig=function(B,L){return muxSvg(B,L,'all')};
+/* muFig: an older version, replaced outright later (removed in 2.0 Phase 7) */
 
 const MUX={side:null,sel:null,seen:0};
 const muxSideLv=(B,L)=>Object.keys(B.parts).reduce((a,k)=>a+((L[k]||{}).lv||0),0);
 function muxFigHTML(L){const B=MUX.side==='b'?BODYB:BODYF;return muxSvg(B,L,'base')+muxSvg(B,L,'heat')+'<i class="muxscan"></i>'}
 function muxHTML(L){if(!MUX.side)MUX.side=muxSideLv(BODYB,L)>muxSideLv(BODYF,L)?'b':'f';
  return`<div class="mux" tabindex="-1"><div class="muxfig">${muxFigHTML(L)}</div><svg class="muxln"></svg></div><div class="muxsd" role="tablist"><button data-a="muxside" data-i="f" class="${MUX.side==='f'?'on':''}">Front</button><button data-a="muxside" data-i="b" class="${MUX.side==='b'?'on':''}">Back</button></div><div class="muxrd"></div>`}
-muBody=function(L,lab){return lab?muxHTML(L):`<div class="mubody"><div>${muFig(BODYF,L)}</div><div>${muFig(BODYB,L)}</div></div>`};
-muCard=function(){const M=muLoad(),miss=muMissing();
- return`<div class="card mucard"><div class="mut"><h2>Recovery</h2><button data-a="muopen">Details</button></div>${muxHTML(M.m)}${muLegend()}
- ${miss.length?`<div class="munudge"><span>${miss.length===1?`Swell can’t tell what “${esc(miss[0].n)}” works.`:`${miss.length} exercises need their muscles picked.`}</span><button class="btn" data-a="mufix">Pick</button></div>`:''}</div>`};
+/* muBody: an older version, replaced outright later (removed in 2.0 Phase 7) */
+/* muCard: an older version, replaced outright later (removed in 2.0 Phase 7) */
 
 // callouts: the three most worked muscles on this side, or the one you tapped
 function muxDraw(el,anim){const M=muLoad(),L=M.m,B=MUX.side==='b'?BODYB:BODYF,ln=el.querySelector('.muxln'),rd=el.parentElement.querySelector('.muxrd');if(!ln)return;

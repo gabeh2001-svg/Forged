@@ -127,16 +127,5 @@ function pushNeed(){const st=pushState();if(st==='on')return;const msg={off:'All
 // The page itself stays fully opaque the whole time, so Home never shows through it.
 function fsCT(o,from,to,ms,cb){const set=v=>{o.style.clipPath=v;o.style.webkitClipPath=v};o.style.transition='none';set(from);void o.offsetWidth;
  o.style.transition=`clip-path ${ms}ms ${FSE},-webkit-clip-path ${ms}ms ${FSE}`;requestAnimationFrame(()=>set(to));let fin=0;const end=()=>{if(fin++)return;o.style.transition='';cb&&cb()};o.addEventListener('transitionend',end,{once:true});setTimeout(end,ms+80)}
-fsOpen=function(k){const w=$(`#app .grid .wd[data-id="${k}"]`);FSO=k;FS=k;fsr();const o=$('#fs');if(!o)return;const wr=o.querySelector('.fsw');
- if(MRM())return;const r=w&&w.getBoundingClientRect();
- if(!r||r.bottom<0||r.top>innerHeight){o.animate([{transform:'translateY(24px)',opacity:0},{transform:'none',opacity:1}],{duration:300,easing:'cubic-bezier(.16,1,.3,1)'});return}
- fsCT(o,fsClip(r),'inset(0px 0px 0px 0px round 0px)',440,()=>{o.style.clipPath=o.style.webkitClipPath=''});
- wr&&wr.animate([{opacity:0,transform:'translateY(14px) scale(.985)'},{opacity:1,transform:'none'}],{duration:400,delay:60,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'})};
-fsClose=function(){const o=$('#fs'),k=FS;FS=null;if(!o)return;const done=()=>{o.remove();lockOff();try{render()}catch(_){}};o.style.pointerEvents='none';
- if(MRM())return done();const w=$(`#app .grid .wd[data-id="${k}"]`),r=w&&w.getBoundingClientRect(),vis=r&&r.bottom>0&&r.top<innerHeight;
- const wr=o.querySelector('.fsw');wr&&wr.animate([{opacity:1},{opacity:0}],{duration:180,easing:'ease-in',fill:'forwards'});
- if(!vis){o.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(24px)'}],{duration:260,easing:'ease-in',fill:'forwards'}).onfinish=done;return}
- fsCT(o,'inset(0px 0px 0px 0px round 0px)',fsClip(r),360,done);
- // fade only in the last moment, when the page is already the size of the widget
- o.animate([{opacity:1},{opacity:1,offset:.75},{opacity:0}],{duration:360,fill:'forwards'});
- setTimeout(()=>w.animate&&w.animate([{transform:'scale(.97)'},{transform:'scale(1.015)',offset:.6},{transform:'none'}],{duration:420,easing:'cubic-bezier(.3,1.2,.5,1)'}),250)};
+/* fsOpen: an older version, replaced outright later (removed in 2.0 Phase 7) */
+/* fsClose: an older version, replaced outright later (removed in 2.0 Phase 7) */

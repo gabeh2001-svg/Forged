@@ -66,7 +66,7 @@ function prepCard(d){const P=prepList(d),done=MP().done[d]||[],t=realToday(),spa
  <div class="mpq"><button class="btn" data-a="fpopen" data-i="plan">Food plan</button><button class="btn" data-a="mpedit" data-i="${d}">Prep days</button></div></div>`}
 /* Home is drawn by src/views/home.js (2.0 Phase 3) */
 // the line under the day's name
-{const _l=hdrLine;hdrLine=function(t){let s=_l.apply(this,arguments);try{const r=realToday(),add=isPrep(t)?'meal prep':t===r&&isPrep(addDays(t,1))?'meal prep tomorrow':'';if(!add)return s;if(s==='Nothing planned')return add[0].toUpperCase()+add.slice(1);const i=s.indexOf(' · bed by');return i>=0?s.slice(0,i)+' · '+add+s.slice(i):s+' · '+add}catch(_){}return s}}
+/* hdrLine: an older version, replaced outright later (removed in 2.0 Phase 7) */
 
 /* ---------- 4. setting prep days: hold a day, or from the food plan ---------- */
 function mpSheet(d){const p=MP(),on=d&&isPrep(d),wk=d&&p.w.includes(wdOf(d)),sd=shopDay();

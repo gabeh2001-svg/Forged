@@ -14,11 +14,8 @@ let GLS={a:315,rgb:[255,255,255]},GLSIG='';
 function glPaint(la,lo){const [r,g,b]=GLS.rgb,t=.25,mix=v=>Math.round(255*(1-t)+v*t),tr=mix(r),tg=mix(g),tb=mix(b),R=document.documentElement.style;
  R.setProperty('--la',la.toFixed(1)+'deg');R.setProperty('--gp',`rgba(255,255,255,${lo.toFixed(3)})`);R.setProperty('--gf',`rgba(${tr},${tg},${tb},${(lo*.4).toFixed(3)})`);R.setProperty('--go',`rgba(${tr},${tg},${tb},${(lo*.3).toFixed(3)})`)}
 function glRefresh(){const sig=JSON.stringify([S.lights,S.p,S.s,S.gi]);if(sig===GLSIG)return;GLSIG=sig;GLS=glSource();if(!GL.raf)glPaint(GLS.a-GL.x*2.2+GL.y*1.1,.22+.3*Math.min(1,Math.hypot(GL.x,GL.y)/26))}
-glTick=function(){GL.raf=0;GL.x+=(GL.tx-GL.x)*.12;GL.y+=(GL.ty-GL.y)*.12;
- const la=GLS.a-GL.x*2.2+GL.y*1.1,lo=.22+.3*Math.min(1,Math.hypot(GL.x,GL.y)/26),v=la.toFixed(1)+'|'+lo.toFixed(3);
- if(v!==GL.last){GL.last=v;glPaint(la,lo)}
- if(Math.abs(GL.tx-GL.x)>.2||Math.abs(GL.ty-GL.y)>.2)GL.raf=requestAnimationFrame(glTick)};
-glStop=function(){if(!GL.on)return;GL.on=false;removeEventListener('deviceorientation',glOrient);cancelAnimationFrame(GL.raf);GL.raf=0;GL.x=GL.y=GL.tx=GL.ty=0;GL.last='';glPaint(GLS.a,.22)};
+/* glTick: an older version, replaced outright later (removed in 2.0 Phase 7) */
+/* glStop: an older version, replaced outright later (removed in 2.0 Phase 7) */
 {const _r=render;render=function(){_r.apply(this,arguments);try{glRefresh()}catch(_){}}}
 if(typeof applyLights==='function'){const _al=applyLights;applyLights=function(){const r=_al.apply(this,arguments);try{glRefresh()}catch(_){}return r}}
 try{glRefresh()}catch(_){}

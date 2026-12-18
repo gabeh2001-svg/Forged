@@ -106,15 +106,8 @@ window.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el
 /* ---------- pages grow out of their widget and settle back into it ---------- */
 let FSO=null;const FSE='cubic-bezier(.32,.72,0,1)';
 const fsClip=r=>`inset(${Math.max(0,r.top)}px ${Math.max(0,innerWidth-r.right)}px ${Math.max(0,innerHeight-r.bottom)}px ${Math.max(0,r.left)}px round 26px)`;
-{const _o=fsOpen;fsOpen=function(k){const w=$(`#app .grid .wd[data-id="${k}"]`);FSO=k;FS=k;fsr();const o=$('#fs');if(!o)return;
- if(MRM()||!w){if(!MRM())o.animate([{opacity:0},{opacity:1}],{duration:260});return}
- const r=w.getBoundingClientRect();o.animate([{clipPath:fsClip(r),opacity:.4},{clipPath:'inset(0px 0px 0px 0px round 0px)',opacity:1}],{duration:460,easing:FSE});
- const wr=o.querySelector('.fsw');wr&&wr.animate([{opacity:0,transform:'translateY(14px) scale(.985)'},{opacity:1,transform:'none'}],{duration:420,delay:70,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'})}}
-fsClose=function(){const o=$('#fs'),k=FS;FS=null;if(!o)return;const done=()=>{o.remove();lockOff();try{render()}catch(_){}};o.style.pointerEvents='none';
- if(MRM())return done();const w=$(`#app .grid .wd[data-id="${k}"]`),r=w&&w.getBoundingClientRect(),vis=r&&r.bottom>0&&r.top<innerHeight;
- const wr=o.querySelector('.fsw');wr&&wr.animate([{opacity:1},{opacity:0}],{duration:200,easing:'ease-in',fill:'forwards'});
- const a=vis?o.animate([{clipPath:'inset(0px 0px 0px 0px round 0px)',opacity:1},{clipPath:fsClip(r),opacity:0}],{duration:380,easing:FSE,fill:'forwards'}):o.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(24px)'}],{duration:260,easing:'ease-in',fill:'forwards'});
- a.onfinish=done;if(vis&&w.animate)setTimeout(()=>w.animate([{transform:'scale(.97)'},{transform:'scale(1.015)',offset:.6},{transform:'none'}],{duration:420,easing:'cubic-bezier(.3,1.2,.5,1)'}),250)};
+/* fsOpen: an older version, replaced outright later (removed in 2.0 Phase 7) */
+/* fsClose: an older version, replaced outright later (removed in 2.0 Phase 7) */
 {const _f=fsr;fsr=function(){_f.apply(this,arguments);const b=$('#fs .fsx');if(b&&!b.querySelector('svg')){b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';b.setAttribute('aria-label','Close')}}}
 // pull down from the top of a page to close it
 {let st=null;window.addEventListener('pointerdown',e=>{const o=e.target.closest('#fs');if(!o||!e.target.closest('.fsh')||e.target.closest('button'))return;st={y:e.clientY,o,dy:0}},true);
