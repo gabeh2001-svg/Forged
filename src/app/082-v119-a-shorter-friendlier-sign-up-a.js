@@ -67,7 +67,7 @@ function obStep(){const u=U(),ch=(a,v,l,on)=>`<button class="chip ${on?'on':''}"
  <div class="card"><div class="lkg">${E.map(([k,L])=>`<button class="${S.nat===k?'on':''}" data-a="obnat" data-i="${k}" aria-label="${esc(L.n)}">${typeof lkBig==='function'?lkBig(k,L):lkTile(k,L)}${esc(L.n)}</button>`).join('')}</div></div>
  <div class="act">${next('Start using Swell')}</div>`}
 {const _o=onb;onb=function(){if(!S.user||S.setup.done)return _o.apply(this,arguments);if(!S.nat){try{natSet(Object.keys(NAT)[0])}catch(_){}}return`<div class="obw">${obStep()}</div>`}}
-function obFinish(){const s=S.setup;obH();if(+OB.w>0)s.w=+OB.w;if(+OB.age>0)s.age=+OB.age;if(OB.sex==='f'||OB.sex==='m')s.sex=OB.sex;s.act=(ACT[(+OB.act||2)-1]||ACT[1])[1];s.freq=[1,2,4,6,6][(+OB.act||2)-1];s.thr=s.thr||80;
+function obFinish(){const s=S.setup;obH();if(!S.layOwn)S.lay=homeForGoal(OB.goal); /* a new person's Home, from their goal (src/views/home.js) */if(+OB.w>0)s.w=+OB.w;if(+OB.age>0)s.age=+OB.age;if(OB.sex==='f'||OB.sex==='m')s.sex=OB.sex;s.act=(ACT[(+OB.act||2)-1]||ACT[1])[1];s.freq=[1,2,4,6,6][(+OB.act||2)-1];s.thr=s.thr||80;
  const r=obEst();if(r){s.k=r.k;s.p=r.p;s.f=r.f;s.c=r.c}else if(!(+s.k>0)){s.k=2000;s.p=150;s.f=65;s.c=225}
  if(OB.diet){s.diet=OB.diet;s.avoid=OB.av.slice();S.dietAsk=1;try{dietApply()}catch(_){}}
  s.done=true;S.cuAsk=APP_VER;try{periodic()}catch(_){}save();tab='home';render();

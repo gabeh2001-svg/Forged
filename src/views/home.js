@@ -40,3 +40,14 @@ function home(){S.lay=(S.lay||HOME_DEF).filter(l=>l.id!=='cal');const t=today(),
  if(ED)out.push(homeAddChips());
  out.push(`<p class="sm" style="text-align:center;margin:18px 0 8px">Hold a widget to rearrange or resize.</p><div class="pills2"><button class="btn setb" data-a="reports">${ico(RPI)}Reports</button><button class="btn setb" data-a="settings">${ico('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>')} Settings</button></div>`);
  return out.join('')}
+
+// A simpler Home for new people, chosen from their goal at sign-up (2.0 decision, 17/12/2026): four widgets, the most
+// useful first. Existing layouts are never touched. Research: fewer choices at the start are taken in faster (Hick's
+// law), and a starting point tied to a person's own goal feels relevant rather than generic (personalised onboarding,
+// NN/g "Onboarding tutorials vs. contextual help", from memory); more widgets are offered one at a time later.
+const HOME_GOAL={
+ lose:[{id:'macros',w:2,h:1},{id:'work',w:2,h:2},{id:'water',w:1,h:1},{id:'goal',w:1,h:1}],
+ maintain:[{id:'work',w:2,h:2},{id:'macros',w:2,h:1},{id:'water',w:1,h:1},{id:'sleep',w:1,h:1}],
+ muscle:[{id:'work',w:2,h:2},{id:'macros',w:2,h:1},{id:'musc',w:1,h:1},{id:'water',w:1,h:1}],
+ gain:[{id:'work',w:2,h:2},{id:'macros',w:2,h:1},{id:'water',w:1,h:1},{id:'goal',w:1,h:1}]};
+const homeForGoal=g=>(HOME_GOAL[g]||HOME_GOAL.maintain).map(l=>({...l}));

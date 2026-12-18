@@ -3689,6 +3689,8 @@ const UNDO={
  dels:i=>{const k=+i,x=(S.saved||[])[k];return x&&[`${x.n} removed from saved meals.`,()=>{S.saved.splice(k,0,x)}]},
  delm:i=>{const d=today(),k=+i,x=((S.meals||{})[d]||[])[k];return x&&[`${x.n} removed from ${d===realToday()?'today':'this day'}.`,()=>{(S.meals[d]=S.meals[d]||[]).splice(k,0,x);if(today()===d)addTot(x,1)}]},
  dele:i=>{const k=+i,x=(S.eat||[])[k];return x&&['Meal time deleted.',()=>{S.eat.splice(k,0,x)}]},
+ // a widget taken off Home comes back where it was, the same size (2.0 Phase 3: Undo instead of nothing)
+ rmw:i=>{const k=(S.lay||[]).findIndex(l=>l.id===i),x=S.lay[k];if(!x)return null;const nm=(typeof WDESC!=='undefined'&&WDESC[i]&&WDESC[i][0])||(typeof NM!=='undefined'&&NM[i])||'Widget';return[`${nm} removed from Home.`,()=>{if(!S.lay.some(l=>l.id===i))S.lay.splice(k,0,x)}]},
  medel:()=>{if(!ME)return null;const d=today(),k=ME.i,x=((S.meals||{})[d]||[])[k];return x&&[`${x.n} removed.`,()=>{(S.meals[d]=S.meals[d]||[]).splice(k,0,x);if(today()===d)addTot(x,1)}]}};
 window.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;let a=el.dataset.a,i=el.dataset.i;
  if(a==='xdelp'){if(!D||!D.eid)return;i=D.eid;a='delp'}else if(a==='xdelt'){if(N.ei==null)return;i=String(N.ei);a='delt'}else if(a==='xdels'){a='dels'}
@@ -3760,7 +3762,7 @@ function bigMacros(){const m=S.macros[today()]||{},g=S.setup,has=['k','p','f','c
  return h}}
 {const _r=render;render=function(){_r.apply(this,arguments);try{document.querySelectorAll('#app .grid .wd').forEach(w=>{const L=S.lay.find(x=>x.id===w.dataset.id);w.classList.toggle('tall',!!L&&L.h===2)})}catch(_){}}}
 /* edit mode only edits: taps on anything other than Done, remove and add are ignored, and Done gives a little nudge */
-const ED_OK='[data-a=edone],[data-a=rmw],[data-a=addw],.mn,#sheet,#tour,#wn,.ftip';
+const ED_OK='[data-a=edone],[data-a=rmw],[data-a=addw],.mn,#sheet,#tour,#wn,.ftip,.sw-pill';
 let EDQUIET=0;
 ['click'].forEach(t=>window.addEventListener(t,e=>{if(Date.now()<EDQUIET){e.stopImmediatePropagation();e.preventDefault();return}
  if(!ED||tab!=='home')return;if(e.target.closest(ED_OK))return;if(t==='click'){e.stopImmediatePropagation();e.preventDefault();if(!e.target.closest('.grid')){const d=$('#app [data-a=edone]');if(d){d.classList.remove('nudge');void d.offsetWidth;d.classList.add('nudge')}}}},true));
@@ -10464,7 +10466,7 @@ function obStep(){const u=U(),ch=(a,v,l,on)=>`<button class="chip ${on?'on':''}"
  <div class="card"><div class="lkg">${E.map(([k,L])=>`<button class="${S.nat===k?'on':''}" data-a="obnat" data-i="${k}" aria-label="${esc(L.n)}">${typeof lkBig==='function'?lkBig(k,L):lkTile(k,L)}${esc(L.n)}</button>`).join('')}</div></div>
  <div class="act">${next('Start using Swell')}</div>`}
 {const _o=onb;onb=function(){if(!S.user||S.setup.done)return _o.apply(this,arguments);if(!S.nat){try{natSet(Object.keys(NAT)[0])}catch(_){}}return`<div class="obw">${obStep()}</div>`}}
-function obFinish(){const s=S.setup;obH();if(+OB.w>0)s.w=+OB.w;if(+OB.age>0)s.age=+OB.age;if(OB.sex==='f'||OB.sex==='m')s.sex=OB.sex;s.act=(ACT[(+OB.act||2)-1]||ACT[1])[1];s.freq=[1,2,4,6,6][(+OB.act||2)-1];s.thr=s.thr||80;
+function obFinish(){const s=S.setup;obH();if(!S.layOwn)S.lay=homeForGoal(OB.goal); /* a new person's Home, from their goal (src/views/home.js) */if(+OB.w>0)s.w=+OB.w;if(+OB.age>0)s.age=+OB.age;if(OB.sex==='f'||OB.sex==='m')s.sex=OB.sex;s.act=(ACT[(+OB.act||2)-1]||ACT[1])[1];s.freq=[1,2,4,6,6][(+OB.act||2)-1];s.thr=s.thr||80;
  const r=obEst();if(r){s.k=r.k;s.p=r.p;s.f=r.f;s.c=r.c}else if(!(+s.k>0)){s.k=2000;s.p=150;s.f=65;s.c=225}
  if(OB.diet){s.diet=OB.diet;s.avoid=OB.av.slice();S.dietAsk=1;try{dietApply()}catch(_){}}
  s.done=true;S.cuAsk=APP_VER;try{periodic()}catch(_){}save();tab='home';render();
@@ -13077,6 +13079,9 @@ setTimeout(()=>{try{xrLoad().catch(()=>{})}catch(_){}},2500);
 //   Sheeran 2006, from memory), so when there are more than the 40 Swell can schedule, the ones with a fixed moment
 //   (period, fasting, medicine, workout) are kept over the gentle all-day ones (water, coffee).
 {const r=RELEASES.find(x=>x.v===APP_VER);if(r)r.items.push({i:'<path d="M5 12l4 4 10-10"/>',h:'Small fixes',p:'A bedtime after midnight gets tonight’s wind-down reminder, a late period now says so, and important reminders always arrive.'})}
+/* ===== v148: Home tidied (2.0 Phase 3). The work lives in src/views/home.js, src/ui and src/styles; this adds the
+   note to What's new. Research is in those files. ===== */
+{const r=RELEASES.find(x=>x.v===APP_VER);if(r)r.items.splice(1,0,{i:'<path d="M4 6h16M4 12h10M4 18h7"/>',h:'A calmer Home',p:'One suggestion at a time, steadier taps with no flicker, and Undo when you take a widget off Home.'})}
 /* ===== src/views/home.js: Home, drawn once in reading order (2.0 Phase 3). It replaces the original home() and the
    13 layers that patched or rearranged it (v29, v48, v58, v59 ×2, v77, v82, v87, v126, v130; render patches v55,
    v119, v143). What each widget shows still comes from wd() until Diet and Workout are rebuilt (Phases 4 and 5). =====
@@ -13119,6 +13124,17 @@ function home(){S.lay=(S.lay||HOME_DEF).filter(l=>l.id!=='cal');const t=today(),
  if(ED)out.push(homeAddChips());
  out.push(`<p class="sm" style="text-align:center;margin:18px 0 8px">Hold a widget to rearrange or resize.</p><div class="pills2"><button class="btn setb" data-a="reports">${ico(RPI)}Reports</button><button class="btn setb" data-a="settings">${ico('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>')} Settings</button></div>`);
  return out.join('')}
+
+// A simpler Home for new people, chosen from their goal at sign-up (2.0 decision, 17/12/2026): four widgets, the most
+// useful first. Existing layouts are never touched. Research: fewer choices at the start are taken in faster (Hick's
+// law), and a starting point tied to a person's own goal feels relevant rather than generic (personalised onboarding,
+// NN/g "Onboarding tutorials vs. contextual help", from memory); more widgets are offered one at a time later.
+const HOME_GOAL={
+ lose:[{id:'macros',w:2,h:1},{id:'work',w:2,h:2},{id:'water',w:1,h:1},{id:'goal',w:1,h:1}],
+ maintain:[{id:'work',w:2,h:2},{id:'macros',w:2,h:1},{id:'water',w:1,h:1},{id:'sleep',w:1,h:1}],
+ muscle:[{id:'work',w:2,h:2},{id:'macros',w:2,h:1},{id:'musc',w:1,h:1},{id:'water',w:1,h:1}],
+ gain:[{id:'work',w:2,h:2},{id:'macros',w:2,h:1},{id:'water',w:1,h:1},{id:'goal',w:1,h:1}]};
+const homeForGoal=g=>(HOME_GOAL[g]||HOME_GOAL.maintain).map(l=>({...l}));
 /* ===== v84: the Claude preview is a test bench: no intro, tips or pop-ups, every feature switched on, demo data ===== */
 // The live site is unaffected (PREVIEW is false on netlify.app and localhost).
 if(PREVIEW){

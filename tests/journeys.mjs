@@ -91,7 +91,13 @@ J.home=async({p})=>{const q=sel=>p.evaluate(s=>document.querySelectorAll('#app '
  const order=await p.evaluate(()=>[...document.querySelectorAll('#app>*')].map(e=>e.className.split(' ').find(c=>['cal','awrc','grid','motc','pills2'].includes(c))).filter(Boolean));
  ok(order.join()==='cal,awrc,motc,grid,pills2',`Home order was ${order}`);
  await p.evaluate(()=>{ED=true;render()});await wait(300);ok(await q('.grid.edit')===1,'edit mode grid');ok(await p.evaluate(()=>!!document.querySelector('[data-a=edone]')),'no Done in edit mode');
- ok(await q('.awrc')===0&&await q('.motc')===0,'no cards in edit mode');await p.evaluate(()=>{ED=false;render()})};
+ ok(await q('.awrc')===0&&await q('.motc')===0,'no cards in edit mode');
+ await p.evaluate(()=>document.querySelector('#app [data-a=rmw][data-i=goal]').click());await wait(300);ok(await p.evaluate(()=>!S.lay.some(l=>l.id==='goal')),'widget not removed');
+ ok(await p.evaluate(()=>{const b=document.querySelector('.sw-pill.u button');if(b)b.click();return!!b}),'no Undo after removing a widget');await wait(300);
+ ok(await p.evaluate(()=>S.lay.findIndex(l=>l.id==='goal')===2),'Undo didn’t put the widget back where it was');await p.evaluate(()=>{ED=false;render()})};
+
+// a new person's Home is chosen from their goal (four widgets); the sign-up journey itself is pinned in Phase 6
+J.newhome=async({p})=>{const r=await p.evaluate(()=>{OB.goal='muscle';OB.w=70;OB.age=30;OB.sex='m';OB.h=180;obFinish();return S.lay.map(l=>l.id).join()});ok(r==='work,macros,musc,water',`new Home was ${r}`)};
 
 // ---- runner
 const want=process.argv.slice(2);let pass=0,failN=0;const t0=Date.now();

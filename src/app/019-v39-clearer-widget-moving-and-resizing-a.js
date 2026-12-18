@@ -75,6 +75,8 @@ const UNDO={
  dels:i=>{const k=+i,x=(S.saved||[])[k];return x&&[`${x.n} removed from saved meals.`,()=>{S.saved.splice(k,0,x)}]},
  delm:i=>{const d=today(),k=+i,x=((S.meals||{})[d]||[])[k];return x&&[`${x.n} removed from ${d===realToday()?'today':'this day'}.`,()=>{(S.meals[d]=S.meals[d]||[]).splice(k,0,x);if(today()===d)addTot(x,1)}]},
  dele:i=>{const k=+i,x=(S.eat||[])[k];return x&&['Meal time deleted.',()=>{S.eat.splice(k,0,x)}]},
+ // a widget taken off Home comes back where it was, the same size (2.0 Phase 3: Undo instead of nothing)
+ rmw:i=>{const k=(S.lay||[]).findIndex(l=>l.id===i),x=S.lay[k];if(!x)return null;const nm=(typeof WDESC!=='undefined'&&WDESC[i]&&WDESC[i][0])||(typeof NM!=='undefined'&&NM[i])||'Widget';return[`${nm} removed from Home.`,()=>{if(!S.lay.some(l=>l.id===i))S.lay.splice(k,0,x)}]},
  medel:()=>{if(!ME)return null;const d=today(),k=ME.i,x=((S.meals||{})[d]||[])[k];return x&&[`${x.n} removed.`,()=>{(S.meals[d]=S.meals[d]||[]).splice(k,0,x);if(today()===d)addTot(x,1)}]}};
 window.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;let a=el.dataset.a,i=el.dataset.i;
  if(a==='xdelp'){if(!D||!D.eid)return;i=D.eid;a='delp'}else if(a==='xdelt'){if(N.ei==null)return;i=String(N.ei);a='delt'}else if(a==='xdels'){a='dels'}

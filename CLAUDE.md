@@ -36,6 +36,13 @@ Single-file web app: everything lives in `index.html` (HTML, CSS, JS, LocalStora
   - Testers' data (`tests/migrate/run.mjs`): backups in `tests/migrate/data/` (never committed) must open with nothing lost and every area working.
 - UK spelling, plain friendly copy, no emoji in the UI.
 
+## Design rules (from the overhaul brief, section 3; every screen is checked against these)
+- Tokens in `src/styles/tokens.css`: one easing (`--sw-ease`, 150 to 250 ms), springs only for dragging, 4-point spacing, a small type scale, `--sw-text` colours on dark glass. Reduce Motion is honoured everywhere (CSS rule plus `element.animate` wrapper in `src/ui/motion.js`).
+- Feedback: one pill (`SWL.ui.feedback`: `toast()` for a message, `toastUndo()` with Undo for about 5 s). Quick actions get Undo, not a confirmation; only heavy ones ask "Are you sure?" on the button itself.
+- One handler per tap: `node tests/taps.mjs home` taps every control and fails if two listeners act. The base click handler only redraws for its own actions (or when nobody else redrew).
+- Reads like a book: overview first, one thing per line, labels above boxes, at most one suggestion on a page, buttons on one line, no single word alone on a line (`text-wrap: balance/pretty` in `src/styles/20-shared.css`).
+- Screens rebuilt on these live in `src/views/` (Home: `src/views/home.js`), joined after the numbered blocks and before the 999 bench.
+
 ## Version 2.0 overhaul (decided 17/12/2026)
 The plan comes from Gabe's overhaul brief ("Swell overhaul brief", 17/12/2026). Decisions so far, not to be reopened without him:
 - Approach: piece by piece. Build step first (esbuild, run in the session, built file committed so Netlify still publishes static files), then one area at a time into modules, deleting that area's old override blocks. The existing app is the specification: pin behaviour with browser tests before replacing it.

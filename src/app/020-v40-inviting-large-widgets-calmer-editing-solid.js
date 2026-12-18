@@ -48,7 +48,7 @@ function bigMacros(){const m=S.macros[today()]||{},g=S.setup,has=['k','p','f','c
  return h}}
 {const _r=render;render=function(){_r.apply(this,arguments);try{document.querySelectorAll('#app .grid .wd').forEach(w=>{const L=S.lay.find(x=>x.id===w.dataset.id);w.classList.toggle('tall',!!L&&L.h===2)})}catch(_){}}}
 /* edit mode only edits: taps on anything other than Done, remove and add are ignored, and Done gives a little nudge */
-const ED_OK='[data-a=edone],[data-a=rmw],[data-a=addw],.mn,#sheet,#tour,#wn,.ftip';
+const ED_OK='[data-a=edone],[data-a=rmw],[data-a=addw],.mn,#sheet,#tour,#wn,.ftip,.sw-pill';
 let EDQUIET=0;
 ['click'].forEach(t=>window.addEventListener(t,e=>{if(Date.now()<EDQUIET){e.stopImmediatePropagation();e.preventDefault();return}
  if(!ED||tab!=='home')return;if(e.target.closest(ED_OK))return;if(t==='click'){e.stopImmediatePropagation();e.preventDefault();if(!e.target.closest('.grid')){const d=$('#app [data-a=edone]');if(d){d.classList.remove('nudge');void d.offsetWidth;d.classList.add('nudge')}}}},true));
