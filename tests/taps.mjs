@@ -6,7 +6,8 @@
 // the press tick, swipe guards) are shared helpers and are listed separately.
 //   node tests/taps.mjs [home]
 import {open,seedUser} from './lib/app.mjs';
-const SCREENS={home:{seed:{lay:[{id:'work',w:2,h:2},{id:'water',w:1,h:1},{id:'caf',w:1,h:1},{id:'macros',w:2,h:1},{id:'musc',w:2,h:2},{id:'goal',w:2,h:1},{id:'sleep',w:1,h:1},{id:'supp',w:1,h:1}]},go:()=>{tab='home';ED=false;render()}}};
+const SCREENS={home:{seed:{lay:[{id:'work',w:2,h:2},{id:'water',w:1,h:1},{id:'caf',w:1,h:1},{id:'macros',w:2,h:1},{id:'musc',w:2,h:2},{id:'goal',w:2,h:1},{id:'sleep',w:1,h:1},{id:'supp',w:1,h:1}]},go:()=>{tab='home';ED=false;render()}},
+ diet:{seed:{meals:{[new Date().toISOString().slice(0,10)]:[{n:'Porridge',k:350,p:12,f:8,c:55},{n:'Chicken salad',k:450,p:40,f:18,c:20}]},saved:[{n:'Porridge',k:350,p:12,f:8,c:55}]},go:()=>{tab='diet';ED=false;try{FOLD={}}catch(_){}render()}}};
 const want=process.argv[2]||'home';let bad=0;
 for(const [name,sc] of Object.entries(SCREENS)){if(want!==name)continue;
  const b=await open({seed:seedUser(sc.seed),init:()=>{

@@ -109,7 +109,18 @@ const REMIND_RUN=String(function(){
   try{ensureSched()}catch(_){}
   out['s'+sc]=remPlan().map(x=>[x.k,x.t,x.at.toISOString(),x.p||null])}
  return out});
+
+const DIET_RUN=String(function(){
+ const t=realToday();S.fold={'diet:Nutrition':0,'diet:Body and habits':0};S.meals={};S.meals[t]=[{n:'Porridge',k:350,p:12,f:8,c:55,fb:6},{n:'Chicken salad',k:450,p:40,f:18,c:20,rough:1}];
+ S.macros={};S.macros[t]={k:800,p:52,f:26,c:75,fb:6};S.saved=[{n:'Porridge',k:350,p:12,f:8,c:55}];S.recipes=[{n:'Chilli',sv:4,items:[{n:'Beef mince',g:500,k:1250,p:100,f:90,c:0}]}];
+ S.bc={'5000159459228':{n:'Oat bar',b:'Brand',k100:420,at:1}};S.burn={};S.burn[t]=300;S.rsave=[{c:'5000159459228',n:'Oat bar',b:'Brand',s:55,R:{n:'Oat bar'},at:1}];
+ tab='diet';render();
+ const out=[];[...document.querySelectorAll('#app>*')].forEach(e=>{if(e.matches('nav,.navfade'))return;const h=e.querySelector(':scope>h2,:scope>.mnh h2,:scope>.mfh span,:scope>.dlab,:scope>.lab,:scope .lab');
+  out.push([e.tagName.toLowerCase(),[...e.classList].filter(c=>!/^(fhid|shut|fd|glide2)$/.test(c)).sort().join('.'),(e.matches('h3')?e.dataset.t||e.textContent:h?h.textContent:'').trim().replace(/\s+/g,' ').slice(0,40)])});
+ const acts=[...new Set([...document.querySelectorAll('#app [data-a]')].map(e=>e.dataset.a))].sort();
+ return{cards:out,actions:acts,hero:(document.querySelector('#app .dp')||{}).textContent.replace(/\s+/g,' ').trim().slice(0,200)}});
 export const AREAS={
+ diet:[{name:'a day with food',clock:'2026-12-17T13:10:00Z',run:DIET_RUN}],
  reminders:[
   {name:'winter morning',clock:'2026-12-17T07:10:00Z',run:REMIND_RUN},
   {name:'late evening',clock:'2026-12-17T23:30:00Z',run:REMIND_RUN},

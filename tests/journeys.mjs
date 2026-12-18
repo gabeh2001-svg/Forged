@@ -112,9 +112,16 @@ J.log=async({p})=>{await p.evaluate(()=>{const d=addDays(realToday(),-1);S.meals
  ok(await act(p,'lgopen',null,'#app'),'no Log box');await wait(300);ok(await p.evaluate(()=>/Porridge with banana/.test(document.querySelector('#sheet .lgres').textContent)),'yesterday’s porridge isn’t offered');
  await p.fill('#sheet [data-lgq]','porr');await wait(150);ok(await p.evaluate(()=>document.querySelector('#sheet .lgr[data-a=lgm]').dataset.i)==='Porridge with banana','typing doesn’t find it');
  ok(await p.evaluate(()=>!document.querySelector('#sheet .lgr.est')),'a name shouldn’t make Estimate the main action');
+ // Amount opens the portion choice; tapping the row logs one portion straight away, with Undo
+ await p.evaluate(()=>document.querySelector('#sheet [data-a=lgma]').click());await wait(300);ok(await p.evaluate(()=>!!document.querySelector('#sheet [data-a=mfadd]')),'Amount should offer portions');await p.evaluate(()=>logOpen('porr'));await wait(200);
  const n0=await p.evaluate(()=>((S.meals||{})[today()]||[]).length);await p.evaluate(()=>document.querySelector('#sheet .lgr[data-a=lgm]').click());await wait(300);
- ok(await p.evaluate(()=>!!document.querySelector('#sheet [data-a=mfq], #sheet [data-a=mfadd]')),'no portion choice');await p.evaluate(()=>{const b=document.querySelector('#sheet [data-a=mfadd]')||document.querySelector('#sheet [data-a=mfq]');b.click()});await wait(400);
- ok(await p.evaluate(()=>((S.meals||{})[today()]||[]).length)===n0+1,'it wasn’t logged')};
+ ok(await p.evaluate(()=>((S.meals||{})[today()]||[]).length)===n0+1,'one tap didn’t log it');ok(await p.evaluate(()=>!!document.querySelector('.sw-pill.u')),'no Undo after logging');
+ await p.evaluate(()=>document.querySelector('.sw-pill.u button').click());await wait(300);ok(await p.evaluate(()=>((S.meals||{})[today()]||[]).length)===n0,'Undo didn’t remove it')};
+// the brief's measure: logging a usual food takes at most 3 taps from Home (Diet tab, Log box, the food)
+J.threetaps=async({p})=>{await p.evaluate(()=>{const d=addDays(realToday(),-1);S.meals=S.meals||{};S.meals[d]=[{n:'Porridge with banana',k:380,p:12,f:8,c:60,h:new Date().getHours()}];tab='home';render()});await wait(300);
+ const n0=await p.evaluate(()=>((S.meals||{})[today()]||[]).length);let taps=0;const tap=async sel=>{const el=await p.$(sel);ok(el,'nothing to tap: '+sel);await el.click();taps++;await wait(350)};
+ await tap('#app .nav [data-a=tab][data-i=diet]');await tap('#app [data-a=lgopen]');await tap('#sheet .lgr[data-a=lgm]');
+ ok(await p.evaluate(()=>((S.meals||{})[today()]||[]).length)===n0+1&&taps<=3,`took ${taps} taps and logged ${await p.evaluate(()=>((S.meals||{})[today()]||[]).length)-n0}`)};
 
 // drinks (src/views/drinks.js): a can of cola counts as water, caffeine and food at once; one Undo takes it all back
 J.drinks=async({p})=>{const st=()=>p.evaluate(()=>({w:watOn(today()),caf:((S.cafl||{})[today()]||[]).length,m:((S.meals||{})[today()]||[]).length}));const b=await st();

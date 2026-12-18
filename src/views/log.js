@@ -18,9 +18,11 @@
 .lgres{display:flex;flex-direction:column;gap:var(--sw-1);min-height:120px}
 .lgh{font-size:var(--sw-fs-xs);font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--sw-text-3);margin:var(--sw-3) 2px var(--sw-1)}
 .lgr{display:grid;grid-template-columns:1fr auto;align-items:center;gap:var(--sw-3);min-height:var(--sw-touch);padding:10px 14px;border-radius:var(--sw-r-s);background:var(--sw-fill);border:0;color:var(--sw-text);font:inherit;text-align:left;cursor:pointer;width:100%}
-.lgr b{font-weight:650;font-size:var(--sw-fs);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lgr small{display:block;font-size:var(--sw-fs-xs);color:var(--sw-text-3);margin-top:2px}
+.lgr b{display:block;font-weight:650;font-size:var(--sw-fs);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lgr small{display:block;font-size:var(--sw-fs-xs);color:var(--sw-text-3);margin-top:2px}
 .lgr em{font-style:normal;font-size:var(--sw-fs-s);color:var(--sw-text-2);font-variant-numeric:tabular-nums}
 .lgr.est{background:var(--sw-accent);color:var(--sw-on-accent)}.lgr.est small,.lgr.est em{color:inherit;opacity:.8}
+.lgmr{display:flex;gap:var(--sw-2);align-items:stretch}.lgmr .lgr{flex:1;min-width:0}
+.lgam{flex:none;min-width:var(--sw-touch);padding:0 12px;border-radius:var(--sw-r-s);border:1px solid var(--sw-line);background:none;color:var(--sw-text-2);font:inherit;font-size:var(--sw-fs-xs);font-weight:650;cursor:pointer}
 .lge{color:var(--sw-text-2);font-size:var(--sw-fs-s);margin:var(--sw-2) 2px;text-wrap:pretty}
 .dadd .lgbox{display:flex!important;gap:var(--sw-2);margin:0 0 var(--sw-3)}
 .dadd .lgopen{all:unset;box-sizing:border-box;flex:1;min-width:0;display:flex;align-items:center;gap:10px;min-height:52px;padding:0 18px;border-radius:var(--sw-pill);background:#F3F1EC;color:#141412;font-weight:650;font-size:var(--sw-fs);cursor:pointer}
@@ -34,16 +36,18 @@ let LG=null;
 function lgSources(){const o={meals:[],recipes:[],products:[],chains:[],usuals:[]};try{o.meals=mfMeals()}catch(_){}try{o.recipes=(S.recipes||[]).map((r,i)=>({...r,i}))}catch(_){}
  try{o.products=mfProds()}catch(_){}try{o.chains=eoChains()}catch(_){}try{o.usuals=usuals().map(u=>u.m)}catch(_){}return o}
 const lgK=k=>k!=null&&+k>0?`${Math.round(+k)} kcal`:'';
+// your own meals: the row logs one portion straight away (Undo instead of a question); Amount picks another portion
+const lgMeal=m=>`<div class="lgmr">${lgRow('lgm',m.n,m.n,m.rough?'A rough guess':'',lgK(m.k))}<button class="lgam" data-a="lgma" data-i="${esc(m.n)}" aria-label="Choose how much ${esc(m.n)}">Amount</button></div>`;
 const lgRow=(a,i,name,sub,right,cls='')=>`<button class="lgr ${cls}" data-a="${a}" data-i="${esc(String(i))}"><span style="min-width:0"><b>${esc(name)}</b>${sub?`<small>${esc(sub)}</small>`:''}</span><em>${esc(right||'')}</em></button>`;
 function lgRes(){const q=(LG&&LG.q)||'',R=SWL.foodsearch.search(q,lgSources()),out=[];
- if(!q.trim()){if(R.usual.length)out.push('<p class="lgh">Usual for now</p>'+R.usual.map(m=>lgRow('lgm',m.n,m.n,'',lgK(m.k))).join(''));
-  if(R.recent.length)out.push('<p class="lgh">Recent</p>'+R.recent.map(m=>lgRow('lgm',m.n,m.n,m.rough?'A rough guess':'',lgK(m.k))).join(''));
+ if(!q.trim()){if(R.usual.length)out.push('<p class="lgh">Usual for now</p>'+R.usual.map(lgMeal).join(''));
+  if(R.recent.length)out.push('<p class="lgh">Recent</p>'+R.recent.map(lgMeal).join(''));
   if(!out.length)out.push('<p class="lge">Type what you ate, like “banana” or “two eggs on toast”, or scan a barcode or label. Foods you log are kept here for one tap next time.</p>');
   return out.join('')}
  // a sentence makes Estimate the main action (accent); after a name it's a quieter last option
  const est=lgRow('lgest',q,`Estimate “${q.trim().slice(0,40)}”`,'From food tables and menus, with what it assumed','',R.meal?'est':'');
  if(R.meal)out.push(est);
- if(R.meals.length)out.push('<p class="lgh">Your meals</p>'+R.meals.map(m=>lgRow('lgm',m.n,m.n,m.rough?'A rough guess':'',lgK(m.k))).join(''));
+ if(R.meals.length)out.push('<p class="lgh">Your meals</p>'+R.meals.map(lgMeal).join(''));
  if(R.recipes.length)out.push('<p class="lgh">Recipes</p>'+R.recipes.map(r=>{let k='';try{k=lgK(rcPer(r).k)}catch(_){}return lgRow('lgr',r.i,r.n,'A serving',k)}).join(''));
  if(R.products.length)out.push('<p class="lgh">Products</p>'+R.products.map(({code,p})=>lgRow('lgp',code,p.n,p.b||'',p.k100!=null?`${Math.round(p.k100)} kcal per 100 g`:'')).join(''));
  // drinks: typed by name, they open the drink sheet on that drink (or the coffee builder for coffee, tea and energy)
@@ -63,9 +67,12 @@ function lgEstimate(text){sheet(null);LG=null;if(tab!=='diet'){tab='diet';render
 document.addEventListener('input',e=>{if(e.target.matches&&e.target.matches('[data-lgq]')&&LG){LG.q=e.target.value;lgPaint()}});
 document.addEventListener('keydown',e=>{if(e.key!=='Enter'||!(e.target.matches&&e.target.matches('[data-lgq]'))||!LG)return;e.preventDefault();const q=LG.q.trim();if(!q)return;
  const first=$('#sheet .lgres .lgr');if(first&&!first.classList.contains('est')&&!SWL.foodsearch.looksLikeMeal(q))first.click();else lgEstimate(q)});
-window.addEventListener('click',e=>{const el=e.target.closest('[data-a^=lg]');if(!el||!/^(lgopen|lgm|lgr|lgp|lgc|lgest|lgcam|lgout|lgnum)$/.test(el.dataset.a))return;e.stopImmediatePropagation();e.preventDefault();const a=el.dataset.a,i=el.dataset.i;
+window.addEventListener('click',e=>{const el=e.target.closest('[data-a^=lg]');if(!el||!/^(lgopen|lgm|lgma|lgr|lgp|lgc|lgest|lgcam|lgout|lgnum)$/.test(el.dataset.a))return;e.stopImmediatePropagation();e.preventDefault();const a=el.dataset.a,i=el.dataset.i;
  if(a==='lgopen')return logOpen('');
- if(a==='lgm')return mfLog('m',i);
+ if(a==='lgm'){const x=mfMeals().find(m=>nmk(m.n)===nmk(i));if(!x)return mfLog('m',i);const t=today(),y={n:x.n,k:Math.round(x.k),p:x.p,f:x.f,c:x.c,h:new Date().getHours()};if(x.rough)y.rough=1;
+  S.meals=S.meals||{};const L=S.meals[t]=S.meals[t]||[];L.push(y);addTot(y,1);sheet(null);LG=null;save();render();try{evalDay()}catch(_){}try{navigator.vibrate&&navigator.vibrate(8)}catch(_){}
+  return toastUndo(`${x.n} added to ${dLbl(t)}.`,()=>{const k=L.indexOf(y);if(k>=0){L.splice(k,1);addTot(y,-1)}})}
+ if(a==='lgma')return mfLog('m',i);
  if(a==='lgr')return mfLog('r',i);
  if(a==='lgp')return mfLog('p',i);
  if(a==='lgest')return lgEstimate(i);
