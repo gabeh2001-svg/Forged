@@ -19,8 +19,12 @@ J.water=async({p})=>{const before=await p.evaluate(()=>+((S.water||{})[today()]|
  const undo=await p.evaluate(()=>{const t=document.querySelector('.sw-pill.u button');if(t){t.click();return true}return false});ok(undo,'no Undo pill after adding water');await wait(300);
  ok(await p.evaluate(()=>+((S.water||{})[today()]||0))===before,'Undo didn’t take the water back off')};
 
+// since 2.0 Phase 4 a meal is described in the one Log box: tap it, type a sentence, press Enter
 J.describe=async({p})=>{await p.evaluate(()=>{tab='diet';render()});await wait(300);
- await p.fill('#app [data-dsc]','two eggs on toast with butter');ok(await act(p,'dscgo',null,'#app'),'no Describe button');
+ ok(await act(p,'lgopen',null,'#app'),'no Log box on Diet');await wait(300);
+ await p.fill('#sheet [data-lgq]','two eggs on toast with butter');await wait(150);
+ ok(await p.evaluate(()=>!!document.querySelector('#sheet .lgr.est')),'a sentence should offer Estimate first');
+ await p.press('#sheet [data-lgq]','Enter');
  let use=false;for(let i=0;i<40&&!use;i++){await wait(250);use=await p.evaluate(()=>!!document.querySelector('[data-a=dsuse]'))}ok(use,'no estimate appeared within 10 seconds');
  const items=await p.evaluate(()=>document.querySelectorAll('.dsr .dsi').length);ok(items>=2,`expected eggs, toast and butter, saw ${items} items`);
  // Use fills in the Log a meal form; Add meal logs it
@@ -102,6 +106,15 @@ J.newhome=async({p})=>{const r=await p.evaluate(()=>{OB.goal='muscle';OB.w=70;OB
 // the classic look is retired (data version 2): anyone on it moves to Basalt, old colours kept in classicLook
 J.noclassic=async({p})=>{const r=await p.evaluate(()=>({nat:S.nat,dv:S.dataVer,look:document.documentElement.dataset.look,kept:!!S.classicLook}));
  ok(r.nat==='basalt'&&r.look==='basalt'&&r.dv>=2&&r.kept,`classic not moved to Basalt: ${JSON.stringify(r)}`);await p.evaluate(()=>natSet(null));ok(await p.evaluate(()=>S.nat==='basalt'),'choosing no look brought classic back')};
+
+// the Log sheet: usuals with nothing typed, your meals as you type, one tap logs (through the portion sheet)
+J.log=async({p})=>{await p.evaluate(()=>{const d=addDays(realToday(),-1);S.meals=S.meals||{};S.meals[d]=[{n:'Porridge with banana',k:380,p:12,f:8,c:60,h:new Date().getHours()}];tab='diet';render()});await wait(200);
+ ok(await act(p,'lgopen',null,'#app'),'no Log box');await wait(300);ok(await p.evaluate(()=>/Porridge with banana/.test(document.querySelector('#sheet .lgres').textContent)),'yesterday’s porridge isn’t offered');
+ await p.fill('#sheet [data-lgq]','porr');await wait(150);ok(await p.evaluate(()=>document.querySelector('#sheet .lgr[data-a=lgm]').dataset.i)==='Porridge with banana','typing doesn’t find it');
+ ok(await p.evaluate(()=>!document.querySelector('#sheet .lgr.est')),'a name shouldn’t make Estimate the main action');
+ const n0=await p.evaluate(()=>((S.meals||{})[today()]||[]).length);await p.evaluate(()=>document.querySelector('#sheet .lgr[data-a=lgm]').click());await wait(300);
+ ok(await p.evaluate(()=>!!document.querySelector('#sheet [data-a=mfq], #sheet [data-a=mfadd]')),'no portion choice');await p.evaluate(()=>{const b=document.querySelector('#sheet [data-a=mfadd]')||document.querySelector('#sheet [data-a=mfq]');b.click()});await wait(400);
+ ok(await p.evaluate(()=>((S.meals||{})[today()]||[]).length)===n0+1,'it wasn’t logged')};
 
 // ---- runner
 const want=process.argv.slice(2);let pass=0,failN=0;const t0=Date.now();

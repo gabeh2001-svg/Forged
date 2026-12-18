@@ -115,14 +115,14 @@ document.addEventListener('input',e=>{if(e.target.matches&&e.target.matches('#sh
 const FSCI={bc:'<path d="M4 6v12M7 6v12M10.5 6v12M14 6v12M16.5 6v12M20 6v12"/>',lb:'<rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/>',rt:'<circle cx="12" cy="12" r="8.5" opacity=".35"/><path d="M12 3.5a8.5 8.5 0 0 1 7.6 12.3"/>'};
 let FSCO=null;
 function fscSync(){let b=$('.fsc');const want=tab==='diet'&&S.nat&&NAT[S.nat]&&!$('#fs')&&!$('#bcs')&&!$('#rt');if(!want){if(b)b.remove();const m=$('.fscm');m&&m.remove();if(FSCO){FSCO.disconnect();FSCO=null}return}
- if(!b){document.body.insertAdjacentHTML('beforeend',`<button class="fsc" aria-label="Scan a barcode. Hold for more scanners">${ico(FSCI.bc)}</button>`);b=$('.fsc')}
- const t=$('#app .dtiles');if(FSCO)FSCO.disconnect();if(!t){b.classList.add('on');return}FSCO=new IntersectionObserver(es=>{const e=es[0];b.classList.toggle('on',!e.isIntersecting&&e.boundingClientRect.top<0)});FSCO.observe(t)}
+ if(!b){document.body.insertAdjacentHTML('beforeend',`<button class="fsc" aria-label="Log food or drink. Hold for the scanners"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>`);b=$('.fsc')}
+ const t=$('#app .lgbox'); /* 2.0 Phase 4: appears once the Log box has scrolled away */if(FSCO)FSCO.disconnect();if(!t){b.classList.add('on');return}FSCO=new IntersectionObserver(es=>{const e=es[0];b.classList.toggle('on',!e.isIntersecting&&e.boundingClientRect.top<0)});FSCO.observe(t)}
 {const _r=render;render=function(){const r=_r.apply(this,arguments);try{fscSync()}catch(_){}return r}}
 {let H=null,held=false;
  window.addEventListener('pointerdown',e=>{const b=e.target.closest('.fsc');if(!b)return;held=false;H=setTimeout(()=>{held=true;try{navigator.vibrate&&navigator.vibrate(10)}catch(_){}const m=$('.fscm');m&&m.remove();document.body.insertAdjacentHTML('beforeend',`<div class="fscm"><button data-fs="rt">${ico(FSCI.rt)}Rate a product</button><button data-fs="lb">${ico(FSCI.lb)}Scan label</button><button data-fs="bc">${ico(FSCI.bc)}Scan barcode</button></div>`)},450)},true);
  window.addEventListener('pointerup',e=>{clearTimeout(H)},true);
  window.addEventListener('click',e=>{const b=e.target.closest('.fsc'),m=e.target.closest('.fscm [data-fs]');
-  if(b){e.stopImmediatePropagation();e.preventDefault();if(held){held=false;return}const mm=$('.fscm');mm&&mm.remove();return bcOpen('food')}
-  if(m){e.stopImmediatePropagation();e.preventDefault();$('.fscm').remove();const k=m.dataset.fs;if(k==='bc')return bcOpen('food');if(k==='rt')return bcOpen('rate');const s=$('#app .dtiles [data-a=scan]');return s&&s.click()}
+  if(b){e.stopImmediatePropagation();e.preventDefault();if(held){held=false;return}const mm=$('.fscm');mm&&mm.remove();return logOpen('')}
+  if(m){e.stopImmediatePropagation();e.preventDefault();$('.fscm').remove();const k=m.dataset.fs;if(k==='bc')return bcOpen('food');if(k==='rt')return bcOpen('rate');const fi=$('#fi');return fi&&fi.click()}
   const mm=$('.fscm');if(mm&&!e.target.closest('.fscm'))mm.remove()},true)}
 {const R=RELEASES.find(r=>r.v===APP_VER);if(R)R.items.push({i:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',h:'My foods',p:'Everything you log is kept in My foods, with your recipes and scanned products. Start typing in the describe box and your foods come up first. For food you can’t weigh, log a rough guess.'})}

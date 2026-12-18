@@ -292,6 +292,7 @@ var SWL = (() => {
     createStore: () => createStore,
     cycle: () => cycle_exports,
     dates: () => dates_exports,
+    foodsearch: () => foodsearch_exports,
     memoryStorage: () => memoryStorage,
     metabolism: () => metabolism_exports,
     nutrition: () => nutrition_exports,
@@ -1656,6 +1657,41 @@ var SWL = (() => {
     };
     f.__sw = 1;
     Element.prototype.animate = f;
+  }
+
+  // src/lib/foodsearch.js
+  var foodsearch_exports = {};
+  __export(foodsearch_exports, {
+    looksLikeMeal: () => looksLikeMeal,
+    norm: () => norm,
+    score: () => score,
+    search: () => search
+  });
+  var norm = (s) => String(s || "").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[’']/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+  var AMT = /\b(\d+(\.\d+)?|a|an|one|two|three|four|five|half|some|couple|few|bowl|plate|slice|slices|cup|cups|glass|tin|can|handful|portion|piece|pieces|g|grams?|ml|kg|oz)\b/;
+  var JOIN = /\b(and|with|on|plus|of)\b|[,&+]/;
+  function looksLikeMeal(q) {
+    const n = norm(q);
+    if (!n) return false;
+    const w = n.split(" ");
+    return w.length >= 4 || w.length >= 2 && (AMT.test(n) || JOIN.test(String(q).toLowerCase()));
+  }
+  function score(name, q) {
+    const n = norm(name), t = norm(q);
+    if (!t) return 0;
+    if (n.startsWith(t)) return 3;
+    if ((" " + n).includes(" " + t)) return 2;
+    const W = n.split(" "), T = t.split(" ");
+    return T.every((x) => W.some((w) => w.startsWith(x) || x.length >= 4 && w.startsWith(x.slice(0, -1)))) ? 1 : 0;
+  }
+  function search(q, { meals = [], recipes = [], products = [], chains = [], usuals = [] } = {}, lim = 6) {
+    const t = norm(q);
+    if (!t) {
+      const seen = new Set(usuals.map((u) => norm(u.n)));
+      return { usual: usuals.slice(0, 6), recent: meals.filter((m) => !seen.has(norm(m.n))).slice(0, 8), meal: false };
+    }
+    const rank = (L, key) => L.map((x, i) => ({ x, i, s: score(key(x), t) })).filter((o) => o.s > 0).sort((a, b) => b.s - a.s || a.i - b.i).slice(0, lim).map((o) => o.x);
+    return { meals: rank(meals, (m) => m.n), recipes: rank(recipes, (r) => r.n), products: rank(products, (p) => p.p && p.p.n || p.n || ""), places: rank(chains, (c) => c.n), meal: looksLikeMeal(q) };
   }
   return __toCommonJS(index_exports);
 })();
@@ -4543,7 +4579,7 @@ function bcOpen(mode){BC={mode,st:'cam',last:null};let o=$('#bcs');if(o)o.remove
 function bcRender(x){const o=$('#bcs');if(!o||!BC)return;const st=BC.st;o.classList.toggle('nocam',st!=='cam');
  const vid=o.querySelector('video');
  const panel={
-  cam:()=>`<div class="bcf"><i class="ln"></i></div><div class="bct"><b>Point at the barcode</b><span>Hold it flat inside the box. It reads on its own.</span></div><div class="bca"><button class="btn" data-a="bctype">Type the number</button><button class="btn" data-a="bcx">Close</button></div>`,
+  cam:()=>`<div class="bcf"><i class="ln"></i></div><div class="bct"><b>Point at the barcode</b><span>Hold it flat inside the box. It reads on its own.</span></div><div class="bca">${BC.mode==='food'?'<button class="btn" data-a="bclabel">It’s a label</button>':''}<button class="btn" data-a="bctype">Type the number</button><button class="btn" data-a="bcx">Close</button></div>`,
   nocam:()=>`<div class="bcp"><h2>Camera’s not available</h2><p>Take a photo of the barcode instead, or type the number under it.</p><button class="btn on" data-a="bcphoto">Take a photo</button><button class="btn" data-a="bctype">Type the number</button><button class="glink" data-a="bcx" style="align-self:center">Close</button></div>`,
   type:()=>`<div class="bcp"><h2>Type the barcode</h2><p>The numbers under the lines, usually 13 of them.</p><input inputmode="numeric" pattern="[0-9]*" maxlength="14" data-bcn placeholder="5000159459228" value="${esc(BC.typed||'')}" autocomplete="off"><button class="btn on" data-a="bclook">Look it up</button>${PREVIEW?'<p class="sm">Preview: try 5000159459228.</p>':''}<button class="glink" data-a="bcx" style="align-self:center">Close</button></div>`,
   look:()=>`<div class="bcp"><h2>Looking it up</h2><p>${esc(BC.code)}</p></div>`,
@@ -4553,8 +4589,10 @@ function bcRender(x){const o=$('#bcs');if(!o||!BC)return;const st=BC.st;o.classL
    :`<div class="bcp"><h2>Not found</h2><p>Barcode ${esc(BC.code)} isn’t on Open Food Facts yet. Scan the nutrition label instead and Swell reads it for you.</p><button class="btn on" data-a="bclabel">Scan the label instead</button><a class="btn" href="https://world.openfoodfacts.org/cgi/product.pl?code=${encodeURIComponent(BC.code)}" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">Add it to Open Food Facts</a><button class="glink" data-a="bcx" style="align-self:center">Close</button></div>`}[st]();
  o.innerHTML=(st==='cam'?'<video playsinline muted autoplay></video>':'')+panel;
  if(st==='cam'&&vid&&BC.stream){const v=o.querySelector('video');v.srcObject=BC.stream;v.play().catch(()=>{})}
+ // 2.0 Phase 4: one camera for both. With no barcode after 5 seconds, it's probably a label: say so and light the button
+ if(st==='cam'&&BC.mode==='food'){clearTimeout(BC.lblT);BC.lblT=setTimeout(()=>{if(!BC||BC.code)return;const b=o.querySelector('[data-a=bclabel]'),t=o.querySelector('.bct span');if(b)b.classList.add('on');if(t)t.textContent='No barcode? Tap “It’s a label” and take a photo of the nutrition table.'},5000)}
  if(st==='type'){const i=o.querySelector('[data-bcn]');setTimeout(()=>i&&i.focus(),60)}}
-function bcStop(){if(!BC)return;clearTimeout(BC.timer);clearInterval(BC.cdT);if(BC.stream){BC.stream.getTracks().forEach(t=>t.stop());BC.stream=null}}
+function bcStop(){if(!BC)return;clearTimeout(BC.timer);clearTimeout(BC.lblT);clearInterval(BC.cdT);if(BC.stream){BC.stream.getTracks().forEach(t=>t.stop());BC.stream=null}}
 function bcClose(){bcStop();BC=null;const o=$('#bcs');if(o){o.remove()}lockOff()}
 async function bcCam(){if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){BC.st='nocam';bcRender();return}
  try{const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}},audio:false});if(!BC){s.getTracks().forEach(t=>t.stop());return}BC.stream=s;bcRender();
@@ -8563,9 +8601,12 @@ function dietDress(){if(!S.nat||!NAT[S.nat]||tab!=='diet')return;const A=$('#app
   const box=document.createElement('div');box.className='dhero';box.innerHTML=`<div class="l"><span class="lab">${gk?'Left today':'Eaten today'}</span><span class="big">${(gk?left:kc).toLocaleString('en-GB')}</span><small>${gk?`${kc.toLocaleString('en-GB')} of ${gk.toLocaleString('en-GB')} kcal`:'kcal'}</small></div><div class="r"></div>`;
   if(pb2){[...pb2.children].forEach(x=>box.querySelector('.r').appendChild(x));pb2.remove()}if(dph)dph.remove();if(big)big.remove();hero.prepend(box)}
  // adding food: four equal ways in, then describe it, then type it yourself
- if(add&&!add.querySelector('.dtiles')){add.classList.add('dadd');const last=(S.rth||[])[0];
-  add.insertAdjacentHTML('afterbegin',`<span class="dlab">Add food</span><div class="dtiles"><button class="pri" data-a="scan">${dIco('scan')}Scan label</button><button data-a="bcgo">${dIco('bc')}Barcode</button><button data-a="rtgo">${dIco('chk')}Check it</button><button data-a="eostart">${dIco('out')}Eaten out</button></div>`);
-  const dsc=add.querySelector('.dscw');const fields=[...add.children].filter(x=>!x.classList.contains('dtiles')&&!x.classList.contains('dlab')&&x!==dsc&&!x.matches('h2,.sctiles,.rtentry,.eobtn,input[type=file]')&&!x.classList.contains('scbox')&&!x.querySelector('.scbox'));
+ if(add&&!add.querySelector('.lgbox')){add.classList.add('dadd');const last=(S.rth||[])[0];
+  // 2.0 Phase 4: one Log box and a camera, in place of four tiles (src/views/log.js); the describe box below shows only
+  // while an estimate is open
+  add.insertAdjacentHTML('afterbegin',`<span class="dlab">Add food</span><div class="lgbox"><button class="lgopen" data-a="lgopen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><span>Search or describe it</span></button><button class="lgcam" data-a="lgcam" aria-label="Scan a barcode or label">${LGCAM}</button></div>`);
+  add.classList.toggle('dscon',!!(typeof DSC!=='undefined'&&DSC&&DSC.text));
+  const dsc=add.querySelector('.dscw');const fields=[...add.children].filter(x=>!x.classList.contains('lgbox')&&!x.classList.contains('dlab')&&x!==dsc&&!x.matches('h2,.sctiles,.rtentry,.eobtn,input[type=file]')&&!x.classList.contains('scbox')&&!x.querySelector('.scbox'));
   const hasM=typeof M==='object'&&M&&['n','k','p','f','c'].some(k=>M[k]!==undefined&&M[k]!=='');
   const det=document.createElement('details');det.className='dman';if(DGO.man||hasM||SCAN)det.open=true;det.innerHTML='<summary>Type it in yourself</summary>';fields.forEach(x=>det.appendChild(x));add.appendChild(det);
   det.addEventListener('toggle',()=>{DGO.man=det.open})}
@@ -8930,15 +8971,15 @@ document.addEventListener('input',e=>{if(e.target.matches&&e.target.matches('#sh
 const FSCI={bc:'<path d="M4 6v12M7 6v12M10.5 6v12M14 6v12M16.5 6v12M20 6v12"/>',lb:'<rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/>',rt:'<circle cx="12" cy="12" r="8.5" opacity=".35"/><path d="M12 3.5a8.5 8.5 0 0 1 7.6 12.3"/>'};
 let FSCO=null;
 function fscSync(){let b=$('.fsc');const want=tab==='diet'&&S.nat&&NAT[S.nat]&&!$('#fs')&&!$('#bcs')&&!$('#rt');if(!want){if(b)b.remove();const m=$('.fscm');m&&m.remove();if(FSCO){FSCO.disconnect();FSCO=null}return}
- if(!b){document.body.insertAdjacentHTML('beforeend',`<button class="fsc" aria-label="Scan a barcode. Hold for more scanners">${ico(FSCI.bc)}</button>`);b=$('.fsc')}
- const t=$('#app .dtiles');if(FSCO)FSCO.disconnect();if(!t){b.classList.add('on');return}FSCO=new IntersectionObserver(es=>{const e=es[0];b.classList.toggle('on',!e.isIntersecting&&e.boundingClientRect.top<0)});FSCO.observe(t)}
+ if(!b){document.body.insertAdjacentHTML('beforeend',`<button class="fsc" aria-label="Log food or drink. Hold for the scanners"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>`);b=$('.fsc')}
+ const t=$('#app .lgbox'); /* 2.0 Phase 4: appears once the Log box has scrolled away */if(FSCO)FSCO.disconnect();if(!t){b.classList.add('on');return}FSCO=new IntersectionObserver(es=>{const e=es[0];b.classList.toggle('on',!e.isIntersecting&&e.boundingClientRect.top<0)});FSCO.observe(t)}
 {const _r=render;render=function(){const r=_r.apply(this,arguments);try{fscSync()}catch(_){}return r}}
 {let H=null,held=false;
  window.addEventListener('pointerdown',e=>{const b=e.target.closest('.fsc');if(!b)return;held=false;H=setTimeout(()=>{held=true;try{navigator.vibrate&&navigator.vibrate(10)}catch(_){}const m=$('.fscm');m&&m.remove();document.body.insertAdjacentHTML('beforeend',`<div class="fscm"><button data-fs="rt">${ico(FSCI.rt)}Rate a product</button><button data-fs="lb">${ico(FSCI.lb)}Scan label</button><button data-fs="bc">${ico(FSCI.bc)}Scan barcode</button></div>`)},450)},true);
  window.addEventListener('pointerup',e=>{clearTimeout(H)},true);
  window.addEventListener('click',e=>{const b=e.target.closest('.fsc'),m=e.target.closest('.fscm [data-fs]');
-  if(b){e.stopImmediatePropagation();e.preventDefault();if(held){held=false;return}const mm=$('.fscm');mm&&mm.remove();return bcOpen('food')}
-  if(m){e.stopImmediatePropagation();e.preventDefault();$('.fscm').remove();const k=m.dataset.fs;if(k==='bc')return bcOpen('food');if(k==='rt')return bcOpen('rate');const s=$('#app .dtiles [data-a=scan]');return s&&s.click()}
+  if(b){e.stopImmediatePropagation();e.preventDefault();if(held){held=false;return}const mm=$('.fscm');mm&&mm.remove();return logOpen('')}
+  if(m){e.stopImmediatePropagation();e.preventDefault();$('.fscm').remove();const k=m.dataset.fs;if(k==='bc')return bcOpen('food');if(k==='rt')return bcOpen('rate');const fi=$('#fi');return fi&&fi.click()}
   const mm=$('.fscm');if(mm&&!e.target.closest('.fscm'))mm.remove()},true)}
 {const R=RELEASES.find(r=>r.v===APP_VER);if(R)R.items.push({i:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',h:'My foods',p:'Everything you log is kept in My foods, with your recipes and scanned products. Start typing in the describe box and your foods come up first. For food you can’t weigh, log a rough guess.'})}
 /* ===== v99: Settings and Look, rebuilt for the looks; the page colour follows your look ===== */
@@ -13139,6 +13180,82 @@ const HOME_GOAL={
  muscle:[{id:'work',w:2,h:2},{id:'macros',w:2,h:1},{id:'musc',w:1,h:1},{id:'water',w:1,h:1}],
  gain:[{id:'work',w:2,h:2},{id:'macros',w:2,h:1},{id:'water',w:1,h:1},{id:'goal',w:1,h:1}]};
 const homeForGoal=g=>(HOME_GOAL[g]||HOME_GOAL.maintain).map(l=>({...l}));
+/* ===== src/views/log.js: the one Log sheet (2.0 Phase 4). One box and a camera button, in place of seven ways in
+   (scan label, barcode, eaten out, describe, enter numbers, and the meals, recipes and products lists). =====
+   - Nothing typed: your usual foods for this time of day, then recent meals, each one tap (Cordeiro et al. 2015:
+     re-finding everyday foods is the main reason people stop logging).
+   - Typing: your meals, recipes, scanned products and restaurants, best match first (src/lib/foodsearch.js). A
+     sentence ("two eggs on toast") goes to Describe a meal; Estimate is always offered for anything typed.
+   - The camera opens the barcode scanner; a label is one tap from there, and Swell suggests it when no barcode is
+     found (both readers stay on the phone).
+   - The sheet updates in place as you type: no reopening, no lost focus (brief: "no flicker").
+   - Labels above, one column, results as rows: label left, kcal right (Baymard form research; NN/g list design). */
+(function(){const st=document.createElement('style');st.textContent=`
+.lg{display:flex;flex-direction:column;gap:var(--sw-3);padding-bottom:56px}
+.lg h2{margin:0}
+.lgbar{display:flex;gap:var(--sw-2);align-items:stretch}
+.lgbar input{flex:1;min-width:0;min-height:48px;margin:0;font-size:16px;border-radius:var(--sw-pill);padding:0 18px}
+.lgbar button{flex:none;width:48px;min-height:48px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--sw-line);background:var(--sw-fill-2);color:var(--sw-text);cursor:pointer;padding:0}
+.lgbar button svg{width:22px;height:22px}
+.lgres{display:flex;flex-direction:column;gap:var(--sw-1);min-height:120px}
+.lgh{font-size:var(--sw-fs-xs);font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--sw-text-3);margin:var(--sw-3) 2px var(--sw-1)}
+.lgr{display:grid;grid-template-columns:1fr auto;align-items:center;gap:var(--sw-3);min-height:var(--sw-touch);padding:10px 14px;border-radius:var(--sw-r-s);background:var(--sw-fill);border:0;color:var(--sw-text);font:inherit;text-align:left;cursor:pointer;width:100%}
+.lgr b{font-weight:650;font-size:var(--sw-fs);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lgr small{display:block;font-size:var(--sw-fs-xs);color:var(--sw-text-3);margin-top:2px}
+.lgr em{font-style:normal;font-size:var(--sw-fs-s);color:var(--sw-text-2);font-variant-numeric:tabular-nums}
+.lgr.est{background:var(--sw-accent);color:var(--sw-on-accent)}.lgr.est small,.lgr.est em{color:inherit;opacity:.8}
+.lge{color:var(--sw-text-2);font-size:var(--sw-fs-s);margin:var(--sw-2) 2px;text-wrap:pretty}
+.dadd .lgbox{display:flex!important;gap:var(--sw-2);margin:0 0 var(--sw-3)}
+.dadd .lgopen{all:unset;box-sizing:border-box;flex:1;min-width:0;display:flex;align-items:center;gap:10px;min-height:52px;padding:0 18px;border-radius:var(--sw-pill);background:#F3F1EC;color:#141412;font-weight:650;font-size:var(--sw-fs);cursor:pointer}
+.dadd .lgopen svg{width:20px;height:20px;flex:none}.dadd .lgopen span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dadd .lgcam{all:unset;box-sizing:border-box;flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--sw-fill-2);border:1px solid var(--sw-line);color:var(--sw-text);cursor:pointer}.dadd .lgcam svg{width:22px;height:22px}
+.dadd .lgopen:focus-visible,.dadd .lgcam:focus-visible{outline:3px solid var(--sw-accent);outline-offset:2px}
+.dadd:not(.dscon) .dscw,.dadd:not(.dscon) .dscr{display:none!important}
+.lgft{display:flex;gap:var(--sw-2);flex-wrap:wrap}.lgft button{flex:1 1 40%;min-height:var(--sw-touch);margin:0}`;document.head.appendChild(st)})();
+const LGCAM='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8a2 2 0 0 1 2-2h2l1.5-2h5L16 6h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><circle cx="12" cy="12.5" r="3.5"/></svg>';
+let LG=null;
+function lgSources(){const o={meals:[],recipes:[],products:[],chains:[],usuals:[]};try{o.meals=mfMeals()}catch(_){}try{o.recipes=(S.recipes||[]).map((r,i)=>({...r,i}))}catch(_){}
+ try{o.products=mfProds()}catch(_){}try{o.chains=eoChains()}catch(_){}try{o.usuals=usuals().map(u=>u.m)}catch(_){}return o}
+const lgK=k=>k!=null&&+k>0?`${Math.round(+k)} kcal`:'';
+const lgRow=(a,i,name,sub,right,cls='')=>`<button class="lgr ${cls}" data-a="${a}" data-i="${esc(String(i))}"><span style="min-width:0"><b>${esc(name)}</b>${sub?`<small>${esc(sub)}</small>`:''}</span><em>${esc(right||'')}</em></button>`;
+function lgRes(){const q=(LG&&LG.q)||'',R=SWL.foodsearch.search(q,lgSources()),out=[];
+ if(!q.trim()){if(R.usual.length)out.push('<p class="lgh">Usual for now</p>'+R.usual.map(m=>lgRow('lgm',m.n,m.n,'',lgK(m.k))).join(''));
+  if(R.recent.length)out.push('<p class="lgh">Recent</p>'+R.recent.map(m=>lgRow('lgm',m.n,m.n,m.rough?'A rough guess':'',lgK(m.k))).join(''));
+  if(!out.length)out.push('<p class="lge">Type what you ate, like “banana” or “two eggs on toast”, or scan a barcode or label. Foods you log are kept here for one tap next time.</p>');
+  return out.join('')}
+ // a sentence makes Estimate the main action (accent); after a name it's a quieter last option
+ const est=lgRow('lgest',q,`Estimate “${q.trim().slice(0,40)}”`,'From food tables and menus, with what it assumed','',R.meal?'est':'');
+ if(R.meal)out.push(est);
+ if(R.meals.length)out.push('<p class="lgh">Your meals</p>'+R.meals.map(m=>lgRow('lgm',m.n,m.n,m.rough?'A rough guess':'',lgK(m.k))).join(''));
+ if(R.recipes.length)out.push('<p class="lgh">Recipes</p>'+R.recipes.map(r=>{let k='';try{k=lgK(rcPer(r).k)}catch(_){}return lgRow('lgr',r.i,r.n,'A serving',k)}).join(''));
+ if(R.products.length)out.push('<p class="lgh">Products</p>'+R.products.map(({code,p})=>lgRow('lgp',code,p.n,p.b||'',p.k100!=null?`${Math.round(p.k100)} kcal per 100 g`:'')).join(''));
+ if(R.places.length)out.push('<p class="lgh">Eating out</p>'+R.places.map(c=>lgRow('lgc',c.id,c.n,'Pick from the menu','')).join(''));
+ if(!R.meal)out.push(est);
+ return out.join('')}
+function logOpen(q=''){LG={q};try{feReady().catch(()=>{})}catch(_){}
+ sheet(`<div class="lg"><h2>Log food or drink</h2><div class="lgbar"><input data-lgq type="search" value="${esc(q)}" placeholder="Search or describe it" aria-label="Search your foods, or describe what you ate" enterkeyhint="go" autocomplete="off" autocapitalize="off"><button data-a="lgcam" aria-label="Scan a barcode or label">${LGCAM}</button></div>
+ <div class="lgres" aria-live="polite">${lgRes()}</div><div class="lgft"><button class="btn" data-a="lgout">Eaten out</button><button class="btn" data-a="lgnum">Enter numbers</button></div></div>`);
+ setTimeout(()=>{const i=$('#sheet [data-lgq]');if(i&&!matchMedia('(pointer:coarse)').matches)i.focus()},50)}
+const lgPaint=()=>{const r=$('#sheet .lgres');if(r)r.innerHTML=lgRes()};
+// hand over to Diet's own describe box, which shows the estimate and what it assumed
+function lgEstimate(text){sheet(null);LG=null;if(tab!=='diet'){tab='diet';render()}setTimeout(()=>{const i=$('#app [data-dsc]');if(i)i.value=text;try{dscRun(text)}catch(_){}const w=$('#app .dscw');w&&w.scrollIntoView({block:'center',behavior:MRM()?'auto':'smooth'})},30)}
+document.addEventListener('input',e=>{if(e.target.matches&&e.target.matches('[data-lgq]')&&LG){LG.q=e.target.value;lgPaint()}});
+document.addEventListener('keydown',e=>{if(e.key!=='Enter'||!(e.target.matches&&e.target.matches('[data-lgq]'))||!LG)return;e.preventDefault();const q=LG.q.trim();if(!q)return;
+ const first=$('#sheet .lgres .lgr');if(first&&!first.classList.contains('est')&&!SWL.foodsearch.looksLikeMeal(q))first.click();else lgEstimate(q)});
+window.addEventListener('click',e=>{const el=e.target.closest('[data-a^=lg]');if(!el||!/^(lgopen|lgm|lgr|lgp|lgc|lgest|lgcam|lgout|lgnum)$/.test(el.dataset.a))return;e.stopImmediatePropagation();e.preventDefault();const a=el.dataset.a,i=el.dataset.i;
+ if(a==='lgopen')return logOpen('');
+ if(a==='lgm')return mfLog('m',i);
+ if(a==='lgr')return mfLog('r',i);
+ if(a==='lgp')return mfLog('p',i);
+ if(a==='lgest')return lgEstimate(i);
+ if(a==='lgcam'){sheet(null);return bcOpen('food')}
+ if(a==='lgout'||a==='lgc'){// the eating-out menus have their own sheet; open it through its own handler
+  const b=document.createElement('button');b.dataset.a=a==='lgc'?'eoopen':'eostart';if(a==='lgc')b.dataset.i=i;b.hidden=true;document.body.appendChild(b);if(a==='lgc')EO={q:{},open:{},find:''};b.click();b.remove();return}
+ if(a==='lgnum'){sheet(null);if(tab!=='diet'){tab='diet';render()}setTimeout(()=>{const d=$('#app .dman');if(d){d.open=true;d.scrollIntoView({block:'center'});const f=d.querySelector('input');f&&f.focus()}},30)}},true);
+// the guided tour and the first-run tip point at the new box and camera instead of the old tiles and describe box
+try{const i=FULLTOUR.findIndex(x=>x.q==='.sctiles');if(i>=0)FULLTOUR.splice(i,1,{t:'diet',q:'.lgbox',h:'Log food or drink',p:'One box for everything: search what you’ve had before, or describe a meal in a sentence and Swell estimates it. The camera reads barcodes and nutrition labels.'});
+ const j=FULLTOUR.findIndex(x=>x.q==='.dsc'&&x.h==='Describe a meal');if(j>=0)FULLTOUR.splice(j,1)}catch(_){}
+try{const t=(typeof TIPS!=='undefined'?TIPS:[]).find(x=>x.id==='barcode');if(t){t.q='[data-a=lgcam]';t.h='Scan a barcode or label';t.p='The camera reads barcodes, and nutrition labels even with no signal.'}}catch(_){}
+{const r=RELEASES.find(x=>x.v===APP_VER);if(r)r.items.splice(0,0,{i:'<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/>',h:'One box to log food',p:'Search what you’ve had before, or describe a meal in a sentence. The camera reads barcodes and labels.',tour:[{t:'diet',q:'.lgbox',h:'Log food or drink',p:'Tap here to search or describe what you ate. The camera button scans a barcode or label.'}]})}
 /* ===== v84: the Claude preview is a test bench: no intro, tips or pop-ups, every feature switched on, demo data ===== */
 // The live site is unaffected (PREVIEW is false on netlify.app and localhost).
 if(PREVIEW){

@@ -79,9 +79,12 @@ function dietDress(){if(!S.nat||!NAT[S.nat]||tab!=='diet')return;const A=$('#app
   const box=document.createElement('div');box.className='dhero';box.innerHTML=`<div class="l"><span class="lab">${gk?'Left today':'Eaten today'}</span><span class="big">${(gk?left:kc).toLocaleString('en-GB')}</span><small>${gk?`${kc.toLocaleString('en-GB')} of ${gk.toLocaleString('en-GB')} kcal`:'kcal'}</small></div><div class="r"></div>`;
   if(pb2){[...pb2.children].forEach(x=>box.querySelector('.r').appendChild(x));pb2.remove()}if(dph)dph.remove();if(big)big.remove();hero.prepend(box)}
  // adding food: four equal ways in, then describe it, then type it yourself
- if(add&&!add.querySelector('.dtiles')){add.classList.add('dadd');const last=(S.rth||[])[0];
-  add.insertAdjacentHTML('afterbegin',`<span class="dlab">Add food</span><div class="dtiles"><button class="pri" data-a="scan">${dIco('scan')}Scan label</button><button data-a="bcgo">${dIco('bc')}Barcode</button><button data-a="rtgo">${dIco('chk')}Check it</button><button data-a="eostart">${dIco('out')}Eaten out</button></div>`);
-  const dsc=add.querySelector('.dscw');const fields=[...add.children].filter(x=>!x.classList.contains('dtiles')&&!x.classList.contains('dlab')&&x!==dsc&&!x.matches('h2,.sctiles,.rtentry,.eobtn,input[type=file]')&&!x.classList.contains('scbox')&&!x.querySelector('.scbox'));
+ if(add&&!add.querySelector('.lgbox')){add.classList.add('dadd');const last=(S.rth||[])[0];
+  // 2.0 Phase 4: one Log box and a camera, in place of four tiles (src/views/log.js); the describe box below shows only
+  // while an estimate is open
+  add.insertAdjacentHTML('afterbegin',`<span class="dlab">Add food</span><div class="lgbox"><button class="lgopen" data-a="lgopen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><span>Search or describe it</span></button><button class="lgcam" data-a="lgcam" aria-label="Scan a barcode or label">${LGCAM}</button></div>`);
+  add.classList.toggle('dscon',!!(typeof DSC!=='undefined'&&DSC&&DSC.text));
+  const dsc=add.querySelector('.dscw');const fields=[...add.children].filter(x=>!x.classList.contains('lgbox')&&!x.classList.contains('dlab')&&x!==dsc&&!x.matches('h2,.sctiles,.rtentry,.eobtn,input[type=file]')&&!x.classList.contains('scbox')&&!x.querySelector('.scbox'));
   const hasM=typeof M==='object'&&M&&['n','k','p','f','c'].some(k=>M[k]!==undefined&&M[k]!=='');
   const det=document.createElement('details');det.className='dman';if(DGO.man||hasM||SCAN)det.open=true;det.innerHTML='<summary>Type it in yourself</summary>';fields.forEach(x=>det.appendChild(x));add.appendChild(det);
   det.addEventListener('toggle',()=>{DGO.man=det.open})}

@@ -15,7 +15,10 @@ Last updated 17/12/2026. Live: 12 Dec release (v144). Pending: version 2.0 (Phas
 
 - Classic look retired (18/12/2026, Gabe): data version 2 moves anyone on it to Basalt, keeping the old colours in `classicLook`; Classic removed from the edit dock and Settings; What's new says so. Update test passes with the migration. Classic-only CSS and code paths are left to delete in Phase 7.
 
+- Phase 4 so far: the one Log sheet (`src/views/log.js`, search in `src/lib/foodsearch.js` with tests): usuals and recent meals when empty; your meals, recipes, products and restaurants as you type; a sentence goes to Describe a meal; Eaten out and Enter numbers at the foot. On Diet, the four tiles and describe box became one Log box with a camera button (describe results show only while an estimate is open); the floating button opens the Log sheet (hold for scanners). The barcode camera offers "It's a label" and lights it after 5 s with no barcode (a suggestion, not automatic detection). Tour step, first-run tip and journeys updated.
+
 ## Next
+- Phase 4 rest: Diet drawn once as a view (29 layers today); one way to log a drink; nutrients overview-first; My foods card folded into the Log sheet.
 - Phase 3 rest: the shared sheet, list row and fold pieces in `src/ui`, used as screens are rebuilt in Phases 4 to 6; the 6 remaining every-screen problems (cycle buttons wrap, food-goal chips wrap, two contrast).
 - Phase 2 step 6: run `node tests/migrate/run.mjs` on the testers' backups when they arrive (Sarah, Mum, Gabe).
 - Publish Phase 0 when Gabe says "send it" (the new billing cycle starts 22/12).

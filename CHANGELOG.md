@@ -6,6 +6,7 @@
 - Swell keeps a copy of your data on the phone before each update. Settings > Your data > Put back my data restores it.
 - Settings shows the version (About Swell) and whether the phone has agreed to keep Swell's data.
 - Behind the scenes (Phase 2): one store for all saving; the maths for recovery, streaks, cycle, food targets, nutrients, scan scores and reminders moved into tested modules with the same answers as before. Restoring a backup or putting back a copy is safer.
+- One box to log food: search what you've had or describe a meal in a sentence; the camera reads barcodes and suggests the label when there's no barcode.
 - Classic Swell is retired: anyone on it moves to Basalt (any look can be picked in Customise look).
 - A calmer Home: one suggestion at a time, no flicker after taps, Undo when a widget is taken off Home; readable tab bar and tips in the light looks; new people start with four widgets chosen from their goal. Animations follow Reduce Motion everywhere.
 - Fixes: tonight's bedtime reminder when bedtime is after midnight; a late period shows as due or late instead of jumping to the next cycle; important reminders always get through; a summer session after midnight no longer counts twice for recovery.

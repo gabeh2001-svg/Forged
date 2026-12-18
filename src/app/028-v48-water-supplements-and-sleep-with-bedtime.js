@@ -442,7 +442,7 @@ function bcOpen(mode){BC={mode,st:'cam',last:null};let o=$('#bcs');if(o)o.remove
 function bcRender(x){const o=$('#bcs');if(!o||!BC)return;const st=BC.st;o.classList.toggle('nocam',st!=='cam');
  const vid=o.querySelector('video');
  const panel={
-  cam:()=>`<div class="bcf"><i class="ln"></i></div><div class="bct"><b>Point at the barcode</b><span>Hold it flat inside the box. It reads on its own.</span></div><div class="bca"><button class="btn" data-a="bctype">Type the number</button><button class="btn" data-a="bcx">Close</button></div>`,
+  cam:()=>`<div class="bcf"><i class="ln"></i></div><div class="bct"><b>Point at the barcode</b><span>Hold it flat inside the box. It reads on its own.</span></div><div class="bca">${BC.mode==='food'?'<button class="btn" data-a="bclabel">It’s a label</button>':''}<button class="btn" data-a="bctype">Type the number</button><button class="btn" data-a="bcx">Close</button></div>`,
   nocam:()=>`<div class="bcp"><h2>Camera’s not available</h2><p>Take a photo of the barcode instead, or type the number under it.</p><button class="btn on" data-a="bcphoto">Take a photo</button><button class="btn" data-a="bctype">Type the number</button><button class="glink" data-a="bcx" style="align-self:center">Close</button></div>`,
   type:()=>`<div class="bcp"><h2>Type the barcode</h2><p>The numbers under the lines, usually 13 of them.</p><input inputmode="numeric" pattern="[0-9]*" maxlength="14" data-bcn placeholder="5000159459228" value="${esc(BC.typed||'')}" autocomplete="off"><button class="btn on" data-a="bclook">Look it up</button>${PREVIEW?'<p class="sm">Preview: try 5000159459228.</p>':''}<button class="glink" data-a="bcx" style="align-self:center">Close</button></div>`,
   look:()=>`<div class="bcp"><h2>Looking it up</h2><p>${esc(BC.code)}</p></div>`,
@@ -452,8 +452,10 @@ function bcRender(x){const o=$('#bcs');if(!o||!BC)return;const st=BC.st;o.classL
    :`<div class="bcp"><h2>Not found</h2><p>Barcode ${esc(BC.code)} isn’t on Open Food Facts yet. Scan the nutrition label instead and Swell reads it for you.</p><button class="btn on" data-a="bclabel">Scan the label instead</button><a class="btn" href="https://world.openfoodfacts.org/cgi/product.pl?code=${encodeURIComponent(BC.code)}" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">Add it to Open Food Facts</a><button class="glink" data-a="bcx" style="align-self:center">Close</button></div>`}[st]();
  o.innerHTML=(st==='cam'?'<video playsinline muted autoplay></video>':'')+panel;
  if(st==='cam'&&vid&&BC.stream){const v=o.querySelector('video');v.srcObject=BC.stream;v.play().catch(()=>{})}
+ // 2.0 Phase 4: one camera for both. With no barcode after 5 seconds, it's probably a label: say so and light the button
+ if(st==='cam'&&BC.mode==='food'){clearTimeout(BC.lblT);BC.lblT=setTimeout(()=>{if(!BC||BC.code)return;const b=o.querySelector('[data-a=bclabel]'),t=o.querySelector('.bct span');if(b)b.classList.add('on');if(t)t.textContent='No barcode? Tap “It’s a label” and take a photo of the nutrition table.'},5000)}
  if(st==='type'){const i=o.querySelector('[data-bcn]');setTimeout(()=>i&&i.focus(),60)}}
-function bcStop(){if(!BC)return;clearTimeout(BC.timer);clearInterval(BC.cdT);if(BC.stream){BC.stream.getTracks().forEach(t=>t.stop());BC.stream=null}}
+function bcStop(){if(!BC)return;clearTimeout(BC.timer);clearTimeout(BC.lblT);clearInterval(BC.cdT);if(BC.stream){BC.stream.getTracks().forEach(t=>t.stop());BC.stream=null}}
 function bcClose(){bcStop();BC=null;const o=$('#bcs');if(o){o.remove()}lockOff()}
 async function bcCam(){if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){BC.st='nocam';bcRender();return}
  try{const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}},audio:false});if(!BC){s.getTracks().forEach(t=>t.stop());return}BC.stream=s;bcRender();
