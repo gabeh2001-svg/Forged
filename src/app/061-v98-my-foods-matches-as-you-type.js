@@ -104,9 +104,9 @@ window.addEventListener('click',e=>{const el=e.target.closest('[data-a=dsmf],[da
   const x={n:n.trim().slice(0,40)||'A meal',k:kc,p:Math.round(kc*K0[2]/4),f:Math.round(kc*K0[3]/9),c:Math.round(kc*K0[4]/4),rough:1};sheet(null);if(inp)inp.value='';RG=null;return logFood(x,`${x.n} logged as a rough guess.`)}},true);
 document.addEventListener('input',e=>{if(e.target.matches&&e.target.matches('#sheet [data-rgn]')&&RG)RG.n=e.target.value},true);
 // the meal list marks rough guesses
-{const _r=render;render=function(){const r=_r.apply(this,arguments);try{if(tab==='diet'){const L=(S.meals||{})[today()]||[];document.querySelectorAll('#app .logc .sr').forEach((row,i)=>{const x=L[i];const b=row.querySelector('.in b');if(x&&x.rough&&b&&!b.querySelector('.rgt'))b.insertAdjacentHTML('beforeend','<span class="rgt">rough</span>')})}}catch(_){}return r}}
+/* (the rough tag and "Enter numbers" are built by src/views/diet-build.js) */
 // "Type it in yourself" becomes a small "Enter numbers"
-{const _r=render;render=function(){const r=_r.apply(this,arguments);try{const s=$('#app .dman>summary');if(s&&s.textContent!=='Enter numbers')s.textContent='Enter numbers'}catch(_){}return r}}
+/* (the rough tag and "Enter numbers" are built by src/views/diet-build.js) */
 // a scan button in reach once the tiles have scrolled away
 const FSCI={bc:'<path d="M4 6v12M7 6v12M10.5 6v12M14 6v12M16.5 6v12M20 6v12"/>',lb:'<rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/>',rt:'<circle cx="12" cy="12" r="8.5" opacity=".35"/><path d="M12 3.5a8.5 8.5 0 0 1 7.6 12.3"/>'};
 let FSCO=null;

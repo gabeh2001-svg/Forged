@@ -42,8 +42,7 @@ window.addEventListener('click',e=>{const b=e.target.closest('[data-a=aduse],[da
  const a=adaptKcal();if(!a.tdee)return;const s=S.setup,gt=String((S.goal2&&S.goal2.type)||(typeof EST!=='undefined'&&EST&&EST.goal)||''),T=SWL.metabolism.fromMaintenance(a.tdee,gt,s.p),nk=T.k;
  s.k=T.k;s.f=T.f;s.c=T.c;S.adSeen=nk;save();sheet(null);render();toast(`Target updated to ${nk.toLocaleString('en-GB')} kcal.`)},true);
 // a gentle nudge on Diet when your logs say your target is off by 150 kcal or more
-{const _r=render;render=function(){const r=_r.apply(this,arguments);try{if(tab==='diet'&&S.user&&S.setup.done){const hero=$('#app .card.dp');if(hero&&!hero.querySelector('.adn')){const a=adaptKcal();if(a.tdee&&Math.abs(a.tdee-(+S.setup.k||0))>=150&&S.adSeen!==a.tdee){
-  hero.insertAdjacentHTML('beforeend',`<div class="adn" data-a="adnudge"><span>Your logs suggest <b>${a.tdee.toLocaleString('en-GB')} kcal</b> holds your weight steady. Your target may need a tweak.</span><b>Review</b></div>`)}}}}catch(_){}return r}}
+/* (the target nudge is built by src/views/diet-build.js) */
 
 /* ---------- 3. medicines, inside Supplements ---------- */
 {const _ss=seSheet;seSheet=function(){const r=_ss.apply(this,arguments);try{const x=SE.x,sv=$('#sheet [data-a=sesave]');if(sv&&!$('#sheet [data-a=semed]')){

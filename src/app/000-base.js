@@ -351,6 +351,7 @@ const TOUR=[
 /* tourShow(): an older copy, replaced later (removed in 2.0 Phase 7) */
 let RCOUNT=0; // counts full redraws (2.0 Phase 3)
 function render(){RCOUNT++;applyBg();syncCur();const a=$('#app');if(!S.user||!S.setup.done)a.innerHTML=onb();else a.innerHTML=hdr2()+({home,diet,plan:planner,timer})[tab]()+nav2();
+ a.classList.toggle('dv',tab==='diet'&&!!S.user&&!!S.setup.done); // Diet's styles hang off this (was set by dietDress)
  a.querySelectorAll('input[type=number]').forEach(i=>{const k=i.dataset.b||'',int=i.dataset.rt||/^(X\.(s|v|v1|v2|ro)|N\.(s|m|c)|W\.(rm|rs)|D\.(total|perWeek)|setup\.(freq|thr|k))$/.test(k);i.setAttribute('inputmode',int?'numeric':'decimal');if(int)i.setAttribute('pattern','[0-9]*')});
  tourShow()}
 addEventListener('resize',()=>{if(TU!=null)tourShow()});
@@ -590,7 +591,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!
  else if(a==='xedit'&&X.eq==='Cardio'){X.dur=X.v}
  else return;render()});
 /* ---------- v14: lighter header on Home/Timer, day progress and summaries ---------- */
-function hdr2(){const h=hdr();return(tab==='home'||tab==='timer')?h.replace(/<div class="wk">[\s\S]*?<\/div>/,''):h}
+function hdr2(){const h=hdr();return(tab==='home'||tab==='timer')?h.replace(/<div class="wk">[\s\S]*?<\/div>/,''):tab==='diet'&&S.user&&S.setup&&S.setup.done?dietHdr(h):h}
 (()=>{const i=TOUR.findIndex(x=>x.q==='.hdr'),j=TOUR.findIndex(x=>x.q==='.hdr .wd2:not(.on)');if(i<0||j<0)return;const a=TOUR[i],b=TOUR[j];a.t='diet';b.t='diet';a.p='Tap a day to look back at what you hit, or ahead at what’s planned. Ticks mark winning days, when every goal was hit. The bolt counts the days in a row you’ve logged anything.';TOUR.splice(j,1);TOUR.splice(i,1);const k=TOUR.findIndex(x=>x.t==='diet');TOUR.splice(k,0,a,b)})();
 const C3={g:'var(--G)',a:'var(--A)',r:'var(--R)'},ACC='linear-gradient(90deg,color-mix(in srgb,var(--g1) 55%,#fff),#fff)';
 function ring(pct,col,inner){const c=2*Math.PI*21;return`<svg class="ring2" viewBox="0 0 50 50" aria-hidden="true"><circle cx="25" cy="25" r="21" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="5"/><circle cx="25" cy="25" r="21" fill="none" stroke="${col}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${(c*Math.min(1,pct)).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 25 25)"/>${inner||''}</svg>`}

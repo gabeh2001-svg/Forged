@@ -20,8 +20,7 @@
 function rtLabelR(){if(!SCAN||!SCAN.cols)return null;const c=SCAN.cols.find(x=>x.kind==='100')||SCAN.cols[SCAN.sel]||SCAN.cols[0];if(!c)return null;const f=c.kind==='100'?1:c.g>0?100/c.g:null;if(!f)return null;
  const g=k=>c.v&&c.v[k]!=null?+c.v[k]*f:null,kcal=g('k');if(kcal==null)return null;
  return{n:'Scanned label',b:'From your label scan',img:'',cat:[],kind:'food',drink:false,kcal,kj:SWL.units.kcalToKj(kcal),prot:g('p'),fat:g('f'),carb:g('c'),sug:g('sug'),sf:g('sf'),salt:g('salt'),fib:null,fv:0,add:[],lab:'',ing:'',nm:'',sw:false,lbl:1}}
-{const _r=render;render=function(){const r=_r.apply(this,arguments);try{if(tab==='diet'&&SCAN){const old=$('#app [data-a=rtlbl].rtentry');old&&old.remove();const bx=$('.scbox');const R=rtLabelR();
- if(bx&&R&&!$('#app .rtlb')){const O=rtScore({...R}),[bn,bc]=RTBAND(O.score),why=(O.neg[0]||O.pos[0]||{}).sub||'';bx.insertAdjacentHTML('afterend',`<button class="rtlb" data-a="rtlbl">${rtRing(O.score,bc,0)}<span><b>${bn}${O.miss.length?' · partial':''}</b><small>${esc(why)}${navigator.onLine===false?'. Better choices when you’re online.':''}</small></span><span>See why</span></button>`)}}}catch(_){}return r}}
+/* (the label score button is built by src/views/diet-build.js) */
 // offline: say why there are no better choices yet
 {const _a=rtAltDone;rtAltDone=function(best){const r=_a.apply(this,arguments);try{if(!best||!best.length){const b=$('#rt [data-rtalt]');if(b&&!b.querySelector('.rtoff')&&(navigator.onLine===false||RTC&&RTC.R&&RTC.R.lbl)){b.querySelector('h3').insertAdjacentHTML('afterend',`<p class="rtlook rtoff" style="padding-left:15px">${RTC&&RTC.R&&RTC.R.lbl?'Scan the barcode as well to see better-rated products like this one.':'Better choices need a signal. Open this again when you’re back online.'}</p>`)}}}catch(_){}return r}}
 {const _o=rtOpen;rtOpen=function(o){const r=_o.apply(this,arguments);try{if(o&&o.R&&(o.R.lbl||navigator.onLine===false))rtAltDone(null)}catch(_){}return r}}

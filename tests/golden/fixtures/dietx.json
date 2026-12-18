@@ -488,7 +488,7 @@
   },
   {
    "el": "div.card.dp",
-   "text": "LEFT TODAY 2,100 0 of 2,100 kcal Fibre 0 / 30g Edit totals Work out my goals",
+   "text": "LEFT ON WEDNESDAY 2,100 0 of 2,100 kcal Fibre 0 / 30g Edit totals Work out my goals",
    "acts": [
     "dgoals",
     "estopen"
@@ -523,7 +523,7 @@
   },
   {
    "el": "div.card.logc",
-   "text": "TODAY’S FOOD · 1 Delete Toast 8g protein, 6g fat, 40g carbs 250 kcal Tap a meal to edit it. Swipe left, or open it, to delete.",
+   "text": "WEDNESDAY’S FOOD · 1 Delete Toast 8g protein, 6g fat, 40g carbs 250 kcal Tap a meal to edit it. Swipe left, or open it, to delete.",
    "acts": [
     "delm:0"
    ]

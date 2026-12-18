@@ -163,9 +163,7 @@ window.addEventListener('click',e=>{const el=e.target.closest('[data-a=cyfon],[d
 
 /* ---------- 5. tie-ins: Diet page chip and the how-you-eat card ---------- */
 const CYKT={period:'During your period',follicular:'After your period',pms:'Before your period',luteal:'Second half of your cycle',ovulation:'Around ovulation'};
-{const _r=render;render=function(){const r=_r.apply(this,arguments);try{if(tab==='diet'&&S.user&&S.setup.done){const A=$('#app');
-  const T=S.cyT||{};if(cyFoodOn()&&T.adj&&T.ph){const hero=A.querySelector('.dp');if(hero&&!hero.querySelector('.cykc'))hero.insertAdjacentHTML('beforeend',`<button class="cykc" data-a="cykc"><i></i>${esc(CYKT[T.ph]||'Your cycle')}: ${T.adj>0?'+':''}${T.adj} kcal today</button>`)}
-  if(!S.setup.diet&&!S.dietAsk&&!A.querySelector('.dpc')){const first=A.querySelector('.card.dp');if(first)first.insertAdjacentHTML('afterend',dietCard())}}}catch(_){}return r}}
+/* (the cycle calorie note and the How you eat card are built by src/views/diet-build.js) */
 window.addEventListener('click',e=>{const el=e.target.closest('[data-a=cykc]');if(!el)return;e.stopImmediatePropagation();e.preventDefault();fsOpen('cyc');setTimeout(()=>{const f=$('#fs .cyfood');f&&f.scrollIntoView({block:'start',behavior:'smooth'})},120)},true);
 
 /* ---------- 6. what's new ---------- */
