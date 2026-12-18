@@ -34,3 +34,38 @@ function fsClose(){const o=$('#fs');if(FS)try{FXQ=Date.now()}catch(_){}FSLAST=nu
  const D=440,rad=cs.borderRadius||'24px';w.style.visibility='hidden';
  g.animate([{left:'0px',top:'0px',width:innerWidth+'px',height:innerHeight+'px',borderRadius:'0px',opacity:1},{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',borderRadius:rad,opacity:1,offset:.82},{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',borderRadius:rad,opacity:0}],{duration:D,easing:'cubic-bezier(.32,.72,0,1)',fill:'forwards'}).onfinish=()=>g.remove();
  setTimeout(()=>{w.style.visibility='';w.animate([{opacity:0,transform:'scale(.98)'},{opacity:1,transform:'scale(1.01)',offset:.6},{opacity:1,transform:'none'}],{duration:320,easing:'cubic-bezier(.3,1.2,.5,1)'})},D*.72)}
+
+/* ---- how a redraw animates (2.0 Phase 7) ----
+ fxApply was v21's engine with nine layers on top (v33, v41, v44, v58, v59 ×2, v76, v115, v123), each claiming a
+ situation and handing the rest down. The same decisions, in the same order, as one list. Timings unchanged.
+ Research (from those blocks' notes, from memory): motion that follows the direction of travel (tabs left to right,
+ days earlier to later) helps people keep their bearings (Material motion, "shared axis"); short, staggered entrances
+ read as one arrival (NN/g, "Animation for attention and comprehension"). */
+const fxEach=(root,f)=>[...root.children].forEach(c=>{if(c.classList.contains('nav')||getComputedStyle(c).position==='fixed')return;f(c)});
+function fxApply(root,pre,same){const app=root&&root.id==='app';
+ // a quiet redraw (a session switched on Workout): the hero only flashes (v123)
+ if(app&&Date.now()-QFX<700){QFX=0;try{const h=root.querySelector('.wkhero,.whero,[class*=wkh]');if(h&&!MRM())h.animate([{opacity:.4},{opacity:1}],{duration:220,easing:'cubic-bezier(.2,.8,.2,1)'})}catch(_){}return}
+ // a different day picked moments ago: a soft fade, leaving the header and calendar still (v115)
+ if(app&&VDFROM!=null&&Date.now()-VDT<800&&!same){VDFROM=null;if(!MRM())[...root.children].forEach(c=>{if(c.classList.contains('nav')||c.classList.contains('hdr')||c.classList.contains('cal')||c.querySelector&&c.querySelector(':scope>.cal')||getComputedStyle(c).position==='fixed')return;
+   c.getAnimations().forEach(a=>{if(!(a instanceof CSSAnimation))a.cancel()});c.animate([{opacity:.72},{opacity:1}],{duration:200,easing:'cubic-bezier(.2,.8,.2,1)'})});return}
+ // just after closing a full page, the page underneath arrives as a new screen (v76)
+ if(Date.now()-FXQ<1500)same=false;
+ fxPick(root,pre,same,app);
+ // the calendar snaps without animating (v59)
+ if(CALSNAP&&app){const c=$('#app .cal');if(c){c.getAnimations().forEach(a=>a.cancel());c.querySelectorAll('*').forEach(x=>x.getAnimations().forEach(a=>a.cancel()))}}}
+function fxPick(root,pre,same,app){
+ // a day change landing late (only reachable just after closing a page): slide in the day's direction (v59)
+ if(VDFROM!=null&&Date.now()-VDT>800)VDFROM=null;
+ if(!same&&app&&VDFROM!=null&&!MRM()){const dir=today()>VDFROM?1:today()<VDFROM?-1:0;VDFROM=null;
+  fxEach(root,c=>{const isCal=c.classList.contains('cal');c.animate(isCal?[{opacity:.55},{opacity:1}]:[{opacity:.4,transform:`translateX(${dir*14}px)`},{opacity:1,transform:'none'}],{duration:isCal?180:240,easing:'cubic-bezier(.2,.8,.2,1)'})});
+  const w=$('#app .cal .cw7');if(w&&dir)w.animate([{opacity:.3,transform:`translateX(${dir*28}px)`},{opacity:1,transform:'none'}],{duration:260,easing:'cubic-bezier(.2,.8,.2,1)'});return}
+ // a tab switch: slide towards the tab you picked (v58)
+ if(!same&&app&&TABFROM!=null&&!MRM()){const o=[...document.querySelectorAll('#app .nav button[data-i]')].map(b=>b.dataset.i),dir=Math.sign(o.indexOf(tab)-o.indexOf(TABFROM))||1;TABFROM=null;
+  fxEach(root,c=>c.animate([{opacity:.4,transform:`translateX(${dir*18}px)`},{opacity:1,transform:'none'}],{duration:240,easing:'cubic-bezier(.2,.8,.2,1)'}));return}
+ if(!same)TABFROM=null;
+ // a swipe from the screen edge (v44) and the guided workout (v41) animate themselves
+ if(NOFX&&app)return;if(root&&root.id==='aw')return;
+ // any other new screen: the cards arrive one after another (v33)
+ if(!(same||!root||MRM())){let j=0;fxEach(root,c=>{const fixedIn=c.querySelector('[style*="position:fixed"],.nav');const k=Math.min(j++,8);c.animate(fixedIn?[{opacity:0},{opacity:1}]:[{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:420,delay:k*28,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'})});return}
+ // the same screen redrawn: cards glide to their new places (v21)
+ fxBase(root,pre,same)}

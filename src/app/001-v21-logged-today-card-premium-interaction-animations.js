@@ -22,7 +22,7 @@
 @media (prefers-reduced-motion:reduce){.fx-in,.fx-glow::after,.fx-burst,.fx-float,.fx-out{animation:none!important}.fx-burst,.fx-float{display:none}}`;document.head.appendChild(st)})();
 const FXRM=matchMedia('(prefers-reduced-motion: reduce)');
 const FXSEL='.card,.sr,.chip,.cu,.wk,.tl,.kv';
-function fxKey(el){const h=el.matches('.card')&&el.querySelector('h2,h3');return el.className.split(' ')[0]+'|'+(h?h.textContent:el.textContent).replace(/\s+/g,' ').trim().slice(0,120)}
+function fxKey(el){if(el.matches&&el.matches('.wd[data-id]'))return'wd|'+el.dataset.id;const h=el.matches('.card')&&el.querySelector('h2,h3');return el.className.split(' ')[0]+'|'+(h?h.textContent:el.textContent).replace(/\s+/g,' ').trim().slice(0,120)}
 function fxFixed(el,root){for(let n=el;n&&n!==root;n=n.parentElement){const p=getComputedStyle(n).position;if(p==='fixed'||p==='sticky')return true}return false}
 function fxSnap(root){const m=new Map(),c={};if(!root)return{m,bars:new Map(),rings:new Map()};
  root.querySelectorAll(FXSEL).forEach(el=>{let k=fxKey(el);c[k]=(c[k]||0)+1;k+='#'+c[k];const r=el.getBoundingClientRect();m.set(k,{x:r.left,y:r.top,el})});
@@ -31,7 +31,7 @@ function fxSnap(root){const m=new Map(),c={};if(!root)return{m,bars:new Map(),ri
  return{m,bars,rings}}
 let FXCTX='',FXLAST=0;
 function fxCtx(){return(S.user||'')+'|'+(typeof tab!=='undefined'?tab:'')+'|'+(typeof today==='function'?today():'')+'|'+(typeof D!=='undefined'&&D?'D':'')}
-function fxApply(root,pre,same){if(!root||FXRM.matches)return;const post=fxSnap(root),now=[];let fresh=[];
+function fxBase(root,pre,same){if(!root||FXRM.matches)return;const post=fxSnap(root),now=[];let fresh=[];
  /* v139: when everything shifted by the same amount nothing really moved (the page was measured mid-redraw), so nothing slides or fades in */
  let uni=false;if(same){const dys=[];post.m.forEach((o,k)=>{const p=pre.m.get(k);if(p)dys.push(Math.round(p.y-o.y))});uni=dys.length>3&&dys[0]!==0&&dys.filter(d=>d===dys[0]).length>=dys.length*.8}
  if(same){post.m.forEach((o,k)=>{const p=pre.m.get(k);if(!p){if(!uni)fresh.push(o.el);return}const dx=p.x-o.x,dy=p.y-o.y;if(!uni&&(Math.abs(dx)>1||Math.abs(dy)>1)&&Math.abs(dy)<600&&!fxFixed(o.el,root))o.el.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:'none'}],{duration:380,easing:'cubic-bezier(.2,.8,.2,1)'})});

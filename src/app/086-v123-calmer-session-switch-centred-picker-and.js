@@ -24,7 +24,7 @@
 /* ---------- 1. switching session: only the card changes ---------- */
 let QFX=0;
 document.addEventListener('change',e=>{if(e.target.closest&&e.target.closest('.wkst'))QFX=Date.now()},true);
-{const _fa=fxApply;fxApply=function(root,pre,same){if(root&&root.id==='app'&&Date.now()-QFX<700){QFX=0;try{const h=root.querySelector('.wkhero,.whero,[class*=wkh]');if(h&&!MRM())h.animate([{opacity:.4},{opacity:1}],{duration:220,easing:'cubic-bezier(.2,.8,.2,1)'})}catch(_){}return}return _fa.apply(this,arguments)}}
+/* a fxApply layer, folded into src/views/motion.js (2.0 Phase 7) */
 
 /* ---------- 2. the session picker: our label, the phone's picker ---------- */
 const CHEV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10l4-4 4 4M8 14l4 4 4-4"/></svg>';

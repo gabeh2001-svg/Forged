@@ -35,7 +35,7 @@ function ghostOut(el){const all=[el,...el.querySelectorAll('*')];if(all.length>2
  g.animate([{opacity:1},{opacity:0}],{duration:isAw?320:280,easing:'ease-in',fill:'forwards'}).onfinish=()=>g.remove()}
 {const _rm=Element.prototype.remove;Element.prototype.remove=function(){try{if(!MRM()&&!this.__ghost&&this.isConnected&&this.parentNode===document.body&&(GHOST.has(this.id)||this.classList&&this.classList.contains('toast')))ghostOut(this)}catch(_){}return _rm.call(this)}}
 /* tabs: content arrives in a quick cascade instead of all at once (staging + overlap) */
-{const _fa=fxApply;fxApply=function(root,pre,same){if(same||!root||MRM())return _fa.apply(this,arguments);let j=0;[...root.children].forEach(c=>{if(c.classList.contains('nav')||getComputedStyle(c).position==='fixed')return;const fixedIn=c.querySelector('[style*="position:fixed"],.nav');const k=Math.min(j++,8);c.animate(fixedIn?[{opacity:0},{opacity:1}]:[{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:420,delay:k*28,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'})})}}
+/* a fxApply layer, folded into src/views/motion.js (2.0 Phase 7) */
 /* guided workouts: each step slides in from the side, so the flow reads as moving forward */
 let AWK='',AWPT=0;document.addEventListener('click',e=>{if(e.target.closest('[data-a=awpick]'))AWPT=Date.now()},true);
 if(typeof awr==='function'){const _w=awr;awr=function(){_w.apply(this,arguments);const o=$('#aw');if(!o||!AW){AWK='';return}const k=AW.e+'|'+AW.s+'|'+AW.ph;if(k===AWK)return;const first=!AWK;AWK=k;if(first||MRM()||Date.now()-AWPT<700)return;

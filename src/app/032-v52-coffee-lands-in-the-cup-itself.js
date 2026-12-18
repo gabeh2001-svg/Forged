@@ -90,7 +90,7 @@ function spRun2(d,finish,rm){
   requestAnimationFrame(frame)};
  requestAnimationFrame(frame);
 }
-{const _fk=fxKey;fxKey=function(el){if(el.matches&&el.matches('.wd[data-id]'))return'wd|'+el.dataset.id;return _fk.apply(this,arguments)}}
+/* (the widget key is in fxKey itself now, 2.0 Phase 7) */
 // paint water bottles straight after each render, so a new bottle never shows empty for a frame
 {RMW.push(function(next){next();try{const tg=btTarget();document.querySelectorAll('svg.btl').forEach(svg=>{const id=svg.dataset.b,b=BT[id]||(BT[id]={lv:tg,v:0,tilt:0,tv:0,amp:.6,bub:[]});btPaint(svg,b,performance.now()/1000)})}catch(_){}});}
 // every caffeine log can be undone from its toast, like water

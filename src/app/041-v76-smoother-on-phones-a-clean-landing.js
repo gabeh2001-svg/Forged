@@ -16,9 +16,9 @@ html.busy #bgl.drift i,html.ovr #bgl.drift i{animation-play-state:paused}
  addEventListener('scroll',busy,{passive:true,capture:true});addEventListener('touchstart',busy,{passive:true});addEventListener('touchmove',busy,{passive:true});addEventListener('touchend',busy,{passive:true});
  const ovr=()=>{const s=$('#sheet');document.documentElement.classList.toggle('ovr',!!($('#fs')||$('#lx2')||$('#aw')||$('#bcs')||(s&&s.classList.contains('on'))))};
  new MutationObserver(ovr).observe(document.body,{childList:true,attributes:true,attributeFilter:['class'],subtree:false});ovr()}
-{const _k=fxKey;fxKey=function(el){if(el.matches&&el.matches('.wd[data-id]'))return'wd|'+el.dataset.id;return _k.apply(this,arguments)}}
+/* (the widget key is in fxKey itself now, 2.0 Phase 7) */
 let FXQ=0;
-{const _fa=fxApply;fxApply=function(root,pre,same){if(Date.now()-FXQ<1500)return _fa.call(this,root,pre,false);return _fa.apply(this,arguments)}}
+/* a fxApply layer, folded into src/views/motion.js (2.0 Phase 7) */
 /* a fsClose layer, folded into src/views/motion.js (2.0 Phase 7) */
 {const _g=goalW;goalW=function(l){const G=S.goal2;if(G&&G.due&&G.due<=realToday()&&l&&l.w===1&&l.h===1)return`<div class="gdl"><span class="when">Deadline reached</span><b>Did you hit “${esc(G.name)}”?</b><div class="gdb"><button class="btn on" data-a="gyes2">Yes</button><button class="btn" data-a="gno2">Not yet</button></div></div>`;return _g.apply(this,arguments)}}
 

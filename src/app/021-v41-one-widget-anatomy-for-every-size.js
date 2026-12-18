@@ -51,7 +51,7 @@ function smallW(l){const id=l.id;
 {const _w0=awr;awr=function(){_w0.apply(this,arguments);const on=!!$('#aw'),h=document.documentElement;if(on)h.classList.add('lock');else if(!$('#sheet,#tour,#wn,#req,#lx2'))h.classList.remove('lock')}}
 /* guided workout: the old screen eases out, the new one eases in. No sliding, no morphing, no glows */
 AWPT=1e15;
-if(typeof fxApply==='function'){const _fa=fxApply;fxApply=function(root){if(root&&root.id==='aw')return;return _fa.apply(this,arguments)}}
+/* a fxApply layer, folded into src/views/motion.js (2.0 Phase 7) */
 {const _w=awr;let busy=false,again=false;
  const key=()=>AW?AW.e+'|'+AW.s+'|'+AW.ph:'';
  const enter=o=>{if(!o||MRM())return;[...o.children].filter(c=>getComputedStyle(c).position!=='fixed'&&getComputedStyle(c).position!=='absolute'&&!c.classList.contains('pulse')).forEach((c,i)=>{c.getAnimations().forEach(x=>{if(!(x instanceof CSSAnimation))x.cancel()});c.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:320,delay:60+i*24,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'})})};

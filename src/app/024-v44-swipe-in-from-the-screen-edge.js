@@ -5,7 +5,7 @@
 .swgh{position:fixed;inset:0;z-index:40;pointer-events:none;overflow:hidden}
 .swgh>div{position:absolute;left:0;right:0;top:0;margin:0 auto}`;document.head.appendChild(st)})();
 let NOFX=false;
-if(typeof fxApply==='function'){const _fx=fxApply;fxApply=function(root){if(NOFX&&root&&root.id==='app')return;return _fx.apply(this,arguments)}}
+/* a fxApply layer, folded into src/views/motion.js (2.0 Phase 7) */
 {const EDGE=22,TRIG=64;let g=null,busy=false;
  const order=()=>[...document.querySelectorAll('#app .nav button[data-i]')].map(b=>b.dataset.i);
  const kids=()=>[...document.querySelectorAll('#app > *')].filter(c=>!c.classList.contains('nav')&&getComputedStyle(c).position!=='fixed');

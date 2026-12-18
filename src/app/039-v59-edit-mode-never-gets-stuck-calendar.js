@@ -24,11 +24,7 @@ try{const n=$('#app .nav');if(n)n.style.translate=''}catch(_){}
 /* ---------- 3. date changes slide like tabs: no blank flash when you change week or day ---------- */
 let VDFROM=null,VDT=0;
 window.addEventListener('click',e=>{const el=e.target.closest('[data-a=wk],[data-a=vd]');if(el){VDFROM=today();VDT=Date.now()}},true);
-{const _fa=fxApply;fxApply=function(root,pre,same){if(VDFROM!=null&&Date.now()-VDT>800)VDFROM=null;if(!same&&root&&root.id==='app'&&VDFROM!=null&&!MRM()){const dir=today()>VDFROM?1:today()<VDFROM?-1:0;VDFROM=null;
-  [...root.children].forEach(c=>{if(c.classList.contains('nav')||getComputedStyle(c).position==='fixed')return;const isCal=c.classList.contains('cal');
-   c.animate(isCal?[{opacity:.55},{opacity:1}]:[{opacity:.4,transform:`translateX(${dir*14}px)`},{opacity:1,transform:'none'}],{duration:isCal?180:240,easing:'cubic-bezier(.2,.8,.2,1)'})});
-  const w=$('#app .cal .cw7');if(w&&dir)w.animate([{opacity:.3,transform:`translateX(${dir*28}px)`},{opacity:1,transform:'none'}],{duration:260,easing:'cubic-bezier(.2,.8,.2,1)'});return}
- return _fa.apply(this,arguments)}}
+/* a fxApply layer, folded into src/views/motion.js (2.0 Phase 7) */
 // swipe the week card left or right to move a week at a time; dragging a workout pill still moves the workout
 {let sw=null;
  document.addEventListener('touchstart',e=>{return sw=null;/* replaced by the gliding swipe in v61 */const c=e.target.closest('#app .cal');if(!c||e.touches.length!==1||e.target.closest('.chipw,button'))return sw=null;const t=e.touches[0];sw={x:t.clientX,y:t.clientY,t:Date.now()}},{passive:true});
@@ -194,7 +190,7 @@ function calGo(dir,from,v){const c=$('#app .cal');if(!c)return;const st=MRM()?nu
 // arrows use the same strip
 window.addEventListener('click',e=>{const b=e.target.closest('#app .cal [data-a=wk]');if(!b||ED)return;e.stopImmediatePropagation();e.preventDefault();const c=b.closest('.cal');if(c&&c.__busy)return;calGo(+b.dataset.i>0?1:-1,0,0)},true);
 // the redraw after a swipe draws the same week that's already showing, so the usual date-change fade is skipped for the calendar
-{const _fa=fxApply;fxApply=function(root,pre,same){const r=_fa.apply(this,arguments);if(CALSNAP&&root&&root.id==='app'){const c=$('#app .cal');if(c){c.getAnimations().forEach(a=>a.cancel());c.querySelectorAll('*').forEach(x=>x.getAnimations().forEach(a=>a.cancel()))}}return r}}
+/* a fxApply layer, folded into src/views/motion.js (2.0 Phase 7) */
 {let g=null;
  document.addEventListener('touchstart',e=>{g=null;const c=e.target.closest('#app .cal');if(!c||c.__busy||ED||e.touches.length!==1||e.target.closest('.chipw,.mpc,.mpadd,[data-a=wk]'))return;const t=e.touches[0];g={c,x:t.clientX,y:t.clientY,on:false,pts:[[performance.now(),t.clientX]]}},{passive:true,capture:true});
  document.addEventListener('touchmove',e=>{if(!g)return;const t=e.touches[0],dx=t.clientX-g.x,dy=t.clientY-g.y;

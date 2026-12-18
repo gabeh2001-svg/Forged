@@ -45,10 +45,7 @@
 /* a fsClose layer, folded into src/views/motion.js (2.0 Phase 7) */
 
 /* ---------- 3. changing week: one motion, not two ---------- */
-{const _fa=fxApply;fxApply=function(root,pre,same){if(root&&root.id==='app'&&VDFROM!=null&&Date.now()-VDT<800&&!same){VDFROM=null;const r=undefined;
-  if(!MRM())[...root.children].forEach(c=>{if(c.classList.contains('nav')||c.classList.contains('hdr')||c.classList.contains('cal')||c.querySelector&&c.querySelector(':scope>.cal')||getComputedStyle(c).position==='fixed')return;
-   c.getAnimations().forEach(a=>{if(!(a instanceof CSSAnimation))a.cancel()});c.animate([{opacity:.72},{opacity:1}],{duration:200,easing:'cubic-bezier(.2,.8,.2,1)'})});return r}
- return _fa.apply(this,arguments)}}
+/* a fxApply layer, folded into src/views/motion.js (2.0 Phase 7) */
 
 /* ---------- 4. shops: balanced rows ---------- */
 TIDY.push(()=>{document.querySelectorAll('.fpst').forEach(f=>{const n=f.querySelectorAll('[data-a=fpstore]').length;f.classList.toggle('multi',n>1)})});

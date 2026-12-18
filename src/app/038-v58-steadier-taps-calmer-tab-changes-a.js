@@ -37,9 +37,7 @@ try{Object.values(S.macros||{}).forEach(m=>SZ.forEach(k=>{if(m&&m[k]!=null&&Stri
 /* ---------- 2. tab changes: a short slide in the direction you're going, never a blank screen ---------- */
 let TABFROM=null;
 window.addEventListener('click',e=>{const b=e.target.closest('#app .nav [data-a=tab]');if(b&&b.dataset.i!==tab)TABFROM=tab},true);
-{const _fa=fxApply;fxApply=function(root,pre,same){if(!same&&root&&root.id==='app'&&TABFROM!=null&&!MRM()){const o=[...document.querySelectorAll('#app .nav button[data-i]')].map(b=>b.dataset.i),dir=Math.sign(o.indexOf(tab)-o.indexOf(TABFROM))||1;TABFROM=null;
-  [...root.children].forEach(c=>{if(c.classList.contains('nav')||getComputedStyle(c).position==='fixed')return;c.animate([{opacity:.4,transform:`translateX(${dir*18}px)`},{opacity:1,transform:'none'}],{duration:240,easing:'cubic-bezier(.2,.8,.2,1)'})});return}
- if(!same)TABFROM=null;return _fa.apply(this,arguments)}}
+/* a fxApply layer, folded into src/views/motion.js (2.0 Phase 7) */
 
 /* ---------- 3. the dock stays where your thumb expects it ---------- */
 // iPhone rubber-bands the whole page past the top and bottom, fixed bar included; this cancels that movement for the dock only
