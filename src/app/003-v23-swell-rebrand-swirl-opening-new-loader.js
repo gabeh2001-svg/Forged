@@ -14,36 +14,7 @@ body.spon #app{opacity:0}
  const w=document.querySelector('#ov .ringw');
  if(w)w.innerHTML=`<svg class="swl" viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="swlc"><circle cx="50" cy="50" r="28.6"/></clipPath></defs><circle cx="50" cy="50" r="44" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="3"/><g class="orb"><circle cx="50" cy="50" r="44" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="46 230"/></g><g class="orb2"><circle cx="50" cy="50" r="44" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="14 40"/></g><g clip-path="url(#swlc)"><g transform="translate(50 50) scale(.35) translate(-120 -120)"><path class="wl" pathLength="150" d="M-4 156 C40 154 80 144 106 120 C124 102 136 80 160 70 C184 60 208 70 212 92 C214 104 206 112 198 108 C204 100 200 90 190 90 C177 92 170 106 170 122 C170 138 176 150 192 158" transform="translate(-62 -16) scale(1.15)" fill="none" stroke="#fff" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(-62 -16) scale(1.15)" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="3.4" stroke-linecap="round"><path d="M150 108 C139 120 137 133 139 143 C141 149 145 154 152 157"/><path d="M128 125 C121 134 121 143 124 149 C126 153 130 156 134 157"/></g><path d="M20 165.7 H220" stroke="#fff" stroke-opacity=".7" stroke-width="4.5" stroke-linecap="round"/></g></g><circle cx="50" cy="50" r="30" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="1.8"/></svg>`;
 })();
-function splash(){if(document.getElementById('splash'))return;
- if(performance.now()>8000)return; // only on a fresh launch, not when coming back to an open app
- const d=document.createElement('div');d.id='splash';d.className='sw';d.setAttribute('aria-label','Swell');d.setAttribute('role','img');
- const tone=(window.S&&S.tone)||'#080b13';
- d.innerHTML=`<div class="qbg" style="background:${tone}"></div><svg viewBox="0 0 360 640" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-<defs><clipPath id="qtclip"><text id="qtc" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-style="italic" font-weight="700" style="font-variation-settings:'SOFT' 100,'WONK' 1,'opsz' 144">swell</text></clipPath>
-<clipPath id="qcc"><circle cx="120" cy="120" r="86"/></clipPath><clipPath id="qsunc"><path id="qsunlv" d=""/></clipPath>
-<linearGradient id="qgSun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0794f"/><stop offset=".6" stop-color="#c4405a"/><stop offset="1" stop-color="#7a2350"/></linearGradient>
-<linearGradient id="qgWave" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a74ff"/><stop offset="1" stop-color="#14306f"/></linearGradient>
-<linearGradient id="qgSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#15357f"/><stop offset="1" stop-color="#0a1736"/></linearGradient>
-<radialGradient id="qgGlow"><stop offset="0" stop-color="#e2604f" stop-opacity=".5"/><stop offset="1" stop-color="#e2604f" stop-opacity="0"/></radialGradient></defs>
-<g id="qword"><g clip-path="url(#qtclip)"><path id="qwBack" fill="#7f8a9c"/><path id="qwFront" fill="#eef2f8"/></g></g>
-<g id="qlogo" transform="translate(180 320) scale(.7) translate(-120 -120)">
-<circle id="qglow" cx="120" cy="120" r="150" fill="url(#qgGlow)" opacity="0"/>
-<g clip-path="url(#qcc)"><g clip-path="url(#qsunc)"><circle cx="120" cy="120" r="86" fill="url(#qgSun)"/><rect x="0" y="116" width="240" height="4" fill="#0b1226"/><rect x="0" y="130" width="240" height="6" fill="#0b1226"/><rect x="0" y="146" width="240" height="8" fill="#0b1226"/></g>
-<rect id="qseaF" x="0" y="165.7" width="240" height="120" fill="url(#qgSea)" opacity="0"/>
-<g id="qwv" opacity="0"><path id="qwvFill" fill="url(#qgWave)" opacity="0" transform="translate(-62 -16) scale(1.15)" d="M-4 156 C40 154 80 144 106 120 C124 102 136 80 160 70 C184 60 208 70 212 92 C214 104 206 112 198 108 C204 100 200 90 190 90 C177 92 170 106 170 122 C170 138 176 150 192 158 L192 158 L-4 158 Z"/>
-<path id="qwvLine" fill="none" stroke="#eef2f8" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" transform="translate(-62 -16) scale(1.15)" d="M-4 156 C40 154 80 144 106 120 C124 102 136 80 160 70 C184 60 208 70 212 92 C214 104 206 112 198 108 C204 100 200 90 190 90 C177 92 170 106 170 122 C170 138 176 150 192 158"/>
-<g id="qface" fill="none" stroke="#eef2f8" stroke-width="2.1" stroke-linecap="round" transform="translate(-62 -16) scale(1.15)"><path d="M170 96 C157 108 153 122 155 136 C157 146 161 152 170 157"/><path d="M150 108 C139 120 137 133 139 143 C141 149 145 154 152 157"/><path d="M128 125 C121 134 121 143 124 149 C126 153 130 156 134 157"/></g></g>
-<path id="qhz" d="M20 165.7 H220" stroke="#eef2f8" stroke-width="2.4" stroke-linecap="round" fill="none" opacity="0"/>
-<g id="qsea" stroke="#eef2f8" stroke-width="2.6" stroke-linecap="round" opacity="0"><path d="M74 178 H114"/><path d="M134 182 H178"/><path d="M104 194 H150"/></g></g>
-<circle id="qring" cx="120" cy="120" r="86" fill="none" stroke="#eef2f8" stroke-width="2.6" opacity="0"/></g></svg><canvas></canvas>`;
- document.body.appendChild(d);document.body.classList.add('spon');
- const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
- const finish=()=>{if(!d.isConnected)return;d.dataset.done=1;d.remove();document.body.classList.remove('spon');try{render()}catch(_){}};
- d.addEventListener('click',finish);
- if(rm){setTimeout(()=>{d.animate([{opacity:1},{opacity:0}],{duration:400,fill:'forwards'}).onfinish=finish},700);return}
- const go=()=>{if(d.isConnected&&!d.dataset.done)spRun(d,finish)};
- setTimeout(()=>{(document.fonts&&document.fonts.load?Promise.race([document.fonts.load('italic 700 74px "Fraunces"'),new Promise(r=>setTimeout(r,1200))]):Promise.resolve()).then(go,go)},0);
-}
+/* splash(): an older copy, replaced later (removed in 2.0 Phase 7) */
 function spRun(d,finish){
  const q=s=>d.querySelector(s),clamp=v=>v<0?0:v>1?1:v,lerp=(a,b,k)=>a+(b-a)*k,eio=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2,esin=k=>-(Math.cos(Math.PI*k)-1)/2,eoutx=k=>k>=1?1:1-Math.pow(2,-10*k);
  const CX=180,CY=320,S=.7,R=S*86;

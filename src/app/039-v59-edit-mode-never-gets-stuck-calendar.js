@@ -353,7 +353,7 @@ window.addEventListener('click',e=>{const el=e.target.closest('#aw [data-a=awn]'
 const e1rm=SWL.training.e1rm;
 function prCheck(ex,set){const k=xKey(ex),P=(S.pr=S.pr||{}),h=xHist(ex),had=h.filter(x=>x.d!==today()).length>0||(h.length>1);
  const B=SWL.training.best(P[k],set,ex.n,U()),msg=B.msg?[B.msg]:[];
- P[k]=B.cur;if(had&&msg.length){AW.prm=msg[0];AW.prt=Date.now();try{navigator.vibrate&&navigator.vibrate([12,60,12])}catch(_){}try{boom&&window.confetti&&confetti({particleCount:70,spread:70,origin:{y:.3},scalar:.9})}catch(_){}}}
+ P[k]=B.cur;if(had&&msg.length){AW.prm=msg[0];AW.prt=Date.now();try{navigator.vibrate&&navigator.vibrate([12,60,12])}catch(_){}try{confettiGo({particleCount:70,spread:70,origin:{y:.3},scalar:.9})}catch(_){}}}
 {const _w=awr;awr=function(){_w.apply(this,arguments);const o=$('#aw');if(!o||!AW||!AW.prm||Date.now()-AW.prt>4000)return;
  if(!o.querySelector('.prb')){const b=document.createElement('div');b.className='prb';b.textContent=AW.prm;o.appendChild(b);if(!MRM())b.animate([{opacity:0,transform:'translate(-50%,-10px) scale(.9)'},{opacity:1,transform:'translate(-50%,0) scale(1)'}],{duration:420,easing:'cubic-bezier(.2,1.4,.4,1)'});
   setTimeout(()=>{if(b.isConnected)b.animate([{opacity:1},{opacity:0}],{duration:400,fill:'forwards'}).onfinish=()=>b.remove()},3400)}}}

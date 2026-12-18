@@ -49,11 +49,7 @@ const CYPH={period:['Period','Train as you feel. Research finds only small, pers
 const CYSY=['Cramps','Headache','Bloating','Tender breasts','Spots','Back pain','Tired','Cravings','Low mood','Anxious','Irritable','Good energy','Trouble sleeping','Nausea'];
 const CYFL={s:'Spotting',l:'Light',m:'Medium',h:'Heavy'};
 const cyFmt=d=>new Date(d+'T12:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
-function cycRing(n,size){const st=n?n.st:{len:28,pl:5},len=st.len,R=20,C=2*Math.PI*R,day=n?Math.min(n.day,len):0,arc=(a,b,col,w)=>`<circle cx="25" cy="25" r="${R}" fill="none" stroke="${col}" stroke-width="${w}" stroke-dasharray="${(Math.max(0,b-a)/len*C).toFixed(2)} ${C.toFixed(2)}" stroke-dashoffset="${(-a/len*C).toFixed(2)}" transform="rotate(-90 25 25)"/>`;
- let s=`<svg viewBox="0 0 50 50" aria-hidden="true"><circle cx="25" cy="25" r="${R}" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="5"/>`+arc(0,st.pl,'#ff6f91',5);
- if(S.cyc&&S.cyc.fert){const o=len-14;s+=arc(o-5,o+1,'rgba(127,208,255,.75)',5)}
- if(n){const a=(day-.5)/len*2*Math.PI-Math.PI/2;s+=`<circle cx="${(25+R*Math.cos(a)).toFixed(2)}" cy="${(25+R*Math.sin(a)).toFixed(2)}" r="4.2" fill="#fff" stroke="#0b0e16" stroke-width="1.5"/><text x="25" y="25" text-anchor="middle" font-size="12" font-weight="800" fill="#fff" font-family="system-ui">${n.day}</text><text x="25" y="32.5" text-anchor="middle" font-size="5.2" fill="rgba(255,255,255,.7)" font-family="system-ui">DAY</text>`}
- return s+'</svg>'}
+/* cycRing(): an older copy, replaced later (removed in 2.0 Phase 7) */
 const cycLine=n=>!n?'Log your last period to start the forecast.':n.ph==='period'?`Period day ${n.day}${n.ongoing?'':''}`:n.toNext<0||n.ph==='late'?`Period ${Math.max(1,-n.toNext)} day${-n.toNext===1?'':'s'} late`:n.toNext===0?'Period due today':n.toNext===1?'Period due tomorrow':`Period in about ${n.toNext} days`;
 let CYMO=null;
 function cycMonth(ym){const c=CYC(),n=cycNow(),st=cycStats(),t=realToday(),[y,m]=ym.split('-').map(Number),first=new Date(y,m-1,1),off=(first.getDay()+6)%7,days=new Date(y,m,0).getDate();

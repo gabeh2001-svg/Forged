@@ -10,7 +10,7 @@ for f in index.html sw.js; do git show origin/main:$f > $SRV/A/$f; done
 cp index.html sw.js version.json $SRV/B/
 V=$(grep -o "const VERSION='[0-9.]*'" sw.js | grep -o "[0-9.]*[0-9]")
 N=$(python3 -c "a,b='$V'.split('.');print(a+'.'+str(int(b)+1))")
-sed "s/const VERSION='$V'/const VERSION='$N'/" index.html > $SRV/C/index.html
+sed -E "s/const VERSION=[\"']$V[\"']/const VERSION='$N'/" index.html > $SRV/C/index.html
 sed "s/const VERSION='$V'/const VERSION='$N'/" sw.js > $SRV/C/sw.js
 printf '{"v":"%s"}\n' "$N" > $SRV/C/version.json
 for d in A B C; do cp manifest.json swell-icon-180.png swell-icon-512.png $SRV/$d/; done

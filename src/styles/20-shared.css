@@ -14,3 +14,11 @@ html[data-ground="l"] #app .nav.nav{background:var(--grain,none),linear-gradient
 .chips[style*="flex-wrap:wrap"] .chip{white-space:nowrap}
 /* nutrients: the Show all button sits under the list, full width */
 #app .mnc .mnl .mnmore{grid-column:1/-1;flex-basis:100%;width:100%;text-align:left}
+/* 2.0 Phase 7: short two-line labels still left one word alone with "pretty" in Chromium (it only reshapes longer
+   paragraphs), so short supporting text balances its lines instead */
+small,.l1,.l2,.mopt span{text-wrap:balance}
+[data-a=fpcopy]{white-space:nowrap}
+/* a subtitle under a bold title is its own line already; making it a block lets it balance */
+b+small{display:block}
+/* WCAG 2.2 AA asks for 4.5:1 for normal text; this subtitle measured 4.2 to 4.4 in the light looks */
+html[data-ground="l"] #app .wlog small{color:var(--sw-text-2)!important}

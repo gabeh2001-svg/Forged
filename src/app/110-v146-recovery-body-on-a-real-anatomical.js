@@ -136,6 +136,7 @@ m3Still=function(c){const W=c.clientWidth,H=c.clientHeight;if(!W||!H)return;if(!
   m3Sync();const v=m3View(W,H);v.yaw=(+c.dataset.yaw||0)*Math.PI/180;v.pitch=.1;const ink=xrLight();xrDraw(R,M3,W,H,dpr,v,muLoad().m,{ink});
   c.width=R.c.width;c.height=R.c.height;const x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);x.drawImage(R.c,0,0);c.dataset.i=1}catch(_){m3Still0(c)}};
 // start loading as soon as Swell has opened, so the body is ready when Recovery comes into view
-setTimeout(()=>{try{xrLoad().catch(()=>{})}catch(_){}},2500);
+// fetch the body early only for people likely to see it (a workout plan or the Recovery widget), never on Data Saver (2.0 Phase 7)
+setTimeout(()=>{try{if(navigator.connection&&navigator.connection.saveData)return;if(!((S.plans||[]).length||(S.lay||[]).some(l=>l.id==='musc')))return;xrLoad().catch(()=>{})}catch(_){}},2500);
 // what's new: the body leads this update's notes
 {const r=RELEASES.find(x=>x.v===APP_VER);if(r)r.items.unshift({i:'<circle cx="12" cy="4.5" r="2"/><path d="M8 9l4-1 4 1M12 8v6M9 21l3-7 3 7M6 13l2-4M18 13l-2-4"/>',h:'A new recovery body',p:'Recovery now shows a real anatomical body that glows where you’re still recovering. Drag to turn it, tap a muscle to look closer.'})}

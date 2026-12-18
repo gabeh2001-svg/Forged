@@ -34,7 +34,11 @@ function audit(){const vw=innerWidth,vh=innerHeight,out=[],seen=new Set();const 
  // 4. contrast (only where a solid background can be found)
  const rgb=s=>{const m=s.match(/rgba?\(([^)]+)\)/);if(!m)return null;const v=m[1].split(/[ ,/]+/).filter(Boolean).map(Number);return{r:v[0],g:v[1],b:v[2],a:v[3]==null?1:v[3]}};
  const lum=c=>{const f=x=>{x/=255;return x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4)};return .2126*f(c.r)+.7152*f(c.g)+.0722*f(c.b)};
- const bgOf=el=>{let acc=null;for(let a=el;a;a=a.parentElement){const cs=getComputedStyle(a);if(cs.backgroundImage&&cs.backgroundImage!=='none'&&a!==document.documentElement&&a!==document.body)return null;const c=rgb(cs.backgroundColor);if(c&&c.a>0){if(c.a>=.95)return acc?{r:acc.r*acc.a+c.r*(1-acc.a),g:acc.g*acc.a+c.g*(1-acc.a),b:acc.b*acc.a+c.b*(1-acc.a)}:c;acc=acc||c}}return {r:8,g:11,b:19}};
+ // every see-through layer between the text and the first solid one is stacked in order (2.0 Phase 7: it used to keep
+ // only the nearest). Frosted glass (backdrop-filter) and layers drawn with ::before hide what's really behind the
+ // text, so like images they're skipped rather than guessed (they gave false alarms on the light looks).
+ const bgOf=el=>{const L=[];let base={r:8,g:11,b:19};for(let a=el;a;a=a.parentElement){const cs=getComputedStyle(a);if(a!==document.documentElement&&a!==document.body&&(cs.backgroundImage&&cs.backgroundImage!=='none'||cs.backdropFilter&&cs.backdropFilter!=='none'||getComputedStyle(a,'::before').backgroundColor.match(/rgba?\([^)]*\)/)&&rgb(getComputedStyle(a,'::before').backgroundColor).a>0))return null;const c=rgb(cs.backgroundColor);if(c&&c.a>0){if(c.a>=.95){base=c;break}L.push(c)}}
+  return L.reverse().reduce((b,c)=>({r:c.r*c.a+b.r*(1-c.a),g:c.g*c.a+b.g*(1-c.a),b:c.b*c.a+b.b*(1-c.a)}),base)};
  top.querySelectorAll('p,span,b,small,h2,h3,button,label,em,i,div').forEach(el=>{if(!vis(el))return;const own=[...el.childNodes].some(n=>n.nodeType===3&&n.textContent.trim().length>1);if(!own)return;const cs=getComputedStyle(el),fg=rgb(cs.color);if(!fg||fg.a<.1)return;const bg=bgOf(el);if(!bg)return;
   const f={r:fg.r*fg.a+bg.r*(1-fg.a),g:fg.g*fg.a+bg.g*(1-fg.a),b:fg.b*fg.a+bg.b*(1-fg.a)},L1=lum(f),L2=lum(bg),ratio=(Math.max(L1,L2)+.05)/(Math.min(L1,L2)+.05),px=parseFloat(cs.fontSize),big=px>=24||(px>=18.6&&+cs.fontWeight>=700),need=big?3:4.5;
   if(ratio<need&&ratio>=1.5)add('contrast',el,`${label(el)} is ${ratio.toFixed(1)}:1 (needs ${need}:1)`)});

@@ -352,7 +352,7 @@ document.addEventListener('change',e=>{const el=e.target;if(!el.dataset)return;
  if(el.dataset.sut){SUP().t=el.value||'08:00';save();render();fsr();try{remSync(true)}catch(_){}}});
 
 /* ---------- your week: choose the day it ends ---------- */
-function wkSheet(){const e=S.wkEnd==null?0:+S.wkEnd;sheet(`<h2>Your week ends on</h2><p class="sm">Your week on Home, weekly check-ins and week celebrations all follow this.</p><div class="setl">${[0,1,2,3,4,5,6].map(n=>`<button data-a="wkset" data-i="${n}" aria-pressed="${n===e}"><span>${WK7[n]}${n===0?'<small>The usual</small>':''}</span>${n===e?`<span style="margin-left:auto;width:22px;height:22px">${TICK}</span>`:''}</button>`).join('')}</div><button class="btn big" data-a="shx" style="margin-top:10px">Cancel</button>`)}
+/* wkSheet(): an older copy, replaced later (removed in 2.0 Phase 7) */
 {const _ss=settingsSheet;settingsSheet=function(){_ss.apply(this,arguments);const L=$('#sheet .setl');if(!L||L.querySelector('[data-a=wkend]'))return;const e=S.wkEnd==null?0:+S.wkEnd;
  const h=`<button data-a="wkend">${ico('<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/><path d="M15 14h2"/>')}<span>Week ends on<small>${WK7[e]}. Your week, check-ins and celebrations follow it.</small></span></button>
  <button data-a="impimg">${ico('<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 14l3-3 5 5"/><circle cx="9" cy="9" r="1.2"/>')}<span>Add from an image<small>A plan or meal a friend shared from Swell</small></span></button>`;

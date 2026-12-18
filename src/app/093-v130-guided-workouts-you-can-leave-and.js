@@ -39,9 +39,7 @@
 .ach .tag.ok{background:rgba(127,214,160,.16);color:#7FD6A0}.ach .tag.early{background:rgba(255,210,122,.14);color:#ffd27a}`;document.head.appendChild(st)})();
 
 /* ---------- 1. one way to start ---------- */
-{const _m=mwr;mwr=function(){_m.apply(this,arguments);try{const o=$('#mw');if(!o)return;const s=o.querySelector('[data-a=solo]');if(s)s.remove();const g=o.querySelector('.mopt[data-a=awgo]');
- if(g)g.outerHTML='<p class="sm" style="margin:6px 2px 12px">Step by step: where to go, what to load, every set and every rest, timed for you.</p><button class="btn big on" data-a="awgo">Start guided workout</button>'}catch(_){}}}
-try{TOUR.forEach(s=>{if(s&&typeof s.p==='string'){if(s.q==='[data-a=wsel]')s.p='Starts a guided session: where to go, what to load, every set and every rest, timed for you.';s.p=s.p.replace('then choose Guided or Solo','then start the guided session')}})}catch(_){}
+// (the start sheet and tour wording now say this in the base; Solo removed in 2.0 Phase 7)
 
 /* ---------- 2. holds per set ---------- */
 {const _x=xTargetBox;xTargetBox=function(){let h=_x.apply(this,arguments);try{if((X.t||'')==='Time Under Tension'){h=h.replace('How long is each set?','How long is each hold?');
