@@ -5,6 +5,7 @@
 - Updates reach everyone the next time they open Swell. A small "A new version is ready · Update" line appears, never during a workout, a log, a Calm session or a scan.
 - Swell keeps a copy of your data on the phone before each update. Settings > Your data > Put back my data restores it.
 - Settings shows the version (About Swell) and whether the phone has agreed to keep Swell's data.
+- Behind the scenes (Phase 2): one store for all saving; the maths for recovery, streaks, cycle, food targets, nutrients, scan scores and reminders moved into tested modules with the same answers as before. Restoring a backup or putting back a copy is safer.
 - Recovery body rebuilt on a real anatomical model (MakeHuman, CC0) in an x-ray style: male, female or in-between from set-up, muscles glowing by recovery, a plain mannequin head, fibres when you zoom in. Falls back to the old figure on phones without WebGL.
 
 ## 12 Dec 2026 (v125 to v144)

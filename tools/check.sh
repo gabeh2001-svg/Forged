@@ -7,6 +7,7 @@ cd "$(dirname "$0")/.."
 echo "1. Build";            node tools/build.mjs --check
 echo "2. Unit tests";       TZ=Europe/London node --test tests/unit/*.test.mjs 2>&1 | grep -E "^# (pass|fail)"
 echo "2b. Before and after"; node tests/golden/run.mjs check
+echo "2c. Testers' data"; node tests/migrate/run.mjs
 echo "3. Journeys";         node tests/journeys.mjs
 echo "4. Slow network";     node tests/network.mjs
 if [ "$1" == "--full" ]; then

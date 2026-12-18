@@ -23,13 +23,17 @@ Single-file web app: everything lives in `index.html` (HTML, CSS, JS, LocalStora
 - Since 2.0 Phase 1 the source lives in `src/`, and `index.html` is built from it: never edit `index.html` by hand.
   - `src/shell/before.html` and `src/shell/after.html`: the page around the app script (head, CSS, early scripts).
   - `src/app/NNN-vXX-name.js`: the app script in order, one file per versioned block (they share one script scope, so they're joined in order, not bundled). `000-base.js` is the original app; `999-v84-...` (the Claude preview bench) must stay last.
-  - New behaviour goes in a new file numbered after the highest (110, 111…), until Phases 2 to 7 move areas into `src/lib/`, `src/ui/` and `src/views/`.
+  - New behaviour goes in a new file numbered after the highest (110, 111…), until Phases 3 to 7 move screens into `src/ui/` and `src/views/`.
+  - Since Phase 2: `src/store.js` is the only code that touches LocalStorage (`STORE` in the app: load, save, sync, get/set, all, replaceAll; saves are held during a restore). `src/lib/` holds the pure logic as real ES modules: dates, units, streaks, recovery, cycle, metabolism, nutrition, product (the scan score), reminders. esbuild bundles them into `SWL` at the top of the app script (`SWL.recovery.levels(...)`); the app files keep thin handles with the old names (`muLoad`, `cycNow`, `calcEst`, `remPlan`...). Logic changes go in `src/lib` with a unit test, never in a new override block.
   - `src/places.js`: every screen and sheet and how to open it. Add a line for every new screen.
 - Build: `node tools/build.mjs` (joins, checks syntax with esbuild and shows the file and line of an error, checks the version matches in index.html, sw.js and version.json, reports size and functions declared twice). `node tools/build.mjs --check` fails if index.html is out of date.
 - Test before every commit: `bash tools/check.sh` (build, unit tests, journeys, slow network, quick every-screen check). Before a rollout: `bash tools/check.sh --full` (adds every layout and look, and the update test).
   - Journeys (`tests/journeys.mjs`) pin today's behaviour: water with Undo, describe a meal, guided workout (warm-up, set, rest, leave, resume, end early with confirm), add and remove a widget, Calm, backup and restore, Settings, recovery swap.
   - The every-screen check (`tests/screens.mjs`) writes its list to `/tmp/swell-screens/report.md` with screenshots of failures.
-  - Tests use Playwright's Chromium at /opt/pw-browsers; `tests/lib/app.mjs` opens Swell as a returning user with a plan.
+  - Tests use Playwright's Chromium at /opt/pw-browsers; `tests/lib/app.mjs` opens Swell as a returning user with a plan (London time zone; `clock` freezes the time, `root` opens another checkout).
+  - Unit tests (`tests/unit/`, Node's runner, run with `TZ=Europe/London`) cover every `src/lib` file and the store.
+  - Before-and-after checks (`tests/golden/run.mjs check`): fixed scenarios on a frozen clock (winter, midnight, both clock changes) record what the app answered in `tests/golden/fixtures/`. Any difference fails. A deliberate change of behaviour (agreed with Gabe) re-records that area: `node tests/golden/run.mjs record <area>`.
+  - Testers' data (`tests/migrate/run.mjs`): backups in `tests/migrate/data/` (never committed) must open with nothing lost and every area working.
 - UK spelling, plain friendly copy, no emoji in the UI.
 
 ## Version 2.0 overhaul (decided 17/12/2026)
