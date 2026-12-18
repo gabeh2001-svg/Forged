@@ -64,7 +64,7 @@ function prepCard(d){const P=prepList(d),done=MP().done[d]||[],t=realToday(),spa
  const left=P.L.filter(o=>!done.includes(rcId(o.r))).length;
  return`<div class="card mprep"><div class="mph"><div><small>${lead}</small><h2>Cook for ${span}</h2></div><div class="n"><b>${P.portions}</b><span>portion${P.portions===1?'':'s'}</span></div></div>${rows}${oth}<p class="mptip">${left?tip:'All cooked. Nice work: that’s the next few days sorted.'}</p>
  <div class="mpq"><button class="btn" data-a="fpopen" data-i="plan">Food plan</button><button class="btn" data-a="mpedit" data-i="${d}">Prep days</button></div></div>`}
-{const _h=home;home=function(){const h=_h.apply(this,arguments);try{if(ED||!S.user||(S.lay||[]).some(l=>l.id==='prep'))return h;const d=today();if(!isPrep(d))return h;const T=document.createElement('template');T.innerHTML=h;const c=T.content.querySelector('.card.cal');if(!c)return h;c.insertAdjacentHTML('afterend',prepCard(d));return T.innerHTML}catch(_){return h}}}
+/* Home is drawn by src/views/home.js (2.0 Phase 3) */
 // the line under the day's name
 {const _l=hdrLine;hdrLine=function(t){let s=_l.apply(this,arguments);try{const r=realToday(),add=isPrep(t)?'meal prep':t===r&&isPrep(addDays(t,1))?'meal prep tomorrow':'';if(!add)return s;if(s==='Nothing planned')return add[0].toUpperCase()+add.slice(1);const i=s.indexOf(' · bed by');return i>=0?s.slice(0,i)+' · '+add+s.slice(i):s+' · '+add}catch(_){}return s}}
 

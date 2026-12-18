@@ -26,7 +26,7 @@ body.hcompact .grid{gap:10px}body.hcompact .grid .wd{padding:12px;border-radius:
 
 /* ---------- 1. adding coffee or water no longer makes Home jump ---------- */
 // the weekly focus bar was added after each refresh, which pushed everything down for a frame; it's now part of the page itself
-{const _h=home;home=function(){const h=_h.apply(this,arguments);if(ED)return h;let fb='';try{fb=focusBar()}catch(_){}return fb?h.replace('<div class="grid ',fb+'<div class="grid '):h}}
+/* Home is drawn by src/views/home.js (2.0 Phase 3) */
 // one message at a time, so toasts never stack on top of each other
 
 

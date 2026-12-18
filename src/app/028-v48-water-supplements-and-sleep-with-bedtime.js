@@ -359,7 +359,7 @@ function wkSheet(){const e=S.wkEnd==null?0:+S.wkEnd;sheet(`<h2>Your week ends on
  const bk=L.querySelector('[data-a=bkup]');bk?bk.insertAdjacentHTML('beforebegin',h):L.insertAdjacentHTML('beforeend',h)}}
 // weekly notification follows your week
 {const n=NT.find(x=>x[0]==='week');if(n)n[2]=`${WK7[S.wkEnd==null?0:+S.wkEnd]} mornings, to log your weight and look back on the week.`}
-{const _h=home;home=function(){return _h.apply(this,arguments).replace('Circle: diet. Square: workout. Hold and drag a workout onto another day to move it.','Each pill is that day’s workout, by name. Hold one and drag it to another day to move it. The dots below show food (circle) and training (square).')}}
+/* Home is drawn by src/views/home.js (2.0 Phase 3) */
 
 /* ---------- reminders for water, supplements and bedtime ---------- */
 NT.push(['water','Water','At the times you picked on the Water screen, until you hit your goal.',false],['supp','Supplements','At each supplement’s time, if you haven’t ticked it off.',false],['bed','Bedtime','Your bedtime reminder, set up on the Sleep screen.',false]);

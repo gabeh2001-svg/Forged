@@ -13,7 +13,11 @@ let esbuild=null;for(const p of ['esbuild','/opt/npm-tools/node_modules/esbuild'
 
 const root=path.resolve(path.dirname(new URL(import.meta.url).pathname),'..');
 const rd=f=>fs.readFileSync(path.join(root,f),'utf8');
-const files=fs.readdirSync(path.join(root,'src/app')).filter(f=>/^\d{3}-.*\.js$/.test(f)).sort();
+// src/views (2.0 Phase 3): screens rebuilt on the shared pieces. They share the app's script scope, come after all the
+// numbered blocks and before the 999 preview bench, which must stay last.
+const appFiles=fs.readdirSync(path.join(root,'src/app')).filter(f=>/^\d{3}-.*\.js$/.test(f)).sort();
+const viewFiles=fs.existsSync(path.join(root,'src/views'))?fs.readdirSync(path.join(root,'src/views')).filter(f=>f.endsWith('.js')).sort().map(f=>'../views/'+f):[];
+const files=[...appFiles.filter(f=>!f.startsWith('999-')),...viewFiles,...appFiles.filter(f=>f.startsWith('999-'))];
 // 2.0 Phase 2: src/lib and src/store.js are real modules, bundled into one object (SWL) that comes first in the script
 let lib='';if(esbuild){lib=esbuild.buildSync({entryPoints:[path.join(root,'src/lib/index.js')],bundle:true,format:'iife',globalName:'SWL',write:false,target:'es2019',legalComments:'none',charset:'utf8'}).outputFiles[0].text}
 else{console.error('Build failed: esbuild is needed to bundle src/lib');process.exit(1)}

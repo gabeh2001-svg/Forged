@@ -41,7 +41,7 @@ document.addEventListener('pointerup',e=>{if(MOT.on||S.motion!=='yes')return;if(
 if(!MOT.need&&S.motion==='yes')motStart();
 // the one-time card shows only once there's something that uses motion (the liquid widgets set window.LIQUID)
 function motCard(){return`<div class="card motc"><h2>Let your water move?</h2><p class="sm" style="margin:0 0 10px">Tilt your phone and the water and coffee widgets slosh with it. Swell only uses movement, nothing else, and it stays on your phone.</p><div class="row2"><button class="btn on" data-a="moton">Turn on</button><button class="btn" data-a="motno">Not now</button></div></div>`}
-{const _h=home;home=function(){let h=_h.apply(this,arguments);try{if(window.LIQUID&&!S.motion&&S.user&&S.lay.some(l=>l.id==='water'||l.id==='caf'))h=h.replace(/(<div class="grid)/,motCard()+'$1')}catch(_){}return h}}
+/* Home is drawn by src/views/home.js (2.0 Phase 3) */
 window.addEventListener('click',e=>{const el=e.target.closest('[data-a=moton],[data-a=motno]');if(!el)return;e.stopImmediatePropagation();e.preventDefault();
  if(el.dataset.a==='motno'){S.motion='no';save();render();toast('No problem. You can turn it on in Settings.');return}
  motAsk().then(ok=>{render();toast(ok?'Done. Give your phone a tilt.':'Motion is off. The water still ripples when you tap it.')})},true);

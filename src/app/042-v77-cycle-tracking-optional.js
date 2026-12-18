@@ -130,7 +130,7 @@ document.addEventListener('click',e=>{const w=e.target.closest('#app .grid:not(.
   L.insertAdjacentHTML('beforeend',`<button data-a="cyset">${ico('<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16"/>')}<span>Cycle tracking<small>${cycOn()?'On':'Off'}</small></span></button>`);setGroup()}}catch(_){}return r}}
 try{const g=SETG.find(x=>x[0]==='Your plan and goals');if(g&&!g[1].includes('cyset'))g[1].push('cyset')}catch(_){}
 window.addEventListener('click',e=>{const el=e.target.closest('[data-a=cyset]');if(!el)return;e.stopImmediatePropagation();e.preventDefault();const c=CYC();if(!c.on){c.on=1;NM.cyc='Cycle';if(!S.lay.some(l=>l.id==='cyc'))S.lay.push({id:'cyc',w:1,h:1});save()}sheet(null);render();setTimeout(()=>fsOpen('cyc'),80)},true);
-{const _h=home;home=function(){let h=_h.apply(this,arguments);try{if(S.setup&&S.setup.sex==='f'&&!S.cyc?.on&&!S.cyc?.asked&&S.user){h=h.replace(/(<div class="grid)/,`<div class="card cyoffer"><h2>Track your cycle?</h2><p class="sm" style="margin:0 0 10px">See your next period, log symptoms, and get training tips that fit. Everything stays on your phone.</p><div class="row2"><button class="btn on" data-a="cyon">Turn it on</button><button class="btn" data-a="cyno">No thanks</button></div></div>$1`)}}catch(_){}return h}}
+/* Home is drawn by src/views/home.js (2.0 Phase 3) */
 // discreet heads-up two days before
 // reminders for the period heads-up: now part of src/lib/reminders.js (2.0 Phase 2)
 {const _rs=remSig;remSig=function(){let n=null;try{n=cycOn()?cycNow():null}catch(_){}return _rs.apply(this,arguments)+JSON.stringify([n&&n.next,S.cyc&&S.cyc.rem])}}

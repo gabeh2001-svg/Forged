@@ -98,7 +98,7 @@ function focusBar(){const f=S.focus,mon=monOf(realToday());if(!f||f.wk!==mon||!F
  // goal gradient: start the bar with a small head start, and talk about what's left once past halfway
  const pct=Math.min(100,Math.max(6,n/g*100));const sub=n>=g?'Done for this week. Nicely done.':n/g>=.5?`${left} to go`:`${n} of ${g} ${FOC[f.k].u}`;
  return`<button class="wfoc" data-a="wfoc"><span style="flex:1"><b>This week: ${esc(FOC[f.k].n.toLowerCase())}</b><small>${sub}</small></span><span class="bar"><i style="width:${pct}%"></i></span></button>`}
-{const _r=render;render=function(){_r.apply(this,arguments);try{mealStamp();if(tab==='home'&&!ED){const g=$('#app .grid');const fb=focusBar();if(g&&fb&&!$('#app .wfoc'))g.insertAdjacentHTML('beforebegin',fb)}}catch(_){}}}
+/* Home is drawn by src/views/home.js (2.0 Phase 3) */
 
 /* ---------- 6. coffee and tea count towards water ---------- */
 const DVOL={espresso:[30],americano:[250,350],flatwhite:[180],latte:[300,380],cappuccino:[220,280],mocha:[280,360],iced:[300],filter:[250],coldbrew:[250],instant:[250],tea:[250,350],green:[250],matcha:[300,380]};

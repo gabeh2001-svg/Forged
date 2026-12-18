@@ -121,7 +121,7 @@ const agoTxt=d=>{if(!d)return'Never backed up';const n=Math.round((new Date(real
 {const _ss=settingsSheet;settingsSheet=function(){_ss.apply(this,arguments);const L=$('#sheet .setl');if(!L)return;const I=p=>ico(p);
  L.insertAdjacentHTML('beforeend',`<button data-a="bkup">${I('<path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 19h14"/>')}<span>Back up my data<small>${agoTxt(S.lastBk)}. Saves a file you can keep in iCloud Drive or Files.</small></span></button><button data-a="rspick">${I('<path d="M12 21V9M7 14l5-5 5 5"/><path d="M5 5h14"/>')}<span>Restore from a backup<small>Bring your data back on a new phone</small></span></button>`)}}
 const RPI='<path d="M5 20V10M10 20V4M15 20v-7M20 20v-4"/>';
-{const _h=home;home=function(){return _h.apply(this,arguments).replace('<div style="display:flex;justify-content:center"><button class="btn setb" data-a="settings">',`<div class="pills2"><button class="btn setb" data-a="reports">${ico(RPI)}Reports</button><button class="btn setb" data-a="settings">`)}}
+/* Home is drawn by src/views/home.js (2.0 Phase 3) */
 function repList(kind){const R=Object.values(S.reports||{}).sort((a,b)=>a.ym<b.ym?1:-1),cur=ymOf(realToday()),live=mrep(cur);
  const sub=r=>kind==='diet'?`${r.logged} day${r.logged===1?"":"s"} logged, ${r.onT} on target${r.avgK?`, ${fmtN(r.avgK)} kcal a day`:''}`:kind==='work'?`${r.done} workout${r.done===1?'':'s'}${r.planned?` of ${r.planned} planned`:''}`:`${r.done} workouts, ${r.onT} days on target`;
  const row=(r,lab,act)=>`<button class="rpr" data-a="${act}" data-i="${r.ym||r.y}" data-k="${kind}"><i>${r.ym?monName(r.ym).slice(0,3):'’'+String(r.y).slice(2)}</i><span><b>${lab}</b><small>${sub(r)}</small></span><span>›</span></button>`;

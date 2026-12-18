@@ -112,7 +112,7 @@ function wHero(){const t=today();let p=null,d=null;try{p=activePlan();d=dayWork(
  const ex=d.ex||[],sets=ex.reduce((a,e)=>a+(+e.s||3),0),min=Math.max(10,Math.round(sets*2.6/5)*5),img=typeof cvImg==='function'?cvImg(d):null;
  const ln=e=>`<div><span>${esc(e.n)}</span><span>${e.s?e.s+' × ':''}${esc(String(e.v||''))}${e.t&&/Time/i.test(e.t)?' s':''}</span></div>`;
  return`<div class="whero ${img?'':'nocv'}">${img?`<img src="${img}" alt="">`:'<div class="wbg"></div>'}<span class="wlb">Workout</span><div class="whp"><div class="top"><div style="min-width:0"><span class="k">${ex.length} exercise${ex.length===1?'':'s'} · ${min} min</span><span class="n">${esc(d.name)}</span></div><button class="go" data-a="wsel">START</button></div><div class="ex">${ex.slice(0,2).map(ln).join('')}</div></div></div>`}
-{const _h=home;home=function(){let h=_h.apply(this,arguments);if(!S.nat||!NAT[S.nat])return h;if(typeof ED!=='undefined'&&ED){if(S.lay.some(l=>l.id==='work'))h=h.replace(/<button class="btn big on" data-a="wsel">[^<]*<\/button>/,'');return h}try{h=h.replace(/<button class="btn big on" data-a="wsel">[^<]*<\/button>/,S.lay.some(l=>l.id==='work')?'':wHero())}catch(_){}return h}}
+/* Home is drawn by src/views/home.js (2.0 Phase 3) */
 // calories with macro bars
 {const _wd=wd;wd=function(l){if(!l||l.id!=='macros'||!S.nat||!NAT[S.nat]||l.h===2)return _wd.apply(this,arguments);
  const m=S.macros[today()]||{},g=S.setup||{},kc=Math.round(+m.k||0),gk=+g.k||0,left=Math.max(0,gk-kc),pc=(v,G)=>G>0?Math.min(100,v/G*100):0;

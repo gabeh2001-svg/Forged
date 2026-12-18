@@ -36,7 +36,7 @@ window.addEventListener('click',e=>{const el=e.target.closest('[data-a=wk],[data
   if(Math.abs(dx)>12&&e.cancelable)e.preventDefault();if(Math.abs(dx)>46&&Math.abs(dx)>Math.abs(dy)*1.5){const b=$(`#app .cal [data-a=wk][data-i="${dx<0?7:-7}"]`);sw=null;if(b){try{navigator.vibrate&&navigator.vibrate(6)}catch(_){}b.click()}}},{passive:false});
  document.addEventListener('touchend',()=>{sw=null},{passive:true})}
 // the how-to text lives in the tour and a tip, so the week card is just your week
-{const _h=home;home=function(){return _h.apply(this,arguments).replace(/<p class="sm" style="margin:8px 0 0">Each pill is that day’s workout[^<]*<\/p>/,'').replace(/<p class="sm" style="margin:8px 0 0">Circle: diet[^<]*<\/p>/,'')}}
+/* Home is drawn by src/views/home.js (2.0 Phase 3) */
 TIPS.push({id:'calsw',t:'home',q:'.cal',w:2,u:1,ok:()=>!!activePlan(),h:'Your week',p:'Swipe the week left or right to see other weeks. Hold a workout and drag it to another day to move it. Dots show food (circle) and training (square).'});
 TIPS.sort((a,b)=>(b.w||2)-(a.w||2));
 
@@ -50,10 +50,7 @@ function wSug(id){const days=k=>Object.keys(S[k]||{}).length;try{
  if(id==='water')return days('water')>=1;if(id==='sleep')return days('sleep')>=1||!!(S.slp&&S.slp.bed);
  if(id==='supp')return((S.supps||[]).length>0)||days('supl')>0;if(id==='macros')return days('meals')>=2;
  if(id==='bring')return!!activePlan()&&(S.plans||[]).some(p=>(p.days||[]).some(d=>(d.ex||[]).length>2));if(id==='next')return!!activePlan();if(id==='work')return false;if(id==='goal')return false}catch(_){}return false}
-{const _h=home;home=function(){let h=_h.apply(this,arguments);if(!ED)return h;
- // in edit mode, the add buttons are sorted with suggestions first
- return h.replace(/<div class="chips">((?:<button class="chip" data-a="addw" data-i="[^"]+">[^<]*<\/button>)+)<\/div>/,(m,inner)=>{const B=[...inner.matchAll(/<button class="chip" data-a="addw" data-i="([^"]+)">([^<]*)<\/button>/g)].map(x=>({id:x[1],t:x[2],s:wSug(x[1])}));
-  B.sort((a,b)=>b.s-a.s);let k=0;B.forEach(x=>{if(x.s&&++k>2)x.s=false});return`<div class="chips">${B.map(x=>`<button class="chip" data-a="addw" data-i="${x.id}">${x.t}${x.s?'<span class="wsug">Suggested</span>':''}</button>`).join('')}</div>`})}}
+/* Home is drawn by src/views/home.js (2.0 Phase 3) */
 
 /* ---------- 5. Settings grouped under headings, with short status lines ---------- */
 // Grouping by task ("what am I trying to change?") follows card-sorting practice; status lines say the current value only.

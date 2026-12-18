@@ -80,6 +80,19 @@ J.body=async({p})=>{await p.evaluate(()=>{tab='plan';render()});await wait(400);
  ok(await p.evaluate(()=>!!document.querySelector('.mucard .muxpn')),'no readout after zooming');
  await p.evaluate(()=>document.querySelector('.mucard .muxbk').click());await wait(800);ok(await p.evaluate(()=>!M3S.sel),'Whole body didn’t come back')};
 
+// Home (src/views/home.js): one suggestion at most, the paused workout card, edit mode
+J.home=async({p})=>{const q=sel=>p.evaluate(s=>document.querySelectorAll('#app '+s).length,sel);
+ await p.evaluate(()=>{S.cyc={on:false};delete S.cyc.asked;S.lay=[{id:'water',w:1,h:1},{id:'caf',w:1,h:1},{id:'goal',w:2,h:1}];delete S.motion;window.LIQUID=window.LIQUID||1;tab='home';render()});await wait(300);
+ const offers=await p.evaluate(()=>['.cyoffer','.motc','.nud','.wofr'].map(s=>document.querySelectorAll('#app '+s).length));
+ ok(offers.reduce((a,b)=>a+b,0)===1,`expected one suggestion on Home, saw ${offers}`);ok(offers[0]===1,'the cycle offer should win');
+ await p.evaluate(()=>{S.cyc.asked=1;render()});await wait(200);ok(await q('.motc')===1&&await q('.cyoffer')===0,'with cycle answered, the water-motion offer is next');
+ await p.evaluate(()=>{S.awp={d:realToday(),dn:'Upper',n:3,aw:{ph:'set',e:1,s:2}};render()});await wait(200);ok(await q('.awrc')===1,'no paused-workout card');
+ ok(await p.evaluate(()=>document.querySelector('#app .awrc').textContent.includes('Exercise 2 of 3, set 2')),'paused card says where you were');
+ const order=await p.evaluate(()=>[...document.querySelectorAll('#app>*')].map(e=>e.className.split(' ').find(c=>['cal','awrc','grid','motc','pills2'].includes(c))).filter(Boolean));
+ ok(order.join()==='cal,awrc,motc,grid,pills2',`Home order was ${order}`);
+ await p.evaluate(()=>{ED=true;render()});await wait(300);ok(await q('.grid.edit')===1,'edit mode grid');ok(await p.evaluate(()=>!!document.querySelector('[data-a=edone]')),'no Done in edit mode');
+ ok(await q('.awrc')===0&&await q('.motc')===0,'no cards in edit mode');await p.evaluate(()=>{ED=false;render()})};
+
 // ---- runner
 const want=process.argv.slice(2);let pass=0,failN=0;const t0=Date.now();
 for(const [name,fn] of Object.entries(J)){if(want.length&&!want.includes(name))continue;const a=await open({seed:seedUser()});

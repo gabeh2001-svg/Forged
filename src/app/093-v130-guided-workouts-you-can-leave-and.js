@@ -101,10 +101,7 @@ window.addEventListener('click',e=>{const el=e.target.closest('[data-a=wsel]');i
 window.addEventListener('click',e=>{const el=e.target.closest('[data-a=awfresh]');if(!el)return;e.stopImmediatePropagation();e.preventDefault();sheet(null);AWH=null;delete S.awp;save();MW=true;mwr()},true);
 window.addEventListener('click',e=>{if(e.target.closest('[data-a=awres]'))sheet(null)},true);
 // Home: a resume card while one is paused
-{const _h=home;home=function(){const h=_h.apply(this,arguments);try{if(ED||AW||!S.awp)return h;if(S.awp.d!==realToday()){delete S.awp;save();return h}const P=S.awp,A=P.aw||{},ph=A.ph;
-  const where=ph==='go'||ph==='load'||ph==='begin'?`Next: exercise ${(A.e||0)+1} of ${P.n}`:`Exercise ${(A.e||0)+1} of ${P.n}, set ${A.s||1}`;
-  const card=`<div class="card awrc"><div style="min-width:0"><small>Workout paused</small><b>${esc(P.dn)}</b><span>${where}</span></div><div class="bts"><button class="btn on" data-a="awres">Resume</button><button class="glink" data-a="awhomeend">End workout</button></div></div>`;
-  const T=document.createElement('template');T.innerHTML=h;const c=T.content.querySelector('.card.cal');if(!c)return card+h;c.insertAdjacentHTML('afterend',card);return T.innerHTML}catch(_){return h}}}
+/* Home is drawn by src/views/home.js (2.0 Phase 3) */
 // the workout card says when today's session ended early
 {const _w=wHero;wHero=function(){let h=_w.apply(this,arguments);try{const t=today(),L=(S.wlog||[]).filter(x=>x.d===t);if(L.length&&L[0].early&&!(S.fd||{})[t]&&!S.awp)h=h.replace(/(<div class="whp">[\s\S]*?)(<\/div><\/div>)$/,`$1<p class="wearly">Ended early: ${L[0].done} of ${L[0].of} exercises done.</p>$2`)}catch(_){}return h}}
 // a quick relaunch that reopens the workout: put the timers right

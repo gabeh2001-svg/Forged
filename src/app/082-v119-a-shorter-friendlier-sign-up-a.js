@@ -112,5 +112,4 @@ window.addEventListener('click',e=>{const el=e.target.closest('[data-a^=cu]');if
 
 
 // one prompt at a time on Home: the most useful first, the next one once that's answered
-{const _r=render;render=function(){const r=_r.apply(this,arguments);try{if(tab==='home'){const A=$('#app'),grid=A&&A.querySelector(':scope>.grid');if(grid){const P=[...A.querySelectorAll(':scope>.card')].filter(c=>c.compareDocumentPosition(grid)&Node.DOCUMENT_POSITION_FOLLOWING&&(c.classList.contains('cyoffer')||c.classList.contains('motc')||c.querySelector('[data-a=godiet]')));
-  const rank=c=>c.classList.contains('cyoffer')?0:c.querySelector('[data-a=godiet]')?1:2;P.sort((a,b)=>rank(a)-rank(b)).forEach((c,i)=>{c.style.display=i?'none':''})}}}catch(_){}return r}}
+/* Home is drawn by src/views/home.js (2.0 Phase 3) */
