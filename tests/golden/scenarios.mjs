@@ -162,7 +162,20 @@ const sx=body=>String(async function(){/*B*/}).replace('/*B*/',body+SET_DUMP);
 const SETX_AREA=[
  {name:'default',clock:'2026-12-17T13:10:00Z',run:sx("")},
  {name:'most things changed',clock:'2026-12-17T13:10:00Z',run:sx("S.tipsOff=true;S.wuOff=true;S.setup.u='lb';S.motion='yes';S.liquid=false;S.trainAt='evening';S.trainT='18:30';S.wkEnd=5;S.lastBk=Date.now()-3*864e5;S.cyc={on:true,asked:1,p:[],d:{}};S.setup.diet='veg';S.nat='matcha';natSet('matcha');")}];
+
+// Workout in depth (2.0 Phase 7): every block's visible text and buttons, before the page is built in one place
+const wx=body=>String(function(){/*B*/}).replace('/*B*/',body+"tab='plan';render();"+DIETX_DUMP);
+const WX_DAY="ensureSched();const t=realToday();S.sch=S.sch||{};S.sch[t]=0;";
+const WORKX_AREA=[
+ {name:'no plans',clock:'2026-12-17T10:30:00Z',run:wx("S.plans=[];S.active=null;S.sch={};")},
+ {name:'rest day',clock:'2026-12-17T10:30:00Z',run:wx("ensureSched();S.sch[realToday()]=undefined;delete S.sch[realToday()];")},
+ {name:'workout day',clock:'2026-12-17T10:30:00Z',run:wx(WX_DAY)},
+ {name:'heavy user',clock:'2026-12-17T10:30:00Z',run:wx(WX_DAY+"S.plans.push({id:'p2',name:'Full body',days:[{name:'Full',ex:[{n:'Deadlift',s:3,r:'5',w:100}]}],perWeek:3});S.clog={};S.clog[addDays(t,-1)]=[{k:'run',m:30,e:6}];S.wlog=[{n:'Upper',done:3,of:3,d:addDays(t,-2)}];S.xh={'bench press':[{d:addDays(t,-2),sid:1,s:[{w:40,r:8},{w:40,r:8}]}]};S.trainAt='evening';")},
+ {name:'past day',clock:'2026-12-17T10:30:00Z',run:wx(WX_DAY+"VD=addDays(realToday(),-1);")},
+ {name:'heavy user, sections open',clock:'2026-12-17T10:30:00Z',run:wx(WX_DAY+"S.plans.push({id:'p2',name:'Full body',days:[{name:'Full',ex:[{n:'Deadlift',s:3,r:'5',w:100}]}],perWeek:3});S.clog={};S.clog[addDays(t,-1)]=[{k:'run',m:30,e:6}];S.wlog=[{n:'Upper',done:3,of:3,d:addDays(t,-2)}];S.fold={'plan:Your plans':0,'plan:Reports':0,'plan:Today':0,'plan:Recovery':0};")},
+ {name:'no plans, sections open',clock:'2026-12-17T10:30:00Z',run:wx("S.plans=[];S.active=null;S.sch={};S.fold={'plan:Your plans':0,'plan:Reports':0,'plan:Today':0};")}];
 export const AREAS={
+ workoutx:WORKX_AREA,
  settingsx:SETX_AREA,
  dietx:DIETX_AREA,
  workout:[{name:'a plan and a recent workout',clock:'2026-12-17T10:30:00Z',run:WORKOUT_RUN}],

@@ -1,0 +1,516 @@
+{
+ "no plans": [
+  {
+   "el": "div.hdr",
+   "text": "WORKOUT Thursday No plan yet 0 DAY STREAK M 14 T 15 W 16 T 17 F 18 S 19 S 20",
+   "acts": [
+    "pgset",
+    "stk",
+    "vd:2026-12-14",
+    "vd:2026-12-15",
+    "vd:2026-12-16",
+    "vd:2026-12-17",
+    "vd:2026-12-18",
+    "vd:2026-12-19",
+    "vd:2026-12-20",
+    "wkpn:-1",
+    "wkpn:1"
+   ]
+  },
+  {
+   "el": "h3.dsec",
+   "text": "TODAY",
+   "acts": []
+  },
+  {
+   "el": "p.sm.wpi",
+   "text": "Start with a plan: build one, paste one you have, or add one from a picture a friend shared.",
+   "acts": []
+  },
+  {
+   "el": "div.wnew",
+   "text": "New plan Paste a plan From an image",
+   "acts": [
+    "imp",
+    "impimg",
+    "newp"
+   ]
+  },
+  {
+   "el": "button.wlog",
+   "text": "Log a session For a workout you did without your phone",
+   "acts": []
+  },
+  {
+   "el": "h3.dsec",
+   "text": "RECOVERY",
+   "acts": []
+  },
+  {
+   "el": "div.card.mucard",
+   "text": "Recovery Details Drag to turn Front Back Just trained Recovering Ready",
+   "acts": [
+    "m3side:0",
+    "m3side:180",
+    "muopen"
+   ]
+  },
+  {
+   "el": "h3.dsec",
+   "text": "REPORTS Workout reports",
+   "acts": []
+  }
+ ],
+ "rest day": [
+  {
+   "el": "div.hdr",
+   "text": "WORKOUT Thursday Rest day · Upper tomorrow 0 DAY STREAK M 14 T 15 W 16 T 17 F 18 S 19 S 20",
+   "acts": [
+    "pgset",
+    "stk",
+    "vd:2026-12-14",
+    "vd:2026-12-15",
+    "vd:2026-12-16",
+    "vd:2026-12-17",
+    "vd:2026-12-18",
+    "vd:2026-12-19",
+    "vd:2026-12-20",
+    "wkpn:-1",
+    "wkpn:1"
+   ]
+  },
+  {
+   "el": "h3.dsec",
+   "text": "TODAY",
+   "acts": []
+  },
+  {
+   "el": "div.nocv.whero",
+   "text": "CHOSEN WORKOUT 3 EXERCISES · 25 MIN UPPER START Bench press 3 × Lat pulldown 3 × Shoulder press 3 ×",
+   "acts": [
+    "wsel"
+   ]
+  },
+  {
+   "el": "div.card.wkst",
+   "text": "Different one? Upper Upper Lower Rest between sets 1:30",
+   "acts": [
+    "awsave"
+   ]
+  },
+  {
+   "el": "button.wlog",
+   "text": "Log a session For a workout you did without your phone",
+   "acts": []
+  },
+  {
+   "el": "h3.dsec",
+   "text": "YOUR PLANS Upper Lower",
+   "acts": []
+  },
+  {
+   "el": "h3.dsec",
+   "text": "RECOVERY",
+   "acts": []
+  },
+  {
+   "el": "div.card.mucard",
+   "text": "Recovery Details Drag to turn Front Back Just trained Recovering Ready",
+   "acts": [
+    "m3side:0",
+    "m3side:180",
+    "muopen"
+   ]
+  },
+  {
+   "el": "h3.dsec",
+   "text": "REPORTS Workout reports",
+   "acts": []
+  }
+ ],
+ "workout day": [
+  {
+   "el": "div.hdr",
+   "text": "WORKOUT Thursday Upper today · 3 exercises 0 DAY STREAK M 14 T 15 W 16 T 17 F 18 S 19 S 20",
+   "acts": [
+    "pgset",
+    "stk",
+    "vd:2026-12-14",
+    "vd:2026-12-15",
+    "vd:2026-12-16",
+    "vd:2026-12-17",
+    "vd:2026-12-18",
+    "vd:2026-12-19",
+    "vd:2026-12-20",
+    "wkpn:-1",
+    "wkpn:1"
+   ]
+  },
+  {
+   "el": "h3.dsec",
+   "text": "TODAY",
+   "acts": []
+  },
+  {
+   "el": "div.nocv.whero",
+   "text": "TODAY’S WORKOUT 3 EXERCISES · 25 MIN UPPER START Bench press 3 × Lat pulldown 3 × Shoulder press 3 ×",
+   "acts": [
+    "wsel"
+   ]
+  },
+  {
+   "el": "div.card.wkst",
+   "text": "Different one? Upper Upper Lower Rest between sets 1:30",
+   "acts": [
+    "awsave"
+   ]
+  },
+  {
+   "el": "button.wlog",
+   "text": "Log a session For a workout you did without your phone",
+   "acts": []
+  },
+  {
+   "el": "h3.dsec",
+   "text": "YOUR PLANS Upper Lower",
+   "acts": []
+  },
+  {
+   "el": "h3.dsec",
+   "text": "RECOVERY",
+   "acts": []
+  },
+  {
+   "el": "div.card.mucard",
+   "text": "Recovery Details Drag to turn Front Back Just trained Recovering Ready",
+   "acts": [
+    "m3side:0",
+    "m3side:180",
+    "muopen"
+   ]
+  },
+  {
+   "el": "h3.dsec",
+   "text": "REPORTS Workout reports",
+   "acts": []
+  }
+ ],
+ "heavy user": [
+  {
+   "el": "div.hdr",
+   "text": "WORKOUT Thursday Upper today · 3 exercises 1 DAY STREAK M 14 T 15 W 16 T 17 F 18 S 19 S 20",
+   "acts": [
+    "pgset",
+    "stk",
+    "vd:2026-12-14",
+    "vd:2026-12-15",
+    "vd:2026-12-16",
+    "vd:2026-12-17",
+    "vd:2026-12-18",
+    "vd:2026-12-19",
+    "vd:2026-12-20",
+    "wkpn:-1",
+    "wkpn:1"
+   ]
+  },
+  {
+   "el": "h3.dsec",
+   "text": "TODAY",
+   "acts": []
+  },
+  {
+   "el": "div.nocv.whero",
+   "text": "TODAY’S WORKOUT 3 EXERCISES · 25 MIN UPPER START Bench press 3 × Lat pulldown 3 × Shoulder press 3 ×",
+   "acts": [
+    "wsel"
+   ]
+  },
+  {
+   "el": "div.card.wkst",
+   "text": "Different one? Upper Lower: Upper Upper Lower: Upper Upper Lower: Lower Full body: Full Rest between sets 1:30",
+   "acts": [
+    "awsave"
+   ]
+  },
+  {
+   "el": "button.wlog",
+   "text": "Log a session For a workout you did without your phone",
+   "acts": []
+  },
+  {
+   "el": "h3.dsec",
+   "text": "YOUR PLANS Upper Lower, Full body",
+   "acts": []
+  },
+  {
+   "el": "h3.dsec",
+   "text": "RECOVERY",
+   "acts": []
+  },
+  {
+   "el": "div.card.mucard",
+   "text": "Recovery Details Drag to turn Front Back Just trained Recovering Ready",
+   "acts": [
+    "m3side:0",
+    "m3side:180",
+    "muopen"
+   ]
+  },
+  {
+   "el": "h3.dsec",
+   "text": "REPORTS Workout reports",
+   "acts": []
+  }
+ ],
+ "past day": [
+  {
+   "el": "div.hdr",
+   "text": "WORKOUT Wednesday Rest day · Upper tomorrow Today M 14 T 15 W 16 T 17 F 18 S 19 S 20",
+   "acts": [
+    "pgset",
+    "vd:2026-12-14",
+    "vd:2026-12-15",
+    "vd:2026-12-16",
+    "vd:2026-12-17",
+    "vd:2026-12-18",
+    "vd:2026-12-19",
+    "vd:2026-12-20",
+    "wkpn:-1",
+    "wkpn:1"
+   ]
+  },
+  {
+   "el": "h3.dsec",
+   "text": "TODAY",
+   "acts": []
+  },
+  {
+   "el": "div.nocv.whero",
+   "text": "CHOSEN WORKOUT 3 EXERCISES · 25 MIN UPPER START Bench press 3 × Lat pulldown 3 × Shoulder press 3 ×",
+   "acts": [
+    "wsel"
+   ]
+  },
+  {
+   "el": "div.card.wkst",
+   "text": "Different one? Upper Upper Lower Rest between sets 1:30",
+   "acts": [
+    "awsave"
+   ]
+  },
+  {
+   "el": "button.wlog",
+   "text": "Log a session For a workout you did without your phone",
+   "acts": []
+  },
+  {
+   "el": "h3.dsec",
+   "text": "YOUR PLANS Upper Lower",
+   "acts": []
+  },
+  {
+   "el": "h3.dsec",
+   "text": "RECOVERY",
+   "acts": []
+  },
+  {
+   "el": "div.card.mucard",
+   "text": "Recovery Details Drag to turn Front Back Just trained Recovering Ready",
+   "acts": [
+    "m3side:0",
+    "m3side:180",
+    "muopen"
+   ]
+  },
+  {
+   "el": "h3.dsec",
+   "text": "REPORTS Workout reports",
+   "acts": []
+  }
+ ],
+ "heavy user, sections open": [
+  {
+   "el": "div.hdr",
+   "text": "WORKOUT Thursday Upper today · 3 exercises 1 DAY STREAK M 14 T 15 W 16 T 17 F 18 S 19 S 20",
+   "acts": [
+    "pgset",
+    "stk",
+    "vd:2026-12-14",
+    "vd:2026-12-15",
+    "vd:2026-12-16",
+    "vd:2026-12-17",
+    "vd:2026-12-18",
+    "vd:2026-12-19",
+    "vd:2026-12-20",
+    "wkpn:-1",
+    "wkpn:1"
+   ]
+  },
+  {
+   "el": "h3.dsec",
+   "text": "TODAY",
+   "acts": []
+  },
+  {
+   "el": "div.nocv.whero",
+   "text": "TODAY’S WORKOUT 3 EXERCISES · 25 MIN UPPER START Bench press 3 × Lat pulldown 3 × Shoulder press 3 ×",
+   "acts": [
+    "wsel"
+   ]
+  },
+  {
+   "el": "div.card.wkst",
+   "text": "Different one? Upper Lower: Upper Upper Lower: Upper Upper Lower: Lower Full body: Full Rest between sets 1:30",
+   "acts": [
+    "awsave"
+   ]
+  },
+  {
+   "el": "button.wlog",
+   "text": "Log a session For a workout you did without your phone",
+   "acts": []
+  },
+  {
+   "el": "h3.dsec",
+   "text": "YOUR PLANS",
+   "acts": []
+  },
+  {
+   "el": "p.sm.wpi",
+   "text": "Your active plan has the tick. Tap a plan to edit it, swipe left to delete.",
+   "acts": []
+  },
+  {
+   "el": "div.sr",
+   "text": "Delete Upper Lower 2 days Active UPPER 3 exercises LOWER 3 exercises",
+   "acts": [
+    "delp:p1",
+    "editp:p1",
+    "use:p1"
+   ]
+  },
+  {
+   "el": "div.sr",
+   "text": "Delete Full body 1 days 3 per week FULL 1 exercise",
+   "acts": [
+    "delp:p2",
+    "editp:p2",
+    "use:p2"
+   ]
+  },
+  {
+   "el": "div.wnew",
+   "text": "New plan Paste a plan From an image",
+   "acts": [
+    "imp",
+    "impimg",
+    "newp"
+   ]
+  },
+  {
+   "el": "h3.dsec",
+   "text": "RECOVERY",
+   "acts": []
+  },
+  {
+   "el": "div.card.mucard",
+   "text": "Recovery Details Drag to turn Front Back Just trained Recovering Ready",
+   "acts": [
+    "m3side:0",
+    "m3side:180",
+    "muopen"
+   ]
+  },
+  {
+   "el": "h3.dsec",
+   "text": "REPORTS",
+   "acts": []
+  },
+  {
+   "el": "button.wlog.wprog",
+   "text": "Progress Strength, personal bests and workouts",
+   "acts": []
+  },
+  {
+   "el": "div.card",
+   "text": "WORKOUT REPORTS Your training each month, with your Wrapped. Dec December so far 0 workouts of 8 planned ›",
+   "acts": [
+    "wrm:2026-12"
+   ]
+  }
+ ],
+ "no plans, sections open": [
+  {
+   "el": "div.hdr",
+   "text": "WORKOUT Thursday No plan yet 0 DAY STREAK M 14 T 15 W 16 T 17 F 18 S 19 S 20",
+   "acts": [
+    "pgset",
+    "stk",
+    "vd:2026-12-14",
+    "vd:2026-12-15",
+    "vd:2026-12-16",
+    "vd:2026-12-17",
+    "vd:2026-12-18",
+    "vd:2026-12-19",
+    "vd:2026-12-20",
+    "wkpn:-1",
+    "wkpn:1"
+   ]
+  },
+  {
+   "el": "h3.dsec",
+   "text": "TODAY",
+   "acts": []
+  },
+  {
+   "el": "p.sm.wpi",
+   "text": "Start with a plan: build one, paste one you have, or add one from a picture a friend shared.",
+   "acts": []
+  },
+  {
+   "el": "div.wnew",
+   "text": "New plan Paste a plan From an image",
+   "acts": [
+    "imp",
+    "impimg",
+    "newp"
+   ]
+  },
+  {
+   "el": "button.wlog",
+   "text": "Log a session For a workout you did without your phone",
+   "acts": []
+  },
+  {
+   "el": "h3.dsec",
+   "text": "RECOVERY",
+   "acts": []
+  },
+  {
+   "el": "div.card.mucard",
+   "text": "Recovery Details Drag to turn Front Back Just trained Recovering Ready",
+   "acts": [
+    "m3side:0",
+    "m3side:180",
+    "muopen"
+   ]
+  },
+  {
+   "el": "h3.dsec",
+   "text": "REPORTS",
+   "acts": []
+  },
+  {
+   "el": "button.wlog.wprog",
+   "text": "Progress Strength, personal bests and workouts",
+   "acts": []
+  },
+  {
+   "el": "div.card",
+   "text": "WORKOUT REPORTS Your training each month, with your Wrapped. Dec December so far 0 workouts of 10 planned ›",
+   "acts": [
+    "wrm:2026-12"
+   ]
+  }
+ ]
+}

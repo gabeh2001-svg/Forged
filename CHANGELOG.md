@@ -8,6 +8,7 @@
 - Behind the scenes (Phase 2): one store for all saving; the maths for recovery, streaks, cycle, food targets, nutrients, scan scores and reminders moved into tested modules with the same answers as before. Restoring a backup or putting back a copy is safer.
 - Nutrients at a glance: the week first, only what's low or too high, the rest one tap away.
 - One way to log a drink: pick it, then the size; it counts towards water, caffeine and calories together.
+- Workout: with no plans yet, the page now has the proper layout, with New plan, Paste a plan and From an image right under Today (it used to show the old unstyled page).
 - Settings: "Back up my data" counts days properly (a backup last night no longer says "today").
 - Headers: on a past or future day the Today pill no longer covers the day's name (it says Today, and the title fits beside it). Diet's line under the day leaves out water until you've had some.
 - Small phones: Diet's summary stacks its figure above the macro bars instead of squeezing them.

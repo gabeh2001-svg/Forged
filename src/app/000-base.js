@@ -351,7 +351,7 @@ const TOUR=[
 /* tourShow(): an older copy, replaced later (removed in 2.0 Phase 7) */
 let RCOUNT=0; // counts full redraws (2.0 Phase 3)
 function render(){RCOUNT++;applyBg();syncCur();const a=$('#app');if(!S.user||!S.setup.done)a.innerHTML=onb();else a.innerHTML=hdr2()+({home,diet,plan:planner,timer})[tab]()+nav2();
- a.classList.toggle('dv',tab==='diet'&&!!S.user&&!!S.setup.done); // Diet's styles hang off this (was set by dietDress)
+ a.classList.toggle('dv',tab==='diet'&&!!S.user&&!!S.setup.done);a.classList.toggle('wv',tab==='plan'&&!D&&!!S.user&&!!S.setup.done); // Diet's styles hang off this (was set by dietDress)
  a.querySelectorAll('input[type=number]').forEach(i=>{const k=i.dataset.b||'',int=i.dataset.rt||/^(X\.(s|v|v1|v2|ro)|N\.(s|m|c)|W\.(rm|rs)|D\.(total|perWeek)|setup\.(freq|thr|k))$/.test(k);i.setAttribute('inputmode',int?'numeric':'decimal');if(int)i.setAttribute('pattern','[0-9]*')});
  tourShow()}
 addEventListener('resize',()=>{if(TU!=null)tourShow()});
@@ -591,7 +591,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!
  else if(a==='xedit'&&X.eq==='Cardio'){X.dur=X.v}
  else return;render()});
 /* ---------- v14: lighter header on Home/Timer, day progress and summaries ---------- */
-function hdr2(){const h=hdr();return(tab==='home'||tab==='timer')?h.replace(/<div class="wk">[\s\S]*?<\/div>/,''):tab==='diet'&&S.user&&S.setup&&S.setup.done?dietHdr(h):h}
+function hdr2(){const h=hdr();return(tab==='home'||tab==='timer')?h.replace(/<div class="wk">[\s\S]*?<\/div>/,''):tab==='diet'&&S.user&&S.setup&&S.setup.done?dietHdr(h):tab==='plan'&&!D&&S.user&&S.setup&&S.setup.done?workHdr(h):h}
 (()=>{const i=TOUR.findIndex(x=>x.q==='.hdr'),j=TOUR.findIndex(x=>x.q==='.hdr .wd2:not(.on)');if(i<0||j<0)return;const a=TOUR[i],b=TOUR[j];a.t='diet';b.t='diet';a.p='Tap a day to look back at what you hit, or ahead at what’s planned. Ticks mark winning days, when every goal was hit. The bolt counts the days in a row you’ve logged anything.';TOUR.splice(j,1);TOUR.splice(i,1);const k=TOUR.findIndex(x=>x.t==='diet');TOUR.splice(k,0,a,b)})();
 const C3={g:'var(--G)',a:'var(--A)',r:'var(--R)'},ACC='linear-gradient(90deg,color-mix(in srgb,var(--g1) 55%,#fff),#fff)';
 function ring(pct,col,inner){const c=2*Math.PI*21;return`<svg class="ring2" viewBox="0 0 50 50" aria-hidden="true"><circle cx="25" cy="25" r="21" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="5"/><circle cx="25" cy="25" r="21" fill="none" stroke="${col}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${(c*Math.min(1,pct)).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 25 25)"/>${inner||''}</svg>`}
@@ -614,7 +614,7 @@ function workPanel(){const t=today(),r=realToday(),d=dayWork(t),fd=!!(S.fd||{})[
  if(t===r)return`<div class="card dp"><div class="dph">${ring(p,'#fff',pctT(p))}<div><b>Today’s workout</b><div class="sm">${title}</div></div></div>${bar('Exercises done',c,n,'',ACC,1)}</div>`;
  return c?`<div class="card dp"><div class="dph">${ring(p,'var(--A)',IDOT)}<div><b>Part done</b><div class="sm">${title}: ${c} of ${n} exercises ticked off.</div></div></div>${bar('Exercises done',c,n,'',C3.a,1)}</div>`:`<div class="card dp"><div class="dph">${ring(1,'var(--R)',IX)}<div><b>Workout missed</b><div class="sm">${title} was planned but not done.</div></div></div></div>`}
 /* diet(): an older copy, replaced later (removed in 2.0 Phase 7) */
-function planner(){if(D)return builder();return`<h1>Workout</h1>${workPanel()}`+startCard()+planner0().replace('<h1>Workout plans</h1>','<h2 style="font-size:22px;margin:22px 2px 10px">Your plans</h2>')}
+/* planner(): now src/views/workout.js (2.0 Phase 7) */
 /* ---------- v15: saved meals, editable goals, Coming up, macros rings, goals ---------- */
 let GF=null,SMI=null;
 function sheet(h){let o=$('#sheet');if(!h){o&&o.remove();return}if(!o){o=document.createElement('div');o.id='sheet';document.body.appendChild(o)}o.innerHTML=`<div class="mwb" data-a="shx"></div><div class="card mwc" role="dialog">${h}</div>`}
@@ -739,7 +739,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!
  {t:'diet',q:'.card',pick:H('Body metrics'),h:'Body metrics',p:'Your scale readings stay saved until you change them. Log a new weight and Swell estimates the rest, shown in grey under each one.'},
  {t:'diet',q:'.eat',h:'Eating schedule',p:'Add your meal times. Swell nudges you on Home, and “Add reminders to my calendar” gets your phone to notify you.'},
  {t:'plan',q:'.wkst',h:'Today’s workout',p:'Tracks how many exercises you’ve done. On a past day it shows whether the workout was done, part done or missed.'},
- {t:'plan',q:'.card',pick:H('Start workout'),h:'Start any workout',p:'Pick a plan and day, then start the guided session. Set the rest between sets here. It’s saved with that day.'},
+ {t:'plan',q:'.wkst',h:'Start any workout',p:'Pick a different day under “Different one?”, then start it from the card above. Set the rest between sets here. It’s saved with that day.'},
  {t:'plan',q:'[data-a=newp]',h:'Your plans',p:'Build a plan with strength or cardio exercises and supersets. Tap the circle to make a plan active and it fills your week on Home. Tap a plan to edit it, swipe left to delete.'},
  {t:'plan',q:'[data-a=imp]',h:'Paste a plan',p:'Already have a plan written out? Paste it here and Swell builds it for you.'},
  {t:'timer',q:'[data-a=tal]',h:'Your turn',p:'Tap +1 set to count a set. Turn on auto-start rest and your rest timer begins on its own.',base:()=>(S.tal||{})[today()]||0,ok:b=>((S.tal||{})[today()]||0)>b},

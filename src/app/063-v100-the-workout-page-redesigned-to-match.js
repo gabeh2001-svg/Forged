@@ -49,34 +49,7 @@ function wkHeroFor(k){const [pi,di]=String(k||'').split('|'),p=(S.plans||[]).fin
  const done=isT?(S.checks&&S.checks[t]||[]).filter(Boolean).length:0;
  const ln=e=>`<div><span>${esc(e.n)}</span><span>${e.s?e.s+' × ':''}${esc(String(e.v||''))}${e.t&&/Time/i.test(e.t)?' s':''}</span></div>`;
  return`<div class="whero ${img?'':'nocv'}" style="${img?'':'height:250px'}">${img?`<img src="${img}" alt="">`:'<div class="wbg"></div>'}<span class="wlb">${isT?'Today’s workout':'Chosen workout'}</span>${done?`<span class="wprog"><i style="width:${Math.round(done/Math.max(1,ex.length)*100)}%"></i></span>`:''}<div class="whp"><div class="top"><div style="min-width:0"><span class="k">${ex.length} exercise${ex.length===1?'':'s'} · ${min} min${done?` · ${done} done`:''}</span><span class="n">${esc(d.name)}</span></div><button class="go" data-a="wsel">${done?'CARRY ON':'START'}</button></div><div class="ex">${ex.slice(0,3).map(ln).join('')}</div></div></div>`}
-function wkDress(){if(!S.nat||!NAT[S.nat]||tab!=='plan')return;const A=$('#app');if(!A||A.querySelector(':scope>.dsec'))return;
- const cards=[...A.querySelectorAll(':scope>.card')],h2=t=>c=>{const h=c.querySelector(':scope>h2');return h&&h.textContent.trim()===t};
- const st=cards.find(h2('Start workout'));if(!st)return;A.classList.add('wv');
- const lg=cards.find(h2('Did a workout without your phone?')),rp=cards.find(h2('Workout reports'));
- const t=today(),sel=st.querySelector('select[data-b="W.k"]'),k=sel&&sel.value;
- // header
- const H=A.querySelector(':scope>.hdr');if(H){const tl=H.querySelector('.tl');if(tl&&tl.firstChild&&tl.firstChild.nodeType===3)tl.firstChild.nodeValue=WK7[new Date(t+'T12:00').getDay()];
-  const row=H.querySelector('.row');if(row&&!H.querySelector('.hsub')){const L=row.firstElementChild,w=document.createElement('div');row.insertBefore(w,L);w.insertAdjacentHTML('afterbegin','<span class="deye">WORKOUT</span>');w.appendChild(L);
-   let line='';try{const d=dayWork(t);if(d)line=`${d.name} today · ${(d.ex||[]).length} exercises`;else{const n=nextSession();line=n?`Rest day · ${n.name} ${n.d===addDays(t,1)?'tomorrow':'on '+wkName(n.d)}`:'Rest day'}}catch(_){}
-   if(line)w.insertAdjacentHTML('beforeend',`<span class="hsub">${esc(line)}</span>`)}
-  const sb=H.querySelector('.stkb');if(sb&&!sb.querySelector('small')){const n=(sb.textContent||'').trim();sb.innerHTML=`<b>${esc(n)}</b><small>DAY STREAK</small>`}}
- // today's session up top, the switch and rest time under it
- st.classList.add('wkst');const hero=wkHeroFor(k);if(hero)st.insertAdjacentHTML('beforebegin',hero);
- const lab=st.querySelector(':scope>label');if(lab&&lab.firstChild&&lab.firstChild.nodeType===3)lab.firstChild.nodeValue='Different one?';try{const O=[...sel.options],pre=O.map(o=>o.textContent.split(': ')[0]);if(pre.every(x=>x===pre[0]))O.forEach(o=>{o.textContent=o.textContent.split(': ').slice(1).join(': ')||o.textContent})}catch(_){}
- const hs=[...st.querySelectorAll(':scope>h2')],rh=hs.find(h=>/timer|rest/i.test(h.textContent));
- if(rh&&!st.querySelector('.wrest')){const det=document.createElement('details');det.className='wrest';if(WKR.open)det.open=true;const rm=(st.querySelector('[data-b="W.rm"]')||{}).value||'0',rs=(st.querySelector('[data-b="W.rs"]')||{}).value||'0';
-  det.innerHTML=`<summary><span>Rest between sets</span><b>${+rm}:${String(+rs).padStart(2,'0')}</b></summary>`;let n=rh;const move=[];while(n){move.push(n);n=n.nextElementSibling}move.forEach(x=>det.appendChild(x));st.appendChild(det);det.addEventListener('toggle',()=>{WKR.open=det.open})}
- // log a session you did without the phone: one row
- if(lg&&!A.querySelector('.wlog')){lg.insertAdjacentHTML('beforebegin',`<button class="wlog" data-a="clopen">${ico('<path d="M3 12h18M6 8v8M18 8v8M3 10v4M21 10v4"/>')}<span><b>Log a session</b><small>For a workout you did without your phone</small></span></button>`);lg.remove()}
- // plans: a short line, and the three ways to add one as tiles
- const ph=A.querySelector(':scope>h2'),pp=ph&&ph.nextElementSibling&&ph.nextElementSibling.matches('p.sm')?ph.nextElementSibling:null;if(pp){pp.classList.add('wpi');pp.textContent='Your active plan has the tick. Tap a plan to edit it, swipe left to delete.'}
- const nb=A.querySelector(':scope>.btn.big[data-a=newp]');if(nb&&!A.querySelector('.wnew')){const has=a=>!!A.querySelector(`:scope>.btn.big[data-a=${a}]`);
-  nb.insertAdjacentHTML('beforebegin',`<div class="wnew"><button class="pri" data-a="newp">${ico('<path d="M12 5v14M5 12h14"/>')}New plan</button>${has('imp')?`<button data-a="imp">${ico('<rect x="6" y="4" width="12" height="16" rx="2"/><path d="M9 4h6v3H9z"/>')}Paste a plan</button>`:''}${has('impimg')?`<button data-a="impimg">${ico('<rect x="4" y="5" width="16" height="14" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="m5 17 5-5 4 4 2-2 3 3"/>')}From an image</button>`:''}</div>`)}
- // order, under headings
- const sec=x=>{const h=document.createElement('h3');h.className='dsec';h.textContent=x;return h};
- const heroEl=A.querySelector(':scope>.whero');if(heroEl)A.insertBefore(sec('Today'),heroEl);else A.insertBefore(sec('Today'),st);
- const firstPlan=A.querySelector(':scope>.sr')||A.querySelector(':scope>.wnew');if(firstPlan){const ref=pp||firstPlan;A.insertBefore(sec('Your plans'),ref)}
- if(rp){A.insertBefore(sec('Reports'),rp);if(!A.querySelector(':scope>.wprog'))rp.insertAdjacentHTML('beforebegin',`<button class="wlog wprog" data-a="achopen">${ico('<path d="M4 19h16M7 16l4-5 3 3 5-7"/>')}<span><b>Progress</b><small>Strength, personal bests and workouts</small></span></button>`)}} /* 2.0 Phase 5: the one Progress view */
-const WKR={open:false};
-{const _r=render;render=function(){const r=_r.apply(this,arguments);try{if(tab!=='plan')$('#app').classList.remove('wv');wkDress()}catch(e){}return r}}
+/* wkDress(): the page is built by src/views/workout.js (2.0 Phase 7) */ /* 2.0 Phase 5: the one Progress view */
+/* WKR moved to src/views/workout.js (2.0 Phase 7) */
+/* a render patch for Workout, now part of src/views/workout.js (2.0 Phase 7) */
 {const R=RELEASES.find(r=>r.v===APP_VER);if(R)R.items.push({i:'<path d="M3 12h18M6 8v8M18 8v8"/>',h:'A cleaner Workout page',p:'Today’s session up top with one Start button, your plans as cards, and rest times tucked into a single row.'})}

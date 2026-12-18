@@ -75,7 +75,7 @@ function muSum(M,n){const rec=Object.entries(M.m).filter(([,o])=>o.lv>0.05).sort
 function muCard(){const M=muLoad(),miss=muMissing(),rs=muSum(M,6);
  return`<div class="card mucard"><div class="mut"><h2>Recovery</h2><button data-a="muopen">Details</button></div>${muBody(M.m,1)}${muLegend()}<div class="musum">${rs||'<span>Everything’s ready</span>'}</div>
  ${miss.length?`<div class="munudge"><span>${miss.length===1?`Swell can’t tell what “${esc(miss[0].n)}” works.`:`${miss.length} exercises need their muscles picked.`}</span><button class="btn" data-a="mufix">Pick</button></div>`:''}</div>`}
-{const _r=render;render=function(){const r=_r.apply(this,arguments);try{if(tab==='plan'&&!D&&!$('#app .mucard')){const A=$('#app');const h=[...A.querySelectorAll(':scope>h3.dsec')].find(x=>x.textContent.trim()==='Reports');const html=`<h3 class="dsec">Recovery</h3>`+muCard();if(h)h.insertAdjacentHTML('beforebegin',html);else{const nav=A.querySelector(':scope>.nav');if(nav)nav.insertAdjacentHTML('beforebegin',html);else A.insertAdjacentHTML('beforeend',html)}}}catch(_){}return r}}
+/* (Recovery is placed by src/views/workout.js) (2.0 Phase 7) */
 NM.musc='Recovery';WIS.body='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.5" r="2"/><path d="M8 9l4-1 4 1-1 6h-6zM9 15l-1 6M15 15l1 6M8 9l-3 4M16 9l3 4"/></svg>';
 WDESC.musc=['Recovery','Which muscles are still recovering, and which are ready to train.','body','Training'];
 {const _wd=wd;wd=function(l){if(!l||l.id!=='musc')return _wd.apply(this,arguments);const M=muLoad(),rec=Object.entries(M.m).filter(([,o])=>o.lv>0.05).sort((a,b)=>b[1].lv-a[1].lv);

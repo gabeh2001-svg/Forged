@@ -647,7 +647,7 @@ window.addEventListener('click',e=>{const el=e.target.closest('[data-a=clopen],[
 // Workout tab: a small card to log one, and today's logged sessions
 function clCard(){const d=today(),L=(S.clog||{})[d]||[];
  return`<div class="card"><h2>Did a workout without your phone?</h2>${L.map((x,i)=>`<div class="clr"><span><b>${esc(x.act)}</b>, ${x.min} min${x.laps?`, ${x.laps} laps`:x.dist?`, ${x.dist} km`:''}<br><small>${esc(x.eff||'')}${x.k?` · about ${x.k} kcal`:''}</small></span><button class="glink" data-a="cldel" data-i="${i}">Remove</button></div>`).join('')}<button class="btn" data-a="clopen" style="width:100%;margin-top:${L.length?10:0}px">Log a session</button></div>`}
-{const _p=planner;planner=function(){const h=_p.apply(this,arguments);if(D)return h;return h.replace('<h2 style="font-size:22px;margin:22px 2px 10px">Your plans</h2>',clCard()+'<h2 style="font-size:22px;margin:22px 2px 10px">Your plans</h2>')}}
+/* a planner() wrapper, now part of src/views/workout.js (2.0 Phase 7) */
 
 /* --- 3. burned today, alongside calories on the Today card --- */
 /* (this diet() wrapper is now part of src/views/diet-build.js, 2.0 Phase 7) */

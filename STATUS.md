@@ -42,6 +42,8 @@ Last updated 17/12/2026. Live: 12 Dec release (v144). Pending: version 2.0 (Phas
 
 - Phase 7 step 4 (Settings): built in one place, `src/views/settings.js` (SETROWS table; switches drawn from the setting; an observer on the sheet's own list keeps a switch in step when its handler rewrites On/Off, and redraws for Light on widgets' three settings). Replaced the base sheet, 16 wrappers, setGroup and its sheet() hook, setDress with its page-wide MutationObserver, the v42 and v46 Light on widgets sheet() wrappers and every SETG edit (33 pieces). Pinned by golden `settingsx`; journeys `settings` and `setswitch`; taps `settings`. Fixed: backup age counts calendar days (last night's backup said "today"). Left: render patches 52, sheet() wrappers 12.
 
+- Phase 7 step 5 (Workout page): built in one place, `src/views/workout.js` (planner, workHdr via hdr2, the start card, plans, Recovery, Reports; `wv` set by render). Replaced the base planner, 2 wrappers, wkDress (v100) and its render patch, and v134's Recovery insertion. Pinned by golden `workoutx` (7 situations): identical for everyone with a plan. Fixed: with no plans, new people got the old unstyled page; now the same layout with a starting line and the New plan tiles under Today. Tour step Start any workout retargeted. Render patches left: 50.
+
 ## Next
 - Phase 4 rest: Diet drawn once as a view (29 layers today: mostly text edits into the page's HTML, so it goes card by card against the `diet` structure pin).
 - Phase 3 rest: the shared sheet, list row and fold pieces in `src/ui`, used as screens are rebuilt in Phases 4 to 6; the 6 remaining every-screen problems (cycle buttons wrap, food-goal chips wrap, two contrast).

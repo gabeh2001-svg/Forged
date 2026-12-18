@@ -29,17 +29,12 @@
    [
     "div",
     "card.wkst",
-    "Start workout"
+    "1:30"
    ],
    [
     "button",
     "wlog",
     "Log a session"
-   ],
-   [
-    "h2",
-    "",
-    ""
    ],
    [
     "h3",
@@ -59,21 +54,6 @@
    [
     "div",
     "wnew",
-    ""
-   ],
-   [
-    "button",
-    "big.btn.on",
-    ""
-   ],
-   [
-    "button",
-    "big.btn",
-    ""
-   ],
-   [
-    "button",
-    "big.btn",
     ""
    ],
    [
