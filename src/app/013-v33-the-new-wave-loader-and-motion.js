@@ -10,7 +10,7 @@
 #sheet .mwb,#wn .mwb,#req .mwb,#mw .mwb,#imp .mwb{animation:fxfade .3s var(--e-out) both}
 #sheet .mwc,#req .mwc,#mw .mwc,#imp .mwc,#wn .mwc{animation:fxrise .46s var(--e-spring) both}
 @keyframes fxfade{from{opacity:0}}@keyframes fxrise{from{opacity:0;transform:translateY(36px) scale(.98)}}
-.toast{animation:fxtoast .42s var(--e-spring) both}@keyframes fxtoast{from{opacity:0;transform:translateY(18px) scale(.96)}}
+
 .btn,.chip,.card[data-a],.nav button,.ck{transition:transform .22s var(--e-spring),background .2s,filter .2s}
 @media (prefers-reduced-motion:reduce){#ov,#ov .ringw{transition:none}#sheet .mwc,#req .mwc,#mw .mwc,#imp .mwc,#wn .mwc,.toast{animation:none}}`;document.head.appendChild(st);
  const w=document.querySelector('#ov .ringw');if(w)w.innerHTML=`<svg class="swl" viewBox="0 0 100 100" aria-label="Loading"><defs><clipPath id="cAP"><circle cx="50" cy="50" r="28.6"/></clipPath></defs>

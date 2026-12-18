@@ -8,8 +8,6 @@
 //   and falls back, and a short "over by" label. Feedback that's tied to the thing you touched is easier to read than an
 //   effect somewhere else on screen (Norman, The Design of Everyday Things: feedback must be immediate and local).
 (function(){const st=document.createElement('style');st.textContent=`
-.toast{color:#F3F1EC}
-html[data-look] .toast{background:rgba(16,16,16,.88)!important;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-color:rgba(255,255,255,.12)!important}
 .lqover{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%) scale(.9);z-index:3;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.92);color:#0b2a44;font-size:13px;font-weight:800;letter-spacing:.02em;white-space:nowrap;pointer-events:none;animation:lqov 1.6s cubic-bezier(.3,1.3,.5,1) forwards}
 @keyframes lqov{0%{opacity:0;transform:translate(-50%,-30%) scale(.8)}18%{opacity:1;transform:translate(-50%,-50%) scale(1)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-70%) scale(.96)}}`;document.head.appendChild(st)})();
 try{spillStop()}catch(_){}

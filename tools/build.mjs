@@ -20,7 +20,10 @@ else{console.error('Build failed: esbuild is needed to bundle src/lib');process.
 lib='/* ===== src/lib and src/store.js, bundled (2.0 Phase 2) ===== */\n'+lib;
 const libLines=lib.split('\n').length-1;
 const js=lib+files.map(f=>rd('src/app/'+f)).join('');
-const out=rd('src/shell/before.html')+js+rd('src/shell/after.html');
+// 2.0 Phase 3: the design tokens and shared styles (src/styles, in name order) go in the head, before the app's own
+const css=fs.readdirSync(path.join(root,'src/styles')).filter(f=>f.endsWith('.css')).sort().map(f=>rd('src/styles/'+f)).join('\n');
+const shell=rd('src/shell/before.html');if(!shell.includes('</head>'))fail('src/shell/before.html has no </head>');
+const out=shell.replace('</head>','<style id="sw-styles">\n'+css+'</style></head>')+js+rd('src/shell/after.html');
 const fail=m=>{console.error('Build failed: '+m);process.exit(1)};
 
 // 1. syntax

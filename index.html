@@ -218,6 +218,38 @@ input[type=range]{padding:0;height:30px}
 .scw img{width:100%;height:100%;object-fit:cover}
 .ln{position:absolute;left:0;right:0;height:3px;background:var(--g1);box-shadow:0 0 18px 6px var(--g1);animation:scan 1.3s ease-in-out infinite alternate}
 @keyframes scan{from{top:0}to{top:calc(100% - 3px)}}
+</style><style id="sw-styles">
+/* Swell design tokens (2.0 Phase 3). Every new or rebuilt screen uses these; older blocks move over area by area.
+   Research: one easing curve and short durations (150 to 250 ms) read as calm and responsive (Material motion,
+   "Easing and duration"; Apple HIG, Motion: brief and purposeful, from memory). Spacing on a 4-point grid and a small
+   type scale keep pages consistent. Reduce Motion is honoured everywhere (WCAG 2.2, 2.3.3 Animation from Interactions). */
+:root{
+ /* motion: one curve for everything; springs only for things you drag */
+ --sw-ease:cubic-bezier(.2,.8,.2,1);--sw-spring:cubic-bezier(.3,1.3,.5,1);
+ --sw-fast:150ms;--sw-dur:200ms;--sw-slow:250ms;
+ /* spacing, 4-point grid */
+ --sw-1:4px;--sw-2:8px;--sw-3:12px;--sw-4:16px;--sw-5:20px;--sw-6:24px;--sw-8:32px;
+ /* corners */
+ --sw-r-s:12px;--sw-r:18px;--sw-r-l:24px;--sw-pill:999px;
+ /* type */
+ --sw-fs-xs:12px;--sw-fs-s:13.5px;--sw-fs:15px;--sw-fs-m:17px;--sw-fs-l:22px;--sw-fs-xl:30px;
+ /* colour: text on Swell's dark glass, then the look's accent (set by each look) */
+ --sw-text:#F3F1EC;--sw-text-2:rgba(243,241,236,.78);--sw-text-3:rgba(243,241,236,.62);
+ --sw-line:rgba(255,255,255,.1);--sw-fill:rgba(255,255,255,.07);--sw-fill-2:rgba(255,255,255,.12);
+ --sw-accent:var(--ac,#8FE3FF);--sw-on-accent:var(--on-ac,#141412);
+ --sw-good:#7FD6A0;--sw-warn:#F2B84B;--sw-bad:#E5674F;
+ /* touch: at least 44 by 44 points (Apple HIG) */
+ --sw-touch:44px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:1ms!important;animation-iteration-count:1!important;transition-duration:1ms!important;scroll-behavior:auto!important}}
+/* one pill for messages and Undo, at the bottom, above the tab bar */
+.sw-pill{position:fixed;left:16px;right:16px;bottom:calc(96px + env(safe-area-inset-bottom,0px));max-width:520px;margin:0 auto;z-index:200;display:flex;align-items:center;gap:12px;min-height:48px;box-sizing:border-box;
+ padding:6px 6px 6px 18px;border-radius:var(--sw-pill);background:rgba(20,20,18,.94);color:var(--sw-text);box-shadow:0 12px 32px rgba(0,0,0,.4);font-size:14.5px;line-height:1.3;
+ animation:sw-pill-in var(--sw-dur) var(--sw-ease)}
+.sw-pill:not(.u){padding:12px 18px;justify-content:center;text-align:center}
+.sw-pill span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}.sw-pill.u span{white-space:nowrap}
+.sw-pill button{flex:none;min-height:36px;padding:8px 18px;border:0;border-radius:var(--sw-pill);background:var(--sw-text);color:#141412;font:inherit;font-weight:800;cursor:pointer}
+.sw-pill.out{animation:sw-pill-out var(--sw-dur) var(--sw-ease) forwards}
+@keyframes sw-pill-in{from{opacity:0;transform:translateY(12px)}}@keyframes sw-pill-out{to{opacity:0;transform:translateY(12px)}}
 </style></head>
 <body><div id="app"></div><div id="ov"><div><div class="ringw"><svg class="ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="6"/><circle cx="50" cy="50" r="45" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-dasharray="70 220"/></svg><svg class="arm" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="armg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset="1" stop-color="#fff" stop-opacity=".07"/></linearGradient></defs><path fill="url(#armg)" stroke="#fff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" d="M18 56 C26 48 44 48 54 56 L58 38 C56 34 57 22 64 20 C70 18 76 22 76 28 C76 33 73 36 70 37 L68 64 C68 70 64 73 58 73 L18 73"><animate attributeName="d" dur="1.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.45;.75;1" keySplines=".4 0 .2 1;0 0 1 1;.4 0 .2 1" values="M18 56 C26 48 44 48 54 56 L58 38 C56 34 57 22 64 20 C70 18 76 22 76 28 C76 33 73 36 70 37 L68 64 C68 70 64 73 58 73 L18 73;M18 56 C24 37 47 35 54 56 L58 38 C56 34 57 22 64 20 C70 18 76 22 76 28 C76 33 73 36 70 37 L68 64 C68 70 64 73 58 73 L18 73;M18 56 C24 37 47 35 54 56 L58 38 C56 34 57 22 64 20 C70 18 76 22 76 28 C76 33 73 36 70 37 L68 64 C68 70 64 73 58 73 L18 73;M18 56 C26 48 44 48 54 56 L58 38 C56 34 57 22 64 20 C70 18 76 22 76 28 C76 33 73 36 70 37 L68 64 C68 70 64 73 58 73 L18 73"/></path><path d="M63 27 C66 25.5 70 25.5 73 27.5" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".7"/><path fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="30" stroke-dashoffset="30" d="M27 55 C32 52 37 53 42 51 C46 49.5 48 51 51 50"><animate attributeName="d" dur="1.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.45;.75;1" keySplines=".4 0 .2 1;0 0 1 1;.4 0 .2 1" values="M27 55 C32 52 37 53 42 51 C46 49.5 48 51 51 50;M26 53 C31 46 37 47 42 44 C46 42 48 44 51 43;M26 53 C31 46 37 47 42 44 C46 42 48 44 51 43;M27 55 C32 52 37 53 42 51 C46 49.5 48 51 51 50"/><animate attributeName="stroke-dashoffset" dur="1.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.45;.75;1" keySplines=".4 0 .2 1;0 0 1 1;.4 0 .2 1" values="30;0;0;30"/></path><path fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="8" stroke-dashoffset="8" d="M37 52.5 C38 54 40 55 42 55"><animate attributeName="d" dur="1.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.45;.75;1" keySplines=".4 0 .2 1;0 0 1 1;.4 0 .2 1" values="M37 52.5 C38 54 40 55 42 55;M37 46 C38 48.5 40 50 42 50.5;M37 46 C38 48.5 40 50 42 50.5;M37 52.5 C38 54 40 55 42 55"/><animate attributeName="stroke-dashoffset" dur="1.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;.75;1" keySplines=".4 0 .2 1;0 0 1 1;.4 0 .2 1" values="8;0;0;8"/></path></svg></div><div id="q"></div></div></div>
 <script>/* v145: copy of this phone's Swell storage before any code below can change it, for the before-update snapshot */window.__LS0=(function(){var o={};try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);o[k]=localStorage.getItem(k)}}catch(e){}return o})();</script>
@@ -256,6 +288,7 @@ var SWL = (() => {
     recovery: () => recovery_exports,
     reminders: () => reminders_exports,
     streaks: () => streaks_exports,
+    ui: () => ui_exports,
     units: () => units_exports
   });
 
@@ -303,12 +336,12 @@ var SWL = (() => {
       } catch (_) {
         return { r: "same", n: 0 };
       }
-      let cur = null;
+      let cur2 = null;
       try {
-        cur = ls.getItem(KEY);
+        cur2 = ls.getItem(KEY);
       } catch (_) {
       }
-      if (cur === j) return { r: "same", n: j.length };
+      if (cur2 === j) return { r: "same", n: j.length };
       try {
         ls.setItem(KEY, j);
         return { r: "saved", n: j.length };
@@ -687,13 +720,13 @@ var SWL = (() => {
   function now(c, d, pmsL = pmsLen(c)) {
     const st = stats(c), P = st.P.filter((x) => x.s <= d);
     if (!P.length) return null;
-    const cur = P[P.length - 1], day2 = dd(cur.s, d) + 1, over = day2 > st.len && day2 <= st.len + 30, next = over ? addDays(cur.s, st.len) : addDays(cur.s, st.len * Math.max(1, Math.ceil(day2 / st.len))), ov = addDays(next, -14);
-    const inP = cur.e ? d <= cur.e : day2 <= Math.max(st.pl, 1), ongoing = !cur.e && day2 <= 10, ovd = dd(d, ov), toNext = dd(d, next);
+    const cur2 = P[P.length - 1], day2 = dd(cur2.s, d) + 1, over = day2 > st.len && day2 <= st.len + 30, next = over ? addDays(cur2.s, st.len) : addDays(cur2.s, st.len * Math.max(1, Math.ceil(day2 / st.len))), ov = addDays(next, -14);
+    const inP = cur2.e ? d <= cur2.e : day2 <= Math.max(st.pl, 1), ongoing = !cur2.e && day2 <= 10, ovd = dd(d, ov), toNext = dd(d, next);
     let ph = inP || ongoing && day2 <= st.pl ? "period" : Math.abs(ovd) <= 1 ? "ovulation" : ovd > 1 ? "follicular" : "luteal";
     if (day2 > st.len + 3) ph = "late";
     if (ph === "luteal") ph = toNext >= 0 && toNext <= pmsL ? "pms" : "luteal";
     if (over && !inP && !(ongoing && day2 <= st.pl)) ph = day2 > st.len + 3 ? "late" : "pms";
-    return { day: day2, next, ov, ph, cur, st, toNext, ongoing: !cur.e };
+    return { day: day2, next, ov, ph, cur: cur2, st, toNext, ongoing: !cur2.e };
   }
   function phaseOf(c, d, today, pmsL = pmsLen(c)) {
     const st = stats(c), n = now(c, today, pmsL), len = st.len || 28, pl = st.pl || 5, S0 = st.P.map((x) => x.s);
@@ -1538,10 +1571,86 @@ var SWL = (() => {
     }
     return R;
   }
+
+  // src/ui/index.js
+  var ui_exports = {};
+  __export(ui_exports, {
+    feedback: () => feedback_exports,
+    motion: () => motion_exports
+  });
+
+  // src/ui/feedback.js
+  var feedback_exports = {};
+  __export(feedback_exports, {
+    clear: () => clear,
+    message: () => message,
+    undo: () => undo
+  });
+  var cur = null;
+  var kill = () => {
+    if (cur) {
+      const c = cur;
+      cur = null;
+      clearTimeout(c._t);
+      c.classList.add("out");
+      setTimeout(() => c.remove(), 260);
+    }
+  };
+  function pill(msg, undoFn, ms) {
+    if (typeof document === "undefined") return;
+    kill();
+    const t = document.createElement("div");
+    t.className = "sw-pill" + (undoFn ? " u" : "");
+    t.setAttribute("role", "status");
+    t.setAttribute("aria-live", "polite");
+    const s = document.createElement("span");
+    s.textContent = msg;
+    t.appendChild(s);
+    if (undoFn) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = "Undo";
+      b.onclick = () => {
+        kill();
+        undoFn();
+      };
+      t.appendChild(b);
+    }
+    document.body.appendChild(t);
+    cur = t;
+    t._t = setTimeout(() => {
+      if (cur === t) kill();
+    }, ms);
+    return t;
+  }
+  var message = (m) => pill(String(m || ""), null, 3400);
+  var undo = (m, fn) => pill(String(m || ""), fn, 5500);
+  var clear = kill;
+
+  // src/ui/motion.js
+  var motion_exports = {};
+  __export(motion_exports, {
+    install: () => install,
+    reduced: () => reduced
+  });
+  var reduced = () => typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function install() {
+    if (typeof Element === "undefined" || Element.prototype.animate.__sw) return;
+    const a = Element.prototype.animate;
+    const f = function(k, o) {
+      if (reduced()) {
+        o = typeof o === "number" ? 1 : Object.assign({}, o || {}, { duration: 1, delay: 0, iterations: 1 });
+      }
+      return a.call(this, k, o);
+    };
+    f.__sw = 1;
+    Element.prototype.animate = f;
+  }
   return __toCommonJS(index_exports);
 })();
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+SWL.ui.motion.install(); // code animations honour Reduce Motion (src/ui/motion.js)
 // all reading and saving goes through the store (src/store.js, 2.0 Phase 2)
 const STORE=SWL.createStore((()=>{try{return localStorage}catch(_){return null}})()),KEY=SWL.KEY;
 let S=STORE.load();
@@ -2018,7 +2127,8 @@ function home(){S.lay=(S.lay||[{id:'next',w:2,h:1},{id:'bring',w:1,h:1},{id:'mac
 function mwr(){let o=$('#mw');if(!MW){o&&o.remove();return}if(!o){o=document.createElement('div');o.id='mw';document.body.appendChild(o)}
  const op=S.plans.flatMap(p=>p.days.map((d,i)=>[p.id+'|'+i,`${p.name}: ${d.name}`]));if(!W.k)W.k=defK();
  o.innerHTML=`<div class="mwb" data-a="mwx"></div><div class="card mwc" role="dialog" aria-label="Start workout"><h2>Start workout</h2>${op.length?`<label>Which workout and day?<select data-b="W.k">${op.map(x=>`<option value="${x[0]}" ${x[0]===W.k?'selected':''}>${esc(x[1])}</option>`).join('')}</select></label><button class="mopt" data-a="awgo"><b>Guided workout</b><span>Step by step: where to go, what to load, every set and every rest, timed for you.</span></button><button class="mopt" data-a="solo"><b>Solo workout</b><span>Your exercise checklist and timers. You run the session your way.</span></button>`:'<p>You need a plan first. Build one in the Workout tab.</p>'}<button class="btn big" data-a="mwx">Cancel</button></div>`}
-function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),3400)}
+// one pill for messages and Undo: src/ui/feedback.js (2.0 Phase 3)
+function toast(m){SWL.ui.feedback.message(m)}
 function diet(){return diet0()+eatCard()}
 function eatCard(){const L=(S.eat=S.eat||[]).map((x,i)=>({...x,i})).sort((a,b)=>a.t<b.t?-1:1);
  return`<div class="card eat"><h2>Eating schedule</h2><p class="sm">Optional. Set your meal times and Swell nudges you on Home. Add them to your phone’s calendar to get notifications even when the app is closed.</p>${L.map(x=>`<div class="sr"><div class="del" data-a="dele" data-i="${x.i}">Delete</div><div class="in" style="display:flex;justify-content:space-between;align-items:center"><b>${esc(x.n)}</b><span style="font-size:22px;font-weight:700;font-variant-numeric:tabular-nums">${x.t}</span></div></div>`).join('')}<div class="row"><label>Meal<input placeholder="e.g. Lunch" data-b="E.n" value="${esc(E.n)}"></label><label>Time<input type="time" data-b="E.t" value="${esc(E.t||'12:30')}"></label></div><button class="btn" data-a="adde">Add meal time</button><label style="margin-top:14px">End-of-day reminder to log your food<input type="time" data-b="S.eodT" value="${esc(S.eodT||'21:00')}"></label><button class="btn big on" data-a="ics">Add reminders to my calendar</button></div>`}
@@ -3112,7 +3222,7 @@ setInterval(()=>{if(S.npAsked||!S.user||!S.setup.done||!isStandalone()||pushStat
 #sheet .mwb,#wn .mwb,#req .mwb,#mw .mwb,#imp .mwb{animation:fxfade .3s var(--e-out) both}
 #sheet .mwc,#req .mwc,#mw .mwc,#imp .mwc,#wn .mwc{animation:fxrise .46s var(--e-spring) both}
 @keyframes fxfade{from{opacity:0}}@keyframes fxrise{from{opacity:0;transform:translateY(36px) scale(.98)}}
-.toast{animation:fxtoast .42s var(--e-spring) both}@keyframes fxtoast{from{opacity:0;transform:translateY(18px) scale(.96)}}
+
 .btn,.chip,.card[data-a],.nav button,.ck{transition:transform .22s var(--e-spring),background .2s,filter .2s}
 @media (prefers-reduced-motion:reduce){#ov,#ov .ringw{transition:none}#sheet .mwc,#req .mwc,#mw .mwc,#imp .mwc,#wn .mwc,.toast{animation:none}}`;document.head.appendChild(st);
  const w=document.querySelector('#ov .ringw');if(w)w.innerHTML=`<svg class="swl" viewBox="0 0 100 100" aria-label="Loading"><defs><clipPath id="cAP"><circle cx="50" cy="50" r="28.6"/></clipPath></defs>
@@ -3518,9 +3628,7 @@ body.spon .sbar{opacity:0}
 .wdsnap b{position:absolute;right:10px;top:8px;font-size:12px;font-weight:700;color:#fff;background:rgba(0,0,0,.4);padding:3px 8px;border-radius:999px}
 .sr .in{touch-action:pan-y}
 .btn.dng{color:#ff8a8a;border-color:rgba(255,120,120,.35)}
-.glink.dng{color:#ff8a8a}
-.toast.tu2{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 8px 6px 16px}
-.tu2 button{background:none;border:0;color:#fff;font:inherit;font-weight:700;padding:10px 12px;min-height:44px;cursor:pointer}`;document.head.appendChild(st);
+.glink.dng{color:#ff8a8a}`;document.head.appendChild(st);
  const b=document.createElement('div');b.className='sbar';b.setAttribute('aria-hidden','true');document.body.appendChild(b);
  requestAnimationFrame(()=>{if(b.getBoundingClientRect().height>0)b.classList.add('on')})})();
 /* widgets: lift, a dashed slot shows where it will land, the others glide out of the way */
@@ -3575,8 +3683,7 @@ function wdResize(e,w){const L=S.lay.find(l=>l.id===w.dataset.id);if(!L)return;c
 window.addEventListener('pointerdown',e=>{if(!ED||tab!=='home'||WDDRAG)return;const w=e.target.closest('#app .grid.edit .wd');if(!w||e.target.closest('.mn,[data-a=mn],button:not(.hd)'))return;
  e.stopImmediatePropagation();e.preventDefault();if(e.target.closest('.hd'))wdResize(e,w);else wdDrag(e,w)},true);
 /* delete anything, with an undo */
-function toastUndo(msg,fn){document.querySelectorAll('.toast.tu2').forEach(t=>t.remove());const t=document.createElement('div');t.className='toast tu2';t.innerHTML=`<span>${esc(msg)}</span><button type="button">Undo</button>`;
- t.querySelector('button').onclick=()=>{t.remove();try{fn();save();render();toast('Put back.')}catch(_){}};document.body.appendChild(t);setTimeout(()=>t.isConnected&&t.remove(),5500)}
+function toastUndo(msg,fn){SWL.ui.feedback.undo(msg,()=>{try{fn();save();render();toast('Put back.')}catch(_){}})}
 const UNDO={
  delp:i=>{const k=S.plans.findIndex(p=>p.id===i),p=S.plans[k],act=S.active;return p&&[`${p.name} deleted.`,()=>{S.plans.splice(k,0,p);S.active=act}]},
  delt:i=>{const k=+i,x=(S.timers||[])[k];return x&&[`${x.n||'Timer'} deleted.`,()=>{S.timers.splice(k,0,x)}]},
@@ -5339,7 +5446,7 @@ function spRun2(d,finish,rm){
 {const _r=render;render=function(){_r.apply(this,arguments);try{const tg=btTarget();document.querySelectorAll('svg.btl').forEach(svg=>{const id=svg.dataset.b,b=BT[id]||(BT[id]={lv:tg,v:0,tilt:0,tv:0,amp:.6,bub:[]});btPaint(svg,b,performance.now()/1000)})}catch(_){}}}
 // every caffeine log can be undone from its toast, like water
 {const _ca=cafAdd;cafAdd=function(x){const d=today(),nm=(S.meals&&S.meals[d]||[]).length;_ca.apply(this,arguments);const L=cafLog(d),e=L[L.length-1],tot=L.reduce((a,y)=>a+y.mg,0),lim=cafLim();
- document.querySelectorAll('.toast:not(.tu2)').forEach(t=>t.remove());
+ 
  toastUndo(tot>lim?`${x.n} added. ${tot} mg today, over your ${lim} mg guide.`:`${x.n} added. ${tot} of ${lim} mg today.`,()=>{const L2=cafLog(d),i=L2.lastIndexOf(e);if(i>=0)L2.splice(i,1);
   const M=S.meals&&S.meals[d];if(M&&M.length>nm){const m=M.pop();if(m&&m.caf&&d===today())addTot({k:m.k,p:m.p,f:m.f,c:m.c},-1)}save();render();if(FS==='caf')fsr()})}}
 /* ===== v53: no more motion pop-up on every launch ===== */
@@ -5708,8 +5815,8 @@ body.hcompact .grid{gap:10px}body.hcompact .grid .wd{padding:12px;border-radius:
 // the weekly focus bar was added after each refresh, which pushed everything down for a frame; it's now part of the page itself
 {const _h=home;home=function(){const h=_h.apply(this,arguments);if(ED)return h;let fb='';try{fb=focusBar()}catch(_){}return fb?h.replace('<div class="grid ',fb+'<div class="grid '):h}}
 // one message at a time, so toasts never stack on top of each other
-{const _t=toast;toast=function(m){document.querySelectorAll('.toast').forEach(t=>t.remove());return _t.apply(this,arguments)}}
-{const _tu=toastUndo;toastUndo=function(){document.querySelectorAll('.toast:not(.tu2)').forEach(t=>t.remove());return _tu.apply(this,arguments)}}
+
+
 // totals are kept to one decimal place, so they never show as 45.9000001
 {const _a=addTot;addTot=function(x,s){_a.apply(this,arguments);const m=(S.macros||{})[today()];if(m)SZ.forEach(k=>{if(m[k]!=null)m[k]=Math.round(+m[k]*10)/10})}}
 try{Object.values(S.macros||{}).forEach(m=>SZ.forEach(k=>{if(m&&m[k]!=null&&String(m[k]).length>6)m[k]=Math.round(+m[k]*10)/10}))}catch(_){}
@@ -8359,8 +8466,6 @@ window.addEventListener('click',e=>{const el=e.target.closest('.eddock [data-a=e
 //   and falls back, and a short "over by" label. Feedback that's tied to the thing you touched is easier to read than an
 //   effect somewhere else on screen (Norman, The Design of Everyday Things: feedback must be immediate and local).
 (function(){const st=document.createElement('style');st.textContent=`
-.toast{color:#F3F1EC}
-html[data-look] .toast{background:rgba(16,16,16,.88)!important;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-color:rgba(255,255,255,.12)!important}
 .lqover{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%) scale(.9);z-index:3;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.92);color:#0b2a44;font-size:13px;font-weight:800;letter-spacing:.02em;white-space:nowrap;pointer-events:none;animation:lqov 1.6s cubic-bezier(.3,1.3,.5,1) forwards}
 @keyframes lqov{0%{opacity:0;transform:translate(-50%,-30%) scale(.8)}18%{opacity:1;transform:translate(-50%,-50%) scale(1)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-70%) scale(.96)}}`;document.head.appendChild(st)})();
 try{spillStop()}catch(_){}
@@ -11327,7 +11432,7 @@ window.addEventListener('click',e=>{const el=e.target.closest('[data-a=achopen]'
 //   the other.
 (function(){const st=document.createElement('style');st.textContent=`
 .nav{z-index:40}
-body:has(.toast) .fsc.on{transform:translateY(-62px)!important}
+body:has(.sw-pill) .fsc.on{transform:translateY(-62px)!important}
 .fsc{transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .25s}
 .dtiles{grid-template-columns:repeat(3,minmax(0,1fr))!important}.dtiles [data-a=rtgo],#sheet [data-a=rtgo],.rtentry{display:none!important}
 .pdb b.nf{display:none}
@@ -11472,9 +11577,6 @@ window.addEventListener('click',e=>{const el=e.target.closest('#aw [data-a=awach
 .okt svg{width:15px;height:15px}
 .btn,.chip,.mopt,.fopt button,.setl>button,.wgi .add{transition:scale .12s ease}
 .btn:active,.chip:active,.mopt:active,.fopt button:active,.setl>button:active{scale:.97}
-.toast.tu2{border-radius:999px!important;left:16px!important;right:16px!important;max-width:520px;margin:0 auto;padding:6px 6px 6px 18px!important;min-height:48px;box-sizing:border-box}
-.toast.tu2 span{font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.toast.tu2 button{border-radius:999px!important;background:#F3F1EC!important;color:#141412!important;font-weight:800!important;padding:9px 18px!important;border:0!important;flex:none}
 html[data-look] .cal .cday{min-height:120px}
 .cal .cday .mpc,.cal .cday .chipw,.cal .cday .mpadd{flex:none}
 .nuw{display:flex;flex-direction:column;height:100%;gap:4px;text-align:left;overflow:hidden}

@@ -10,3 +10,4 @@ export * as units from './units.js';
 export * as nutrition from './nutrition.js';
 export * as product from './product.js';
 export * as reminders from './reminders.js';
+export * as ui from '../ui/index.js';

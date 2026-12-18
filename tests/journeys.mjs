@@ -16,7 +16,7 @@ J.tabs=async({p})=>{for(const t of ['home','diet','plan','timer']){await p.evalu
 
 J.water=async({p})=>{const before=await p.evaluate(()=>+((S.water||{})[today()]||0));ok(await act(p,'wadd',null,'#app .wd[data-id=water]'),'no add button on the Water widget');await wait(300);
  const after=await p.evaluate(()=>+((S.water||{})[today()]||0));ok(after>before,`water didn't go up (${before} -> ${after})`);
- const undo=await p.evaluate(()=>{const t=document.querySelector('.toast.tu2 button');if(t){t.click();return true}return false});ok(undo,'no Undo pill after adding water');await wait(300);
+ const undo=await p.evaluate(()=>{const t=document.querySelector('.sw-pill.u button');if(t){t.click();return true}return false});ok(undo,'no Undo pill after adding water');await wait(300);
  ok(await p.evaluate(()=>+((S.water||{})[today()]||0))===before,'Undo didn’t take the water back off')};
 
 J.describe=async({p})=>{await p.evaluate(()=>{tab='diet';render()});await wait(300);

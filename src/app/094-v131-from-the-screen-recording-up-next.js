@@ -16,7 +16,7 @@
 //   the other.
 (function(){const st=document.createElement('style');st.textContent=`
 .nav{z-index:40}
-body:has(.toast) .fsc.on{transform:translateY(-62px)!important}
+body:has(.sw-pill) .fsc.on{transform:translateY(-62px)!important}
 .fsc{transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .25s}
 .dtiles{grid-template-columns:repeat(3,minmax(0,1fr))!important}.dtiles [data-a=rtgo],#sheet [data-a=rtgo],.rtentry{display:none!important}
 .pdb b.nf{display:none}

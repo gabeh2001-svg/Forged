@@ -1,5 +1,6 @@
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+SWL.ui.motion.install(); // code animations honour Reduce Motion (src/ui/motion.js)
 // all reading and saving goes through the store (src/store.js, 2.0 Phase 2)
 const STORE=SWL.createStore((()=>{try{return localStorage}catch(_){return null}})()),KEY=SWL.KEY;
 let S=STORE.load();
@@ -476,7 +477,8 @@ function home(){S.lay=(S.lay||[{id:'next',w:2,h:1},{id:'bring',w:1,h:1},{id:'mac
 function mwr(){let o=$('#mw');if(!MW){o&&o.remove();return}if(!o){o=document.createElement('div');o.id='mw';document.body.appendChild(o)}
  const op=S.plans.flatMap(p=>p.days.map((d,i)=>[p.id+'|'+i,`${p.name}: ${d.name}`]));if(!W.k)W.k=defK();
  o.innerHTML=`<div class="mwb" data-a="mwx"></div><div class="card mwc" role="dialog" aria-label="Start workout"><h2>Start workout</h2>${op.length?`<label>Which workout and day?<select data-b="W.k">${op.map(x=>`<option value="${x[0]}" ${x[0]===W.k?'selected':''}>${esc(x[1])}</option>`).join('')}</select></label><button class="mopt" data-a="awgo"><b>Guided workout</b><span>Step by step: where to go, what to load, every set and every rest, timed for you.</span></button><button class="mopt" data-a="solo"><b>Solo workout</b><span>Your exercise checklist and timers. You run the session your way.</span></button>`:'<p>You need a plan first. Build one in the Workout tab.</p>'}<button class="btn big" data-a="mwx">Cancel</button></div>`}
-function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),3400)}
+// one pill for messages and Undo: src/ui/feedback.js (2.0 Phase 3)
+function toast(m){SWL.ui.feedback.message(m)}
 function diet(){return diet0()+eatCard()}
 function eatCard(){const L=(S.eat=S.eat||[]).map((x,i)=>({...x,i})).sort((a,b)=>a.t<b.t?-1:1);
  return`<div class="card eat"><h2>Eating schedule</h2><p class="sm">Optional. Set your meal times and Swell nudges you on Home. Add them to your phone’s calendar to get notifications even when the app is closed.</p>${L.map(x=>`<div class="sr"><div class="del" data-a="dele" data-i="${x.i}">Delete</div><div class="in" style="display:flex;justify-content:space-between;align-items:center"><b>${esc(x.n)}</b><span style="font-size:22px;font-weight:700;font-variant-numeric:tabular-nums">${x.t}</span></div></div>`).join('')}<div class="row"><label>Meal<input placeholder="e.g. Lunch" data-b="E.n" value="${esc(E.n)}"></label><label>Time<input type="time" data-b="E.t" value="${esc(E.t||'12:30')}"></label></div><button class="btn" data-a="adde">Add meal time</button><label style="margin-top:14px">End-of-day reminder to log your food<input type="time" data-b="S.eodT" value="${esc(S.eodT||'21:00')}"></label><button class="btn big on" data-a="ics">Add reminders to my calendar</button></div>`}

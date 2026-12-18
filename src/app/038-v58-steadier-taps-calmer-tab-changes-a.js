@@ -28,8 +28,8 @@ body.hcompact .grid{gap:10px}body.hcompact .grid .wd{padding:12px;border-radius:
 // the weekly focus bar was added after each refresh, which pushed everything down for a frame; it's now part of the page itself
 {const _h=home;home=function(){const h=_h.apply(this,arguments);if(ED)return h;let fb='';try{fb=focusBar()}catch(_){}return fb?h.replace('<div class="grid ',fb+'<div class="grid '):h}}
 // one message at a time, so toasts never stack on top of each other
-{const _t=toast;toast=function(m){document.querySelectorAll('.toast').forEach(t=>t.remove());return _t.apply(this,arguments)}}
-{const _tu=toastUndo;toastUndo=function(){document.querySelectorAll('.toast:not(.tu2)').forEach(t=>t.remove());return _tu.apply(this,arguments)}}
+
+
 // totals are kept to one decimal place, so they never show as 45.9000001
 {const _a=addTot;addTot=function(x,s){_a.apply(this,arguments);const m=(S.macros||{})[today()];if(m)SZ.forEach(k=>{if(m[k]!=null)m[k]=Math.round(+m[k]*10)/10})}}
 try{Object.values(S.macros||{}).forEach(m=>SZ.forEach(k=>{if(m&&m[k]!=null&&String(m[k]).length>6)m[k]=Math.round(+m[k]*10)/10}))}catch(_){}

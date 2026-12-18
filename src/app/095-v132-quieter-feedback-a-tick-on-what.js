@@ -19,9 +19,6 @@
 .okt svg{width:15px;height:15px}
 .btn,.chip,.mopt,.fopt button,.setl>button,.wgi .add{transition:scale .12s ease}
 .btn:active,.chip:active,.mopt:active,.fopt button:active,.setl>button:active{scale:.97}
-.toast.tu2{border-radius:999px!important;left:16px!important;right:16px!important;max-width:520px;margin:0 auto;padding:6px 6px 6px 18px!important;min-height:48px;box-sizing:border-box}
-.toast.tu2 span{font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.toast.tu2 button{border-radius:999px!important;background:#F3F1EC!important;color:#141412!important;font-weight:800!important;padding:9px 18px!important;border:0!important;flex:none}
 html[data-look] .cal .cday{min-height:120px}
 .cal .cday .mpc,.cal .cday .chipw,.cal .cday .mpadd{flex:none}
 .nuw{display:flex;flex-direction:column;height:100%;gap:4px;text-align:left;overflow:hidden}

@@ -13,9 +13,7 @@ body.spon .sbar{opacity:0}
 .wdsnap b{position:absolute;right:10px;top:8px;font-size:12px;font-weight:700;color:#fff;background:rgba(0,0,0,.4);padding:3px 8px;border-radius:999px}
 .sr .in{touch-action:pan-y}
 .btn.dng{color:#ff8a8a;border-color:rgba(255,120,120,.35)}
-.glink.dng{color:#ff8a8a}
-.toast.tu2{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 8px 6px 16px}
-.tu2 button{background:none;border:0;color:#fff;font:inherit;font-weight:700;padding:10px 12px;min-height:44px;cursor:pointer}`;document.head.appendChild(st);
+.glink.dng{color:#ff8a8a}`;document.head.appendChild(st);
  const b=document.createElement('div');b.className='sbar';b.setAttribute('aria-hidden','true');document.body.appendChild(b);
  requestAnimationFrame(()=>{if(b.getBoundingClientRect().height>0)b.classList.add('on')})})();
 /* widgets: lift, a dashed slot shows where it will land, the others glide out of the way */
@@ -70,8 +68,7 @@ function wdResize(e,w){const L=S.lay.find(l=>l.id===w.dataset.id);if(!L)return;c
 window.addEventListener('pointerdown',e=>{if(!ED||tab!=='home'||WDDRAG)return;const w=e.target.closest('#app .grid.edit .wd');if(!w||e.target.closest('.mn,[data-a=mn],button:not(.hd)'))return;
  e.stopImmediatePropagation();e.preventDefault();if(e.target.closest('.hd'))wdResize(e,w);else wdDrag(e,w)},true);
 /* delete anything, with an undo */
-function toastUndo(msg,fn){document.querySelectorAll('.toast.tu2').forEach(t=>t.remove());const t=document.createElement('div');t.className='toast tu2';t.innerHTML=`<span>${esc(msg)}</span><button type="button">Undo</button>`;
- t.querySelector('button').onclick=()=>{t.remove();try{fn();save();render();toast('Put back.')}catch(_){}};document.body.appendChild(t);setTimeout(()=>t.isConnected&&t.remove(),5500)}
+function toastUndo(msg,fn){SWL.ui.feedback.undo(msg,()=>{try{fn();save();render();toast('Put back.')}catch(_){}})}
 const UNDO={
  delp:i=>{const k=S.plans.findIndex(p=>p.id===i),p=S.plans[k],act=S.active;return p&&[`${p.name} deleted.`,()=>{S.plans.splice(k,0,p);S.active=act}]},
  delt:i=>{const k=+i,x=(S.timers||[])[k];return x&&[`${x.n||'Timer'} deleted.`,()=>{S.timers.splice(k,0,x)}]},
