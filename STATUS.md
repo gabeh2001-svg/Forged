@@ -27,6 +27,8 @@ Last updated 17/12/2026. Live: 12 Dec release (v144). Pending: version 2.0 (Phas
 
 - Body performance (Phase 5): the idle sway stops 8 s after the last touch, so the body draws nothing while you look (journey `bodyidle`); a phone averaging over 28 ms a frame, or low on battery and not charging (where the phone reports it), switches to a light mode (lower resolution, no sway). Reduce Motion and no-WebGL fallbacks were already in place.
 
+- Workout page (Phase 5): one handler per tap passes; structure pinned (`tests/golden`, area `workout`); fixed "undefined per week" on plans without a weekly target.
+
 ## Next
 - Phase 4 rest: Diet drawn once as a view (29 layers today: mostly text edits into the page's HTML, so it goes card by card against the `diet` structure pin).
 - Phase 3 rest: the shared sheet, list row and fold pieces in `src/ui`, used as screens are rebuilt in Phases 4 to 6; the 6 remaining every-screen problems (cycle buttons wrap, food-goal chips wrap, two contrast).
