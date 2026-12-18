@@ -118,6 +118,9 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!
   setTimeout(()=>{clearInterval(tm);ov.classList.remove('on');S.plans.push(plan);if(!S.active)S.active=plan.id;D=null;save();render()},3600);return}}
  else if(a==='use'){S.active=i}
  else if(a==='delp'){S.plans=S.plans.filter(p=>p.id!==i);if(S.active===i)S.active=S.plans[0]?.id}
+ // not one of this handler's actions (2.0 Phase 3): it used to save and redraw the whole page anyway, so most taps drew
+ // the page twice (a flicker). Now it redraws only if no other handler did during this tap, for the few relying on it.
+ else{const n=RCOUNT;setTimeout(()=>{save();if(RCOUNT===n)render()},0);return}
  save();render()});
 
 /* ---------- v2: icons, widgets, colour scheme, editing ---------- */
@@ -411,7 +414,8 @@ function tourShow(){let o=$('#tour');if(TU==null||!S.user||!S.setup.done){o&&o.r
  el.scrollIntoView({block:'center'});const k=TU;
  requestAnimationFrame(()=>{if(TU!==k||tab!==s.t||!el.isConnected)return;const r=el.getBoundingClientRect(),pad=8,vh=innerHeight,top=Math.max(4,r.top-pad),h=Math.min(r.bottom+pad,vh-4)-top,below=r.top+r.height/2<vh/2;
   o.innerHTML=`<div class="tbk"></div><div class="tring" style="left:${r.left-pad}px;top:${top}px;width:${r.width+pad*2}px;height:${h}px"></div><div class="tcard" style="${below?`top:${Math.min(top+h+14,vh-250)}px`:`bottom:${Math.min(vh-top+14,vh-250)}px`}"><small>${TU+1} of ${TOUR.length}</small><h2>${s.h}</h2><p>${s.p}</p><div class="row"><button class="btn" data-a="tback" ${TU?'':'disabled'}>Back</button><button class="btn on" data-a="tnext">${TU===TOUR.length-1?'Finish':'Next'}</button><button class="btn" data-a="tskip2" style="margin-left:auto">Skip tour</button></div></div>`})}
-function render(){applyBg();syncCur();const a=$('#app');if(!S.user||!S.setup.done)a.innerHTML=onb();else a.innerHTML=hdr2()+({home,diet,plan:planner,timer})[tab]()+nav2();
+let RCOUNT=0; // counts full redraws (2.0 Phase 3)
+function render(){RCOUNT++;applyBg();syncCur();const a=$('#app');if(!S.user||!S.setup.done)a.innerHTML=onb();else a.innerHTML=hdr2()+({home,diet,plan:planner,timer})[tab]()+nav2();
  a.querySelectorAll('input[type=number]').forEach(i=>{const k=i.dataset.b||'',int=i.dataset.rt||/^(X\.(s|v|v1|v2|ro)|N\.(s|m|c)|W\.(rm|rs)|D\.(total|perWeek)|setup\.(freq|thr|k))$/.test(k);i.setAttribute('inputmode',int?'numeric':'decimal');if(int)i.setAttribute('pattern','[0-9]*')});
  tourShow()}
 addEventListener('resize',()=>{if(TU!=null)tourShow()});

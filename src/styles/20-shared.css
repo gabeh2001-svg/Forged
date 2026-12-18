@@ -1,0 +1,10 @@
+/* Shared fixes on the new tokens (2.0 Phase 3) */
+/* words wrap neatly: no single word left alone on a heading's or paragraph's last line (CSS Text Level 4,
+   text-wrap: balance for headings, pretty for text; Safari 17.5+ and 26+, Chrome 114+ and 117+; older phones simply
+   wrap as before) */
+h1,h2,h3,.cyoffer h2,.motc h2{text-wrap:balance}
+p,.sm,small,.tx span,.tx b,li{text-wrap:pretty}
+/* light looks: the tab bar is dark glass like the widgets, so its labels stay readable (it took the light page colour) */
+html[data-ground="l"] #app .nav.nav{background:var(--grain,none),linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,0)),var(--cg)!important}
+/* tips are dark bubbles in every look, so their text is always light */
+.ftip,.ftip b{color:var(--sw-text)!important}.ftip p{color:var(--sw-text-2)!important}
