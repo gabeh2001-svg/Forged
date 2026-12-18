@@ -229,6 +229,10 @@ p,.sm,small,.tx span,.tx b,li{text-wrap:pretty}
 html[data-ground="l"] #app .nav.nav{background:var(--grain,none),linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,0)),var(--cg)!important}
 /* tips are dark bubbles in every look, so their text is always light */
 .ftip,.ftip b{color:var(--sw-text)!important}.ftip p{color:var(--sw-text-2)!important}
+/* buttons keep their words on one line; a row that doesn't fit moves the next button down instead (brief: buttons on
+   one line, rows balance when they wrap) */
+.cyb{display:flex;flex-wrap:wrap;gap:var(--sw-2)}.cyb .btn{flex:1 1 auto;white-space:nowrap;margin:0}
+.chips[style*="flex-wrap:wrap"] .chip{white-space:nowrap}
 
 /* Swell design tokens (2.0 Phase 3). Every new or rebuilt screen uses these; older blocks move over area by area.
    Research: one easing curve and short durations (150 to 250 ms) read as calm and responsive (Material motion,
@@ -13174,7 +13178,7 @@ setTimeout(()=>{try{xrLoad().catch(()=>{})}catch(_){}},2500);
 .dkb:focus-visible{outline:3px solid var(--sw-accent);outline-offset:2px}
 .dksz{grid-column:1/-1;display:flex;gap:var(--sw-2);flex-wrap:wrap;padding:var(--sw-1) 0 var(--sw-2)}
 .dksz button{flex:1 1 0;min-width:84px;min-height:var(--sw-touch);margin:0;border-radius:var(--sw-pill);border:0;background:var(--sw-accent);color:var(--sw-on-accent);font:inherit;font-weight:750;cursor:pointer}
-.dksz button small{display:block;font-weight:600;font-size:11px;opacity:.75}`;document.head.appendChild(st)})();
+.dksz button small{display:block;font-weight:650;font-size:11.5px;color:inherit!important;opacity:1}`;document.head.appendChild(st)})();
 let DKO=null;
 const DKGROUPS=[['Caffeine',[['coffee','Coffee','Shots, milk and size'],['tea','Tea','Black, green or matcha'],['energy','Energy drink','Cans and shots']]],
  ['Water and soft drinks',['water','sparkling','squash','juice','smoothie','cola','diet','lemonade','sports']],['Milk',['milk','oatm','hotchoc']],['Alcohol',['lager','wine','spirit']]];

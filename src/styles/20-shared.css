@@ -8,3 +8,7 @@ p,.sm,small,.tx span,.tx b,li{text-wrap:pretty}
 html[data-ground="l"] #app .nav.nav{background:var(--grain,none),linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,0)),var(--cg)!important}
 /* tips are dark bubbles in every look, so their text is always light */
 .ftip,.ftip b{color:var(--sw-text)!important}.ftip p{color:var(--sw-text-2)!important}
+/* buttons keep their words on one line; a row that doesn't fit moves the next button down instead (brief: buttons on
+   one line, rows balance when they wrap) */
+.cyb{display:flex;flex-wrap:wrap;gap:var(--sw-2)}.cyb .btn{flex:1 1 auto;white-space:nowrap;margin:0}
+.chips[style*="flex-wrap:wrap"] .chip{white-space:nowrap}

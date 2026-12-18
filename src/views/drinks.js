@@ -11,7 +11,7 @@
 .dkb:focus-visible{outline:3px solid var(--sw-accent);outline-offset:2px}
 .dksz{grid-column:1/-1;display:flex;gap:var(--sw-2);flex-wrap:wrap;padding:var(--sw-1) 0 var(--sw-2)}
 .dksz button{flex:1 1 0;min-width:84px;min-height:var(--sw-touch);margin:0;border-radius:var(--sw-pill);border:0;background:var(--sw-accent);color:var(--sw-on-accent);font:inherit;font-weight:750;cursor:pointer}
-.dksz button small{display:block;font-weight:600;font-size:11px;opacity:.75}`;document.head.appendChild(st)})();
+.dksz button small{display:block;font-weight:650;font-size:11.5px;color:inherit!important;opacity:1}`;document.head.appendChild(st)})();
 let DKO=null;
 const DKGROUPS=[['Caffeine',[['coffee','Coffee','Shots, milk and size'],['tea','Tea','Black, green or matcha'],['energy','Energy drink','Cans and shots']]],
  ['Water and soft drinks',['water','sparkling','squash','juice','smoothie','cola','diet','lemonade','sports']],['Milk',['milk','oatm','hotchoc']],['Alcohol',['lager','wine','spirit']]];
