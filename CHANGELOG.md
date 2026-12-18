@@ -8,6 +8,7 @@
 - Behind the scenes (Phase 2): one store for all saving; the maths for recovery, streaks, cycle, food targets, nutrients, scan scores and reminders moved into tested modules with the same answers as before. Restoring a backup or putting back a copy is safer.
 - Nutrients at a glance: the week first, only what's low or too high, the rest one tap away.
 - One way to log a drink: pick it, then the size; it counts towards water, caffeine and calories together.
+- Progress in one place: strength levels, personal bests, milestones and workouts, from the Workout page.
 - Logging something you have often takes three taps from Home; tap Amount for a different portion. The My foods card is folded into the Log sheet.
 - One box to log food: search what you've had or describe a meal in a sentence; the camera reads barcodes and suggests the label when there's no barcode.
 - Classic Swell is retired: anyone on it moves to Basalt (any look can be picked in Customise look).

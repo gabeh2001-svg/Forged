@@ -23,6 +23,8 @@ Last updated 17/12/2026. Live: 12 Dec release (v144). Pending: version 2.0 (Phas
 
 - Phase 4 measures: a usual food logs in 3 taps from Home (journey `threetaps`: Diet tab, Log box, the food; one tap logs one portion with Undo, Amount picks another). Every old way of logging goes through the one box (search, describe, camera for barcode or label, Drink, Eaten out, Type it in). Diet: one handler per tap passes; every-screen check clean; structure pinned in `tests/golden` (area `diet`). The My foods card is gone from Diet (its lists are in the Log sheet; recipes and saved meals keep their own cards).
 
+- Phase 5 so far: training maths in `src/lib/training.js` (progression, bests, estimated max, strength levels; same answers as before, 11 unit tests); the one Progress view (`src/views/progress.js`) replaces Achievements: totals, strength levels, personal bests sorted by estimated max, milestones and workouts, each showing five with the rest folded; reachable from Workout (Reports), Settings, the streak and the Home widget.
+
 ## Next
 - Phase 4 rest: Diet drawn once as a view (29 layers today: mostly text edits into the page's HTML, so it goes card by card against the `diet` structure pin).
 - Phase 3 rest: the shared sheet, list row and fold pieces in `src/ui`, used as screens are rebuilt in Phases 4 to 6; the 6 remaining every-screen problems (cycle buttons wrap, food-goal chips wrap, two contrast).

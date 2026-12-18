@@ -9,6 +9,7 @@ export const PLACES=[
  {id:'drinks',name:'Log a drink',tab:'diet',js:"drinkOpen('cola')"},
  {id:'logtyped',name:'Log: typed a meal',tab:'diet',js:"logOpen('two eggs on toast')"},
  {id:'workout',name:'Workout',tab:'plan'},
+ {id:'progress',name:'Progress',tab:'plan',act:'achopen'},
  {id:'timer',name:'Timer',tab:'timer'},
  {id:'settings',name:'Settings',tab:'home',act:'settings'},
  {id:'goals-food',name:'Work out my food goals',tab:'diet',act:'estopen'},

@@ -137,6 +137,11 @@ J.nutrients=async({p})=>{await p.evaluate(()=>{const t=today();S.meals=S.meals||
  ok(await p.evaluate(()=>MNV==='w'),'should open on 7 days');await p.evaluate(()=>document.querySelector('#app .mnc [data-a=mnmore]').click());await wait(200);
  ok(await p.evaluate(()=>document.querySelectorAll('#app .mnc .mnb').length===MNK.length),'Show all should list everything')};
 
+// the one Progress view: from Workout, totals, strength levels, bests sorted by estimated max, the rest folded
+J.progress=async({p})=>{await p.evaluate(()=>{S.pr={'bench press':{w:90,e1:105},'deadlift':{w:150,e1:175},'curl':{w:16,e1:20},'row':{w:60,e1:70},'press':{w:50,e1:60},'fly':{w:20,e1:24}};S.setup.w=80;tab='plan';render()});await wait(300);
+ ok(await act(p,'achopen',null,'#app'),'no Progress button on Workout');await wait(700);const r=await p.evaluate(()=>{const h=[...document.querySelectorAll('h1')].map(x=>x.textContent);const rows=[...document.querySelectorAll('.prg .card .row3 b')].map(x=>x.textContent);return{h,rows,lift:document.querySelectorAll('.prg .lift').length,more:!!document.querySelector('.prg details summary')}});
+ ok(r.h.includes('Progress'),'Progress view didn’t open');ok(r.lift===2,`expected bench and deadlift levels, saw ${r.lift}`);ok(r.rows[0]==='deadlift'||/deadlift/i.test(r.rows[0]),`strongest first, got ${r.rows[0]}`);ok(r.more,'six bests should fold after five')};
+
 // ---- runner
 const want=process.argv.slice(2);let pass=0,failN=0;const t0=Date.now();
 for(const [name,fn] of Object.entries(J)){if(want.length&&!want.includes(name))continue;const a=await open({seed:seedUser()});

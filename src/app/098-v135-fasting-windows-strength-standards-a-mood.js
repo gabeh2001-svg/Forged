@@ -84,8 +84,8 @@ function stSection(){const B=stBest(),bw=+S.setup.w||0,f=S.setup.sex==='f'?.65:1
  if(!L.length)return'<h3>Strength</h3><div class="card stg"><p class="sm" style="margin:0">Log weights and reps for bench, squat, deadlift, overhead press or barbell rows in a guided workout, and your estimated one-rep max and level show here.</p></div>';
  return`<h3>Strength</h3><div class="card stg">${L.map(([id,n,,,th])=>{const e1=B[id].e1,{lv,r,pos}=SWL.training.level(id,e1,bw,f<1);
   return`<div class="lift"><div class="t"><b>${n}</b><em>about ${fmtW(Math.round(e1))}${U()} for one rep</em></div>${bw?`<div class="scale"><i style="left:calc(${pos}% - 2px)"></i></div><div class="lv">${LVL.map((x,i)=>`<span style="${i===lv?'color:#F3F1EC;font-weight:800':''}">${x}</span>`).join('')}</div><small class="sm" style="display:block;margin-top:4px">${(Math.round(r*100)/100)} × your body weight</small>`:'<small class="sm">Add your weight in Body metrics to see your level.</small>'}</div>`}).join('')}
- <p class="sm" style="margin:10px 0 0">One-rep max is estimated from your best set (Epley formula, most accurate under 10 reps). Levels are a rough guide${S.setup.sex==='f'?', scaled for women':''}.</p></div>`}
-{const _a=FSX.ach;FSX.ach=function(){const h=_a.apply(this,arguments);try{return h.replace('<h3>Recent</h3>',stSection()+'<h3>Recent</h3>')}catch(_){return h}}}
+ <p class="sm" style="margin:10px 0 0">Levels are a rough guide from your estimated one-rep max${S.setup.sex==='f'?', scaled for women':''}.</p></div>`}
+// the strength section sits in the Progress view (src/views/progress.js)
 
 /* ---------- 3. mood and energy ---------- */
 const MDW=['Low','Meh','Okay','Good','Great'],ENW=['Drained','Tired','Okay','Good','Buzzing'],MDCOL=['#E5674F','#E9A04C','#E9C46A','#9AD38A','#7FD6A0'];

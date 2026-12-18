@@ -76,7 +76,7 @@ function wkDress(){if(!S.nat||!NAT[S.nat]||tab!=='plan')return;const A=$('#app')
  const sec=x=>{const h=document.createElement('h3');h.className='dsec';h.textContent=x;return h};
  const heroEl=A.querySelector(':scope>.whero');if(heroEl)A.insertBefore(sec('Today'),heroEl);else A.insertBefore(sec('Today'),st);
  const firstPlan=A.querySelector(':scope>.sr')||A.querySelector(':scope>.wnew');if(firstPlan){const ref=pp||firstPlan;A.insertBefore(sec('Your plans'),ref)}
- if(rp)A.insertBefore(sec('Reports'),rp)}
+ if(rp){A.insertBefore(sec('Reports'),rp);if(!A.querySelector(':scope>.wprog'))rp.insertAdjacentHTML('beforebegin',`<button class="wlog wprog" data-a="achopen">${ico('<path d="M4 19h16M7 16l4-5 3 3 5-7"/>')}<span><b>Progress</b><small>Strength, personal bests and workouts</small></span></button>`)}} /* 2.0 Phase 5: the one Progress view */
 const WKR={open:false};
 {const _r=render;render=function(){const r=_r.apply(this,arguments);try{if(tab!=='plan')$('#app').classList.remove('wv');wkDress()}catch(e){}return r}}
 {const R=RELEASES.find(r=>r.v===APP_VER);if(R)R.items.push({i:'<path d="M3 12h18M6 8v8M18 8v8"/>',h:'A cleaner Workout page',p:'Today’s session up top with one Start button, your plans as cards, and rest times tucked into a single row.'})}

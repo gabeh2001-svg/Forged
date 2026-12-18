@@ -9275,7 +9275,7 @@ function wkDress(){if(!S.nat||!NAT[S.nat]||tab!=='plan')return;const A=$('#app')
  const sec=x=>{const h=document.createElement('h3');h.className='dsec';h.textContent=x;return h};
  const heroEl=A.querySelector(':scope>.whero');if(heroEl)A.insertBefore(sec('Today'),heroEl);else A.insertBefore(sec('Today'),st);
  const firstPlan=A.querySelector(':scope>.sr')||A.querySelector(':scope>.wnew');if(firstPlan){const ref=pp||firstPlan;A.insertBefore(sec('Your plans'),ref)}
- if(rp)A.insertBefore(sec('Reports'),rp)}
+ if(rp){A.insertBefore(sec('Reports'),rp);if(!A.querySelector(':scope>.wprog'))rp.insertAdjacentHTML('beforebegin',`<button class="wlog wprog" data-a="achopen">${ico('<path d="M4 19h16M7 16l4-5 3 3 5-7"/>')}<span><b>Progress</b><small>Strength, personal bests and workouts</small></span></button>`)}} /* 2.0 Phase 5: the one Progress view */
 const WKR={open:false};
 {const _r=render;render=function(){const r=_r.apply(this,arguments);try{if(tab!=='plan')$('#app').classList.remove('wv');wkDress()}catch(e){}return r}}
 {const R=RELEASES.find(r=>r.v===APP_VER);if(R)R.items.push({i:'<path d="M3 12h18M6 8v8M18 8v8"/>',h:'A cleaner Workout page',p:'Today’s session up top with one Start button, your plans as cards, and rest times tucked into a single row.'})}
@@ -11573,17 +11573,11 @@ setTimeout(()=>{try{if(AW&&S.awp&&S.awp.d===realToday()){const A=awFromSave();if
 NM.ach='Achievements';
 const achName=k=>{for(const p of S.plans||[])for(const d of p.days||[])for(const e of d.ex||[])if(xKey(e)===k)return e.n||e.act;return k.replace(/^\w/,c=>c.toUpperCase())};
 const achDate=d=>new Date(d+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'});
-FSX.ach=function(){const W=S.wlog||[],done=Math.max(W.filter(x=>!x.early).length,Object.keys(S.fd||{}).length),wins=Object.keys(S.wins||{}).length,P=S.pr||{},L=S.prl||[];let st=0;try{st=stk2().n}catch(_){}
- const pb=Object.entries(P).filter(([k,v])=>v&&(v.w>0||v.r>0)).sort((a,b)=>achName(a[0]).localeCompare(achName(b[0])));
- return`<h1>Achievements</h1><div class="ach">
- <div class="tiles"><div class="tile"><b>${done}</b><span>workouts done</span></div><div class="tile"><b>${wins}</b><span>winning days</span></div><div class="tile"><b>${pb.length}</b><span>personal bests</span></div><div class="tile"><b>${st}</b><span>day streak</span></div></div>
- <h3>Recent</h3><div class="card">${L.length?L.slice(0,20).map(x=>`<div class="row3"><b>${esc(x.t)}</b><em>${achDate(x.d)}</em></div>`).join(''):'<p class="sm" style="margin:0">Beat a weight or a rep count in a guided workout, or win a week, and it shows up here.</p>'}</div>
- <h3>Personal bests</h3><div class="card">${pb.length?pb.map(([k,v])=>`<div class="row3"><span><b>${esc(achName(k))}</b><small>${[v.w>0?`Heaviest ${fmtW(v.w)}${U()}`:'',v.e1>0?`best set about ${fmtW(Math.round(v.e1))}${U()} for one rep`:'',v.r>0&&!(v.w>0)?`most reps ${v.r}`:''].filter(Boolean).join(' · ')}</small></span></div>`).join(''):'<p class="sm" style="margin:0">Log weights and reps in guided workouts and your bests are kept here.</p>'}</div>
- <h3>Workouts</h3><div class="card">${W.length?W.slice(0,15).map(x=>`<div class="row3"><span><b>${esc(x.n)}<span class="tag ${x.early?'early':'ok'}">${x.early?'Ended early':'Done'}</span></b><small>${x.done} of ${x.of} exercises</small></span><em>${achDate(x.d)}</em></div>`).join(''):'<p class="sm" style="margin:0">Finished and ended-early guided workouts are listed here.</p>'}</div></div>`};
+// the Achievements page is now the Progress view: src/views/progress.js (2.0 Phase 5)
 const ACHIC='<path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>';
-{const _ss=settingsSheet;settingsSheet=function(){const r=_ss.apply(this,arguments);try{const L=$('#sheet .setl');if(L&&!L.querySelector('[data-a=achopen]')){const rp=L.querySelector('[data-a=reports]');const h=`<button data-a="achopen">${ico(ACHIC)}<span>Achievements<small>Personal bests, winning days and workouts</small></span></button>`;
+{const _ss=settingsSheet;settingsSheet=function(){const r=_ss.apply(this,arguments);try{const L=$('#sheet .setl');if(L&&!L.querySelector('[data-a=achopen]')){const rp=L.querySelector('[data-a=reports]');const h=`<button data-a="achopen">${ico(ACHIC)}<span>Progress<small>Strength, personal bests and workouts</small></span></button>`;
   if(rp)rp.insertAdjacentHTML('beforebegin',h);else L.insertAdjacentHTML('beforeend',h);try{setDress()}catch(_){}}}catch(_){}return r}}
-{const _k=stkSheet;stkSheet=function(){const r=_k.apply(this,arguments);try{const c=$('#sheet .mwc');if(c&&!c.querySelector('[data-a=achopen]')){const b=c.querySelector('.btn.big');const h=`<button class="btn big" data-a="achopen" style="margin-top:10px">See your achievements</button>`;if(b)b.insertAdjacentHTML('beforebegin',h);else c.insertAdjacentHTML('beforeend',h)}}catch(_){}return r}}
+{const _k=stkSheet;stkSheet=function(){const r=_k.apply(this,arguments);try{const c=$('#sheet .mwc');if(c&&!c.querySelector('[data-a=achopen]')){const b=c.querySelector('.btn.big');const h=`<button class="btn big" data-a="achopen" style="margin-top:10px">See your progress</button>`;if(b)b.insertAdjacentHTML('beforebegin',h);else c.insertAdjacentHTML('beforeend',h)}}catch(_){}return r}}
 window.addEventListener('click',e=>{const el=e.target.closest('[data-a=achopen]');if(!el)return;e.stopImmediatePropagation();e.preventDefault();sheet(null);fsOpen('ach')},true);
 
 {const R=RELEASES.find(r=>r.v===APP_VER);if(R)R.items.push(
@@ -12144,8 +12138,8 @@ function stSection(){const B=stBest(),bw=+S.setup.w||0,f=S.setup.sex==='f'?.65:1
  if(!L.length)return'<h3>Strength</h3><div class="card stg"><p class="sm" style="margin:0">Log weights and reps for bench, squat, deadlift, overhead press or barbell rows in a guided workout, and your estimated one-rep max and level show here.</p></div>';
  return`<h3>Strength</h3><div class="card stg">${L.map(([id,n,,,th])=>{const e1=B[id].e1,{lv,r,pos}=SWL.training.level(id,e1,bw,f<1);
   return`<div class="lift"><div class="t"><b>${n}</b><em>about ${fmtW(Math.round(e1))}${U()} for one rep</em></div>${bw?`<div class="scale"><i style="left:calc(${pos}% - 2px)"></i></div><div class="lv">${LVL.map((x,i)=>`<span style="${i===lv?'color:#F3F1EC;font-weight:800':''}">${x}</span>`).join('')}</div><small class="sm" style="display:block;margin-top:4px">${(Math.round(r*100)/100)} × your body weight</small>`:'<small class="sm">Add your weight in Body metrics to see your level.</small>'}</div>`}).join('')}
- <p class="sm" style="margin:10px 0 0">One-rep max is estimated from your best set (Epley formula, most accurate under 10 reps). Levels are a rough guide${S.setup.sex==='f'?', scaled for women':''}.</p></div>`}
-{const _a=FSX.ach;FSX.ach=function(){const h=_a.apply(this,arguments);try{return h.replace('<h3>Recent</h3>',stSection()+'<h3>Recent</h3>')}catch(_){return h}}}
+ <p class="sm" style="margin:10px 0 0">Levels are a rough guide from your estimated one-rep max${S.setup.sex==='f'?', scaled for women':''}.</p></div>`}
+// the strength section sits in the Progress view (src/views/progress.js)
 
 /* ---------- 3. mood and energy ---------- */
 const MDW=['Low','Meh','Okay','Good','Great'],ENW=['Drained','Tired','Okay','Good','Buzzing'],MDCOL=['#E5674F','#E9A04C','#E9C46A','#9AD38A','#7FD6A0'];
@@ -13455,6 +13449,39 @@ try{const i=FULLTOUR.findIndex(x=>x.q==='.sctiles');if(i>=0)FULLTOUR.splice(i,1,
  const j=FULLTOUR.findIndex(x=>x.q==='.dsc'&&x.h==='Describe a meal');if(j>=0)FULLTOUR.splice(j,1)}catch(_){}
 try{const t=(typeof TIPS!=='undefined'?TIPS:[]).find(x=>x.id==='barcode');if(t){t.q='[data-a=lgcam]';t.h='Scan a barcode or label';t.p='The camera reads barcodes, and nutrition labels even with no signal.'}}catch(_){}
 {const r=RELEASES.find(x=>x.v===APP_VER);if(r)r.items.splice(0,0,{i:'<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/>',h:'One box to log food',p:'Search what you’ve had before, or describe a meal in a sentence. The camera reads barcodes and labels.',tour:[{t:'diet',q:'.lgbox',h:'Log food or drink',p:'Tap here to search or describe what you ate. The camera button scans a barcode or label.'}]})}
+/* ===== src/views/progress.js: one Progress view for training (2.0 Phase 5). Strength levels, estimated maxes,
+   personal bests, milestones and workouts in one place, from Workout, Settings, the streak and the Home widget.
+   Replaces the Achievements page (v130) and the strength section added to it (v135). =====
+   Research:
+   - Overview first: the four numbers, then each list's most useful few, the rest a tap away (NN/g, "Progressive
+     disclosure"); lists of label and value, never paragraphs (brief: facts that update are a list).
+   - Achievements stay quiet milestones, not badges to chase: extrinsic rewards can crowd out the enjoyment that keeps
+     people exercising (self-determination theory, Teixeira et al. 2012, Int J Behav Nutr Phys Act; owner's ethos).
+   - Personal bests sorted by estimated one-rep max make the strongest lifts easy to find; the estimate is labelled as
+     one (Epley, accurate up to about 10 reps). */
+(function(){const st=document.createElement('style');st.textContent=`
+.prg details{margin:0}.prg details>summary{list-style:none;cursor:pointer;min-height:var(--sw-touch);display:flex;align-items:center;color:var(--sw-accent);font-weight:700;font-size:var(--sw-fs-s);padding:var(--sw-2) 0 0}
+.prg details>summary::-webkit-details-marker{display:none}.prg details[open]>summary{display:none}
+.prg .row3 em{white-space:nowrap}`;document.head.appendChild(st)})();
+// a list showing its first n, the rest folded under "Show all"
+const prgList=(rows,n,empty)=>!rows.length?`<p class="sm" style="margin:0">${empty}</p>`:rows.slice(0,n).join('')+(rows.length>n?`<details><summary>Show all ${rows.length}</summary>${rows.slice(n).join('')}</details>`:'');
+function progressView(){const W=S.wlog||[],done=Math.max(W.filter(x=>!x.early).length,Object.keys(S.fd||{}).length),wins=Object.keys(S.wins||{}).length,P=S.pr||{},L=S.prl||[],u=U();let st=0;try{st=stk2().n}catch(_){}
+ const pb=Object.entries(P).filter(([k,v])=>v&&(v.w>0||v.r>0)).sort((a,b)=>(b[1].e1||0)-(a[1].e1||0)||achName(a[0]).localeCompare(achName(b[0])));
+ const pbRows=pb.map(([k,v])=>`<div class="row3"><span><b>${esc(achName(k))}</b><small>${v.w>0?`Heaviest ${fmtW(v.w)}${u}`:`Most reps ${v.r}`}</small></span><em>${v.e1>0?`about ${fmtW(Math.round(v.e1))}${u} for one`:''}</em></div>`);
+ const msRows=L.map(x=>`<div class="row3"><b>${esc(x.t)}</b><em>${achDate(x.d)}</em></div>`);
+ const wkRows=W.map(x=>`<div class="row3"><span><b>${esc(x.n)}<span class="tag ${x.early?'early':'ok'}">${x.early?'Ended early':'Done'}</span></b><small>${x.done} of ${x.of} exercises</small></span><em>${achDate(x.d)}</em></div>`);
+ let strength='';try{strength=stSection()}catch(_){}
+ return`<h1>Progress</h1><div class="ach prg">
+ <div class="tiles"><div class="tile"><b>${done}</b><span>workouts done</span></div><div class="tile"><b>${wins}</b><span>winning days</span></div><div class="tile"><b>${pb.length}</b><span>personal bests</span></div><div class="tile"><b>${st}</b><span>day streak</span></div></div>
+ ${strength}
+ <h3>Personal bests</h3><div class="card">${prgList(pbRows,5,'Log weights and reps in guided workouts and your bests are kept here.')}${pb.some(([,v])=>v.e1>0)?'<p class="sm" style="margin:10px 0 0">One-rep maxes are estimates from your best set (Epley formula, most accurate under 10 reps).</p>':''}</div>
+ <h3>Milestones</h3><div class="card">${prgList(msRows,5,'Beat a weight or a rep count in a guided workout, or win a week, and it shows up here.')}</div>
+ <h3>Workouts</h3><div class="card">${prgList(wkRows,5,'Finished and ended-early guided workouts are listed here.')}</div></div>`}
+FSX.ach=progressView;
+// the strength section no longer repeats the Epley note (it's under Personal bests)
+// names: it's Progress everywhere now
+try{if(typeof WDESC!=='undefined'&&WDESC.ach){WDESC.ach[0]='Progress';WDESC.ach[1]='Strength, personal bests, milestones and workouts.'}}catch(_){}
+{const r=RELEASES.find(x=>x.v===APP_VER);if(r)r.items.push({i:'<path d="M4 19h16M7 16l4-5 3 3 5-7"/>',h:'Progress, in one place',p:'Strength levels, personal bests, milestones and workouts together. Find it in Workout, under Reports.'})}
 /* ===== v84: the Claude preview is a test bench: no intro, tips or pop-ups, every feature switched on, demo data ===== */
 // The live site is unaffected (PREVIEW is false on netlify.app and localhost).
 if(PREVIEW){
