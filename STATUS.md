@@ -1,6 +1,6 @@
 # Swell status
 
-Last updated 17/12/2026. Live: 12 Dec release (v144). Pending: version 2.0 (Phases 0 and 1).
+Last updated 19/12/2026. Live: 12 Dec release (v144). Pending: version 2.0, all seven phases done and release-checked on `pending`; waiting for Gabe to say "send it".
 
 ## Built
 - Everything up to v144 is live (see CHANGELOG.md).
@@ -60,13 +60,12 @@ Last updated 17/12/2026. Live: 12 Dec release (v144). Pending: version 2.0 (Phas
 
 - Phase 7 step 13 (19/12): no wrappers left. `tools/hooks.mjs` turned the remaining 180 wrappers of 101 functions into steps on per-function lists (`hk(name,step)`, run by `hrun` around `F_0`; each step's next is fixed), in place, same order; one original that could never run removed. `awr` (guided workout, 11 steps) converted with its own state kept; `supDue` and `watOn` merged by hand. Checks: every golden record the same, motion logs identical, `tests/guided-compare.mjs` identical at every point of a session (only the live rest countdown's milliseconds differ). `node tools/hooks.mjs --check` in check.sh fails on any new load-time wrapper.
 
+- Release check for 2.0 (19/12): `bash tools/check.sh` passes (107 unit tests, 22 journeys, tour, taps on six pages, 0 dead overrides, 0 wrappers, slow network, quick screens). Full every-screen sweep: 408 screens over 4 layouts and the nature looks, 0 problems. Update test (`tests/update/run.sh`): data kept, Update waits while busy, one tap switches, opens offline, Put back works, no errors. Size 528 KB compressed (budget 560).
+
 ## Next
-- Phase 4 rest: Diet drawn once as a view (29 layers today: mostly text edits into the page's HTML, so it goes card by card against the `diet` structure pin).
-- Phase 3 rest: the shared sheet, list row and fold pieces in `src/ui`, used as screens are rebuilt in Phases 4 to 6; the 6 remaining every-screen problems (cycle buttons wrap, food-goal chips wrap, two contrast).
-- Phase 2 step 6: run `node tests/migrate/run.mjs` on the testers' backups when they arrive (Sarah, Mum, Gabe).
-- Publish Phase 0 when Gabe says "send it" (the new billing cycle starts 22/12).
-- Before Phase 1: testers send backups (Settings > Back up my data).
-- Then Phases 2 to 7 per the overhaul brief: store and logic, design system and Home, Diet (one Log sheet, drinks), Workout and Progress, everything else and one Reminders page, tidy and lighten.
+- Roll out 2.0 only when Gabe says "send it". Before then: check `/.netlify/functions/budget` (credits reset on the 22nd; don't roll out under about 15 left), set the RELEASES `date` to the rollout day, then merge `pending` to `main`. One publish, about 15 credits.
+- Run `node tests/migrate/run.mjs` on the testers' backups when they arrive (Sarah, Mum, Gabe).
+- After 2.0: WebKit tests once Playwright's browser download is allowed; known issues below.
 
 ## Decisions
 See CLAUDE.md, "Version 2.0 overhaul (decided 17/12/2026)".

@@ -1,6 +1,6 @@
 # Swell changelog
 
-## 2.0 (pending: Phases 0 and 1 of the overhaul)
+## 2.0 (pending, release-checked 19/12/2026; not yet live)
 - Behind the scenes: the app is now built from small source files, with automatic checks on every screen, layout and look, and tests of the main things people do. Nothing changes on screen.
 - Updates reach everyone the next time they open Swell. A small "A new version is ready · Update" line appears, never during a workout, a log, a Calm session or a scan.
 - Swell keeps a copy of your data on the phone before each update. Settings > Your data > Put back my data restores it.
@@ -22,6 +22,7 @@
 - Timer: rest timer first with sets inside it, Undo instead of Minus one, the new-timer form only when asked.
 - Sleep, Water, Caffeine: an empty week says so in one line. Sleep's top no longer repeats "not logged".
 - Settings: nothing cut off; Reminders and Tips together; Progress row gone (it's on Workout and Home).
+- Behind the scenes (Phase 7): every screen, Home widget, the guided workout and the page animations are now each built in one place instead of layers of patches, checked against the old build to behave and animate identically.
 - One Reminders page: every reminder in one place with when it next comes; Swell's own nudges capped at one a day (reminders you set always come). Settings row renamed Reminders.
 - Plans without a weekly target no longer say "undefined per week".
 - The recovery body rests when you're not touching it (kinder to the battery), and goes lighter on slower phones.
