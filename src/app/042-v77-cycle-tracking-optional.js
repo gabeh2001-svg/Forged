@@ -117,9 +117,7 @@ FSX.cyc=cycV;
  o.style.backgroundColor='#080b13';o.setAttribute('aria-label',NM[FS]||'');const top=o.scrollTop;o.innerHTML=`<div class="fsw"><div class="fsh"><button class="fsx" data-a="fsx" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>${FSX[FS]()}</div>`;o.scrollTop=top}}
 if(cycOn())NM.cyc='Cycle';
 WIS.drop2=WIS.drop2||'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16"/></svg>';
-{const _wd=wd;wd=function(l){if(!l||l.id!=='cyc')return _wd.apply(this,arguments);if(!cycOn())return'';cycTidy();const n=cycNow();
- if(l.w===1&&l.h===1)return`<div class="cyw">${wlab('drop2','Cycle')}<div><div class="big">${!n?'Start':n.ph==='period'?'Day '+n.day:n.toNext<0?Math.abs(n.toNext)+'d late':n.toNext+(n.toNext===1?' day':' days')}</div><span class="sm" style="margin:0">${!n?'Log your last period':n.ph==='period'?'of your period':n.toNext<0?'Period is late':'until your period'}</span></div></div>`;
- return`${wlab('drop2','Cycle')}<div class="cyw2">${cycRing(n)}<div><b style="font-size:17px">${esc(cycLine(n))}</b><p class="sm" style="margin:4px 0 0">${n?esc(CYPH[n.ph][0])+(n.ph!=='period'&&n.toNext>0?` · around ${cyFmt(n.next)}`:''):'Tap to set it up.'}</p></div></div>`}}
+/* a wd() layer: now a handler in src/views/widgets.js (2.0 Phase 7) */
 document.addEventListener('click',e=>{const w=e.target.closest('#app .grid:not(.edit) .wd');if(!w||ED||e.target.closest('button,input,a,[data-a]'))return;if(Date.now()-WTD>450)return;const id=w.dataset.id;if(FSX[id]){fsOpen(id)}});
 // offered once to people who said they're female, in Settings and as a card on Home, never as a pop-up
 /* a settingsSheet() wrapper, now a row in src/views/settings.js (2.0 Phase 7) */

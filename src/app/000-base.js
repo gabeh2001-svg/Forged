@@ -710,7 +710,7 @@ function gSave(){const F=GF,u=U(),T=F.type,need=(...k)=>k.every(x=>F[x]!==undefi
  else if(T==='Gain muscle'){if(!need('sv','amt'))return'Enter your current muscle and how much to gain.';Object.assign(G,{sv:+F.sv,tv:+F.sv+ +F.amt,name:F.name||`Gain ${F.amt}${u} of muscle`})}
  else{if(!need('ts'))return'Enter how many sessions to complete.';Object.assign(G,{focus:(F.focus||'').trim(),ts:+F.ts,name:F.name||`Develop my ${(F.focus||'physique').trim().toLowerCase()}`})}
  if(F.edit&&S.goal2&&S.goal2.type===T)G.sd=S.goal2.sd;S.goal2=G;return null}
-function wd(l){if(l.id==='next')return comingUp(l);if(l.id==='macros')return macroW(l);if(l.id==='goal')return goalW(l);return wd7(l)}
+/* a wd() layer: now a handler in src/views/widgets.js (2.0 Phase 7) */
 document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;const a=el.dataset.a,i=+el.dataset.i,t=today();
  if(a==='shx'){sheet(null);GF=null;return}
  else if(a==='editgoal'){const k=el.dataset.i;sheet(`<h2>Daily ${LBL[k][0].toLowerCase()} goal</h2><label>${LBL[k][0]} (${LBL[k][1]})<input type="number" id="gvin" value="${esc(S.setup[k]||'')}"></label><button class="btn big on" data-a="egsave" data-i="${k}">Save</button><button class="btn big" data-a="shx">Cancel</button>`);const n=$('#gvin');n&&(n.setAttribute('inputmode','numeric'),n.focus());return}

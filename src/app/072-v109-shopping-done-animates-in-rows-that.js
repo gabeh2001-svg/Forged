@@ -31,8 +31,7 @@ html[data-look] .wd[style*="grid-row:span 1"] .fpw .wi:first-of-type{margin-top:
 const RM2=()=>{try{return MRM()}catch(_){return matchMedia('(prefers-reduced-motion: reduce)').matches}};
 
 /* ---------- 2. shopping done: no tip line; spend if known, otherwise a plain line ---------- */
-{const _wd=wd;wd=function(l){let h=_wd.apply(this,arguments);if(!l||l.id!=='shop'||typeof h!=='string'||h.indexOf('shdone')<0)return h;
- return h.replace(/<span class="tips">([\s\S]*?)<\/span>/,(m,t)=>{const sp=(t.match(/^About [^.]+\./)||[''])[0];return`<span class="tips">${sp||'Everything’s ticked off.'}</span>`})}}
+/* a wd() layer: now a handler in src/views/widgets.js (2.0 Phase 7) */
 // on the list itself, once everything's got: an opt-in for ways to spend less
 {const _l=fpListTab;fpListTab=function(){let h=_l.apply(this,arguments);try{const st=fpCur(),I=fpItems(st);if(!I.n&&I.got.length)h+=`<div class="card shsave"><h2>Want to spend less next week?</h2><p class="sm" style="margin:0">A few ways to get the same food for less.</p><button class="btn" data-a="shsave">Show me</button></div>`}catch(_){}return h}}
 window.addEventListener('click',e=>{const el=e.target.closest('[data-a=shsave]');if(!el)return;e.stopImmediatePropagation();e.preventDefault();

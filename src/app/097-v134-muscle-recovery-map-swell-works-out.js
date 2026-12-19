@@ -78,12 +78,7 @@ function muCard(){const M=muLoad(),miss=muMissing(),rs=muSum(M,6);
 /* (Recovery is placed by src/views/workout.js) (2.0 Phase 7) */
 NM.musc='Recovery';WIS.body='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.5" r="2"/><path d="M8 9l4-1 4 1-1 6h-6zM9 15l-1 6M15 15l1 6M8 9l-3 4M16 9l3 4"/></svg>';
 WDESC.musc=['Recovery','Which muscles are still recovering, and which are ready to train.','body','Training'];
-{const _wd=wd;wd=function(l){if(!l||l.id!=='musc')return _wd.apply(this,arguments);const M=muLoad(),rec=Object.entries(M.m).filter(([,o])=>o.lv>0.05).sort((a,b)=>b[1].lv-a[1].lv);
- const ready=MSEC.filter(s=>!Object.entries(MUS).some(([k,v])=>v[1]===s&&(M.m[k]||{}).lv>0.05));const top=rec[0];
- const tx=`<div class="tx"><b>${top?esc(MUS[top[0]][0])+' recovering':'All ready'}</b><small>${top?`Ready ${muReady(top[1].ready)}${ready.length?` · Fresh: ${esc(ready.slice(0,3).join(', '))}`:''}`:'Nothing’s still recovering.'}</small></div>`;
- if(l.w===1&&l.h===1)return`<div class="muw" style="grid-template-columns:1fr">${wlab('body','Recovery')}<div class="mubody mu1">${muFig(BODYF,M.m)}${muFig(BODYB,M.m)}</div></div>`;
- if(l.h===1)return`<div class="muw">${muBody(M.m,0)}<div>${wlab('body','Recovery')}${tx}</div></div>`;
- return`<div class="muw big">${wlab('body','Recovery')}${muBody(M.m,0)}${tx}<div class="musum" style="margin-top:6px">${muSum(M,4)}</div></div>`}}
+/* a wd() layer: now a handler in src/views/widgets.js (2.0 Phase 7) */
 FSX.musc=function(){const M=muLoad(),miss=muMissing();
  return`<h1>Recovery</h1><div class="mupg"><div class="card">${muBody(M.m,1)}${muLegend()}</div>
  ${miss.length?`<div class="card"><h2>Pick muscles</h2><p class="sm" style="margin:0 0 8px">Swell couldn’t tell what these work. Pick the muscles once and the map gets them right.</p>${miss.map(e=>`<div class="row4" style="grid-template-columns:1fr auto"><b>${esc(e.n)}</b><button class="btn" data-a="mupick" data-i="${esc(xKey(e))}" style="margin:0;padding:7px 12px">Pick</button></div>`).join('')}</div>`:''}

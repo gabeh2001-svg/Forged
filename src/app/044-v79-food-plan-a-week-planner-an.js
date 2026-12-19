@@ -143,10 +143,7 @@ function fpCard(){const ws=fpWs(0),pl=fpDays(ws).filter(d=>fpOf(d).length).lengt
 /* --- widget --- */
 NM.shop='Shopping list';
 WIS.cart=WIS.cart||'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11h11L21 8H7"/><circle cx="9.5" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></svg>';
-{const _wd=wd;wd=function(l){if(!l||l.id!=='shop')return _wd.apply(this,arguments);try{fpRoll()}catch(_){}const st=SHD().stores.length?fpCur():null,I=st?fpItems(st,l.h===2?6:3):{open:[],n:0},sd=shopDay(),ws=fpWs(0),when=sd==null?'':new Date(ws+'T12:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}),pl=fpDays(ws).some(d=>fpOf(d).length);
- if(l.w===1&&l.h===1)return`<div class="fpw">${wlab('cart','Shopping')}<div class="big">${I.n?`${I.n} to get`:pl?'All got':'Upcoming shop'}</div><span class="sm" style="margin:0">${when?(ws===realToday()?'Shop day today':when):I.n?esc(st.n):'Plan your week'}</span></div>`;
- let last='';const rows=I.open.map(o=>{const a=aisleOf(o.x),hd=l.h===2&&a!==last?(last=a,`<div class="ai">${esc(AISN[a])}</div>`):'';return hd+`<div class="wi" data-wi="${o.i}"><button class="ck" data-a="fpwck" data-i="${o.i}" aria-label="Tick ${esc(o.x.n)}">${TK}</button><span>${+o.x.q>1?o.x.q+' × ':''}${esc(o.x.n)}</span></div>`}).join('');
- return`<div class="fpw">${wlab('cart',when?`Shop · ${when}`:'Shopping list')}${rows||`<p class="sm" style="margin:6px 0 0">${pl?'Everything’s in the trolley.':'Nothing on the list. Plan your week and it fills itself.'}</p>`}${I.n>I.open.length?`<span class="sm" style="margin:auto 0 0">and ${I.n-I.open.length} more</span>`:''}</div>`}}
+/* a wd() layer: now a handler in src/views/widgets.js (2.0 Phase 7) */
 // ticking on the widget: the item fades out and the rest slide up, without opening anything
 window.addEventListener('click',e=>{const el=e.target.closest('[data-a=fpwck]');if(!el)return;e.stopImmediatePropagation();e.preventDefault();const st=fpCur(),x=st.items[+el.dataset.i];if(!x)return;x.done=true;save();try{navigator.vibrate&&navigator.vibrate(6)}catch(_){}
  const row=el.closest('.wi'),box=el.closest('.fpw');row.classList.add('dn');const pre=new Map([...box.querySelectorAll('.wi')].map(r=>[r.dataset.wi,r.getBoundingClientRect().top]));

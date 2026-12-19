@@ -185,7 +185,7 @@ J.setswitch=async({p})=>{await p.evaluate(()=>settingsSheet());await wait(400);
   ok(before!==after,`${a} didn’t change: ${after}`);const v=await p.evaluate(k=>S[k],k);const on=after.startsWith('true');ok(inv?on===!v:on===(v!==false),`${a} shows ${on?'on':'off'} but the setting is ${v}`);
   ok(await p.evaluate(()=>document.querySelector('#sheet .setv>h2')?.textContent==='Settings'),`${a} left Settings`)}
  const u0=await p.evaluate(()=>U());await act(p,'setunit',null,'#sheet');await wait(300);ok(await p.evaluate(u0=>U()!==u0&&document.querySelector('#sheet [data-a=setunit] small').textContent===(U()==='lb'?'Pounds (lb)':'Kilograms (kg)'),u0),'units row didn’t switch')};
-for(const [name,fn] of Object.entries(J)){if(want.length&&!want.includes(name))continue;const a=await open({seed:seedUser()});
+for(const [name,fn] of Object.entries(J)){if(want.length&&!want.includes(name))continue;const a=await open({seed:name==='noclassic'?seedUser({nat:null}):seedUser()});
  try{await fn(a);ok(!a.errs.length,'errors on the page: '+a.errs.slice(0,3).join(' | '));pass++;console.log(`  pass  ${name}`)}
  catch(e){failN++;console.log(`  FAIL  ${name}: ${e.message}`);try{fs.mkdirSync(path.join(os.tmpdir(),'swell-fail'),{recursive:true});await a.p.screenshot({path:path.join(os.tmpdir(),'swell-fail',name+'.png')})}catch(_){}}
  await a.close()}

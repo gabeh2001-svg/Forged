@@ -92,13 +92,7 @@ const MDW=['Low','Meh','Okay','Good','Great'],ENW=['Drained','Tired','Okay','Goo
 const MD=d=>{S.mood=S.mood||{};return S.mood[d]||{}};
 NM.mood='Mood';WIS.mood='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c1 1.2 2.2 1.8 3.5 1.8s2.5-.6 3.5-1.8M9 9.5h.01M15 9.5h.01"/></svg>';
 WDESC.mood=['Mood and energy','Two taps a day. See how sleep, training and food shape how you feel.','mood','Body'];
-{const _wd=wd;wd=function(l){if(!l||l.id!=='mood')return _wd.apply(this,arguments);const t=today(),M=MD(t);
- const row=(k,lab,W)=>`<div class="rw"><span>${lab}</span><div class="dots">${W.map((w,i)=>`<button class="${M[k]===i+1?'on':''}" style="--mc:${MDCOL[i]}" data-a="mdset" data-i="${k}|${i+1}" aria-label="${lab}: ${w}">${l.w===1?'':i+1}</button>`).join('')}</div></div>`;
- const said=M.m?`${MDW[M.m-1]}${M.e?`, ${ENW[M.e-1].toLowerCase()}`:''}`:'How are you?';
- if(l.w===1&&l.h===1)return`<div class="mdw">${wlab('mood','Mood')}<div class="now">${esc(said)}</div>${row('m','Mood',MDW)}</div>`;
- const wk=[...Array(7)].map((_,i)=>MD(addDays(t,i-6)));
- if(l.h===1)return`<div class="mdw">${wlab('mood','Mood and energy')}${row('m','Mood',MDW)}${row('e','Energy',ENW)}</div>`;
- return`<div class="mdw">${wlab('mood','Mood and energy')}<div class="now">${esc(said)}<small>${M.m?'Logged today':'Tap to log today'}</small></div>${row('m','Mood',MDW)}${row('e','Energy',ENW)}<div class="wkc">${wk.map(x=>`<i style="height:${x.m?x.m*20:6}%"></i><i class="e" style="height:${x.e?x.e*20:6}%"></i>`).join('')}</div><button class="brb" data-a="bropen">Breathe for a few minutes</button></div>`}}
+/* a wd() layer: now a handler in src/views/widgets.js (2.0 Phase 7) */
 window.addEventListener('click',e=>{const el=e.target.closest('[data-a=mdset]');if(!el)return;e.stopImmediatePropagation();e.preventDefault();const [k,v]=el.dataset.i.split('|'),t=today();S.mood=S.mood||{};const M=S.mood[t]=S.mood[t]||{};M[k]=M[k]===+v?undefined:+v;save();try{navigator.vibrate&&navigator.vibrate(6)}catch(_){}render()},true);
 
 /* ---------- 4. breathing and wind-down ---------- */

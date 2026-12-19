@@ -99,18 +99,7 @@ function mealNotes(d){const L=[];fpOf(d).forEach(e=>{const r=rcById(e.r);if(!r||
 /* ---------- 4. the widget ---------- */
 const wHead=(t,em)=>`<div class="wl">${WIS.pot||''}<span>${esc(t)}</span>${em?`<em>${esc(em)}</em>`:''}</div>`;
 const tRow=(d,x)=>`<div class="rw ${x.done?'dn':''}"><button class="ck" data-a="${x.b?'mpck':'mptn'}" data-i="${d}|${x.k}" aria-label="${x.done?'Untick':'Tick'} ${esc(x.n)}">${TK}</button><span>${esc(x.n)}</span>${x.w?`<em>${x.w}</em>`:''}</div>`;
-{const _wd=wd;wd=function(l){if(!l||l.id!=='prep')return _wd.apply(this,arguments);const t=today(),np=nextPrepFrom(t),Tk=mpTasks(t),left=Tk.filter(x=>!x.done),isT=np===t,P=np?prepList(np):null;
- const when=np?(isT?'Prep day':whenLbl(np)):'';
- const nxt=np&&!isT?(P.L.length?`${P.L.length} recipe${P.L.length===1?'':'s'}, ${P.portions} portions for ${shortDay(P.days[0])} to ${shortDay(P.end)}`:`Nothing to batch cook yet for ${shortDay(P.days[0])} to ${shortDay(P.end)}`):'';
- if(!np&&!Tk.length)return`<div class="mpw">${wHead('Meal prep')}<div class="hs">No prep day yet</div><div class="sb">Tap to pick one, or tap a free day on the calendar.</div></div>`;
- if(l.w===1&&l.h===1){if(left.length)return`<div class="mpw">${wHead('Meal prep')}<div class="hn" style="margin-top:auto"><b>${left.length}</b><span>to prep</span></div><div class="sb">${esc(left.slice(0,2).map((x,i)=>i?x.n[0].toLowerCase()+x.n.slice(1):x.n).join(', '))}</div></div>`;
-  return`<div class="mpw">${wHead('Meal prep')}<div class="hs" style="margin-top:auto">${Tk.length?'All prepped':np?whenLbl(np):'Not set'}</div><div class="sb">${Tk.length?'Nothing left for today.':isT?'':'Next prep day'}</div></div>`}
- const big=left.length?`<div class="hn"><b>${left.length}</b><span>to prep${isT?' today':''}</span></div>`:Tk.length?'<div class="hs">All prepped</div>':'';
- const rows=Tk.length?`<div class="rws">${[...left,...Tk.filter(x=>x.done)].map(x=>tRow(t,x)).join('')}</div>`:'';
- if(l.h===1){if(!Tk.length)return`<div class="mpw w21">${wHead('Meal prep',when)}<div class="hs">${np?(isT?'Prep day':longDay(np)):'Meal prep'}</div><div class="sb">${esc(nxt||'Nothing planned yet')}</div></div>`;
-  return`<div class="mpw w21">${wHead('Meal prep',left.length?`${left.length} to prep`:'All prepped')}${rows}</div>`}
- const pd=isT&&P&&P.L.length?`<div class="sb">${P.portions} portions for ${shortDay(P.days[0])} to ${shortDay(P.end)}</div>`:'';
- return`<div class="mpw w22">${wHead('Meal prep',when)}${big?big+pd:''}${big?'':`<div class="hs">${np?(isT?'Prep day':longDay(np)):'Meal prep'}</div><div class="sb">Nothing to prep today.</div>`}${rows}${nxt?`<div class="nx"><small>Next prep · ${esc(whenLbl(np))}</small><span>${esc(nxt)}</span></div>`:''}</div>`}}
+/* a wd() layer: now a handler in src/views/widgets.js (2.0 Phase 7) */
 
 /* ---------- 5. how a recipe is prepped: in the recipe builder and from the Meal prep page ---------- */
 const mpTgt=k=>k==='rcd'?RCD:rcById(k);

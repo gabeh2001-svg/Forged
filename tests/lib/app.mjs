@@ -21,6 +21,9 @@ export async function open({viewport={width:390,height:844},seed=seedUser(),prev
   let f=decodeURIComponent(u.pathname);if(f==='/')f='/index.html';const fp=path.join(root,f);if(!fp.startsWith(root)||!fs.existsSync(fp))return r.fulfill({status:404,body:''});
   const ct=f.endsWith('.html')?'text/html':f.endsWith('.json')?'application/json':f.endsWith('.js')?'text/javascript':f.endsWith('.png')?'image/png':'application/octet-stream';
   return r.fulfill({status:200,contentType:ct,body:fs.readFileSync(fp)})});
+ // every real person has a look (sign-up picks one, and 2.0's migration moved Classic users to Basalt), so a seed
+ // without one gets Basalt rather than testing the retired Classic paths (2.0 Phase 7)
+ if(seed&&seed.user&&!('nat' in seed))seed={...seed,nat:'basalt'};
  if(seed&&!preview)await ctx.addInitScript(s=>{if(!sessionStorage.getItem('__seeded')){localStorage.setItem('forge.v1',JSON.stringify(s));sessionStorage.setItem('__seeded','1')}},seed);
  const p=await ctx.newPage();if(init)await p.addInitScript(init);if(clock)await p.clock.setFixedTime(new Date(clock));p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error'&&!/Failed to load resource|ERR_|net::/.test(m.text()))errs.push('console: '+m.text())});
  await p.goto(host+'/');await p.waitForTimeout(1800);

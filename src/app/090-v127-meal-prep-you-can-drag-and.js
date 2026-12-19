@@ -77,19 +77,7 @@ WIS.pot='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width
 WDESC.prep=['Meal prep','Your next prep day, what to cook, and anything to do tonight.','pot','Food'];
 const nextPrepFrom=d=>isPrep(d)?d:prepNext(d);
 const whenLbl=d=>{const t=today();return d===t?(t===realToday()?'Today':'This day'):d===addDays(t,1)?'Tomorrow':new Date(d+'T12:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})};
-{const _wd=wd;wd=function(l){if(!l||l.id!=='prep')return _wd.apply(this,arguments);const t=today(),p=MP(),np=nextPrepFrom(t),T=tonight(t),tn=MPNT(t),ids=tnIds(T);
- if(!np&&!ids.length)return`<div class="mpw">${wlab('pot','Meal prep')}<div class="big">No prep day yet</div><span class="sub">Tap to pick one, or tap a free day on the calendar.</span></div>`;
- const P=np?prepList(np):null,dn=np?(p.done[np]||[]):[],left=P?P.L.filter(o=>!dn.includes(rcId(o.r))):[],isT=np===t;
- const jobs=[...T.make.map(r=>[`m${rcId(r)}`,`Make ${r.n}`]),...T.thaw.map(r=>[`t${rcId(r)}`,`Defrost ${r.n}`])],tnLeft=ids.filter(k=>!tn.includes(k)).length;
- const jobRow=([k,n])=>`<div class="wi ${tn.includes(k)?'dn':''}"><button class="ck" data-a="mptn" data-i="${t}|${k}" aria-label="Tick ${esc(n)}">${TK}</button><span>${esc(n)}</span></div>`;
- const big=np?(isT?(left.length?`${left.length} to cook`:'All cooked'):whenLbl(np)):'Tonight';
- const sub=P?(P.L.length?`${isT?'':P.L.length+' recipe'+(P.L.length===1?'':'s')+' · '}${P.portions} portions for ${shortDay(P.days[0])} to ${shortDay(P.end)}`:'Nothing to batch cook yet'):'';
- if(l.w===1&&l.h===1){if(!isT&&tnLeft)return`<div class="mpw">${wlab('pot','Tonight')}<div class="big">${tnLeft} job${tnLeft===1?'':'s'}</div><span class="sub">${esc(jobs.filter(j=>!tn.includes(j[0])).map(j=>j[1]).slice(0,2).join(', '))}</span></div>`;
-  return`<div class="mpw">${wlab('pot',isT?'Prep today':'Meal prep')}<div class="big">${big}</div><span class="sub">${sub}</span></div>`}
- if(l.h===1){const rows=isT&&P?P.L.map(o=>{const id=rcId(o.r);return`<div class="wi ${dn.includes(id)?'dn':''}"><button class="ck" data-a="mpck" data-i="${np}|${id}" aria-label="Tick ${esc(o.r.n)}">${TK}</button><span>${esc(o.r.n)}</span></div>`}).join(''):jobs.map(jobRow).join('');
-  return`<div class="mpw mpw2">${wlab('pot',isT?'Prep today':np?'Prep · '+whenLbl(np):'Tonight')}${!isT&&np?`<span class="sub">${sub}</span>`:''}${rows?`${!isT&&jobs.length?'<div class="ai">Tonight</div>':''}${rows}`:`<span class="sub">${isT?sub:'Nothing to do tonight.'}</span>`}</div>`}
- const cook=P&&P.L.length?P.L.map(o=>{const id=rcId(o.r);return isT?`<div class="wi ${dn.includes(id)?'dn':''}"><button class="ck" data-a="mpck" data-i="${np}|${id}" aria-label="Tick ${esc(o.r.n)}">${TK}</button><span>${esc(o.r.n)} · ${o.n} portions</span></div>`:`<div class="wi"><i class="dot"></i><span>${esc(o.r.n)} · ${o.n} portions</span></div>`}).join(''):'';
- return`<div class="mpw mpw4">${wlab('pot','Meal prep')}<div class="big" style="margin-top:6px">${big}</div><span class="sub">${sub}</span><div class="ls">${cook}</div>${jobs.length?`<div class="tnb"><div class="ai">Tonight</div>${jobs.map(jobRow).join('')}</div>`:''}</div>`}}
+/* a wd() layer: now a handler in src/views/widgets.js (2.0 Phase 7) */
 window.addEventListener('click',e=>{const el=e.target.closest('[data-a=mptn]');if(!el)return;e.stopImmediatePropagation();e.preventDefault();const [d,k]=el.dataset.i.split('|'),L=MPNT(d),i=L.indexOf(k);i>=0?L.splice(i,1):L.push(k);save();try{navigator.vibrate&&navigator.vibrate(6)}catch(_){}FS==='prep'?(fsr(),render()):render()},true);
 
 /* ---------- 4. the Meal prep page (from the widget or the Diet page) ---------- */

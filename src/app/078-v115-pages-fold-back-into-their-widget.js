@@ -51,20 +51,6 @@
 TIDY.push(()=>{document.querySelectorAll('.fpst').forEach(f=>{const n=f.querySelectorAll('[data-a=fpstore]').length;f.classList.toggle('multi',n>1)})});
 
 /* ---------- 5. widgets that use their space ---------- */
-{const _wd=wd;wd=function(l){
- // workout, large, with no cover photo: no empty top, more of the session
- if(l&&l.id==='work'&&l.w===2&&l.h===2&&S.nat&&NAT[S.nat]){try{const t=today(),p=activePlan(),d=dayWork(t),img=d&&typeof cvImg==='function'?cvImg(d):null;
-  if(p&&!img){if(d){const ex=d.ex||[],sets=ex.reduce((a,e)=>a+(+e.s||3),0),min=Math.max(10,Math.round(sets*2.6/5)*5),sh=ex.slice(0,5);
-    return`<div class="wkL">${wlab('','Workout')}<span class="k">${ex.length} exercise${ex.length===1?'':'s'} · ${min} min</span><span class="nm">${esc(d.name)}</span><div class="ls">${sh.map(e=>`<div><span>${esc(e.n)}</span><span>${e.s?e.s+' × ':''}${esc(String(e.v||''))}</span></div>`).join('')}${ex.length>sh.length?`<div class="more">and ${ex.length-sh.length} more</div>`:''}</div><button class="go" data-a="wsel">START</button></div>`}
-   const up=[];try{ensureSched();for(let k=1;k<=10&&up.length<4;k++){const dd=addDays(t,k),v=S.sch&&S.sch[dd];if(v!=null){const day=p.days[v%p.days.length];up.push([k===1?'Tomorrow':new Date(dd+'T12:00').toLocaleDateString('en-GB',{weekday:'long'}),day.name])}}}catch(_){}
-   return`<div class="wkL">${wlab('','Workout')}<span class="k">Recovery</span><span class="nm">Rest day</span><span class="sb">Rest is when the muscle gets built.</span><div class="ls">${up.map(([a,b])=>`<div><span>${esc(a)}</span><span>${esc(b)}</span></div>`).join('')}</div><button class="go ghost" data-a="wsel">Train anyway</button></div>`}}catch(_){}}
- // food plan, small: no box in a box
- if(l&&l.id==='food'&&l.w===1){try{const N=fpNext(),head=`<div class="wl">${WIS.cal7||''}<span>Food plan</span></div>`;
-  if(N){const m=rcPer(N.r),f=+N.e.sv||1;return`<div class="fp1" data-a="fpopen" data-i="plan">${head}<span class="when">${esc(dayWord(N.d))} · ${esc(N.s.lbl)}</span><b>${esc(N.r.n)}</b><span class="m">${Math.round(m.k*f)} kcal · ${Math.round(m.p*f)} g protein</span></div>`}
-  return`<div class="fp1" data-a="fpopen" data-i="plan">${head}<span class="when">Nothing planned</span><b>${(S.recipes||[]).length?'Plan your week':'Add a recipe'}</b><span class="m">Tap to open</span></div>`}catch(_){}}
- // goal, large, none set: quick ways to start
- if(l&&l.id==='goal'&&!S.goal2&&l.w===2&&l.h===2){const Q=[['Lose weight','At a steady pace'],['Gain muscle','Lean, with strength'],['Maintain weight','Hold where you are'],['Develop','A skill or habit']];
-  return W2(l,{lab:'Goal',icon:'flag',big:'No goal',sub:'A goal with a date keeps you going. Pick one to start.',artL:`<div class="gq">${Q.map(([t,s])=>`<button data-a="gq" data-i="${t}"><b>${t==='Develop'?'Something else':t}</b><small>${s}</small></button>`).join('')}</div>`})}
- return _wd.apply(this,arguments)}}
+/* a wd() layer: now a handler in src/views/widgets.js (2.0 Phase 7) */
 window.addEventListener('click',e=>{const b=e.target.closest('[data-a=gq]');if(!b)return;e.stopImmediatePropagation();e.preventDefault();GF={type:b.dataset.i};sheet(gForm())},true);
 

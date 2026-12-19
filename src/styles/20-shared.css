@@ -30,3 +30,8 @@ html[data-ground="l"] #app .wlog small{color:var(--sw-text-2)!important}
 #app>.hdr>.row:has(.today2) .tl{font-size:min(44px,16.5cqi)!important;white-space:nowrap}
 /* small phones (iPhone SE): the summary's figure and macro bars stack, so "55 / 230g" isn't squeezed onto two lines */
 @media (max-width:359px){html[data-look] #app .dhero{flex-direction:column;align-items:stretch;gap:12px}html[data-look] #app .dhero>.r{width:100%}}
+/* the meal prep button on the selected (cream) day: #3f8a5c was 3.7:1, this is about 5.8:1 (WCAG 2.2 AA asks 4.5:1) */
+html[data-look] .cal .cday.now .mpadd{color:#2b6a45;border-color:rgba(43,106,69,.6)}
+/* "+ Prep" stays on one line in the narrow day cells of small phones */
+.cal .cday .mpadd{white-space:nowrap}
+@media (max-width:359px){.cal .cday .mpadd{font-size:8.5px;letter-spacing:0;padding:3px 0}}

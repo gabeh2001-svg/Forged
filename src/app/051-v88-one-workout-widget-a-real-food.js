@@ -54,11 +54,7 @@ try{delete NM.next}catch(_){}
 NM.work='Workout';
 function layFix(){try{let ch=false;if(S.lay.some(l=>l.id==='next')){const hasW=S.lay.some(l=>l.id==='work');S.lay=S.lay.map(l=>l.id==='next'?(hasW?null:(ch=true,{...l,id:'work'})):l).filter(Boolean);ch=true}if(ch)save()}catch(_){}}
 layFix();
-{const _wd=wd;wd=function(l){if(!l||l.id!=='work'||!S.nat||!NAT[S.nat])return _wd.apply(this,arguments);let h='';try{h=wHero()}catch(_){return _wd.apply(this,arguments)}
- const sz=l.w===1?'xs':l.h===1?'sm':'';h=h.replace('<div class="whero ',`<div class="whero inw ${sz} `);
- if(l.w===1)h=h.replace(/<div class="ex">[\s\S]*?<\/div><\/div><\/div>$/,'</div></div>').replace(/<p>[^<]*<\/p>/,'');
- else if(l.h===1)h=h.replace(/<div class="ex">[\s\S]*?<\/div><\/div><\/div>$/,'</div></div>');
- return h}}
+/* a wd() layer: now a handler in src/views/widgets.js (2.0 Phase 7) */
 {RMW.push(function(next){const r=next();try{if(tab==='home')document.querySelectorAll('#app .wd[data-id=work]').forEach(w=>w.classList.toggle('hw',!!w.querySelector('.whero')))}catch(_){}return r});}
 // 2. the Food plan widget: your week of meals
 NM.food='Food plan';
@@ -67,12 +63,7 @@ function fpWeekInfo(){let ws=realToday();try{fpRoll();ws=fpWs(0)}catch(_){}const
  const names=d=>fpOf(d).map(e=>{const x=rcById(e.r);return x?x.n:null}).filter(Boolean);
  const pl=days.filter(d=>fpOf(d).length).length;let sc=null;try{sc=pl?fpScore(ws):null}catch(_){}
  const td=days.includes(r)?r:days[0];return{ws,days,names,pl,sc,td}}
-{const _wd=wd;wd=function(l){if(!l||l.id!=='food')return _wd.apply(this,arguments);const I=fpWeekInfo(),r=realToday(),tn=I.names(r);
- const head=`<div class="wl">${WIS.cal7}<span>Food plan</span>${I.sc&&l.w===2?`<em>Balance ${I.sc.score}</em>`:''}</div>`;
- if(!I.pl){const has=(S.recipes||[]).length;return`<button class="fpwg" data-a="fpopen" data-i="plan">${head}<span class="bigx">${l.w===1?'Plan':'Plan your week'}</span><span class="sub">${has?'Drop recipes into days':'Add a recipe to start'}</span></button>`}
- if(l.w===1)return`<button class="fpwg" data-a="fpopen" data-i="plan">${head}<span class="bigx">${I.pl}<small> / 7</small></span><span class="sub">${tn.length?esc(tn[0]):'days planned'}</span></button>`;
- if(l.h===1)return`<button class="fpwg" data-a="fpopen" data-i="plan">${head}<span class="sub" style="font-size:14px;color:#F3F1EC;margin-top:8px">${tn.length?'Today: '+esc(tn.join(', ')):'Nothing planned today'}</span><div class="fpwk7">${I.days.map(d=>{const w=new Date(d+'T12:00').getDay();return`<span class="${fpOf(d).length?'on':''} ${d===r?'now':''}">${'SMTWTFS'[w]}<i></i></span>`}).join('')}</div></button>`;
- return`<button class="fpwg" data-a="fpopen" data-i="plan">${head}<div class="fpwl">${I.days.map(d=>{const n=I.names(d),w=new Date(d+'T12:00').toLocaleDateString('en-GB',{weekday:'short'});return`<div class="${n.length?'':'no'}"><b>${w}</b><span>${n.length?esc(n.join(', ')):'Nothing yet'}</span></div>`}).join('')}</div></button>`}}
+/* a wd() layer: now a handler in src/views/widgets.js (2.0 Phase 7) */
 // 3. Edit Home: a bar with Add widget and Done, looks to pick from, and a size button on each widget
 const WDESC={water:['Water','Fills up as you drink. Tap + to add a glass.','drop','Today'],caf:['Caffeine','What you’ve had and when to stop for good sleep.','drop2','Today'],macros:['Calories','Calories left, with protein, fat and carbs.','plate','Food'],
  food:['Food plan','Your week of meals at a glance.','cal7','Food'],shop:['Shopping list','Tick things off as you shop, in aisle order.','cart','Food'],micro:['Nutrients','How many vitamins and minerals you’re getting enough of.','leaf','Food'],

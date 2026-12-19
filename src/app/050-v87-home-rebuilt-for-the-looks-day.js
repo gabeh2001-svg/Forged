@@ -114,12 +114,7 @@ function wHero(){const t=today();let p=null,d=null;try{p=activePlan();d=dayWork(
  return`<div class="whero ${img?'':'nocv'}">${img?`<img src="${img}" alt="">`:'<div class="wbg"></div>'}<span class="wlb">Workout</span><div class="whp"><div class="top"><div style="min-width:0"><span class="k">${ex.length} exercise${ex.length===1?'':'s'} · ${min} min</span><span class="n">${esc(d.name)}</span></div><button class="go" data-a="wsel">START</button></div><div class="ex">${ex.slice(0,2).map(ln).join('')}</div></div></div>`}
 /* Home is drawn by src/views/home.js (2.0 Phase 3) */
 // calories with macro bars
-{const _wd=wd;wd=function(l){if(!l||l.id!=='macros'||!S.nat||!NAT[S.nat]||l.h===2)return _wd.apply(this,arguments);
- const m=S.macros[today()]||{},g=S.setup||{},kc=Math.round(+m.k||0),gk=+g.k||0,left=Math.max(0,gk-kc),pc=(v,G)=>G>0?Math.min(100,v/G*100):0;
- if(l.w===1)return`<div class="wcal1">${wlab('plate','Calories')}<span class="big">${kc.toLocaleString('en-GB')}</span><small>${gk?(left?left.toLocaleString('en-GB')+' left':'Goal reached'):'kcal today'}</small><div class="tr"><i style="width:${pc(kc,gk).toFixed(0)}%"></i></div></div>`;
- const bar=(k,n,c)=>{const v=Math.round(+m[k]||0),G=+g[k]||0;return`<div><div><span>${n}</span><span>${v} / ${G||'-'} g</span></div><div class="tr"><i style="width:${pc(v,G).toFixed(0)}%;background:${c}"></i></div></div>`};
- return`<div class="wcal"><div class="l">${wlab('plate','Calories')}<span class="big">${kc.toLocaleString('en-GB')}</span><small>${gk?(left?`${left.toLocaleString('en-GB')} left of ${gk.toLocaleString('en-GB')}`:'Goal reached'):'kcal today'}</small></div><div class="r">${bar('p','Protein','#F3F1EC')}${bar('f','Fat','rgba(243,241,236,.5)')}${bar('c','Carbs','var(--ac)')}</div></div>`}}
+/* a wd() layer: now a handler in src/views/widgets.js (2.0 Phase 7) */
 // shopping: the count sits beside the label instead of a line at the bottom
-{const _wd=wd;wd=function(l){let h=_wd.apply(this,arguments);if(!l||l.id!=='shop'||!S.nat||!NAT[S.nat]||typeof h!=='string')return h;try{const vis=(h.match(/class="wi"/g)||[]).length,mm=h.match(/>and (\d+) more<\/span>/),n=vis+(mm?+mm[1]:0);
- h=h.replace(/<span class="sm" style="margin:auto 0 0">and \d+ more<\/span>/,'');if(n)h=h.replace(/(<div class="fpw"><div class="wl">[\s\S]*?<\/span>)/,`$1<em>${n} to get</em>`)}catch(_){}return h}}
+/* a wd() layer: now a handler in src/views/widgets.js (2.0 Phase 7) */
 {RMW.push(function(next){const r=next();try{hdrDress()}catch(_){}return r});}

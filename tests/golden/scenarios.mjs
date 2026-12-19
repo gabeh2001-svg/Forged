@@ -182,7 +182,19 @@ const fx=(k,body)=>String(async function(){/*B*/}).replace('/*B*/',body+"fsOpen(
 const FS_USE="const t=realToday();S.water={};S.water[t]=1250;S.water[addDays(t,-1)]=2100;S.water[addDays(t,-3)]=1800;S.sleep={};S.sleep[t]={a:23*60-1440,b:7*60};S.sleep[addDays(t,-1)]={a:-60,b:6.5*60};S.slp={bed:'23:00',lead:30,goal:480};S.cafl={};S.cafl[t]=[{mg:95,t:Date.now()-3*36e5,n:'Flat white'}];S.sup={list:[{id:'a',n:'Vitamin D',dose:'1000 IU',t:'08:00',days:[0,1,2,3,4,5,6]},{id:'b',n:'Creatine',dose:'5 g',t:'12:00',days:[0,1,2,3,4,5,6]}],taken:{}};S.sup.taken[t]=['a'];";
 const FSX_AREA=[];
 for(const k of ['water','caf','sleep','supp']){FSX_AREA.push({name:k+' empty',clock:'2026-12-17T13:10:00Z',run:fx(k,"")},{name:k+' in use',clock:'2026-12-17T13:10:00Z',run:fx(k,FS_USE)})}
+
+// Widgets in depth (2.0 Phase 7): the exact HTML each Home widget draws, every size, empty and in use
+const WIDS=['next','macros','goal','work','bring','water','supp','sleep','caf','cyc','micro','shop','food','prep','musc','mood','ach'];
+const WD_DUMP=String.raw`;const out={};for(const id of WIDS)for(const [w,h] of [[1,1],[2,1],[2,2]]){let r;try{r=wd({id,w,h})}catch(e){r='ERROR '+e.message}out[id+' '+w+'x'+h]=String(r).replace(/\s+/g,' ')}return out`;
+const wdx=body=>String(function(){/*B*/}).replace('/*B*/',"const WIDS="+JSON.stringify(WIDS)+";"+body+WD_DUMP);
+const WD_USE="const t=realToday();S.macros={};S.macros[t]={k:1200,p:80,f:40,c:120,fb:12};S.meals={};S.meals[t]=[{n:'Porridge',k:350,p:12,f:8,c:55}];S.water={};S.water[t]=1250;S.cafl={};S.cafl[t]=[{mg:95,t:Date.now()-3*36e5,n:'Flat white'}];S.sleep={};S.sleep[addDays(t,-1)]={a:-60,b:420};S.sleep[t]={a:-30,b:450};S.slp={bed:'23:00',lead:30,goal:480};S.wlog=[{n:'Upper',done:3,of:3,d:addDays(t,-2)}];S.prl=[{t:'Bench press 60 kg',d:addDays(t,-2)}];S.pr={'bench press':{w:60,r:5}};S.md={};S.md[t]={m:4,e:3};ensureSched();S.sch[t]=0;";
+const WIDX_AREA=[
+ {name:'new person',clock:'2026-12-17T13:10:00Z',run:wdx("S.macros={};S.meals={};S.water={};S.cafl={};S.sleep={};S.wlog=[];S.prl=[];S.pr={};")},
+ {name:'in use',clock:'2026-12-17T13:10:00Z',run:wdx(WD_USE)},
+ {name:'in use, liquid off, goal set, cycle on',clock:'2026-12-17T13:10:00Z',run:wdx(WD_USE+"S.liquid=false;S.goal2={type:'Lose weight',name:'Lose 5 kg',sd:addDays(t,-30),due:addDays(t,60),sv:85,tv:80};S.cyc={on:true,asked:1,p:[{s:addDays(t,-3)}],d:{}};")},
+ {name:'rest day, sleep page on',clock:'2026-12-17T13:10:00Z',run:wdx(WD_USE+"delete S.sch[t];S.slp.on=true;")}];
 export const AREAS={
+ widgetsx:WIDX_AREA,
  pagesx:FSX_AREA,
  workoutx:WORKX_AREA,
  settingsx:SETX_AREA,

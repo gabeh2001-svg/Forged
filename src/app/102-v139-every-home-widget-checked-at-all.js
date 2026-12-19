@@ -41,25 +41,16 @@
 // Achievements: the count, then the latest, then the list
 WDESC.ach=['Achievements','Personal bests, wins and finished workouts.','cup','Training'];
 try{WIS.cup=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ACHIC}</svg>`}catch(_){}
-{const _wd=wd;wd=function(l){if(!l||l.id!=='ach')return _wd.apply(this,arguments);try{const W=S.wlog||[],L=S.prl||[],P=S.pr||{},done=Math.max(W.filter(x=>!x.early).length,Object.keys(S.fd||{}).length),wins=Object.keys(S.wins||{}).length,pb=Object.values(P).filter(v=>v&&(v.w>0||v.r>0)).length;let st=0;try{st=stk2().n}catch(_){}
-  const lab=wlab('cup','Achievements'),row=x=>`<div class="rw"><b>${esc(x.t)}</b><em>${achDate(x.d)}</em></div>`,none='Beat a weight or win a week and it shows here.';
-  if(l.w===1&&l.h===1)return`<div class="acw">${lab}<div class="hn"><b>${pb}</b><span>personal best${pb===1?'':'s'}</span></div><div class="sb">${L.length?`Latest: ${esc(L[0].t)}`:none}</div></div>`;
-  if(l.h===1)return`<div class="acw m"><div class="l">${lab}<div class="hn"><b>${pb}</b><span>best${pb===1?'':'s'}</span></div><div class="sb">${done} workout${done===1?'':'s'} done</div></div><div class="r">${L.length?L.slice(0,3).map(row).join(''):`<div class="sb">${none}</div>`}</div></div>`;
-  return`<div class="acw">${lab}<div class="tl4"><div><b>${done}</b><span>workouts</span></div><div><b>${wins}</b><span>winning days</span></div><div><b>${pb}</b><span>personal bests</span></div><div><b>${st}</b><span>day streak</span></div></div>${L.length?L.slice(0,5).map(row).join(''):`<div class="sb" style="margin-top:8px">${none}</div>`}</div>`}catch(_){return _wd.apply(this,arguments)}}}
+/* a wd() layer: now a handler in src/views/widgets.js (2.0 Phase 7) */
 
 // Recovery, small: the side that's working hardest, and the muscle to watch
-{const _wd=wd;wd=function(l){if(!l||l.id!=='musc'||!(l.w===1&&l.h===1))return _wd.apply(this,arguments);try{const M=muLoad(),B=muxSideLv(BODYB,M.m)>muxSideLv(BODYF,M.m)?BODYB:BODYF,rec=Object.entries(M.m).filter(([,o])=>o.lv>.05).sort((a,b)=>b[1].lv-a[1].lv),top=rec[0];
-  return`<div class="muw s1">${wlab('body','Recovery')}<div class="rw1">${muFig(B,M.m)}<div class="tx"><b>${top?esc(MUS[top[0]][0]):'All ready'}</b><small>${top?`Ready ${muReady(top[1].ready)}`:'Train anything'}</small></div></div></div>`}catch(_){return _wd.apply(this,arguments)}}}
+/* a wd() layer: now a handler in src/views/widgets.js (2.0 Phase 7) */
 
 // Mood: a size class so each size can lay itself out
-{const _wd=wd;wd=function(l){const h=_wd.apply(this,arguments);if(!l||l.id!=='mood'||typeof h!=='string')return h;return h.replace('class="mdw"',`class="mdw ${l.w===1?'s':l.h===1?'m':'l'}"`)}}
+/* a wd() layer: now a handler in src/views/widgets.js (2.0 Phase 7) */
 
 // Nutrients, medium and large: the number, then the ones closest to done as bars
-{const _wd=wd;wd=function(l){if(!l||l.id!=='micro'||(l.w===1&&l.h===1))return _wd.apply(this,arguments);try{const t=today(),R=miRange([t]);if(!R.dn)return _wd.apply(this,arguments);const rows=mnRows(R.per),nm=k=>MN[k][0].replace(/ \(.*\)/,''),pc=rows.map(([k,v])=>[k,miPct(k,v)]),n=pc.filter(x=>x[1]>=100).length,tot=rows.length,todo=pc.filter(x=>x[1]<100).sort((a,b)=>b[1]-a[1]);
-  const bar=([k,p])=>`<div class="nr"><span>${esc(nm(k))}</span><i><u style="width:${Math.max(3,Math.min(100,p))}%"></u></i><em>${Math.round(p)}%</em></div>`,lab=wlab('leaf','Nutrients');
-  if(!todo.length)return _wd.apply(this,arguments);
-  if(l.h===1)return`<div class="nuw m">${lab}<div class="lc"><div class="hn" style="margin-top:0"><b>${n}</b><span>of ${tot}</span></div><div class="sb">hit today</div></div><div class="rc">${todo.slice(0,3).map(bar).join('')}</div></div>`;
-  return`<div class="nuw l2">${lab}<div class="hn" style="margin-top:6px"><b>${n}</b><span>of ${tot} hit today</span></div><div class="ai">Closest to done</div>${todo.slice(0,5).map(bar).join('')}</div>`}catch(_){return _wd.apply(this,arguments)}}}
+/* a wd() layer: now a handler in src/views/widgets.js (2.0 Phase 7) */
 
 {const R=RELEASES.find(r=>r.v===APP_VER);if(R)R.items.push({i:'<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/>',h:'Tidier widgets',p:'Every widget now fits each of its three sizes, Achievements has its own widget, and Home stays still after a tap.'})}
 

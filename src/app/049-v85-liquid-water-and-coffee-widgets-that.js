@@ -22,9 +22,7 @@ const LQS={};// per kind: springs, bubbles, tilt
 const lqVal=k=>{if(k==='water'){const v=watOn(),g=watGoal();return{v,g,big:L1(v),unit:`of ${L1(g)} L`}}const v=cafLog(today()).reduce((a,x)=>a+x.mg,0),g=cafLim();return{v,g,big:String(v),unit:`of ${g} mg`}};
 const LRM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 function lqState(k){let s=LQS[k];if(!s){const n=36;s=LQS[k]={n,h:new Float32Array(n),v:new Float32Array(n),tilt:0,tt:0,bub:[],t:0,lvl:null,live:0}}return s}
-{const _wd=wd;wd=function(l){if(!l||(l.id!=='water'&&l.id!=='caf')||S.liquid===false)return _wd.apply(this,arguments);const K=LQK[l.id];
- const add=l.id==='water'?`data-a="wadd" data-i="${WAT().glass}" aria-label="Add a glass of water"`:(()=>{const r=CAFP().reg;return r?`data-a="careg" aria-label="Add your usual coffee"`:`data-a="dago" data-i="coffee" aria-label="Add a coffee"`})();
- return`<div class="lq" data-liquid="${l.id}"><canvas data-a="lqtap" data-i="${l.id}" aria-hidden="true"></canvas><button class="lqh" data-a="lqopen" data-i="${l.id}" aria-label="Open ${K.lab}">${wlab(K.ic,K.lab)}</button><button class="lqb" ${add}>+</button></div>`}}
+/* a wd() layer: now a handler in src/views/widgets.js (2.0 Phase 7) */
 // draw
 function lqBind(){document.querySelectorAll('#app [data-liquid]').forEach(el=>{const c=el.querySelector('canvas');el.closest('.wd')&&el.closest('.wd').classList.add('lqon');const k=el.dataset.liquid,s=lqState(k),r=c.getBoundingClientRect();if(!r.width)return;
  const dpr=Math.min(2,devicePixelRatio||1);if(c.width!==Math.round(r.width*dpr)){c.width=Math.round(r.width*dpr);c.height=Math.round(r.height*dpr)}if(c._k!==k){c._k=k;s.live=performance.now();lqObs().observe(c)}c._s=s;s.c=c;s.dpr=dpr});lqKick()}

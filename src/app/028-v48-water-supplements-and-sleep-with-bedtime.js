@@ -265,7 +265,7 @@ function newW(l){const id=l.id;
   if(l.w===1&&l.h===1)return`${wlab('bed','Sleep')}<div class="wm"><b>${L?durTxt(len):'Not logged'}</b><span>${L?'Last night · goal '+sl.goal/60+'h':'Tap to log last night'}</span>${bar}</div>`;
   return wbuild(l,{ic:'bed',lab:'Sleep',title:L?durTxt(len):'Not logged yet',sub:L?`Last night · ${gdTxt(len).replace(/^R/,'r')}`:'Tap to log last night, or use Going to bed tonight.',btn:eve?'<button class="btn on" data-a="bedgo">Going to bed</button>':''})}
  return null}
-{const _wd=wd;wd=function(l){if(l&&(l.id==='water'||l.id==='supp'||l.id==='sleep'||l.id==='caf')){try{return newW(l)||''}catch(_){return''}}return _wd.apply(this,arguments)}}
+/* a wd() layer: now a handler in src/views/widgets.js (2.0 Phase 7) */
 // people who already use Swell get the new widgets added once, at the end; they can remove them like any other
 {RMW.push(function(next){if(S.user&&S.lay&&!S.v48lay){S.v48lay=1;[{id:'water',w:2,h:1},{id:'sleep',w:1,h:1},{id:'supp',w:1,h:1}].forEach(x=>{if(!S.lay.some(l=>l.id===x.id))S.lay.push(x)});save()}
  next();try{btGo()}catch(_){}});}

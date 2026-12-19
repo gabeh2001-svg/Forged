@@ -61,15 +61,7 @@ document.addEventListener('pointerup',e=>{const l=document.querySelector('#app .
   el.animate([{transform:`translate(${D.x-(b.left+b.width/2)}px,${D.y-(b.top+b.height/2)}px) scale(1.12)`},{transform:'none'}],{duration:420,easing:'cubic-bezier(.3,1.35,.5,1)'})})}}catch(_){}return r});}
 
 /* ---------- 5. Nutrients widget: what you've hit today, live ---------- */
-{const _wd=wd;wd=function(l){if(!l||l.id!=='micro')return _wd.apply(this,arguments);try{const t=today(),R=miRange([t]),rows=mnRows(R.per),nm=k=>MN[k][0].replace(/ \(.*\)/,'');
- if(!R.dn)return`<div class="nuw">${wlab('leaf','Nutrients')}<div class="hn"><b>0</b><span>hit today</span></div><div class="sb">Log food or tick a supplement and watch vitamins and minerals fill up.</div></div>`;
- const pc=rows.map(([k,v])=>[k,miPct(k,v)]),hit=pc.filter(x=>x[1]>=100).sort((a,b)=>b[1]-a[1]),near=pc.filter(x=>x[1]<100&&x[1]>=1).sort((a,b)=>b[1]-a[1]),n=hit.length,tot=rows.length;
- const L=S.nuLast||{};const pop=L.d===t&&n>(+L.n||0);if(L.d!==t||L.n!==n){S.nuLast={d:t,n};try{save()}catch(_){}}
- const big=`<div class="hn"><b class="${pop?'pop':''}">${n}</b><span>${l.w===1?'hit today':`of ${tot} hit today`}</span></div>`;
- if(l.w===1&&l.h===1)return`<div class="nuw">${wlab('leaf','Nutrients')}${big}<div class="sb">${near.length?`Next: ${esc(nm(near[0][0]))}, ${Math.round(near[0][1])}%`:n===tot?'Every one hit. Brilliant.':'Log food to fill the rest.'}</div></div>`;
- const chips=n?`<div class="hit">${hit.slice(0,l.h===2?6:3).map(([k])=>`<span>${esc(nm(k))}</span>`).join('')}${n>(l.h===2?6:3)?`<span>+${n-(l.h===2?6:3)}</span>`:''}</div>`:'';
- if(l.h===1)return`<div class="nuw">${wlab('leaf','Nutrients')}${big}${chips||`<div class="sb">${near.length?`Closest: ${esc(near.slice(0,2).map(([k,p])=>`${nm(k)} ${Math.round(p)}%`).join(', '))}`:'Log food to fill these up.'}</div>`}</div>`;
- return`<div class="nuw">${wlab('leaf','Nutrients')}<div class="hn" style="margin-top:6px"><b class="${pop?'pop':''}">${n}</b><span>of ${tot} hit today</span></div>${chips}${near.length?`<div class="ai">Almost there</div>${near.slice(0,4).map(([k,p])=>`<div class="nr"><span>${esc(nm(k))}</span><i><u style="width:${Math.max(4,Math.min(100,p))}%"></u></i><em>${Math.round(p)}%</em></div>`).join('')}`:'<div class="sb" style="margin-top:10px">Log food to see the rest fill up.</div>'}</div>`}catch(_){return _wd.apply(this,arguments)}}}
+/* a wd() layer: now a handler in src/views/widgets.js (2.0 Phase 7) */
 
 /* ---------- 6. pages fold back into their widget with one moving shape ---------- */
 /* a fsClose layer, folded into src/views/motion.js (2.0 Phase 7) */

@@ -41,12 +41,7 @@ function smallW(l){const id=l.id;
   const wh=n.d===addDays(today(),1)?'Tomorrow':wkName(n.d);return wbuild(l,{ic:'cal',lab:l.w===1?'Coming up':(wh==='Tomorrow'?'Coming up tomorrow':'Coming up on '+wh),title:esc(n.name),sub:l.w===1?`${wh}${k?` · ${k} exercise${k===1?'':'s'}`:''}`:(k?`${k} exercise${k===1?'':'s'}`:'')})}
  if(id==='goal'&&!S.goal2&&!(S.goal&&S.goal.type))return wbuild(l,{ic:'flag',lab:'Goal',title:'No goal yet',sub:l.w===1?'Set one to track progress.':'Set a target and Swell tracks it for you.',btn:'<button class="btn on" data-a="gnew">Set a goal</button>'});
  return null}
-{const _wd=wd;wd=function(l){let h=null;
- if(l&&!(l.w===2&&l.h===2)){try{h=smallW(l)}catch(_){h=null}if(h)return h}
- h=_wd.apply(this,arguments);
- if(l&&l.id==='macros'){h=h.replace(/^<h2[^>]*>Macros<\/h2>/,wlab('plate','Macros'))}
- if(l&&l.w===2&&l.h===2){const ic={work:'lift',bring:'bag',macros:'plate',next:'cal',goal:'flag'}[l.id]||'cal';h=h.replace(/^<h2[^>]*>(.*?)<\/h2>/,(m,t)=>wlab(/Rest/.test(t)?'moon':ic,t.replace(/<[^>]+>/g,'')));h=h.replace(/^<h2 style="font-size:15px[^>]*>Gym bag<\/h2>/,wlab('bag','Gym bag'))}
- return h}}
+/* a wd() layer: now a handler in src/views/widgets.js (2.0 Phase 7) */
 /* keep the page behind still while a guided workout is open, so nothing peeks round the edges */
 {const _w0=awr;awr=function(){_w0.apply(this,arguments);const on=!!$('#aw'),h=document.documentElement;if(on)h.classList.add('lock');else if(!$('#sheet,#tour,#wn,#req,#lx2'))h.classList.remove('lock')}}
 /* guided workout: the old screen eases out, the new one eases in. No sliding, no morphing, no glows */

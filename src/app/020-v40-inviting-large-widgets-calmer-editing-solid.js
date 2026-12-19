@@ -42,10 +42,7 @@ function bigMacros(){const m=S.macros[today()]||{},g=S.setup,has=['k','p','f','c
  const ring=`<svg class="ring2" viewBox="0 0 50 50"><circle cx="25" cy="25" r="21" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="5"/><circle cx="25" cy="25" r="21" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-dasharray="${(pc('k')*C).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 25 25)"/><text x="25" y="24" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">${kc}</text><text x="25" y="32" text-anchor="middle" font-size="5" fill="rgba(255,255,255,.7)">kcal</text></svg>`;
  const bar=(k,l)=>`<div><div class="l"><b>${l}</b><span>${Math.round(+m[k]||0)} of ${g[k]||'-'}g</span></div><div class="bar"><i style="width:${(pc(k)*100).toFixed(0)}%"></i></div></div>`;
  return`<h2>Macros</h2><div class="wbig"><div class="mbig">${ring}<div class="mbars">${bar('p','Protein')}${bar('f','Fat')}${bar('c','Carbs')}</div></div><p class="sm" style="margin-top:6px">${left?`${left} kcal left today.`:'Calorie goal reached today.'}</p><button class="btn" data-a="godiet">Log a meal</button></div>`}
-{const _wd=wd;wd=function(l){if(l&&l.h===2&&l.w===2){let h=null;try{h=l.id==='work'?bigWork():l.id==='macros'?bigMacros():null}catch(_){h=null}if(h)return h}
- let h=_wd.apply(this,arguments);
- if(l&&l.h===2&&l.id==='bring'&&/Nothing to bring/.test(h))h=`<h2 style="font-size:15px;color:var(--dim);font-weight:500">Gym bag</h2><div class="wbig"><div class="wic">${WI.bag}</div><b class="t">Nothing to bring today</b><p class="sm">Add kit to a plan day, like shoes or a belt, and it shows up here on the day.</p></div>`;
- return h}}
+/* a wd() layer: now a handler in src/views/widgets.js (2.0 Phase 7) */
 {RMW.push(function(next){next();try{document.querySelectorAll('#app .grid .wd').forEach(w=>{const L=S.lay.find(x=>x.id===w.dataset.id);w.classList.toggle('tall',!!L&&L.h===2)})}catch(_){}});}
 /* edit mode only edits: taps on anything other than Done, remove and add are ignored, and Done gives a little nudge */
 const ED_OK='[data-a=edone],[data-a=rmw],[data-a=addw],.mn,#sheet,#tour,#wn,.ftip,.sw-pill';

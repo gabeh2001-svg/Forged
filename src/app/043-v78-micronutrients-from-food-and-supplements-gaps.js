@@ -76,10 +76,7 @@ window.addEventListener('click',e=>{const el=e.target.closest('[data-a=mnv],[dat
 // Home widget
 NM.micro='Nutrients';
 WIS.leaf=WIS.leaf||'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19 13 11"/></svg>';
-{const _wd=wd;wd=function(l){if(!l||l.id!=='micro')return _wd.apply(this,arguments);const t=today(),R=miRange([t]),rows=mnRows(R.per),low=rows.filter(([k,v])=>miPct(k,v)<67),cov=rows.length-low.length;
- if(!R.dn)return`${wlab('leaf','Nutrients')}<p class="sm" style="margin:8px 0 0">Scan or describe food to see your vitamins and minerals.</p>`;
- if(l.w===1&&l.h===1)return`<div class="cyw">${wlab('leaf','Nutrients')}<div><div class="big">${cov}<span style="font-size:15px;color:var(--dim);font-weight:600"> / ${rows.length}</span></div><span class="sm" style="margin:0">at a good level today</span></div></div>`;
- const n=l.h===2?6:3;return`<div class="mnwg">${wlab('leaf','Nutrients')}${l.h===2?`<div class="mnl" style="grid-template-columns:1fr">${rows.slice(0,n).map(([k,v])=>{const p=miPct(k,v),c=p>=100?'var(--G)':p>=67?'#ffd27a':'#ff8f8f';return`<div class="mnb"><span>${esc(MN[k][0])}</span><i><u style="width:${Math.min(100,p)}%;background:${c}"></u></i><b>${p}%</b></div>`}).join('')}</div>`:`<p class="sm" style="margin:0">${cov} of ${rows.length} at a good level. Lowest today:</p><div class="chips">${low.slice(0,3).map(([k])=>`<span class="chip">${esc(MN[k][0].replace(/ \(.*\)/,''))}</span>`).join('')}</div>`}</div>`}}
+/* a wd() layer: now a handler in src/views/widgets.js (2.0 Phase 7) */
 document.addEventListener('click',e=>{const w=e.target.closest('#app .grid:not(.edit) .wd[data-id=micro]');if(!w||ED||e.target.closest('button,input,a'))return;if(Date.now()-WTD>450)return;const b=$('[data-a=tab][data-i=diet]');if(b)b.click();setTimeout(()=>{const c=$('#app .mnc');c&&c.scrollIntoView({block:'start',behavior:MRM()?'auto':'smooth'})},120)});
 {const R=RELEASES.find(r=>r.v===APP_VER);if(R)R.items.push({i:'<path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/>',h:'Vitamins and minerals',p:'The Diet tab now shows 18 vitamins and minerals from your food and supplements, today and over 7 days, what each does, what to buy to fill a gap, and what’s running high. There’s a Home widget too.'})}
 

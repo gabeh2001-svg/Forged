@@ -53,15 +53,7 @@ function fpMove(d,i,nd){if(d===nd)return;const L=fpOf(d),[e]=L.splice(i,1);if(!e
  const r=rcById(e.r);toast(`${r?r.n:'Meal'} moved to ${new Date(nd+'T12:00').toLocaleDateString('en-GB',{weekday:'long'})}.`)}
 const dayWord=(d)=>{const t=realToday();return d===t?'Today':d===addDays(t,1)?'Tomorrow':new Date(d+'T12:00').toLocaleDateString('en-GB',{weekday:'long'})};
 // the widget
-{const _wd=wd;wd=function(l){if(!l||l.id!=='food')return _wd.apply(this,arguments);let I;try{I=fpWeekInfo()}catch(_){return _wd.apply(this,arguments)}const N=fpNext(),r=realToday();
- const head=`<div class="wl">${WIS.cal7}<span>Food plan</span>${I.sc&&l.w===2?`<em>Week balance ${I.sc.score}/100</em>`:''}</div>`;
- const mac=N?(()=>{const m=rcPer(N.r),f=(+N.e.sv||1);return`${Math.round(m.k*f)} kcal · ${Math.round(m.p*f)}g protein`})():'';
- const nx=N?`<div class="fpnx" data-fpnx="${N.d}|${N.i}"><div class="tx"><small>${esc(dayWord(N.d))} · ${esc(N.s.lbl)}</small><b>${esc(N.r.n)}</b>${l.w===2&&l.h===2?`<span class="m">${mac}</span>`:''}</div>${l.w===2?`<button class="lt" data-a="fplater" data-i="${N.d}|${N.i}" aria-label="Push back">${ico('<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>')}Later</button>`:''}</div>`
-  :`<button class="fpnx none" data-a="fpopen" data-i="plan"><div class="tx"><small>Nothing planned</small><b>${(S.recipes||[]).length?'Plan your week':'Add a recipe'}</b></div></button>`;
- const strip=`<div class="fpw7">${I.days.map(d=>{const n=fpOf(d).length,w=new Date(d+'T12:00').getDay();return`<span class="${d===r?'now':''}" data-fpday="${d}">${'SMTWTFS'[w]}<i>${n?[...Array(Math.min(3,n))].map(()=>'<u></u>').join(''):'<u class="o"></u>'}</i></span>`}).join('')}</div>`;
- if(l.w===1)return`<div class="fpwg2" data-a="fpopen" data-i="plan">${head}${nx}</div>`;
- if(l.h===1)return`<div class="fpwg2">${head}${nx}${strip}</div>`;
- return`<div class="fpwg2">${head}${nx}<div class="fpwl2">${I.days.map(d=>{const L=fpOf(d),w=new Date(d+'T12:00').toLocaleDateString('en-GB',{weekday:'short'});return`<div class="${L.length?'':'no'}"><b>${w}</b><span>${L.length?L.map((e,i)=>{const x=rcById(e.r);return x?esc(x.n):''}).filter(Boolean).join(', '):'Nothing yet'}</span></div>`}).join('')}</div>${strip}</div>`}}
+/* a wd() layer: now a handler in src/views/widgets.js (2.0 Phase 7) */
 // taps: Later; the empty parts of the widget open the planner
 window.addEventListener('click',e=>{const el=e.target.closest('[data-a=fplater],[data-a=fpsm],[data-a=fpsl]');if(el){e.stopImmediatePropagation();e.preventDefault();const a=el.dataset.a;
   if(a==='fplater'){const [d,i]=el.dataset.i.split('|');fpLater(d,+i);if(FS==='food')fsr();else render();return}

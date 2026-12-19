@@ -56,6 +56,8 @@ Last updated 17/12/2026. Live: 12 Dec release (v144). Pending: version 2.0 (Phas
 
 - Phase 7 step 11 (motion, part 3): how a redraw animates is one decision list in `src/views/motion.js` (fxApply → fxPick → fxBase): v21's engine with its nine layers (v33, v41, v44, v58, v59 ×2, v76, v115, v123) merged in the same order; fxKey's two identical widget wrappers folded into fxKey. `tests/motion-redraw.mjs` and `tests/motion-close.mjs` compare every animation (target, keyframes, duration, delay, curve) against an old build: identical in all ten situations.
 
+- Phase 7 step 12 (Home widgets, 19/12): `src/views/widgets.js`: wd's 29 wrappers became named handlers (wd_v40 … wd_v141b) with one chain per widget id listing only those that can run, ending at wdCore. Dead for every widget and left out: v127 Meal prep, v135 Mood, v139's mood size class. Golden `widgetsx` (exact HTML, 17 widgets × 3 sizes × 4 situations = 204) identical; motion logs identical. Tests now give seeds without a look Basalt, like every real user (`'nat' in seed` opts out; noclassic uses nat:null); no record changed. That surfaced two Home fixes: the meal prep button on the selected day was 3.7:1 (now about 5.8:1) and "+ Prep" broke onto two lines on the SE. Full sweep 408 screens clean.
+
 ## Next
 - Phase 4 rest: Diet drawn once as a view (29 layers today: mostly text edits into the page's HTML, so it goes card by card against the `diet` structure pin).
 - Phase 3 rest: the shared sheet, list row and fold pieces in `src/ui`, used as screens are rebuilt in Phases 4 to 6; the 6 remaining every-screen problems (cycle buttons wrap, food-goal chips wrap, two contrast).

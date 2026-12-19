@@ -74,15 +74,7 @@
 `;document.head.appendChild(st)})();
 
 // ---- Meal prep, large: what's next, the week at a glance, what to do today, and what gets cooked
-{const _wd=wd;wd=function(l){if(!l||l.id!=='prep'||!(l.w===2&&l.h===2))return _wd.apply(this,arguments);try{const t=today(),np=nextPrepFrom(t),Tk=mpTasks(t),left=Tk.filter(x=>!x.done),isT=np===t,P=np?prepList(np):null;
-  if(!np&&!Tk.length)return _wd.apply(this,arguments);
-  const head=isT?'Prep day':np?`Prep day ${whenLbl(np).toLowerCase()}`:'Nothing to batch cook',sub=P?(P.L.length?`${P.portions} portion${P.portions===1?'':'s'} to cover ${shortDay(P.days[0])} to ${shortDay(P.end)}`:`Nothing to batch cook yet for ${shortDay(P.days[0])} to ${shortDay(P.end)}`):'';
-  const dn2=Tk.length-left.length,C=2*Math.PI*19,ring=Tk.length?`<div class="rg" aria-label="${dn2} of ${Tk.length} done"><svg viewBox="0 0 46 46"><circle cx="23" cy="23" r="19" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="3"/><circle cx="23" cy="23" r="19" fill="none" stroke="#7FD6A0" stroke-width="3" stroke-linecap="round" stroke-dasharray="${(C*dn2/Tk.length).toFixed(1)} ${C.toFixed(1)}"/></svg><b>${dn2}/${Tk.length}</b></div>`:'';
-  const cov=new Set(P?P.days:[]),wk=[...Array(7)].map((_,i)=>addDays(t,i)).map(d=>`<div class="${d===t?'td ':''}${isPrep(d)?'pp ':''}${cov.has(d)&&!isPrep(d)?'cv':''}">${new Date(d+'T12:00').toLocaleDateString('en-GB',{weekday:'short'}).slice(0,2)}<b>${+d.slice(8)}</b></div>`).join('');
-  const room=Tk.length?(Tk.length>1?1:2):4,rec=P&&P.L.length?P.L.slice(0,room).map(x=>`<div class="rc1"><span>${esc(x.r.n||x.r.name||'Recipe')}</span><em>${x.n} portion${x.n===1?'':'s'}</em></div>`).join(''):'';
-  return`<div class="mpw mpl">${wHead('Meal prep')}<div class="top"><div><div class="hd1">${esc(head)}</div><div class="sb1">${esc(sub)}</div></div>${ring}</div><div class="wk7">${wk}</div>
-   ${Tk.length?`<div class="sec1">${left.length?`To do today${left.length>2?', '+left.length+' in all':''}`:'All done for today'}</div><div class="rws">${[...left,...Tk.filter(x=>x.done)].slice(0,2).map(x=>tRow(t,x)).join('')}</div>`:''}
-   ${rec?`<div class="sec1">${isT?'Cooking today':'Cooking '+whenLbl(np).toLowerCase()}</div>${rec}`:''}</div>`}catch(_){return _wd.apply(this,arguments)}}}
+/* a wd() layer: now a handler in src/views/widgets.js (2.0 Phase 7) */
 
 // ---- Goal, large: an arc from start to target, with a mark for where you'd need to be today
 {const _g=goalW;goalW=function(l){const G=S.goal2;if(!G||!(l&&l.w===2&&l.h===2)||(G.due&&G.due<=realToday())||G.type==='Custom'||G.type==='Develop')return _g.apply(this,arguments);
@@ -104,10 +96,7 @@ BRS.still={n:'Stillness',d:'Sit quietly and follow the slow pulse. Let thoughts 
 BRS.scan={n:'Body scan',d:'Move your attention slowly from head to feet, letting each part soften.',ph:[['Soften your forehead and jaw',9,.95],['Let your shoulders drop',9,.6],['Feel your chest rise and fall',9,.95],['Loosen your hands',9,.6],['Let your stomach be soft',9,.95],['Relax your hips and thighs',9,.6],['Feel your calves and feet',9,.95],['Rest in the whole body',9,.6]]};
 const CALM=[['sigh','Calm down','Two breaths in, one long breath out'],['box','Focus','Even counts of four, to steady yourself'],['wind','Wind down','A slow 4-7-8 pattern before sleep'],['still','Stillness','Sit quietly and follow the pulse'],['scan','Body scan','Head to feet, letting each part soften'],['coh','Even breathing','About five and a half breaths a minute'],['power','Wake up','Fast rounds with breath holds']];
 const calmWeek=()=>{let n=0;try{const L=S.brLog||[];const t=Date.now();n=L.filter(x=>t-x.t<7*864e5).reduce((a,x)=>a+(x.m||0),0)}catch(_){}return Math.round(n)};
-{const _wd=wd;wd=function(l){if(!l||l.id!=='mood')return _wd.apply(this,arguments);const wkm=calmWeek(),sub=wkm?`${wkm} min this week`:'A minute is enough',lab=wlab('mood','Calm');
- if(l.w===1&&l.h===1)return`<div class="clw" data-a="bropen">${lab}<div class="orbw"><i class="corb"></i></div><div class="cs" style="text-align:center">Tap to breathe</div></div>`;
- if(l.h===1)return`<div class="clw m" data-a="bropen"><div class="orbw"><i class="corb"></i></div><div class="tx">${lab}<div class="ct" style="margin-top:6px">Take a minute</div><div class="cs">${sub}</div></div></div>`;
- return`<div class="clw l">${lab}<div class="orbw" data-a="bropen"><i class="corb"></i></div><div class="tx"><div class="ct">Take a minute</div><div class="cs">${sub}</div></div><div class="qk">${CALM.slice(0,3).map(([k,n])=>`<button data-a="brgo" data-i="${k}">${n}<small>${S.brDur||3} min</small></button>`).join('')}</div></div>`}}
+/* a wd() layer: now a handler in src/views/widgets.js (2.0 Phase 7) */
 // the selector: how long, then what you need. One tap starts it.
 brSheet=function(){const D=S.brDur||3,all=!!brSheet.all,row=([k,n,d])=>`<button class="opt" data-a="brgo" data-i="${k}"><span><b>${n}</b><small>${d}</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>`;
  sheet(`<div class="cls brl"><i class="corb" style="display:block"></i><p class="lead">What do you need?</p><div class="seg4">${[1,3,5,10].map(m=>`<button class="${D===m?'on':''}" data-a="brdur" data-i="${m}">${m} min</button>`).join('')}</div>${CALM.slice(0,all?CALM.length:5).map(row).join('')}${all?'':'<button class="more" data-a="brmore">More</button>'}</div>`)};
