@@ -1,6 +1,6 @@
 # Swell status
 
-Last updated 19/12/2026. Live: 12 Dec release (v144). Pending: version 2.0, all seven phases done and release-checked on `pending`; waiting for Gabe to say "send it".
+Last updated 19/12/2026. Live: version 2.0 (rolled out 19/12/2026, Gabe: "Push!"; budget couldn't be checked from this session, Gabe chose to push anyway).
 
 ## Built
 - Everything up to v144 is live (see CHANGELOG.md).
@@ -64,7 +64,7 @@ Last updated 19/12/2026. Live: 12 Dec release (v144). Pending: version 2.0, all 
 - Workout picker (19/12, Gabe chose option B): “Different one?” dropdown replaced by swipe tiles (`workTiles` in src/views/workout.js, styles in src/styles/50-workout.css): name, exercises, time, tag Today/Chosen/next planned day; tap picks, only the hero switches. Golden `workout` and `workoutx` re-recorded for this change only. What's new entry added.
 
 ## Next
-- Roll out 2.0 only when Gabe says "send it". Before then: check `/.netlify/functions/budget` (credits reset on the 22nd; don't roll out under about 15 left), set the RELEASES `date` to the rollout day, then merge `pending` to `main`. One publish, about 15 credits.
+- 2.0 is live. Next publish: check `/.netlify/functions/budget` first (credits reset on the 22nd).
 - Run `node tests/migrate/run.mjs` on the testers' backups when they arrive (Sarah, Mum, Gabe).
 - After 2.0: WebKit tests once Playwright's browser download is allowed; known issues below.
 

@@ -88,7 +88,7 @@ window.addEventListener('click',e=>{const el=e.target.closest&&e.target.closest(
 /* a settingsSheet() wrapper, now a row in src/views/settings.js (2.0 Phase 7) */
 
 // ---- What's new for 2.0, and the release key moves on (blocks above added to the 12 Dec release by its key)
-RELEASES.push({v:'2026.12.22',date:'Next update',items:[
+RELEASES.push({v:'2026.12.22',date:'19 Dec',items:[
  {i:'<path d="M4 12a8 8 0 0 1 14-5.3L20 9"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-14 5.3L4 15"/>',h:'Updates arrive straight away',p:'When there’s a new version, a small Update button appears. It never interrupts a workout or a log.'},
  {i:'<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/>',h:'A copy before every update',p:'Swell keeps a copy of your data on this phone before each update. Put it back from Settings if anything looks wrong.'},
  {i:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',h:'Version 2.0',p:'See which version you’re on in Settings, under About Swell.'}]});

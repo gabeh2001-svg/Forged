@@ -1,6 +1,6 @@
 # Swell changelog
 
-## 2.0 (pending, release-checked 19/12/2026; not yet live)
+## 2.0 (19/12/2026)
 - Behind the scenes: the app is now built from small source files, with automatic checks on every screen, layout and look, and tests of the main things people do. Nothing changes on screen.
 - Updates reach everyone the next time they open Swell. A small "A new version is ready · Update" line appears, never during a workout, a log, a Calm session or a scan.
 - Swell keeps a copy of your data on the phone before each update. Settings > Your data > Put back my data restores it.
