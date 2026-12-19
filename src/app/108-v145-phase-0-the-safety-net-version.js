@@ -14,7 +14,7 @@
 //   new version otherwise takes over the next time Swell is opened from closed.
 // - The service worker pattern (precache a whole version, wait, skipWaiting on request, reload on controllerchange)
 //   follows web.dev, "The service worker lifecycle" (Jake Archibald; from memory).
-const VERSION='2.0',DATA_VER=2;
+const VERSION='2.1',DATA_VER=2;
 
 // ---- copies of the data, kept in IndexedDB (roomier than LocalStorage), newest three only
 const SNDB=()=>SNDB.p||(SNDB.p=new Promise((res,rej)=>{try{const r=indexedDB.open('swell-safety',1);r.onupgradeneeded=()=>r.result.createObjectStore('snap',{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}));
@@ -41,7 +41,11 @@ async function snapMeta(){try{const all=await sndo('readonly',st=>st.getAll());S
 // ---- updates: check on every open and every return to Swell, whatever the saver level
 const UPD={reg:null,ready:false,last:0,remote:null,go:false};
 const updBusy=()=>!!(AW||$('#sheet')||$('#br')||$('#rt')||$('#aw')||TU!=null||$('#wn')||$('#req')||$('#splash')||(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)));
-function updWatch(reg){if(!reg||reg.__sw)return;reg.__sw=1;UPD.reg=reg;const chk=()=>{if(reg.waiting&&navigator.serviceWorker.controller){UPD.ready=true;updShow()}};chk();
+// 2.1: ask a waiting worker its version; the same version as this page (only its address differs, e.g. OneSignal's
+// query) takes over quietly, with no Update line, since there is nothing new to show
+function swVer(w){return new Promise(res=>{try{const ch=new MessageChannel(),t=setTimeout(()=>res(null),1500);ch.port1.onmessage=e=>{clearTimeout(t);res(e.data&&e.data.v||null)};w.postMessage({t:'ver'},[ch.port2])}catch(_){res(null)}})}
+function updWatch(reg){if(!reg||reg.__sw)return;reg.__sw=1;UPD.reg=reg;const chk=()=>{const w=reg.waiting;if(!(w&&navigator.serviceWorker.controller))return;
+ swVer(w).then(v=>{if(reg.waiting!==w)return;if(v&&v===VERSION){if(!w.__sk){w.__sk=1;w.postMessage({t:'skip'})}return}UPD.ready=true;updShow()})};chk();
  reg.addEventListener('updatefound',()=>{const w=reg.installing;if(w)w.addEventListener('statechange',()=>{if(w.state==='installed')chk()})})}
 async function updCheck(force){if(PREVIEW||!('serviceWorker' in navigator))return;const now=Date.now();if(!force&&now-UPD.last<30000)return;UPD.last=now;
  try{const reg=UPD.reg||await navigator.serviceWorker.getRegistration();if(reg){updWatch(reg);reg.update().catch(()=>{})}}catch(_){}
