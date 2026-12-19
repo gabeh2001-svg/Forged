@@ -23,6 +23,7 @@
 - Sleep, Water, Caffeine: an empty week says so in one line. Sleep's top no longer repeats "not logged".
 - Settings: nothing cut off; Reminders and Tips together; Progress row gone (it's on Workout and Home).
 - Behind the scenes (Phase 7): every screen, Home widget, the guided workout and the page animations are now each built in one place instead of layers of patches, checked against the old build to behave and animate identically.
+- Workout: “Different one?” is now a row of swipe tiles showing each workout’s exercises, time and next day, instead of a dropdown.
 - One Reminders page: every reminder in one place with when it next comes; Swell's own nudges capped at one a day (reminders you set always come). Settings row renamed Reminders.
 - Plans without a weekly target no longer say "undefined per week".
 - The recovery body rests when you're not touching it (kinder to the battery), and goes lighter on slower phones.

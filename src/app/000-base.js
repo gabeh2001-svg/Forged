@@ -776,7 +776,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!
  {t:'diet',q:'.card',pick:H('Body metrics'),h:'Body metrics',p:'Your scale readings stay saved until you change them. Log a new weight and Swell estimates the rest, shown in grey under each one.'},
  {t:'diet',q:'.eat',h:'Eating schedule',p:'Add your meal times. Swell nudges you on Home, and “Add reminders to my calendar” gets your phone to notify you.'},
  {t:'plan',q:'.wkst',h:'Today’s workout',p:'Tracks how many exercises you’ve done. On a past day it shows whether the workout was done, part done or missed.'},
- {t:'plan',q:'.wkst',h:'Start any workout',p:'Pick a different day under “Different one?”, then start it from the card above. Set the rest between sets here. It’s saved with that day.'},
+ {t:'plan',q:'.wkst',h:'Start any workout',p:'Swipe the tiles under “Different one?” and tap a workout, then start it from the card above. Set the rest between sets here. It’s saved with that day.'},
  {t:'plan',q:'[data-a=newp]',h:'Your plans',p:'Build a plan with strength or cardio exercises and supersets. Tap the circle to make a plan active and it fills your week on Home. Tap a plan to edit it, swipe left to delete.'},
  {t:'plan',q:'[data-a=imp]',h:'Paste a plan',p:'Already have a plan written out? Paste it here and Swell builds it for you.'},
  {t:'timer',q:'[data-a=tal]',h:'Your turn',p:'Tap +1 set to count a set. Turn on auto-start rest and your rest timer begins on its own.',base:()=>(S.tal||{})[today()]||0,ok:b=>((S.tal||{})[today()]||0)>b},

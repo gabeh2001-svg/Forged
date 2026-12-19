@@ -93,9 +93,10 @@
   },
   {
    "el": "div.card.wkst",
-   "text": "Different one? Upper Upper Lower Rest between sets 1:30",
+   "text": "Different one? CHOSEN UPPER 3 exercises 25 min MON LOWER 3 exercises 25 min Rest between sets 1:30",
    "acts": [
-    "awsave"
+    "awsave",
+    "wkpick"
    ]
   },
   {
@@ -160,9 +161,10 @@
   },
   {
    "el": "div.card.wkst",
-   "text": "Different one? Upper Upper Lower Rest between sets 1:30",
+   "text": "Different one? TODAY UPPER 3 exercises 25 min MON LOWER 3 exercises 25 min Rest between sets 1:30",
    "acts": [
-    "awsave"
+    "awsave",
+    "wkpick"
    ]
   },
   {
@@ -227,9 +229,10 @@
   },
   {
    "el": "div.card.wkst",
-   "text": "Different one? Upper Lower: Upper Upper Lower: Upper Upper Lower: Lower Full body: Full Rest between sets 1:30",
+   "text": "Different one? Swipe TODAY UPPER 3 exercises 25 min MON LOWER 3 exercises 25 min FULL BODY FULL 1 exercise 10 min Rest between sets 1:30",
    "acts": [
-    "awsave"
+    "awsave",
+    "wkpick"
    ]
   },
   {
@@ -293,9 +296,10 @@
   },
   {
    "el": "div.card.wkst",
-   "text": "Different one? Upper Upper Lower Rest between sets 1:30",
+   "text": "Different one? CHOSEN UPPER 3 exercises 25 min MON LOWER 3 exercises 25 min Rest between sets 1:30",
    "acts": [
-    "awsave"
+    "awsave",
+    "wkpick"
    ]
   },
   {
@@ -360,9 +364,10 @@
   },
   {
    "el": "div.card.wkst",
-   "text": "Different one? Upper Lower: Upper Upper Lower: Upper Upper Lower: Lower Full body: Full Rest between sets 1:30",
+   "text": "Different one? Swipe TODAY UPPER 3 exercises 25 min MON LOWER 3 exercises 25 min FULL BODY FULL 1 exercise 10 min Rest between sets 1:30",
    "acts": [
-    "awsave"
+    "awsave",
+    "wkpick"
    ]
   },
   {

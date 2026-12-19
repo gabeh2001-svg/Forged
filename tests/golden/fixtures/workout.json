@@ -29,7 +29,7 @@
    [
     "div",
     "card.wkst",
-    "1:30"
+    "Upper"
    ],
    [
     "button",
@@ -98,6 +98,7 @@
    "tab",
    "use",
    "vd",
+   "wkpick",
    "wkpn",
    "wrm",
    "wsel"
