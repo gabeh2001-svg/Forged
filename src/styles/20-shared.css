@@ -1,0 +1,37 @@
+/* Shared fixes on the new tokens (2.0 Phase 3) */
+/* words wrap neatly: no single word left alone on a heading's or paragraph's last line (CSS Text Level 4,
+   text-wrap: balance for headings, pretty for text; Safari 17.5+ and 26+, Chrome 114+ and 117+; older phones simply
+   wrap as before) */
+h1,h2,h3,.cyoffer h2,.motc h2{text-wrap:balance}
+p,.sm,small,.tx span,.tx b,li{text-wrap:pretty}
+/* light looks: the tab bar is dark glass like the widgets, so its labels stay readable (it took the light page colour) */
+html[data-ground="l"] #app .nav.nav{background:var(--grain,none),linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,0)),var(--cg)!important}
+/* tips are dark bubbles in every look, so their text is always light */
+.ftip,.ftip b{color:var(--sw-text)!important}.ftip p{color:var(--sw-text-2)!important}
+/* buttons keep their words on one line; a row that doesn't fit moves the next button down instead (brief: buttons on
+   one line, rows balance when they wrap) */
+.cyb{display:flex;flex-wrap:wrap;gap:var(--sw-2)}.cyb .btn{flex:1 1 auto;white-space:nowrap;margin:0}
+.chips[style*="flex-wrap:wrap"] .chip{white-space:nowrap}
+/* nutrients: the Show all button sits under the list, full width */
+#app .mnc .mnl .mnmore{grid-column:1/-1;flex-basis:100%;width:100%;text-align:left}
+/* 2.0 Phase 7: short two-line labels still left one word alone with "pretty" in Chromium (it only reshapes longer
+   paragraphs), so short supporting text balances its lines instead */
+small,.l1,.l2,.mopt span{text-wrap:balance}
+[data-a=fpcopy]{white-space:nowrap}
+/* a subtitle under a bold title is its own line already; making it a block lets it balance */
+b+small{display:block}
+/* WCAG 2.2 AA asks for 4.5:1 for normal text; this subtitle measured 4.2 to 4.4 in the light looks */
+html[data-ground="l"] #app .wlog small{color:var(--sw-text-2)!important}
+/* 2.0 Phase 7: on a past or future day the Today pill takes the streak's place; the title side now gives way instead
+   of the pill covering the day's name */
+#app>.hdr>.row>div:first-child{flex:1;min-width:0}
+#app>.hdr .today2.r2{flex:none;white-space:nowrap}
+#app>.hdr>.row:has(.today2)>div:first-child{container-type:inline-size}
+#app>.hdr>.row:has(.today2) .tl{font-size:min(44px,16.5cqi)!important;white-space:nowrap}
+/* small phones (iPhone SE): the summary's figure and macro bars stack, so "55 / 230g" isn't squeezed onto two lines */
+@media (max-width:359px){html[data-look] #app .dhero{flex-direction:column;align-items:stretch;gap:12px}html[data-look] #app .dhero>.r{width:100%}}
+/* the meal prep button on the selected (cream) day: #3f8a5c was 3.7:1, this is about 5.8:1 (WCAG 2.2 AA asks 4.5:1) */
+html[data-look] .cal .cday.now .mpadd{color:#2b6a45;border-color:rgba(43,106,69,.6)}
+/* "+ Prep" stays on one line in the narrow day cells of small phones */
+.cal .cday .mpadd{white-space:nowrap}
+@media (max-width:359px){.cal .cday .mpadd{font-size:8.5px;letter-spacing:0;padding:3px 0}}

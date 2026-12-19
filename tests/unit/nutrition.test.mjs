@@ -1,0 +1,26 @@
+// src/lib/nutrition.js and src/lib/product.js
+import test from 'node:test';
+import assert from 'node:assert';
+import * as N from '../../src/lib/nutrition.js';
+import * as P from '../../src/lib/product.js';
+test('reference intakes by sex',()=>{assert.equal(N.rni('fe',true),8.7);assert.equal(N.rni('fe',false),14.8);assert.equal(N.rni('vd',true),10);assert.equal(N.pct('vd',5,false),50)});
+test('every nutrient has a name, unit, reference intake and words',()=>{for(const k of N.MNK){const m=N.MN[k];assert.ok(m[0]&&['mg','µg'].includes(m[1])&&m[2]&&m[4]&&m[5]&&m[6],k)}});
+test('supplements: doses, IU, counts of tablets, multivitamins',()=>{assert.deepEqual(N.supplement({n:'Vitamin D',dose:'25 µg'}),{vd:25});assert.deepEqual(N.supplement({n:'Vitamin D 1000 IU'}),{vd:25});
+ assert.deepEqual(N.supplement({n:'Magnesium 2 capsules',dose:'375 mg'}),{mg:750});assert.deepEqual(N.supplement({n:'Iron'}),{fe:14});assert.equal(N.supplement({n:'Centrum'}).vc,80);assert.deepEqual(N.supplement({n:'Selenium 200 mcg'}),{se:200})});
+test('a day adds meals and ticked supplements; a week averages over days with data',()=>{const sups=[{id:'d',n:'Vitamin D',dose:'10 µg'}];const a=N.day({meals:[{mi:{vd:2,fe:3}},{k:400}],sups,taken:['d']}),b=N.day({meals:[{mi:{fe:5}}],sups,taken:[]}),c=N.day({meals:[{k:1}]});
+ assert.deepEqual(a.o,{vd:12,fe:3});assert.equal(a.have,1);assert.equal(a.n,2);const r=N.range([a,b,c]);assert.equal(r.dn,2);assert.equal(r.per.fe,4);assert.equal(r.per.vd,6);assert.equal(r.n,4)});
+test('watch: salt over 6 g, sugar over 90 g, saturated fat 30/20 g, upper levels, sweeteners for your weight',()=>{const day={o:{na:2600,mg:500},sup:{mg:450}};const w=N.watch({meals:[{sug:95,sf:25}],day,male:false,sweet:2,kg:62.5});
+ assert.deepEqual(w.map(x=>x[0]),['Salt','Sugar','Saturated fat','Magnesium','Sweeteners']);assert.match(w[0][1],/6\.5 g of salt/);assert.match(w[3][1],/mostly from supplements/);assert.match(w[4][1],/about 10 cans/);
+ assert.deepEqual(N.watch({meals:[{sf:25}],day:{o:{},sup:{}},male:true}).length,0)});
+test('sweetened drinks counted from the name, scans and drinks',()=>{assert.equal(N.sweetCount({meals:[{n:'Coke Zero',drink:1},{n:'Diet salad'},{sw:1}],drk:[{sw:1},{}],cafl:[{scan:1,sw:1},{scan:1,sw:1,inMeal:1}]}),4)});
+test('Nutri-Score 2023: plain water is A; a sugary cola is E; a plain food in the middle',()=>{assert.equal(P.nsCalc({kind:'drink',water:true}).g,'a');assert.equal(P.nsCalc({kind:'drink',kj:180,sug:10.6,sf:0,salt:0,prot:0,fib:0,fv:0}).g,'e');
+ assert.equal(P.nsCalc({kind:'food',kj:1500,sug:1,sf:1,salt:.5,prot:10,fib:8,fv:0}).g,'a')});
+test('score: 60% nutrition, 30% additives, 10% organic; a high-risk additive caps it at 49',()=>{const base={kind:'food',drink:false,kcal:100,kj:418.4,sug:1,sf:.5,salt:.1,fib:6,prot:12,fat:2,fv:90,add:[],lab:'',ing:'',nm:'Lentils'};
+ const a=P.score(base);assert.equal(a.score,Math.round(a.parts.Nu*.6+100*.3));const b=P.score({...base,add:['e250']});assert.ok(b.score<=49);assert.equal(P.score({...base,lab:'en:organic'}).score,a.score+10);
+ assert.equal(P.score({...base,kind:'drink',drink:true,water:true,kcal:0,kj:0}).score>=95,true)});
+test('score: missing sugar or salt caps at 60 and says so',()=>{const r=P.score({kind:'food',kcal:100,kj:418,sf:0,fib:9,prot:20,fv:100,add:[],lab:'',ing:'',nm:'x'});assert.ok(r.score<=60);assert.match(r.note,/partial score/);assert.deepEqual(r.miss,['sug','salt'])});
+test('supplement doses from labels, including IU and commas',()=>{assert.deepEqual(P.supDoses('vitamin d 4000 IU'),{vd:100});assert.deepEqual(P.supDoses('zinc 15mg and b12 500mcg'),{b12:500,zn:15});assert.deepEqual(P.supDoses('calcium 1,2 mg'),{ca:1.2})});
+test('reading Open Food Facts: kJ only, sodium to salt, drink or not',()=>{const R=P.fromOFF({product_name:'Cola',brands:'Co,Other',categories_tags:['en:sodas'],nutriments:{energy_100g:418.4,sodium_100g:.1,sugars_100g:10}});
+ assert.ok(Math.abs(R.kcal-100)<1e-9);assert.equal(R.salt,.25);assert.equal(R.kind,'drink');assert.equal(R.b,'Co')});
+test('what stands out: under two thirds is low, over the safe upper level is high, the rest are good',()=>{const per={};N.MNK.forEach(k=>per[k]=N.rni(k,false));per.vd=2;per.fe=5;per.mg=500;
+ const s=N.standout(per,false);assert.deepEqual(s.low.map(x=>x[0]),['vd','fe']);assert.deepEqual(s.high.map(x=>x[0]),['mg']);assert.equal(s.good,N.MNK.length-3)});

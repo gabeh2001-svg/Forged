@@ -1,0 +1,308 @@
+{
+ "default": [
+  [
+   "Your plan and goals",
+   "estopen",
+   "Work out my food goals",
+   "Daily calories and macros",
+   "row"
+  ],
+  [
+   "Your plan and goals",
+   "trsheet",
+   "When you train",
+   "Not set. Helps time reminders and caffeine.",
+   "row"
+  ],
+  [
+   "Your plan and goals",
+   "dietpref",
+   "How you eat",
+   "I eat everything",
+   "row"
+  ],
+  [
+   "Your plan and goals",
+   "wutog",
+   "Warm-up before workouts",
+   "On",
+   "switch on"
+  ],
+  [
+   "Your plan and goals",
+   "wkend",
+   "Week ends on",
+   "Sunday",
+   "row"
+  ],
+  [
+   "Your plan and goals",
+   "setunit",
+   "Weight units",
+   "Kilograms (kg)",
+   "row"
+  ],
+  [
+   "Your plan and goals",
+   "cyset",
+   "Cycle tracking",
+   "Off",
+   "switch off"
+  ],
+  [
+   "Look and feel",
+   "natopen",
+   "Look",
+   "Basalt",
+   "row"
+  ],
+  [
+   "Look and feel",
+   "glint",
+   "Light on widgets",
+   "Off",
+   "switch off"
+  ],
+  [
+   "Look and feel",
+   "motset",
+   "Tilt the water widgets",
+   "Off",
+   "switch off"
+  ],
+  [
+   "Look and feel",
+   "lqset",
+   "Liquid water and coffee widgets",
+   "On",
+   "switch on"
+  ],
+  [
+   "Reminders and tips",
+   "npopen",
+   "Reminders",
+   "Switched off in your phone’s settings",
+   "row"
+  ],
+  [
+   "Reminders and tips",
+   "tipst",
+   "Tips",
+   "On",
+   "switch on"
+  ],
+  [
+   "Your data",
+   "reports",
+   "Reports",
+   "Your weeks and months in numbers",
+   "row"
+  ],
+  [
+   "Your data",
+   "bkup",
+   "Back up my data",
+   "Never backed up",
+   "row"
+  ],
+  [
+   "Your data",
+   "rspick",
+   "Restore from a backup",
+   "Bring your data back on a new phone",
+   "row"
+  ],
+  [
+   "Your data",
+   "impimg",
+   "Add from an image",
+   "A plan or meal a friend shared from Swell",
+   "row"
+  ],
+  [
+   "Your data",
+   "datakeep",
+   "Kept on this phone",
+   "Saved here. Keep a backup too",
+   "row"
+  ],
+  [
+   "Your data",
+   "dataput",
+   "Put back my data",
+   "From before an update",
+   "row"
+  ],
+  [
+   "Help",
+   "tour",
+   "Replay the guided tour",
+   "A quick walk through every screen",
+   "row"
+  ],
+  [
+   "Help",
+   "aboutsw",
+   "About Swell",
+   "Version 2.0",
+   "row"
+  ],
+  [
+   "sheet",
+   "shx,shx"
+  ]
+ ],
+ "most things changed": [
+  [
+   "Your plan and goals",
+   "estopen",
+   "Work out my food goals",
+   "Daily calories and macros",
+   "row"
+  ],
+  [
+   "Your plan and goals",
+   "trsheet",
+   "When you train",
+   "Evening at 6:30pm",
+   "row"
+  ],
+  [
+   "Your plan and goals",
+   "dietpref",
+   "How you eat",
+   "Vegetarian",
+   "row"
+  ],
+  [
+   "Your plan and goals",
+   "wutog",
+   "Warm-up before workouts",
+   "Off",
+   "switch off"
+  ],
+  [
+   "Your plan and goals",
+   "wkend",
+   "Week ends on",
+   "Friday",
+   "row"
+  ],
+  [
+   "Your plan and goals",
+   "setunit",
+   "Weight units",
+   "Pounds (lb)",
+   "row"
+  ],
+  [
+   "Your plan and goals",
+   "cyset",
+   "Cycle tracking",
+   "On",
+   "switch on"
+  ],
+  [
+   "Look and feel",
+   "natopen",
+   "Look",
+   "Matcha",
+   "row"
+  ],
+  [
+   "Look and feel",
+   "glint",
+   "Light on widgets",
+   "Off",
+   "switch off"
+  ],
+  [
+   "Look and feel",
+   "motset",
+   "Tilt the water widgets",
+   "On",
+   "switch on"
+  ],
+  [
+   "Look and feel",
+   "lqset",
+   "Liquid water and coffee widgets",
+   "Off",
+   "switch off"
+  ],
+  [
+   "Reminders and tips",
+   "npopen",
+   "Reminders",
+   "Switched off in your phone’s settings",
+   "row"
+  ],
+  [
+   "Reminders and tips",
+   "tipst",
+   "Tips",
+   "Off",
+   "switch off"
+  ],
+  [
+   "Your data",
+   "reports",
+   "Reports",
+   "Your weeks and months in numbers",
+   "row"
+  ],
+  [
+   "Your data",
+   "bkup",
+   "Back up my data",
+   "Last backed up 3 days ago",
+   "row"
+  ],
+  [
+   "Your data",
+   "rspick",
+   "Restore from a backup",
+   "Bring your data back on a new phone",
+   "row"
+  ],
+  [
+   "Your data",
+   "impimg",
+   "Add from an image",
+   "A plan or meal a friend shared from Swell",
+   "row"
+  ],
+  [
+   "Your data",
+   "datakeep",
+   "Kept on this phone",
+   "Saved here. Keep a backup too",
+   "row"
+  ],
+  [
+   "Your data",
+   "dataput",
+   "Put back my data",
+   "From before an update",
+   "row"
+  ],
+  [
+   "Help",
+   "tour",
+   "Replay the guided tour",
+   "A quick walk through every screen",
+   "row"
+  ],
+  [
+   "Help",
+   "aboutsw",
+   "About Swell",
+   "Version 2.0",
+   "row"
+  ],
+  [
+   "sheet",
+   "shx,shx"
+  ]
+ ]
+}

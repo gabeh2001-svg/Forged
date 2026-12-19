@@ -1,0 +1,107 @@
+{
+ "a plan and a recent workout": {
+  "cards": [
+   [
+    "div",
+    "hdr",
+    "0"
+   ],
+   [
+    "h1",
+    "",
+    ""
+   ],
+   [
+    "div",
+    "card.dp",
+    "Rest day"
+   ],
+   [
+    "h3",
+    "dsec",
+    "Today"
+   ],
+   [
+    "div",
+    "nocv.whero",
+    ""
+   ],
+   [
+    "div",
+    "card.wkst",
+    "Upper"
+   ],
+   [
+    "button",
+    "wlog",
+    "Log a session"
+   ],
+   [
+    "h3",
+    "dsec",
+    "Your plans"
+   ],
+   [
+    "p",
+    "sm.wpi",
+    ""
+   ],
+   [
+    "div",
+    "sr",
+    "No focus set"
+   ],
+   [
+    "div",
+    "wnew",
+    ""
+   ],
+   [
+    "h3",
+    "dsec",
+    "Recovery"
+   ],
+   [
+    "div",
+    "card.mucard",
+    ""
+   ],
+   [
+    "h3",
+    "dsec",
+    "Reports"
+   ],
+   [
+    "button",
+    "wlog.wprog",
+    "Progress"
+   ],
+   [
+    "div",
+    "card",
+    "Workout reports"
+   ]
+  ],
+  "actions": [
+   "achopen",
+   "awsave",
+   "clopen",
+   "delp",
+   "editp",
+   "imp",
+   "impimg",
+   "m3side",
+   "muopen",
+   "newp",
+   "pgset",
+   "stk",
+   "tab",
+   "use",
+   "vd",
+   "wkpick",
+   "wkpn",
+   "wrm",
+   "wsel"
+  ]
+ }
+}

@@ -1,0 +1,56 @@
+/* ===== v115: pages fold back into their widget, calmer week and exercise changes, balanced shops, fuller widgets ===== */
+// Research notes for this block:
+// - A page that grows out of a widget should shrink back into it: the spatial link tells people where the content
+//   lives and how to get back (Material motion, "container transform"; Apple HIG, "zoom" transitions). v102 had swapped
+//   this for a plain fade to stop a flash; Home is now drawn underneath first, so the fold-back can return.
+// - Transitions between exercises: under about 100 ms motion reads as a flicker, and 200 to 400 ms reads as a
+//   deliberate change for screen-sized content (NN/g, "Executing UX animations: duration and motion characteristics";
+//   Material: 250 to 300 ms for large areas). Out 200 ms, in 320 ms with a short slide and a small stagger.
+// - Changing week: the strip already slides, so moving the whole page as well doubled the motion and read as a jolt.
+//   Now only the content below the strip cross-fades, once (one motion per change; Material "choreography").
+// - Widgets: empty space with no purpose reads as broken, and nested cards inside cards add noise (NN/g, "Cards:
+//   UI-design definition"; Gestalt common region). Each size now uses its space for the next most useful thing:
+//   more exercises, what's coming up, quick goal types.
+(function(){const st=document.createElement('style');st.textContent=`
+.fpst.multi{display:grid!important;grid-template-columns:1fr 1fr;gap:8px;overflow:visible}
+.fpst.multi>.chip{flex:none;width:100%}.fpst.multi>:last-child:nth-child(odd){grid-column:1/-1}
+.fpst.multi>.chip.addst{min-height:46px;padding:0 16px}
+.fpst:not(.multi)>.chip:not(.addst){flex:1 1 auto}
+.mfh{flex-direction:column;align-items:stretch!important;gap:10px!important}
+.mfh .seg{display:grid!important;grid-template-columns:repeat(3,1fr);width:100%}
+.mfh .seg button{text-align:center}
+.wkL{display:flex;flex-direction:column;height:100%;min-height:0}
+.wkL .k{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ac);margin-top:10px}
+.wkL .nm{font-family:'Archivo',system-ui,sans-serif;font-size:40px;font-weight:900;font-stretch:72%;line-height:.95;text-transform:uppercase;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wkL .sb{font-size:13.5px;color:rgba(243,241,236,.66);margin-top:4px}
+.wkL .ls{flex:1;min-height:0;overflow:hidden;margin-top:10px;font-size:14px}
+.wkL .ls div{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid rgba(255,255,255,.09)}
+.wkL .ls div span+span{color:rgba(243,241,236,.62);white-space:nowrap}
+.wkL .ls .more{color:rgba(243,241,236,.5);border-top:0;padding-top:4px}
+.wkL .go{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;width:100%;height:46px;border-radius:14px;background:var(--ac);color:var(--on-ac);font-weight:800;font-size:15px;letter-spacing:.04em;margin-top:10px;flex:none}
+.wkL .go.ghost{background:rgba(255,255,255,.1);color:#F3F1EC;letter-spacing:0}
+.fp1{display:flex;flex-direction:column;height:100%;min-height:0;cursor:pointer}
+.fp1 .when{font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ac);margin-top:10px;line-height:1.35}
+.fp1 b{font-size:19px;line-height:1.2;margin-top:4px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.fp1 .m{margin-top:auto;font-size:12.5px;color:rgba(243,241,236,.62)}
+.gq{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;margin-top:4px}
+.gq button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:2px;padding:12px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09)}
+.gq button b{font-size:14.5px}.gq button small{font-size:11.5px;color:rgba(243,241,236,.6)}
+.wv2.lg .art:has(.gq){display:block;margin-top:auto}`;document.head.appendChild(st)})();
+
+/* ---------- 1. guided workout: softer, slightly slower change between exercises ---------- */
+// (edited in place in the v96 block: 200 ms out with a short slide, 320 ms in with a 35 ms stagger)
+
+/* ---------- 2. closing a page folds it back into its widget ---------- */
+/* a fsClose layer, folded into src/views/motion.js (2.0 Phase 7) */
+
+/* ---------- 3. changing week: one motion, not two ---------- */
+/* a fxApply layer, folded into src/views/motion.js (2.0 Phase 7) */
+
+/* ---------- 4. shops: balanced rows ---------- */
+TIDY.push(()=>{document.querySelectorAll('.fpst').forEach(f=>{const n=f.querySelectorAll('[data-a=fpstore]').length;f.classList.toggle('multi',n>1)})});
+
+/* ---------- 5. widgets that use their space ---------- */
+/* a wd() layer: now a handler in src/views/widgets.js (2.0 Phase 7) */
+window.addEventListener('click',e=>{const b=e.target.closest('[data-a=gq]');if(!b)return;e.stopImmediatePropagation();e.preventDefault();GF={type:b.dataset.i};sheet(gForm())},true);
+

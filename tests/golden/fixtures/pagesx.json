@@ -1,0 +1,469 @@
+{
+ "water empty": [
+  {
+   "el": "div.fsh",
+   "text": "",
+   "acts": [
+    "fsx"
+   ]
+  },
+  {
+   "el": "h1.",
+   "text": "Water",
+   "acts": []
+  },
+  {
+   "el": "div.card.fhero",
+   "text": "0% 0.0of 1.6 L About 2 more bottles to go. + Glass + Bottle +100 ml +330 ml +500 ml Take one off",
+   "acts": [
+    "wadd:-250",
+    "wadd:100",
+    "wadd:250",
+    "wadd:330",
+    "wadd:500",
+    "wadd:750"
+   ]
+  },
+  {
+   "el": "div.card.fwk.fwk0",
+   "text": "This week Nothing logged in the last 7 days. Your week shows here as you log.",
+   "acts": []
+  },
+  {
+   "el": "div.card.elc.elc2",
+   "text": "Electrolytes Long or sweaty session, or a hot day? A little salt in your drink helps your body hold on to the water. Scan a pack Add by hand",
+   "acts": [
+    "elxman",
+    "elxscan"
+   ]
+  },
+  {
+   "el": "p.fsec",
+   "text": "SETTINGS",
+   "acts": []
+  },
+  {
+   "el": "div.card.fset.fset2",
+   "text": "Your goal 1.6 L a day from drinks, based on EFSA guidance, plus 500 ml on workout days. Automatic 1.5 L 2.0 L 2.5 L 3.0 L Your bottle The one you carry most, so it’s one tap to add. A glass counts as 250 ml. Name Size (ml) Reminders Off unless you turn them on. They stop for the day once you hit your goal. Count coffee and tea Coffee and tea you log will count towards your water. Moderate coffee hydrates about as well as water.",
+   "acts": [
+    "cafw",
+    "wgoal:0",
+    "wgoal:1500",
+    "wgoal:2000",
+    "wgoal:2500",
+    "wgoal:3000",
+    "wrem"
+   ]
+  }
+ ],
+ "water in use": [
+  {
+   "el": "div.fsh",
+   "text": "",
+   "acts": [
+    "fsx"
+   ]
+  },
+  {
+   "el": "h1.",
+   "text": "Water",
+   "acts": []
+  },
+  {
+   "el": "div.card.fhero",
+   "text": "78% 1.3of 1.6 L About one more bottle to go. + Glass + Bottle +100 ml +330 ml +500 ml Take one off Empty it",
+   "acts": [
+    "wadd:-250",
+    "wadd:100",
+    "wadd:250",
+    "wadd:330",
+    "wadd:500",
+    "wadd:750",
+    "wempty"
+   ]
+  },
+  {
+   "el": "div.card.fwk",
+   "text": "This week 2 of 7 on goal F S S M T W T 0.7 L Average a day 2.1 L Best day 2/7 Days on goal",
+   "acts": []
+  },
+  {
+   "el": "div.card.elc.elc2",
+   "text": "Electrolytes Long or sweaty session, or a hot day? A little salt in your drink helps your body hold on to the water. Scan a pack Add by hand",
+   "acts": [
+    "elxman",
+    "elxscan"
+   ]
+  },
+  {
+   "el": "p.fsec",
+   "text": "SETTINGS",
+   "acts": []
+  },
+  {
+   "el": "div.card.fset.fset2",
+   "text": "Your goal 1.6 L a day from drinks, based on EFSA guidance, plus 500 ml on workout days. Automatic 1.5 L 2.0 L 2.5 L 3.0 L Your bottle The one you carry most, so it’s one tap to add. A glass counts as 250 ml. Name Size (ml) Reminders Off unless you turn them on. They stop for the day once you hit your goal. Count coffee and tea Coffee and tea you log will count towards your water. Moderate coffee hydrates about as well as water.",
+   "acts": [
+    "cafw",
+    "wgoal:0",
+    "wgoal:1500",
+    "wgoal:2000",
+    "wgoal:2500",
+    "wgoal:3000",
+    "wrem"
+   ]
+  }
+ ],
+ "caf empty": [
+  {
+   "el": "div.fsh",
+   "text": "",
+   "acts": [
+    "fsx"
+   ]
+  },
+  {
+   "el": "h1.",
+   "text": "Caffeine",
+   "acts": []
+  },
+  {
+   "el": "p.sub2",
+   "text": "Today",
+   "acts": []
+  },
+  {
+   "el": "div.card.fhero",
+   "text": "0% 0of 400 mg About 0 mg in your system now Last caffeine by 2:20pm + Coffee + Energy drink + Tea, pre-workout or otherRemove the last drink",
+   "acts": [
+    "cafrm",
+    "dago:coffee",
+    "dago:energy",
+    "dago:other"
+   ]
+  },
+  {
+   "el": "div.card",
+   "text": "Your plan for today 8am First coffee · 110 mg About 60 to 90 minutes after you wake at 7am. The evidence for waiting is weak, so earlier is fine if you need it. 1pm Focus top-up · 100 mg A smaller dose for the early-afternoon dip, timed so it clears before bed. 2:20pm Last caffeine After this, a coffee is still in you at bedtime (11pm). Caffeine halves about every 5 hours. Bed 11pm 9am 12pm 3pm 6pm 9pm Solid line: what you’ve had. Dashed: your plan for the rest of the day. Below the blue band is",
+   "acts": []
+  },
+  {
+   "el": "div.card.fwk.fwk0",
+   "text": "This week Nothing logged in the last 7 days. Your week shows here as you log.",
+   "acts": []
+  },
+  {
+   "el": "div.card.fset",
+   "text": "What’s caffeine for today? Steady focus Big session Both Go easy Spread out, moderate doses for a clear head all day. There’s no single best setting: more caffeine buys alertness and costs sleep, so pick what today needs.",
+   "acts": [
+    "cgoal:both",
+    "cgoal:easy",
+    "cgoal:focus",
+    "cgoal:train"
+   ]
+  },
+  {
+   "el": "p.fsec",
+   "text": "SETTINGS",
+   "acts": []
+  },
+  {
+   "el": "div.card.fset.fset2",
+   "text": "Your day When do you usually train? Morning Afternoon Evening It varies When can you have your first coffee? Best window for me At a set time How does caffeine affect you? Hits me hard Normal I barely notice it Daily guide (mg) Reminders Off unless you turn them on. When your first-coffee window opens, your pre-workout dose, and a last call before your cutoff.",
+   "acts": [
+    "cfirst:auto",
+    "cfirst:set",
+    "crem",
+    "csens:normal",
+    "csens:sensitive",
+    "csens:tolerant",
+    "trat:afternoon",
+    "trat:evening",
+    "trat:morning",
+    "trat:varies"
+   ]
+  },
+  {
+   "el": "details.card.csc",
+   "text": "The science, in plain English",
+   "acts": []
+  }
+ ],
+ "caf in use": [
+  {
+   "el": "div.fsh",
+   "text": "",
+   "acts": [
+    "fsx"
+   ]
+  },
+  {
+   "el": "h1.",
+   "text": "Caffeine",
+   "acts": []
+  },
+  {
+   "el": "p.sub2",
+   "text": "Today",
+   "acts": []
+  },
+  {
+   "el": "div.card.fhero",
+   "text": "24% 95of 400 mg About 0 mg in your system now Last caffeine by 2:20pm + Coffee + Energy drink + Tea, pre-workout or otherRemove the last drink",
+   "acts": [
+    "cafrm",
+    "dago:coffee",
+    "dago:energy",
+    "dago:other"
+   ]
+  },
+  {
+   "el": "div.card",
+   "text": "Your plan for today 4am First coffee · 110 mg About 60 to 90 minutes after you wake at 3am. The evidence for waiting is weak, so earlier is fine if you need it. 9am Focus top-up · 100 mg A smaller dose for the early-afternoon dip, timed so it clears before bed. 2:20pm Last caffeine After this, a coffee is still in you at bedtime (11pm). Caffeine halves about every 5 hours. Bed 11pm 3am 6am 9am 12pm 3pm 6pm 9pm Solid line: what you’ve had. Dashed: your plan for the rest of the day. Below the blue",
+   "acts": []
+  },
+  {
+   "el": "div.card.fwk",
+   "text": "This week Guide 400 mg F S S M T W T 95 mg Average on days you had some 0 Days over your guide 1/7 Days with caffeine",
+   "acts": []
+  },
+  {
+   "el": "div.card",
+   "text": "Swell noticed Flat white was after your cutoff, so expect a little more caffeine in you at bedtime.",
+   "acts": []
+  },
+  {
+   "el": "div.card.fset",
+   "text": "What’s caffeine for today? Steady focus Big session Both Go easy Spread out, moderate doses for a clear head all day. There’s no single best setting: more caffeine buys alertness and costs sleep, so pick what today needs.",
+   "acts": [
+    "cgoal:both",
+    "cgoal:easy",
+    "cgoal:focus",
+    "cgoal:train"
+   ]
+  },
+  {
+   "el": "p.fsec",
+   "text": "SETTINGS",
+   "acts": []
+  },
+  {
+   "el": "div.card.fset.fset2",
+   "text": "Your day When do you usually train? Morning Afternoon Evening It varies When can you have your first coffee? Best window for me At a set time How does caffeine affect you? Hits me hard Normal I barely notice it Daily guide (mg) Reminders Off unless you turn them on. When your first-coffee window opens, your pre-workout dose, and a last call before your cutoff.",
+   "acts": [
+    "cfirst:auto",
+    "cfirst:set",
+    "crem",
+    "csens:normal",
+    "csens:sensitive",
+    "csens:tolerant",
+    "trat:afternoon",
+    "trat:evening",
+    "trat:morning",
+    "trat:varies"
+   ]
+  },
+  {
+   "el": "div.card.clog",
+   "text": "Today’s drinks Flat white 4pm · 95 mg ×",
+   "acts": [
+    "cdel:0"
+   ]
+  },
+  {
+   "el": "details.card.csc",
+   "text": "The science, in plain English",
+   "acts": []
+  }
+ ],
+ "sleep empty": [
+  {
+   "el": "div.fsh",
+   "text": "",
+   "acts": [
+    "fsx"
+   ]
+  },
+  {
+   "el": "h1.",
+   "text": "Sleep",
+   "acts": []
+  },
+  {
+   "el": "div.card.fhero",
+   "text": "0% OF GOAL Last night Not logged yet 8pm 12am 4am 8am 12pm Drag the ends to log last night. Going to bed",
+   "acts": [
+    "bedgo"
+   ]
+  },
+  {
+   "el": "div.card.fwk.fwk0",
+   "text": "This week Nothing logged in the last 7 days. Your week shows here as you log.",
+   "acts": []
+  },
+  {
+   "el": "p.fsec",
+   "text": "SETTINGS",
+   "acts": []
+  },
+  {
+   "el": "div.card.fset.fset2",
+   "text": "Bedtime reminder Get a nudge when it’s time to wind down. Nothing is sent until you set it up. Set up a reminder Your sleep goal 7 hours 7½ hours 8 hours 8½ hours 9 hours",
+   "acts": [
+    "bdset",
+    "sgoal:420",
+    "sgoal:450",
+    "sgoal:480",
+    "sgoal:510",
+    "sgoal:540"
+   ]
+  }
+ ],
+ "sleep in use": [
+  {
+   "el": "div.fsh",
+   "text": "",
+   "acts": [
+    "fsx"
+   ]
+  },
+  {
+   "el": "h1.",
+   "text": "Sleep",
+   "acts": []
+  },
+  {
+   "el": "div.card.fhero",
+   "text": "100% OF GOAL 8h 00m 7:00pm to 3:00am Right on your 8h goal 8pm 12am 4am 8am 12pm Slide the bar to move your night, or drag an end. Going to bed",
+   "acts": [
+    "bedgo"
+   ]
+  },
+  {
+   "el": "div.card.fset",
+   "text": "How did you sleep? Rough Okay Good Great",
+   "acts": [
+    "sq:1",
+    "sq:2",
+    "sq:3",
+    "sq:4"
+   ]
+  },
+  {
+   "el": "div.card.fwk",
+   "text": "This week Average 7h 45m F S S M T W T 7h 45m Average a night 1/7 Nights on goal 8h 00m Longest",
+   "acts": []
+  },
+  {
+   "el": "p.fsec",
+   "text": "SETTINGS",
+   "acts": []
+  },
+  {
+   "el": "div.card.fset.fset2",
+   "text": "Bedtime 11:00pm Reminder 30 minutes before, at 10:30pm Change time Your sleep goal 7 hours 7½ hours 8 hours 8½ hours 9 hours",
+   "acts": [
+    "bdset",
+    "bdtg",
+    "sgoal:420",
+    "sgoal:450",
+    "sgoal:480",
+    "sgoal:510",
+    "sgoal:540"
+   ]
+  }
+ ],
+ "supp empty": [
+  {
+   "el": "div.fsh",
+   "text": "",
+   "acts": [
+    "fsx"
+   ]
+  },
+  {
+   "el": "h1.",
+   "text": "Supplements",
+   "acts": []
+  },
+  {
+   "el": "div.card.fhero",
+   "text": "0 Nothing due Add what you take and Swell keeps track.",
+   "acts": []
+  },
+  {
+   "el": "div.card.fwk.fwk0",
+   "text": "This week Nothing logged in the last 7 days. Your week shows here as you log.",
+   "acts": []
+  },
+  {
+   "el": "div.card",
+   "text": "Nothing added yet. Add what you take, and tick it off each day.",
+   "acts": []
+  },
+  {
+   "el": "button.big.btn",
+   "text": "Add a supplement or medicine",
+   "acts": []
+  },
+  {
+   "el": "p.fsec",
+   "text": "SETTINGS",
+   "acts": []
+  },
+  {
+   "el": "div.card.fset.fset2",
+   "text": "Your usual time Everything uses this time unless you give it its own. Reminders A nudge at each time, only for the ones you haven’t ticked off.",
+   "acts": [
+    "sprem"
+   ]
+  }
+ ],
+ "supp in use": [
+  {
+   "el": "div.fsh",
+   "text": "",
+   "acts": [
+    "fsx"
+   ]
+  },
+  {
+   "el": "h1.",
+   "text": "Supplements",
+   "acts": []
+  },
+  {
+   "el": "div.card.fhero",
+   "text": "0/2 0of 2 taken Next: Vitamin D at 8am",
+   "acts": []
+  },
+  {
+   "el": "div.card",
+   "text": "Vitamin D 1000 IU · 8am Creatine 5 g · 12pm Add a supplement or medicine",
+   "acts": [
+    "spadd",
+    "sped:a",
+    "sped:b",
+    "sptk:a",
+    "sptk:b"
+   ]
+  },
+  {
+   "el": "div.card.fwk.fwk0",
+   "text": "This week Nothing logged in the last 7 days. Your week shows here as you log.",
+   "acts": []
+  },
+  {
+   "el": "p.fsec",
+   "text": "SETTINGS",
+   "acts": []
+  },
+  {
+   "el": "div.card.fset.fset2",
+   "text": "Your usual time Everything uses this time unless you give it its own. Reminders A nudge at each time, only for the ones you haven’t ticked off.",
+   "acts": [
+    "sprem"
+   ]
+  }
+ ]
+}
