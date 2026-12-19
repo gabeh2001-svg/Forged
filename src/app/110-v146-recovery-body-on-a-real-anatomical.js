@@ -83,17 +83,16 @@ function xrDraw(R,m,W,H,dpr,v,L,o){o=o||{};const gl=R.gl,U=R.U;xrBind(R,m);if(xr
  gl.drawElements(gl.TRIANGLES,m.I.length,gl.UNSIGNED_SHORT,0)}
 
 // ---- the adapter: labels, taps and the camera keep using M3, now filled from the real mesh
-{const _sync=m3Sync;m3Sync=function(){if(XR.data&&XR.ok){const k=xrKind(),m=xrMesh(k);if(m&&M3!==m){M3=m;M3.kind=k}return}return _sync.apply(this,arguments)}}
+{hk('m3Sync',function(next){if(XR.data&&XR.ok){const k=xrKind(),m=xrMesh(k);if(m&&M3!==m){M3=m;M3.kind=k}return}return next.apply(this,[...arguments].slice(1))});}
 const xrPick=(I,x,y)=>{const m=M3;if(!m||!m.P)return m3Pick0(I,x,y);const v=I.v,P=m3Proj(v),sy=Math.sin(v.yaw),cy=Math.cos(v.yaw);let best=null,bd=22*22;
  for(let i=0;i<m.nV;i+=1){if(!m.MU[i])continue;const nd=m.N[i*3]*sy+m.N[i*3+2]*cy;if(nd<=.08)continue;const q=P(m.P[i*3],m.P[i*3+1],m.P[i*3+2]),dd=(q[0]-x)*(q[0]-x)+(q[1]-y)*(q[1]-y);if(dd<bd){bd=dd;best={k:m.keys[m.MU[i]-1],s:Math.abs(m.P[i*3])>1?Math.sign(m.P[i*3]):0}}}return best};
-const m3Pick0=m3Pick;m3Pick=function(I,x,y){return XR.data&&M3&&M3.P?xrPick(I,x,y):m3Pick0(I,x,y)};
+hk('m3Pick',function(next,I,x,y){return XR.data&&M3&&M3.P?xrPick(I,x,y):next(I,x,y)});
 
 // ---- the interactive figure on WebGL (the canvas drawing from v140 stays as the fallback)
-const m3Start0=m3Start;
-m3Start=function(el){if(el.dataset.i)return;const c=el.querySelector('canvas');let R=null;try{R=xrGL(c)}catch(e){console.warn('Swell body: WebGL failed, using the simple figure',e)}
- if(!R){return m3Start0(el)}XR.ok=true;el.dataset.i=1;el.classList.add('gl');
+hk('m3Start',function(next,el){if(el.dataset.i)return;const c=el.querySelector('canvas');let R=null;try{R=xrGL(c)}catch(e){console.warn('Swell body: WebGL failed, using the simple figure',e)}
+ if(!R){return next(el)}XR.ok=true;el.dataset.i=1;el.classList.add('gl');
  const go=()=>{m3Sync();if(!M3||!M3.P){return}xrRun(el,c,R)};
- if(XR.data)go();else xrLoad().then(go).catch(e=>{console.warn('Swell body: model not loaded',e);el.dataset.i='';const n=c.cloneNode();c.replaceWith(n);delete el.dataset.i;m3Start0(el)})};
+ if(XR.data)go();else xrLoad().then(go).catch(e=>{console.warn('Swell body: model not loaded',e);el.dataset.i='';const n=c.cloneNode();c.replaceWith(n);delete el.dataset.i;next(el)})});
 function xrRun(el,c,R){const ln=el.querySelector('.muxln'),rm=MRM();
  const I={el,c,W:0,H:0,dpr:1,v:null,t:null,drag:null,vel:0,vis:false,raf:0,peel:0,scan:-1,scanT:0,labels:[],t0:performance.now(),dirty:true,lab:0};M3S.inst=I;
  const size=()=>{I.W=el.clientWidth;I.H=el.clientHeight;I.dpr=Math.min(I.lite?1.25:2.5,window.devicePixelRatio||1);c.width=Math.round(I.W*I.dpr);c.height=Math.round(I.H*I.dpr);const yaw=I.v?I.v.yaw:M3S.yaw;I.v=m3View(I.W,I.H);I.v.yaw=yaw;I.t=m3Target(I);if(M3S.sel){Object.assign(I.v,{z:I.t.z,X:I.t.X,Y:I.t.Y,f:I.t.f.slice(),yaw:I.t.yaw,pitch:I.t.pitch});I.peel=1;el.classList.add('zm')}ln.setAttribute('viewBox',`0 0 ${I.W} ${I.H}`);I.dirty=true;I.ink=xrLight()};
@@ -130,11 +129,10 @@ function xrRun(el,c,R){const ln=el.querySelector('.muxln'),rm=MRM();
  I.size=size;m3Go(I,true)}
 
 // ---- still figures for widgets: drawn once on one shared WebGL canvas and copied
-const m3Still0=m3Still;
-m3Still=function(c){const W=c.clientWidth,H=c.clientHeight;if(!W||!H)return;if(!XR.data){c.dataset.i=1;xrLoad().then(()=>{delete c.dataset.i;m3Still(c)}).catch(()=>m3Still0(c));return}
+hk('m3Still',function(next,c){const W=c.clientWidth,H=c.clientHeight;if(!W||!H)return;if(!XR.data){c.dataset.i=1;xrLoad().then(()=>{delete c.dataset.i;m3Still(c)}).catch(()=>next(c));return}
  try{if(!XR.off){const o=document.createElement('canvas');XR.off=xrGL(o);if(!XR.off)throw 0;XR.off.c=o;XR.ok=true}const R=XR.off,dpr=Math.min(2.5,window.devicePixelRatio||1);R.c.width=Math.round(W*dpr);R.c.height=Math.round(H*dpr);
   m3Sync();const v=m3View(W,H);v.yaw=(+c.dataset.yaw||0)*Math.PI/180;v.pitch=.1;const ink=xrLight();xrDraw(R,M3,W,H,dpr,v,muLoad().m,{ink});
-  c.width=R.c.width;c.height=R.c.height;const x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);x.drawImage(R.c,0,0);c.dataset.i=1}catch(_){m3Still0(c)}};
+  c.width=R.c.width;c.height=R.c.height;const x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);x.drawImage(R.c,0,0);c.dataset.i=1}catch(_){next(c)}});
 // start loading as soon as Swell has opened, so the body is ready when Recovery comes into view
 // fetch the body early only for people likely to see it (a workout plan or the Recovery widget), never on Data Saver (2.0 Phase 7)
 setTimeout(()=>{try{if(navigator.connection&&navigator.connection.saveData)return;if(!((S.plans||[]).length||(S.lay||[]).some(l=>l.id==='musc')))return;xrLoad().catch(()=>{})}catch(_){}},2500);

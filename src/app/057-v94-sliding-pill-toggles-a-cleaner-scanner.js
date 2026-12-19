@@ -49,7 +49,7 @@ function segSlide(){document.querySelectorAll('.seg').forEach(sg=>{const B=[...s
 // any toggle that's redrawn, by any part of the app, gets its pill placed before the next paint
 {let busy=false;TIDY.push(ms=>{if(busy)return;if(!ms.some(m=>[...m.addedNodes].some(n=>n.nodeType===1&&(n.matches('.seg')||n.querySelector&&n.querySelector('.seg')))))return;busy=true;try{segSlide()}catch(_){}busy=false})}
 // 2. the scanner closes with an X
-{const _br=bcRender;bcRender=function(){const r=_br.apply(this,arguments);try{const o=$('#bcs');if(o&&!o.querySelector('.bcxx'))o.insertAdjacentHTML('beforeend','<button class="bcxx" data-a="bcx" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>')}catch(_){}return r}}
+{hk('bcRender',function(next){const r=next.apply(this,[...arguments].slice(1));try{const o=$('#bcs');if(o&&!o.querySelector('.bcxx'))o.insertAdjacentHTML('beforeend','<button class="bcxx" data-a="bcx" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>')}catch(_){}return r});}
 // 3. looks: a small preview of each, your own colours at the end, and no Classic
 function hexRGB(h){h=String(h||'').replace('#','');if(h.length===3)h=h.split('').map(c=>c+c).join('');const n=parseInt(h,16);return[(n>>16)&255,(n>>8)&255,n&255]}
 const rgbHex=a=>'#'+a.map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join('').toUpperCase();

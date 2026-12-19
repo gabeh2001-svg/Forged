@@ -14,12 +14,12 @@ html,body{overscroll-behavior-y:none}
 try{const n=$('#app .nav');if(n)n.style.translate=''}catch(_){}
 
 /* ---------- 1. a tip can never cover Done or block edit mode ---------- */
-{const _tc=tipCheck;tipCheck=function(){if(ED)return;return _tc.apply(this,arguments)}}
+{hk('tipCheck',function(next){if(ED)return;return next.apply(this,[...arguments].slice(1))});}
 {RMW.push(function(next){next();if(ED)document.querySelectorAll('.ftip').forEach(t=>t.remove())});}
 
 /* ---------- 2. Customise look keeps your place in each row when you pick something ---------- */
-{const _l=lx2r;lx2r=function(){const o=$('#lx2'),sx=o?[...o.querySelectorAll('.rowx')].map(r=>r.scrollLeft):[],tb=o&&o.querySelector('.tabs .on'),t0=tb&&tb.dataset.i;_l.apply(this,arguments);const n=$('#lx2');if(!n)return;
- const tb2=n.querySelector('.tabs .on');if(sx.length&&tb2&&tb2.dataset.i===t0)n.querySelectorAll('.rowx').forEach((r,i)=>{if(sx[i])r.scrollLeft=sx[i]})}}
+{hk('lx2r',function(next){const o=$('#lx2'),sx=o?[...o.querySelectorAll('.rowx')].map(r=>r.scrollLeft):[],tb=o&&o.querySelector('.tabs .on'),t0=tb&&tb.dataset.i;next.apply(this,[...arguments].slice(1));const n=$('#lx2');if(!n)return;
+ const tb2=n.querySelector('.tabs .on');if(sx.length&&tb2&&tb2.dataset.i===t0)n.querySelectorAll('.rowx').forEach((r,i)=>{if(sx[i])r.scrollLeft=sx[i]})});}
 
 /* ---------- 3. date changes slide like tabs: no blank flash when you change week or day ---------- */
 let VDFROM=null,VDT=0;
@@ -75,7 +75,7 @@ window.addEventListener('change',e=>{const t=e.target,d=t&&t.dataset;if(!d)retur
 document.addEventListener('change',e=>{const t=e.target;if(!t.matches)return;
  if(t.matches('[data-wb=ml]')){const v=Math.round(numIn(t.value));const c=isNaN(v)?750:Math.max(100,Math.min(3000,v));if(c!==v){t.value=c;toast('Bottle size set to '+c+' ml.')}WAT().btl.ml=c;save()}
  if(t.matches('[data-clim]')){const v=numIn(t.value);if(t.value.trim()==='')return;const c=isNaN(v)?null:Math.max(50,Math.min(1000,Math.round(v)));CAFP().lim=c;if(c!==v)t.value=c||'';save();try{render();if(FS)fsr()}catch(_){}}},true);
-{const _wa=watAdd;watAdd=function(ml){ml=Math.round(+ml||0);if(!ml||Math.abs(ml)>5000)return;return _wa.call(this,ml)}}
+{hk('watAdd',function(next,ml){ml=Math.round(+ml||0);if(!ml||Math.abs(ml)>5000)return;return next.call(this,ml)});}
 try{const w=WAT();if(!(w.btl.ml>=100&&w.btl.ml<=3000))w.btl.ml=750;const c=CAFP();if(c.lim!=null&&!(c.lim>=50&&c.lim<=1000))c.lim=null}catch(_){}
 // long names wrap instead of running off the card, and tips belong to the tab they were shown on
 (function(){const st=document.createElement('style');st.textContent=`#app .sr b,#app .sr .in b,#app .card h2,#sheet b{overflow-wrap:anywhere}`;document.head.appendChild(st)})();
@@ -208,7 +208,7 @@ document.addEventListener('pointerdown',e=>{if(tab!=='home'||ED||!S.user||e.butt
  ['pointermove','pointerup','pointercancel'].forEach(t=>document.addEventListener(t,c))});
 
 /* 4. weekly focus sheet: fits on the screen, and "1 session" */
-{const _w=wkSheet;wkSheet=function(){const r=_w.apply(this,arguments);const c=$('#sheet .mwc');if(c){c.classList.add('wks');const ok=c.querySelector('[data-a=wkok]'),no=c.querySelector('[data-a=wkno]');if(ok&&no&&!ok.parentElement.classList.contains('wkft')){const f=document.createElement('div');f.className='wkft';ok.before(f);f.append(ok,no)}c.querySelectorAll('.fopt small').forEach(s=>{s.textContent=s.textContent.replace(/^1 sessions/,'1 session')})}return r}}
+{hk('wkSheet',function(next){const r=next.apply(this,[...arguments].slice(1));const c=$('#sheet .mwc');if(c){c.classList.add('wks');const ok=c.querySelector('[data-a=wkok]'),no=c.querySelector('[data-a=wkno]');if(ok&&no&&!ok.parentElement.classList.contains('wkft')){const f=document.createElement('div');f.className='wkft';ok.before(f);f.append(ok,no)}c.querySelectorAll('.fopt small').forEach(s=>{s.textContent=s.textContent.replace(/^1 sessions/,'1 session')})}return r});}
 
 /* 5. Diet: one Today card. The totals card is folded into Today so far, with Edit goals and Work out my goals for me */
 /* (this diet() wrapper is now part of src/views/diet-build.js, 2.0 Phase 7) */
@@ -248,15 +248,15 @@ addEventListener('resize',()=>{try{dscFit()}catch(_){}});
 (function(){const st=document.createElement('style');st.textContent=`
 .wfx.inb{position:absolute;inset:0;z-index:3;border-radius:inherit}
 .wfx .wv{background:linear-gradient(180deg,#3f6fe0,#1b3c9e)}`;document.head.appendChild(st)})();
-{const _fb=fxBurst;fxBurst=function(el,x,y){if(MRM())return;let b=el&&el.isConnected?el:null;
+{hk('fxBurst',function(next,el,x,y){if(MRM())return;let b=el&&el.isConnected?el:null;
  if(!b&&FXT2){b=document.querySelector(`[data-a="${FXT2.a}"]${FXT2.i!=null?`[data-i="${CSS.escape(FXT2.i)}"]`:''}`)}
  const r=b&&b.getBoundingClientRect();
  // a button that's gone or off screen keeps the old floating version
- if(!b||!r||!r.width||r.bottom<0||r.top>innerHeight||b.matches('input,select,textarea'))return _fb.apply(this,arguments);
- const n=document.querySelectorAll('body > .wfx').length;_fb.apply(this,arguments);const o=[...document.querySelectorAll('body > .wfx')][n];if(!o)return;
+ if(!b||!r||!r.width||r.bottom<0||r.top>innerHeight||b.matches('input,select,textarea'))return next.apply(this,[...arguments].slice(1));
+ const n=document.querySelectorAll('body > .wfx').length;next.apply(this,[...arguments].slice(1));const o=[...document.querySelectorAll('body > .wfx')][n];if(!o)return;
  if(getComputedStyle(b).position==='static')b.style.position='relative';if(getComputedStyle(b).overflow==='visible'){b.style.overflow='hidden';setTimeout(()=>{b.style.overflow=''},1500)}
  o.classList.add('inb');o.style.left=o.style.top=o.style.width=o.style.height='';b.appendChild(o);
- o.querySelector('.wv path')&&o.querySelector('.wv path').setAttribute('fill','#3f6fe0')}}
+ o.querySelector('.wv path')&&o.querySelector('.wv path').setAttribute('fill','#3f6fe0')});}
 /* ---------- v64: last time's numbers, personal bests, warm-ups, weight trend and adaptive goals, recipes, fibre ---------- */
 // Research behind this block:
 // - Progression: ACSM position stand, Progression Models in Resistance Training (2009): "2–10% increase in load be applied when the
@@ -311,20 +311,22 @@ function xLastTxt(e){const L=xLast(e);if(!L)return'';const u=U(),ws=[...new Set(
  const reps=L.s.map(x=>x.r).join(', ');const when=L.d===addDays(today(),-1)?'yesterday':fD(L.d);
  return ws.length===1?(ws[0]?`Last time (${when}): ${fmtW(ws[0])}${u} × ${reps}`:`Last time (${when}): ${reps} reps`):`Last time (${when}): ${L.s.map(x=>`${fmtW(+x.w||0)}×${x.r}`).join(', ')}`}
 function awCur(){const e=AW.d.ex[AW.e];AW.cur=AW.cur||{};if(!AW.cur[AW.e]){const p=xPlan(e);AW.cur[AW.e]={w:p.w,r:p.r||0,sug:p.sug}}return AW.cur[AW.e]}
-function awLogHTML(e){if(e.eq==='Cardio'||e.t==='Time Under Tension')return'';const c=awCur(),u=U(),wt=WEQ(e)||(e.eq==='Body Weight'&&+c.w>0);
+function awLogHTML(){return hrun('awLogHTML',awLogHTML_0,this,arguments)}
+function awLogHTML_0(e){if(e.eq==='Cardio'||e.t==='Time Under Tension')return'';const c=awCur(),u=U(),wt=WEQ(e)||(e.eq==='Body Weight'&&+c.w>0);
  return`<div class="awl">${wt?`<div><small>Weight (${u})</small><div class="st"><button data-a="awlw" data-i="-1" aria-label="Less weight">−</button><b data-awv="w">${fmtW(+c.w||0)}</b><button data-a="awlw" data-i="1" aria-label="More weight">+</button></div></div>`:''}<div><small>Reps done</small><div class="st"><button data-a="awlr" data-i="-1" aria-label="One fewer rep">−</button><b data-awv="r">${c.r||0}</b><button data-a="awlr" data-i="1" aria-label="One more rep">+</button></div></div></div>`}
-function awSugHTML(e){if(e.eq==='Cardio')return'';const p=xPlan(e),lt=xLastTxt(e),u=U();
+function awSugHTML(){return hrun('awSugHTML',awSugHTML_0,this,arguments)}
+function awSugHTML_0(e){if(e.eq==='Cardio')return'';const p=xPlan(e),lt=xLastTxt(e),u=U();
  return(lt?`<div class="awlt">${esc(lt)}</div>`:'')+(p.sug?`<div class="awsg">Try ${fmtW(p.sug)}${u} today. ${p.tp&&p.tp.range?`You hit ${p.tp.hi} reps, the top of your range, on every set last time.`:`You beat ${p.tp?p.tp.hi:p.need} reps on every set last time.`}</div>`:'')}
-{const _a0=awr0;awr0=function(){
+{hk('awr0',function(next){
  // whole-workout warm-up first (see C below)
  if(AW&&!AW.wuSeen&&AW.ph==='go'&&AW.e===0&&AW.s===1&&!S.wuOff&&!(AW.dn&&Object.keys(AW.dn).length)){AW.wuSeen=1;AW.ph='wu'}
  if(AW&&AW.ph==='wu')return wuRender();
- _a0.apply(this,arguments);const o=$('#aw');if(!o||!AW)return;const e=AW.d.ex[AW.e]||{};
+ next.apply(this,[...arguments].slice(1));const o=$('#aw');if(!o||!AW)return;const e=AW.d.ex[AW.e]||{};
  try{if(AW.ph==='begin'){const b=o.querySelector('[data-a=awn]');if(b)b.insertAdjacentHTML('beforebegin',awSugHTML(e))}
   if(AW.ph==='set'){const b=o.querySelector('[data-a=awn]');const L=xLast(e),ls=L&&L.s[AW.s-1];if(b){b.insertAdjacentHTML('beforebegin',awLogHTML(e)+(ls?`<div class="awlt">Last time, set ${AW.s}: ${WEQ(e)||+ls.w?`${fmtW(+ls.w||0)}${U()} × `:''}${ls.r} reps</div>`:''))}}
-  if(AW.ph==='load'&&WEQ(e)){const ws=wuRamp(AW.e);if(ws){const b=o.querySelector('[data-a=awn]');b&&b.insertAdjacentHTML('beforebegin',ws)}}}catch(_){}}}
+  if(AW.ph==='load'&&WEQ(e)){const ws=wuRamp(AW.e);if(ws){const b=o.querySelector('[data-a=awn]');b&&b.insertAdjacentHTML('beforebegin',ws)}}}catch(_){}});}
 // set-up screen uses today's weight (suggested or last time's) for the plates
-{const _s2=setup2;setup2=function(e){try{if(AW&&AW.d.ex[AW.e]===e&&WEQ(e)){const c=awCur();if(+c.w>0)return _s2.call(this,{...e,eq:EQN(e),w:+c.w})}}catch(_){}return _s2.apply(this,arguments)}}
+{hk('setup2',function(next,e){try{if(AW&&AW.d.ex[AW.e]===e&&WEQ(e)){const c=awCur();if(+c.w>0)return next.call(this,{...e,eq:EQN(e),w:+c.w})}}catch(_){}return next.apply(this,[...arguments].slice(1))});}
 // steppers change the numbers in place, no redraw
 window.addEventListener('click',e=>{const el=e.target.closest('#aw [data-a=awlw],#aw [data-a=awlr]');if(!el||!AW)return;e.stopImmediatePropagation();e.preventDefault();
  const c=awCur(),ex=AW.d.ex[AW.e],d=+el.dataset.i;
@@ -337,12 +339,13 @@ window.addEventListener('click',e=>{const el=e.target.closest('#aw [data-a=awn]'
 
 /* ===== B. personal bests ===== */
 const e1rm=SWL.training.e1rm;
-function prCheck(ex,set){const k=xKey(ex),P=(S.pr=S.pr||{}),h=xHist(ex),had=h.filter(x=>x.d!==today()).length>0||(h.length>1);
+function prCheck(){return hrun('prCheck',prCheck_0,this,arguments)}
+function prCheck_0(ex,set){const k=xKey(ex),P=(S.pr=S.pr||{}),h=xHist(ex),had=h.filter(x=>x.d!==today()).length>0||(h.length>1);
  const B=SWL.training.best(P[k],set,ex.n,U()),msg=B.msg?[B.msg]:[];
  P[k]=B.cur;if(had&&msg.length){AW.prm=msg[0];AW.prt=Date.now();try{navigator.vibrate&&navigator.vibrate([12,60,12])}catch(_){}try{confettiGo({particleCount:70,spread:70,origin:{y:.3},scalar:.9})}catch(_){}}}
-{const _w=awr;awr=function(){_w.apply(this,arguments);const o=$('#aw');if(!o||!AW||!AW.prm||Date.now()-AW.prt>4000)return;
+{hk('awr',function(next){const __args=[...arguments].slice(1);next.apply(this,__args);const o=$('#aw');if(!o||!AW||!AW.prm||Date.now()-AW.prt>4000)return;
  if(!o.querySelector('.prb')){const b=document.createElement('div');b.className='prb';b.textContent=AW.prm;o.appendChild(b);if(!MRM())b.animate([{opacity:0,transform:'translate(-50%,-10px) scale(.9)'},{opacity:1,transform:'translate(-50%,0) scale(1)'}],{duration:420,easing:'cubic-bezier(.2,1.4,.4,1)'});
-  setTimeout(()=>{if(b.isConnected)b.animate([{opacity:1},{opacity:0}],{duration:400,fill:'forwards'}).onfinish=()=>b.remove()},3400)}}}
+  setTimeout(()=>{if(b.isConnected)b.animate([{opacity:1},{opacity:0}],{duration:400,fill:'forwards'}).onfinish=()=>b.remove()},3400)}});}
 
 /* ===== C. warm-up: one quick warm-up for the whole session, built from what's in it ===== */
 const WUM={push:['Arm circles, 10 each way','Band pull-aparts or wall slides, 10','Push-ups, 8 to 10 (knees are fine)'],
@@ -404,8 +407,8 @@ window.addEventListener('click',e=>{const el=e.target.closest('[data-a=tgopen],[
  const T=+el.dataset.i,g=S.setup,p=+g.p||0,f=+g.f||0,c=+g.c||0,rest=T-p*4,old=f*9+c*4;
  if(rest>0&&old>0){g.f=Math.round(f*9/old*rest/9);g.c=Math.round(c*4/old*rest/4)}g.k=T;S.tgAt=realToday();save();sheet(null);render();toast(`Calorie goal set to ${T.toLocaleString('en-GB')} kcal.`)},true);
 // the weekly check-in mentions it when the goal has drifted from what you burn
-{const _w=wkSheet;wkSheet=function(){const r=_w.apply(this,arguments);try{const b=eBurn(),c=$('#sheet .mwc');if(b&&b.tdee&&c&&+S.setup.k){const T=tgTarget(b,S.tgoal||(+S.setup.k<b.tdee-150?'lose':+S.setup.k>b.tdee+150?'gain':'keep'));
-  if(Math.abs(T-S.setup.k)>=100){const p=c.querySelector('.fopt');p&&p.insertAdjacentHTML('beforebegin',`<p class="sm" style="margin:8px 2px 0"><b>Your goal:</b> you burn about ${b.tdee.toLocaleString('en-GB')} kcal a day. <button class="glink" data-a="tgopen" style="display:inline;padding:0">Adjust to ${T.toLocaleString('en-GB')} kcal</button></p>`)}}}catch(_){}return r}}
+{hk('wkSheet',function(next){const r=next.apply(this,[...arguments].slice(1));try{const b=eBurn(),c=$('#sheet .mwc');if(b&&b.tdee&&c&&+S.setup.k){const T=tgTarget(b,S.tgoal||(+S.setup.k<b.tdee-150?'lose':+S.setup.k>b.tdee+150?'gain':'keep'));
+  if(Math.abs(T-S.setup.k)>=100){const p=c.querySelector('.fopt');p&&p.insertAdjacentHTML('beforebegin',`<p class="sm" style="margin:8px 2px 0"><b>Your goal:</b> you burn about ${b.tdee.toLocaleString('en-GB')} kcal a day. <button class="glink" data-a="tgopen" style="display:inline;padding:0">Adjust to ${T.toLocaleString('en-GB')} kcal</button></p>`)}}}catch(_){}return r});}
 
 /* (this diet() wrapper is now part of src/views/diet-build.js, 2.0 Phase 7) */
 
@@ -416,11 +419,13 @@ function rcCard(){const L=S.recipes||[];return`<div class="card rcl"><h2>Recipes
 /* (this diet() wrapper is now part of src/views/diet-build.js, 2.0 Phase 7) */
 function rcItem(txt){const it=feEstimate(txt)[0];if(!it||!it.c.length)return null;const m=feMac(it),row=FE.rows[it.c[it.pick]];return{q:txt,nm:row[0],g:Math.round(it.g),k:m.k,p:m.p,f:m.f,c:m.c,fb:m.fb,ri:it.c[it.pick]}}
 function rcReg(x){const row=FE.rows&&FE.rows[x.ri];if(!row)return;const f=x.g/100;x.k=Math.round(row[1]*f);x.p=Math.round(row[2]*f*10)/10;x.f=Math.round(row[3]*f*10)/10;x.c=Math.round(row[4]*f*10)/10;x.fb=row[6]>=0?Math.round(row[6]*f*10)/10:null}
-function rcParts(r){const t=rcTot(r),sv=Math.max(1,+r.sv||1);
+function rcParts(){return hrun('rcParts',rcParts_0,this,arguments)}
+function rcParts_0(r){const t=rcTot(r),sv=Math.max(1,+r.sv||1);
  return{li:r.items.map((x,j)=>`<div class="rcing"><div class="nm">${esc(x.nm||x.q)}<small>${x.k} kcal · ${x.p}g protein</small></div>${x.ri!=null?`<input type="number" inputmode="decimal" data-rcg="${j}" value="${x.g}" aria-label="Grams"><span class="sm">g</span>`:''}<button class="glink" data-a="rcrm" data-i="${j}">Remove</button></div>`).join('')||'<p class="sm">None yet.</p>',
  msg:r.msg?esc(r.msg):'One ingredient at a time, with the amount if you know it.',
  tot:`<div><b>${Math.round(t.k).toLocaleString('en-GB')}</b><small>kcal in total</small></div><div><b>${Math.round(t.k/sv)}</b><small>kcal a serving (${Math.round(t.p/sv)}g protein)</small></div>`}}
-function rcSheet(){const r=RCD,P=rcParts(r);
+function rcSheet(){return hrun('rcSheet',rcSheet_0,this,arguments)}
+function rcSheet_0(){const r=RCD,P=rcParts(r);
  sheet(`<h2>${r.i!=null?'Edit recipe':'New recipe'}</h2><input placeholder="Name, like Chicken curry" data-rc="n" value="${esc(r.n||'')}" maxlength="60">
  <label>Servings it makes<input type="number" inputmode="numeric" data-rc="sv" value="${esc(r.sv||'')}" placeholder="4"></label>
  <p class="sm" style="margin:12px 0 4px"><b>Ingredients</b></p><div class="rcli">${P.li}</div>
@@ -430,8 +435,10 @@ function rcSheet(){const r=RCD,P=rcParts(r);
  <button class="btn big on" data-a="rcsave" ${r.items.length?'':'disabled'}>Save recipe</button>${r.i!=null?'<button class="btn big" data-a="rcdel">Delete recipe</button>':''}<button class="btn big" data-a="shx">Cancel</button>`);
  const q=$('#sheet [data-rcq]');if(q&&RCD.focus){RCD.focus=0;q.focus()}}
 // v68: adding, removing or changing an ingredient updates the list in place, so the pop-up and the keyboard stay put
-function rcPaint(){const c=$('#sheet .rcli');if(!c||!RCD)return rcSheet();const P=rcParts(RCD);c.innerHTML=P.li;const m=$('#sheet .rcmsg');if(m)m.innerHTML=P.msg;const t=$('#sheet .rctot');if(t)t.innerHTML=P.tot;const b=$('#sheet [data-a=rcsave]');if(b)b.disabled=!RCD.items.length}
-function rcLogSheet(i){const r=S.recipes[i],t=rcTot(r),sv=Math.max(1,+r.sv||1);RCD={log:i,q:1};
+function rcPaint(){return hrun('rcPaint',rcPaint_0,this,arguments)}
+function rcPaint_0(){const c=$('#sheet .rcli');if(!c||!RCD)return rcSheet();const P=rcParts(RCD);c.innerHTML=P.li;const m=$('#sheet .rcmsg');if(m)m.innerHTML=P.msg;const t=$('#sheet .rctot');if(t)t.innerHTML=P.tot;const b=$('#sheet [data-a=rcsave]');if(b)b.disabled=!RCD.items.length}
+function rcLogSheet(){return hrun('rcLogSheet',rcLogSheet_0,this,arguments)}
+function rcLogSheet_0(i){const r=S.recipes[i],t=rcTot(r),sv=Math.max(1,+r.sv||1);RCD={log:i,q:1};
  sheet(`<h2>${esc(r.n)}</h2><p class="sm" style="margin:0 0 8px">${Math.round(t.k/sv)} kcal, ${Math.round(t.p/sv)}g protein a serving. How much did you have?</p>
  <div class="chips">${[.5,1,1.5,2].map(q=>`<button class="chip ${q===1?'on':''}" data-a="rcq" data-i="${q}">${q===.5?'Half':q===1.5?'1½':q} serving${q>1?'s':''}</button>`).join('')}</div>
  <button class="btn big on" data-a="rclog" data-i="${i}">Add 1 serving</button><button class="btn big" data-a="rcedit" data-i="${i}">Edit recipe</button><button class="btn big" data-a="shx">Cancel</button>`)}
@@ -451,10 +458,10 @@ window.addEventListener('click',e=>{const el=e.target.closest('[data-a^=rc]');if
  if(a==='rcsave'){if(!RCD.items.length)return;const r={n:(RCD.n||'').trim()||'My recipe',sv:Math.max(1,Math.min(50,Math.round(+RCD.sv||1))),items:RCD.items};S.recipes=S.recipes||[];if(RCD.i!=null)S.recipes[RCD.i]=r;else S.recipes.push(r);RCD=null;save();sheet(null);render();toast('Recipe saved. Tap it to log a serving.')}},true);
 
 /* ===== F. fibre ===== */
-{const _m=feMac;feMac=function(it){const m=_m.apply(this,arguments),r=FE.rows&&FE.rows[it.c&&it.c[it.pick]];m.fb=r&&r[6]>=0?Math.round(r[6]*it.g/100*10)/10:null;return m}}
-{const _a=addTot;addTot=function(x,s){_a.apply(this,arguments);if(x&&x.fb!=null&&!isNaN(+x.fb)){const m=S.macros[today()]=S.macros[today()]||{};m.fb=Math.max(0,Math.round(((+m.fb||0)+s*(+x.fb))*10)/10)}}}
-{const _bp=bcProd;bcProd=function(j){const p=_bp.apply(this,arguments),n=(j.product||{}).nutriments||{},v=x=>x==null||x===''||isNaN(+x)?null:+x;p.fb100=v(n.fiber_100g);p.fbs=v(n.fiber_serving);return p}}
-{const _v=bpVals;bpVals=function(){const r=_v.apply(this,arguments);try{const {p,g,srv}=BPD,x=p.fb100!=null?p.fb100*g/100:p.fbs!=null&&p.sg?p.fbs*g/p.sg:p.fbs!=null&&srv?p.fbs:null;r.fb=x==null?null:Math.round(x*10)/10}catch(_){}return r}}
+{hk('feMac',function(next,it){const m=next.apply(this,[...arguments].slice(1)),r=FE.rows&&FE.rows[it.c&&it.c[it.pick]];m.fb=r&&r[6]>=0?Math.round(r[6]*it.g/100*10)/10:null;return m});}
+{hk('addTot',function(next,x,s){next.apply(this,[...arguments].slice(1));if(x&&x.fb!=null&&!isNaN(+x.fb)){const m=S.macros[today()]=S.macros[today()]||{};m.fb=Math.max(0,Math.round(((+m.fb||0)+s*(+x.fb))*10)/10)}});}
+{hk('bcProd',function(next,j){const p=next.apply(this,[...arguments].slice(1)),n=(j.product||{}).nutriments||{},v=x=>x==null||x===''||isNaN(+x)?null:+x;p.fb100=v(n.fiber_100g);p.fbs=v(n.fiber_serving);return p});}
+{hk('bpVals',function(next){const r=next.apply(this,[...arguments].slice(1));try{const {p,g,srv}=BPD,x=p.fb100!=null?p.fb100*g/100:p.fbs!=null&&p.sg?p.fbs*g/p.sg:p.fbs!=null&&srv?p.fbs:null;r.fb=x==null?null:Math.round(x*10)/10}catch(_){}return r});}
 // describe-a-meal: carry fibre into the form (worked out on press, applied when the form redraws)
 let FBP=null,FBT=0;
 window.addEventListener('pointerdown',e=>{const el=e.target.closest('[data-a=dsuse]');if(!el||!DSC)return;let fb=0,any=false;DSC.items.forEach(x=>{const y=feMacApp(x);if(y.fb!=null){fb+=y.fb;any=true}});FBP=any?Math.round(fb*10)/10:null;FBT=Date.now()},true);
@@ -470,7 +477,7 @@ Object.assign(NUMR,{'M.fb':[0,200]});
 
 /* ===== G. the add-button fill only when something was actually added ===== */
 {let snap=null;window.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(el&&FXADD.test(el.dataset.a)){try{snap=JSON.stringify(S)}catch(_){snap=null}}},true);
- const _fb=fxBurst;fxBurst=function(){try{if(snap!=null&&JSON.stringify(S)===snap){snap=null;return}}catch(_){}snap=null;return _fb.apply(this,arguments)}}
+ hk('fxBurst',function(next){try{if(snap!=null&&JSON.stringify(S)===snap){snap=null;return}}catch(_){}snap=null;return next.apply(this,[...arguments].slice(1))});}
 {const t=FXADD.test.bind(FXADD);FXADD.test=s=>s!=='edone'&&t(s)}
 
 /* settings: warm-ups can be switched off */
@@ -489,11 +496,11 @@ window.addEventListener('click',e=>{const el=e.target.closest('[data-a=wutog]');
 /* ---------- v65: Customise look keeps one height, so the tabs never move ---------- */
 // web.dev (Cumulative Layout Shift): unexpected shifts lead people "to click the wrong link or button". The panel sits on the
 // bottom edge, so a shorter tab used to pull the tab row down under your finger. Every tab now gets the height of the tallest.
-{const _l=lx2r;lx2r=function(){_l.apply(this,arguments);const o=$('#lx2');if(!o||!o.querySelector('.lxb>div'))return;
+{hk('lx2r',function(next){next.apply(this,[...arguments].slice(1));const o=$('#lx2');if(!o||!o.querySelector('.lxb>div'))return;
  if(!LX2.hm||LX2.hmW!==innerWidth){const cur=LX2.tab;LX2.seen=1;let m=0;LX2.hm=1;
-  for(const id of ['look','col','lit','more']){LX2.tab=id;_l.apply(this,arguments);const bb=$('#lx2 .lxb>div');if(bb){bb.style.minHeight='';m=Math.max(m,bb.scrollHeight)}}
-  LX2.tab=cur;_l.apply(this,arguments);LX2.hm=m;LX2.hmW=innerWidth}
- const bb=$('#lx2 .lxb>div');if(bb){bb.style.minHeight=LX2.hm+'px';if(bb.scrollHeight>LX2.hm+1)LX2.hm=bb.scrollHeight}}}
+  for(const id of ['look','col','lit','more']){LX2.tab=id;next.apply(this,[...arguments].slice(1));const bb=$('#lx2 .lxb>div');if(bb){bb.style.minHeight='';m=Math.max(m,bb.scrollHeight)}}
+  LX2.tab=cur;next.apply(this,[...arguments].slice(1));LX2.hm=m;LX2.hmW=innerWidth}
+ const bb=$('#lx2 .lxb>div');if(bb){bb.style.minHeight=LX2.hm+'px';if(bb.scrollHeight>LX2.hm+1)LX2.hm=bb.scrollHeight}});}
 /* ---------- v66: Customise look shows every option at once, in tidy grids, instead of rows that scroll sideways ---------- */
 // With a fixed height (v65) the short tabs looked empty. Laying the options out as grids uses that space and shows everything
 // without swiping; items off the edge of a sideways row are easily missed (Queensland Government design system, "The case
@@ -529,7 +536,7 @@ try{LX2.hm=0}catch(_){}
 #lx2 .lxg i{display:block;width:38px;height:5px;border-radius:3px;background:rgba(255,255,255,.32);margin-top:4px}
 #lx2.min .lxg{height:12px;margin:-4px 0 0}#lx2.min .lxg i{margin-top:2px;width:30px}
 #lx2.lxdrag{transition:none!important;animation:none!important}`;document.head.appendChild(st)})();
-{const _l=lx2r;lx2r=function(){_l.apply(this,arguments);const o=$('#lx2');if(o&&!o.querySelector(':scope > .lxg')){const g=document.createElement('div');g.className='lxg';g.setAttribute('aria-hidden','true');g.innerHTML='<i></i>';o.prepend(g)}const sm=o&&o.querySelector('.mini small');if(sm)sm.textContent='Tap or pull up to keep editing.'}}
+{hk('lx2r',function(next){next.apply(this,[...arguments].slice(1));const o=$('#lx2');if(o&&!o.querySelector(':scope > .lxg')){const g=document.createElement('div');g.className='lxg';g.setAttribute('aria-hidden','true');g.innerHTML='<i></i>';o.prepend(g)}const sm=o&&o.querySelector('.mini small');if(sm)sm.textContent='Tap or pull up to keep editing.'});}
 document.addEventListener('pointerdown',e=>{const o=e.target.closest('#lx2');if(!o||e.button>0)return;const onG=!!e.target.closest('.lxg'),mini=o.classList.contains('min');
  if(!onG&&!(mini&&e.target.closest('.lxh')))return;const y0=e.clientY,t0=performance.now();let dy=0,on=false;
  const mv=ev=>{dy=ev.clientY-y0;if(!on&&Math.abs(dy)<6)return;if(!on){on=true;o.classList.add('lxdrag');try{o.setPointerCapture(e.pointerId)}catch(_){}}
@@ -558,7 +565,8 @@ CARDIO.splice(CARDIO.indexOf('Other'),0,'Horse riding','Walk');
 const RIDE=[['Mixed','A bit of everything',5.5],['Walk','Mostly walking',3.8],['Trot','Mostly trotting',5.8],['Canter','Cantering or galloping',7.3]];
 const CMET={Treadmill:8,'Exercise bike':6.8,Rower:7,'Cross trainer':5,'Stair climber':9,'Ski erg':6.8,'Outdoor run':9,'Outdoor cycle':7.5,Swim:6,Skipping:11.8,Walk:3.5,Other:5};
 function bodyKg(){try{const B=S.bm||{},ds=Object.keys(B).filter(d=>B[d]&&+B[d].w>0).sort(),u=U(),w=ds.length?+B[ds[ds.length-1]].w:(+S.setup.w||0);if(!w)return 0;return SWL.units.toKg(w,u)}catch(_){return 0}}
-function cMet(e){const a=e.act||'Other';if(a==='Horse riding'){const r=RIDE.find(x=>x[0]===e.int)||RIDE[0];return r[2]}
+function cMet(){return hrun('cMet',cMet_0,this,arguments)}
+function cMet_0(e){const a=e.act||'Other';if(a==='Horse riding'){const r=RIDE.find(x=>x[0]===e.int)||RIDE[0];return r[2]}
  const min=+e.v||0,km=+e.dist||0;if(km>0&&min>0&&/Treadmill|Outdoor run|Walk/.test(a)){const mpm=km*1000/min,kph=km/(min/60);return Math.max(2,(kph<8?0.1*mpm+3.5:0.2*mpm+3.5)/3.5)}
  if(km>0&&min>0&&a==='Outdoor cycle'){const kph=km/(min/60);return kph<16?6:kph<19?6.8:kph<22?8:kph<25?10:12}
  return CMET[a]||5}
@@ -567,20 +575,20 @@ function cKcal(e){const kg=bodyKg();if(!kg)return null;let h;const m=cMet(e);
  h=(+e.v||0)/60;if(!h)return null;return Math.round(m*kg*h/5)*5}
 const cKcalTxt=e=>{const k=cKcal(e);return k==null?(bodyKg()?'':'Add your weight in Body metrics to see calories burned.'):`About ${k} kcal for you`};
 // builder: riding gets a simple Pace choice instead of the speed or level box, and the estimate updates as you type
-{const _cf=cardioFields;cardioFields=function(){let h=_cf.apply(this,arguments).replace('<select data-b="X.act">','<select data-b="X.act" data-r>');
+{hk('cardioFields',function(next){let h=next.apply(this,[...arguments].slice(1)).replace('<select data-b="X.act">','<select data-b="X.act" data-r>');
  const X2={...X,v:X.dur??X.v,act:X.act||'Treadmill'};
  if(X2.act==='Horse riding'){h=h.replace(/<label>Style<select[^]*?<\/select><\/label>/,`<label>Pace<select data-b="X.int" data-r>${RIDE.map(r=>`<option value="${r[0]}" ${(X.int||'Mixed')===r[0]?'selected':''}>${r[0]}</option>`).join('')}</select></label>`)
   .replace(/<label>Speed, incline or level \(optional\)<input[^>]*><\/label>/,'');if(!X.int)X.int='Mixed';X.mode='Steady'}
- return h+`<p class="sm cfk" style="margin:6px 2px 12px">${cKcalTxt(X2)}</p>`}}
+ return h+`<p class="sm cfk" style="margin:6px 2px 12px">${cKcalTxt(X2)}</p>`});}
 document.addEventListener('input',e=>{const t=e.target;if(!t.dataset||!/^X\.(dur|dist|wk|rs|rd)$/.test(t.dataset.b||''))return;setTimeout(()=>{const c=$('.cfk');if(c)c.textContent=cKcalTxt({...X,v:X.dur??X.v,act:X.act||'Treadmill'})},0)});
 // the plan view shows the estimate, and "Pace" for riding
-{const _eb=exBlock;exBlock=function(e){let h=_eb.apply(this,arguments);if(e.eq!=='Cardio')return h;if(e.act==='Horse riding'){const r=RIDE.find(x=>x[0]===e.int)||RIDE[0];h=h.replace(/<dt>Settings<\/dt><dd>[^<]*<\/dd>/,`<dt>Pace</dt><dd>${r[1]}</dd>`).replace('Steady cardio','Riding')}
- const k=cKcal(e);return k==null?h:h.replace('</dl>',`<dt>Burns</dt><dd>About ${k} kcal</dd></dl>`)}}
+{hk('exBlock',function(next,e){let h=next.apply(this,[...arguments].slice(1));if(e.eq!=='Cardio')return h;if(e.act==='Horse riding'){const r=RIDE.find(x=>x[0]===e.int)||RIDE[0];h=h.replace(/<dt>Settings<\/dt><dd>[^<]*<\/dd>/,`<dt>Pace</dt><dd>${r[1]}</dd>`).replace('Steady cardio','Riding')}
+ const k=cKcal(e);return k==null?h:h.replace('</dl>',`<dt>Burns</dt><dd>About ${k} kcal</dd></dl>`)});}
 // guided session: riding-friendly set-up text, the estimate before you start, and what you burned when you finish
-{const _w=awr;awr=function(){_w.apply(this,arguments);const o=$('#aw');if(!o||!AW)return;const e=AW.d.ex[AW.e]||{};if(e.eq!=='Cardio')return;
+{hk('awr',function(next){const __args=[...arguments].slice(1);next.apply(this,__args);const o=$('#aw');if(!o||!AW)return;const e=AW.d.ex[AW.e]||{};if(e.eq!=='Cardio')return;
  try{if(AW.ph==='load'&&e.act==='Horse riding'){const b=o.querySelector('.big2');const r=RIDE.find(x=>x[0]===e.int)||RIDE[0];if(b)b.innerHTML=`Get your horse ready and mount up<div class="sm" style="font-size:18px;margin-top:10px">${esc(r[1])}</div>`}
-  if(AW.ph==='begin'||AW.ph==='set'){const k=cKcal(e),sm=o.querySelector('.big2+small');if(k!=null&&sm&&!sm.dataset.k){sm.dataset.k=1;sm.insertAdjacentHTML('afterend',`<small class="awlt">About ${k} kcal for you</small>`)}}}catch(_){}}}
-{const _c=completeSet;completeSet=function(now){const x=AW&&AW.d.ex[AW.e];const r=_c.apply(this,arguments);try{if(x&&x.eq==='Cardio'){const k=cKcal(x);if(k!=null){const d=today();(S.burn=S.burn||{})[d]=(+S.burn[d]||0)+k;save();setTimeout(()=>toast(`Nice. About ${k} kcal burned on that ${x.act==='Horse riding'?'ride':(x.act||'session').toLowerCase()}.`),400)}}}catch(_){}return r}}
+  if(AW.ph==='begin'||AW.ph==='set'){const k=cKcal(e),sm=o.querySelector('.big2+small');if(k!=null&&sm&&!sm.dataset.k){sm.dataset.k=1;sm.insertAdjacentHTML('afterend',`<small class="awlt">About ${k} kcal for you</small>`)}}}catch(_){}});}
+{hk('completeSet',function(next,now){const x=AW&&AW.d.ex[AW.e];const r=next.apply(this,[...arguments].slice(1));try{if(x&&x.eq==='Cardio'){const k=cKcal(x);if(k!=null){const d=today();(S.burn=S.burn||{})[d]=(+S.burn[d]||0)+k;save();setTimeout(()=>toast(`Nice. About ${k} kcal burned on that ${x.act==='Horse riding'?'ride':(x.act||'session').toLowerCase()}.`),400)}}}catch(_){}return r});}
 {const R=RELEASES.find(r=>r.v==='2026.11.23');if(R)R.items.push({i:'<path d="M4 20c2-6 6-9 11-9l3-4 2 1-1 4c0 4-2 7-5 8"/><path d="M8 20v-4M15 20v-3"/>',h:'Horse riding, and calories for cardio',p:'Horse riding and walking are now in cardio. Just add how long you rode and your pace. Every cardio session shows roughly how many calories it burns for you.'})}
 /* ---------- v71: effort for every cardio activity, swim laps, log a session afterwards, burned today, and the new-icon guide ---------- */
 // Effort levels use Compendium of Physical Activities values (Ainsworth et al., 2011 and 2024 updates) for light, moderate and
@@ -602,20 +610,20 @@ document.addEventListener('input',e=>{const t=e.target;if(!t.dataset||!/^X\.(dur
 const EFF=[['Easy','Easy, could chat'],['Moderate','Moderate, a bit out of breath'],['Hard','Hard, can’t talk much']];
 const EMET={Treadmill:[7,9,11],'Exercise bike':[4.8,6.8,8.8],Rower:[4.8,7,8.5],'Cross trainer':[4,5,6.8],'Stair climber':[6,8.8,10],'Ski erg':[5,7,9],'Outdoor run':[7,9,11],'Outdoor cycle':[5.8,7.5,10],Swim:[6,8.3,9.8],Skipping:[8.8,11.8,12.3],Walk:[2.8,3.5,5],Other:[3.5,5,7]};
 const effI=e=>Math.max(0,EFF.findIndex(x=>x[0]===(e.eff||'Moderate')));
-{const _m=cMet;cMet=function(e){const a=e.act||'Other';if(a==='Horse riding')return _m.apply(this,arguments);
+{hk('cMet',function(next,e){const a=e.act||'Other';if(a==='Horse riding')return next.apply(this,[...arguments].slice(1));
  const min=+e.v||0,km=+e.dist||(e.act==='Swim'&&+e.laps?(+e.laps)*(+e.pool||25)/1000:0);
- if(km>0&&min>0&&/Treadmill|Outdoor run|Walk|Outdoor cycle/.test(a))return _m.call(this,{...e,dist:km});
- return(EMET[a]||EMET.Other)[effI(e)]}}
+ if(km>0&&min>0&&/Treadmill|Outdoor run|Walk|Outdoor cycle/.test(a))return next.call(this,{...e,dist:km});
+ return(EMET[a]||EMET.Other)[effI(e)]});}
 // swim: laps and pool length instead of km; every other activity gets an effort choice
-{const _cf=cardioFields;cardioFields=function(){let h=_cf.apply(this,arguments);const act=X.act||'Treadmill',iv=(X.mode||'Steady')==='Intervals';if(act==='Horse riding')return h;
+{hk('cardioFields',function(next){let h=next.apply(this,[...arguments].slice(1));const act=X.act||'Treadmill',iv=(X.mode||'Steady')==='Intervals';if(act==='Horse riding')return h;
  const eff=`<label>How hard?<select data-b="X.eff" data-r>${EFF.map(([k,l])=>`<option value="${k}" ${(X.eff||'Moderate')===k?'selected':''}>${l}</option>`).join('')}</select></label>`;
  if(act==='Swim')h=h.replace(/<label>Distance \(km, optional\)<input[^>]*><\/label>/,`<label>Laps (optional)<input type="number" inputmode="numeric" data-b="X.laps" value="${esc(X.laps??'')}"></label></div><div class="row"><label>Pool<select data-b="X.pool" data-r>${[25,33,50,20].map(p=>`<option value="${p}" ${(+X.pool||25)===p?'selected':''}>${p} m</option>`).join('')}</select></label><label style="visibility:hidden"> <input disabled></label>`);
  if(act==='Swim')h=h.replace(/<label>Speed, incline or level \(optional\)<input[^>]*><\/label>/,'');if(!iv)h=h.replace('<p class="sm cfk"',eff+'<p class="sm cfk"');
- if(!X.eff)X.eff='Moderate';return h.replace(/<p class="sm cfk"[^>]*>[^<]*<\/p>/,`<p class="sm cfk" style="margin:6px 2px 12px">${cKcalTxt({...X,v:X.dur??X.v,act})}</p>`)}}
+ if(!X.eff)X.eff='Moderate';return h.replace(/<p class="sm cfk"[^>]*>[^<]*<\/p>/,`<p class="sm cfk" style="margin:6px 2px 12px">${cKcalTxt({...X,v:X.dur??X.v,act})}</p>`)});}
 document.addEventListener('input',e=>{const t=e.target;if(!t.dataset||t.dataset.b!=='X.laps')return;setTimeout(()=>{const c=$('.cfk');if(c)c.textContent=cKcalTxt({...X,v:X.dur??X.v,act:X.act||'Treadmill'})},0)});
-{const _eb=exBlock;exBlock=function(e){let h=_eb.apply(this,arguments);if(e.eq!=='Cardio'||e.act==='Horse riding'||e.mode==='Intervals')return h;
+{hk('exBlock',function(next,e){let h=next.apply(this,[...arguments].slice(1));if(e.eq!=='Cardio'||e.act==='Horse riding'||e.mode==='Intervals')return h;
  const add=[];if(e.act==='Swim'&&+e.laps)add.push(['Laps',`${e.laps} × ${+e.pool||25} m (${(+e.laps*(+e.pool||25)/1000).toFixed(2).replace(/0$/,'')} km)`]);add.push(['Effort',(EFF[effI(e)]||EFF[1])[0]]);
- return h.replace('<dt>Burns</dt>',add.map(x=>`<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join('')+'<dt>Burns</dt>')}}
+ return h.replace('<dt>Burns</dt>',add.map(x=>`<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join('')+'<dt>Burns</dt>')});}
 
 /* --- 2. log a session you've already done (swimming, a ride, a run without your phone) --- */
 let CL=null;
@@ -741,7 +749,8 @@ function shItems(st){const L=(st.items||[]);if(!L.length)return'<p class="sm" st
 function shParts(st){const t=shTot(st),c=shCompare(st);return{
  tot:`<div><b>${money(t.t)}</b><small>Whole list${t.miss?` (${t.miss} unpriced)`:''}</small></div><div><b>${money(t.dn)}</b><small>In your trolley</small></div>`,
  cmp:c?`<div class="shcmp">This list would be about <b>${money(c.t)}</b> at ${esc(c.n)}, going by what you’ve paid there.</div>`:''}}
-function shSheet(id){const st=shStore(id);if(!st)return;SHO={id};const P=shParts(st);
+function shSheet(){return hrun('shSheet',shSheet_0,this,arguments)}
+function shSheet_0(id){const st=shStore(id);if(!st)return;SHO={id};const P=shParts(st);
  sheet(`<div class="shl-wrap"><h2>${esc(st.n)}</h2><div class="shtot">${P.tot}</div><div class="shcmpw">${P.cmp}</div>
  <div class="shadd"><input data-shq placeholder="Add an item, e.g. 2 x milk" enterkeyhint="done" autocomplete="off"><button class="btn on" data-a="shadd">Add</button></div>
  <div class="shacts"><button class="btn" data-a="shscan">Scan barcode</button><button class="btn" data-a="shrc">Add recipe</button></div>
@@ -781,12 +790,12 @@ window.addEventListener('click',e=>{const el=e.target.closest('[data-a^=sh]');if
  if(a==='shnm'){const x=st.items[+el.dataset.i];if(!x)return;sheet(`<h2>Rename item</h2><input data-shname value="${esc(x.n)}" maxlength="50"><button class="btn big on" data-a="shnmok" data-i="${el.dataset.i}">Save</button><button class="btn big" data-a="shopen" data-i="${st.id}">Back</button>`);const i=$('#sheet [data-shname]');i&&i.focus();return}
  if(a==='shnmok'){const x=st.items[+el.dataset.i],n=(($('#sheet [data-shname]')||{}).value||'').trim();if(x&&n)x.n=n.slice(0,50);save();return shSheet(st.id)}},true);
 // a barcode Open Food Facts doesn't know still goes on the list, ready to name
-{const _br=bcRender;bcRender=function(){if(BC&&BC.mode==='shop'&&(BC.st==='nf'||BC.st==='off')){const p={n:'',b:''};setTimeout(()=>{if(BC&&BC.mode==='shop'){bcDone(p);const st=SHO&&shStore(SHO.id);const it=st&&st.items[st.items.length-1];if(it&&!it.n){it.n='New item';save();shPaint()}toast('Couldn’t find that one. Tap its name to rename it.')}},0);return}return _br.apply(this,arguments)}}
+{hk('bcRender',function(next){if(BC&&BC.mode==='shop'&&(BC.st==='nf'||BC.st==='off')){const p={n:'',b:''};setTimeout(()=>{if(BC&&BC.mode==='shop'){bcDone(p);const st=SHO&&shStore(SHO.id);const it=st&&st.items[st.items.length-1];if(it&&!it.n){it.n='New item';save();shPaint()}toast('Couldn’t find that one. Tap its name to rename it.')}},0);return}return next.apply(this,[...arguments].slice(1))});}
 // barcode scanning for the list: the product name comes from Open Food Facts (straight from the phone), the price from you
-{const _bd=bcDone;bcDone=function(p){if(!BC||BC.mode!=='shop')return _bd.apply(this,arguments);const code=BC.code;bcClose();const st=SHO&&shStore(SHO.id);if(!st)return;
+{hk('bcDone',function(next,p){if(!BC||BC.mode!=='shop')return next.apply(this,[...arguments].slice(1));const code=BC.code;bcClose();const st=SHO&&shStore(SHO.id);if(!st)return;
  const it=shAdd(st,{n:[p.b,p.n].filter(Boolean).join(' ').slice(0,50)||'New item',q:1,bc:code||'',amt:p.ss||''});save();shSheet(st.id);
- setTimeout(()=>{const i=st.items.indexOf(it),inp=$(`#sheet [data-shp="${i}"]`);if(inp){inp.scrollIntoView({block:'center'});if(!it.p)inp.focus()}},120);toast(it.p?`${it.n} added at ${money(it.p)}.`:`${it.n} added. Pop the price in.`)}}
-{const _bl=bcLook;bcLook=function(code){if(BC&&BC.mode==='shop'){const c=String(code).replace(/\D/g,''),h=(S.bc||{})[c];if(h&&h.n){BC.code=c;return bcDone(h)}}return _bl.apply(this,arguments)}}
+ setTimeout(()=>{const i=st.items.indexOf(it),inp=$(`#sheet [data-shp="${i}"]`);if(inp){inp.scrollIntoView({block:'center'});if(!it.p)inp.focus()}},120);toast(it.p?`${it.n} added at ${money(it.p)}.`:`${it.n} added. Pop the price in.`)});}
+{hk('bcLook',function(next,code){if(BC&&BC.mode==='shop'){const c=String(code).replace(/\D/g,''),h=(S.bc||{})[c];if(h&&h.n){BC.code=c;return bcDone(h)}}return next.apply(this,[...arguments].slice(1))});}
 {SMW.push(function(next,h){if(!h)SHO=SHO&&$('#sheet .shl')?null:SHO;return next(h)});}
 // (the Shopping lists, Recipes and Describe steps left the tour in 2.0 Phase 7: those live in the Log sheet now)
 {const R=RELEASES.find(r=>r.v===APP_VER);if(R)R.items.push({i:'<path d="M3 4h2l2.4 10.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/>',h:'Shopping lists',p:'On Diet, keep a list for each shop. Scan barcodes, add prices, tick things off, and see what the week will cost.'})}
@@ -805,16 +814,16 @@ html{touch-action:manipulation}
 #sheet .mesv{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 2px 0;font-size:15px}`;document.head.appendChild(st)})();
 // tidy shouty product names ("CHICKEN SATAY SKEWERS" becomes "Chicken satay skewers")
 const niceName=n=>{n=String(n||'').trim();return n.length>3&&n===n.toUpperCase()&&/[A-Z]/.test(n)?n.charAt(0)+n.slice(1).toLowerCase():n};
-{const _q=qaHTML;qaHTML=function(){return _q.apply(this,arguments).replace(/<span>([^<]*)<\/span><small>/g,(m,t)=>`<span>${niceName(t)}</span><small>`)}}
+{hk('qaHTML',function(next){return next.apply(this,[...arguments].slice(1)).replace(/<span>([^<]*)<\/span><small>/g,(m,t)=>`<span>${niceName(t)}</span><small>`)});}
 
 /* 1. tapping the Goal widget opens it, whatever its size */
 document.addEventListener('click',e=>{const w=e.target.closest('#app .grid:not(.edit) .wd[data-id=goal]');if(!w||ED||e.target.closest('button,input,a,[data-a]'))return;if(S.goal2)goalSheet();else{GF={type:'Lose weight'};sheet(gForm())}});
 (function(){const st=document.createElement('style');st.textContent='.wd[data-id=goal]{cursor:pointer}';document.head.appendChild(st)})();
 
 /* 2. Coming up shows the session after today when Today's workout is already on Home, so the two never say the same thing */
-{const _cu=comingUp;comingUp=function(l){const has=(S.lay||[]).some(x=>x.id==='work'),n=nextUp();if(!has||!n||n.i!==0)return _cu.apply(this,arguments);
+{hk('comingUp',function(next,l){const has=(S.lay||[]).some(x=>x.id==='work'),n=nextUp();if(!has||!n||n.i!==0)return next.apply(this,[...arguments].slice(1));
  const _n=nextUp;nextUp=function(){const p=activePlan();if(!p||!p.days.length)return null;ensureSched();const r=realToday();for(let i=1;i<42;i++){const d=addDays(r,i),s=S.sch[d];if(s!=null&&!(S.fd||{})[d])return{i,d,day:p.days[s%p.days.length]}}return null};
- try{return _cu.apply(this,arguments)}finally{nextUp=_n}}}
+ try{return next.apply(this,[...arguments].slice(1))}finally{nextUp=_n}});}
 
 /* 4. pop-ups above the keyboard: the backdrop fills the visible screen and the card keeps its place, never pushed under the status bar */
 {const kbFix=()=>{const v=window.visualViewport;if(!v)return;const kb=innerHeight-v.height>120;document.querySelectorAll('#sheet,#req,#mw,#imp,#wn').forEach(o=>{if(!kb){o.style.paddingBottom='';return}
@@ -823,9 +832,9 @@ document.addEventListener('click',e=>{const w=e.target.closest('#app .grid:not(.
  if(window.visualViewport){visualViewport.addEventListener('resize',()=>setTimeout(kbFix,0));visualViewport.addEventListener('scroll',()=>setTimeout(kbFix,0))}}
 
 /* 6. Edit meal: save it to Saved meals, and the two buttons share the width */
-{const _f=meForm;meForm=function(){let h=_f.apply(this,arguments);const x=ME&&ME.x,sv=x&&(S.saved||[]).some(y=>y.n===x.n&&+y.k===+x.k);
+{hk('meForm',function(next){let h=next.apply(this,[...arguments].slice(1));const x=ME&&ME.x,sv=x&&(S.saved||[]).some(y=>y.n===x.n&&+y.k===+x.k);
  h=h.replace('<p class="sm">Your totals for the day update to match.</p>',`<p class="sm">Your totals for the day update to match.</p><label class="mesv"><span>Keep in Saved meals</span><button class="tg ${sv||ME.sv?'on':''}" data-a="mesv" role="switch" aria-checked="${!!(sv||ME.sv)}" aria-label="Keep in Saved meals"></button></label>`);
- return h.replace('<div class="row"><button class="btn" data-a="medel">Delete meal</button><button class="btn" data-a="shx">Cancel</button></div>','<div class="mebtns"><button class="btn" data-a="medel">Delete meal</button><button class="btn" data-a="shx">Cancel</button></div>')}}
+ return h.replace('<div class="row"><button class="btn" data-a="medel">Delete meal</button><button class="btn" data-a="shx">Cancel</button></div>','<div class="mebtns"><button class="btn" data-a="medel">Delete meal</button><button class="btn" data-a="shx">Cancel</button></div>')});}
 window.addEventListener('click',e=>{const el=e.target.closest('#sheet [data-a=mesv]');if(!el||!ME)return;e.stopImmediatePropagation();e.preventDefault();ME.sv=!el.classList.contains('on');el.classList.toggle('on',ME.sv);el.setAttribute('aria-checked',ME.sv)},true);
 window.addEventListener('click',e=>{const el=e.target.closest('#sheet [data-a=mesave]');if(!el||!ME)return;const was=(S.saved||[]).findIndex(y=>y.n===ME.x.n),want=ME.sv,idx=ME.i,d0=today();
  setTimeout(()=>{try{if(want===undefined)return;const L=(S.meals||{})[d0]||[],src=L[idx];if(!src)return;S.saved=S.saved||[];const i=S.saved.findIndex(y=>y.n===src.n);
@@ -845,22 +854,23 @@ try{const t=sessionStorage.getItem('swTab');if(t&&['diet','plan','timer'].includ
 
 /* 11, 17, 23. scanned drinks: ml, water, caffeine, and only real food in the food log */
 const CAFGUESS=[[/red ?bull/i,32],[/monster|relentless|rockstar|reign|nos\b/i,32],[/prime energy|celsius|ghost energy|c4 energy/i,56],[/diet coke|coke light|coca[- ]cola light/i,12.9],[/coke zero|coca[- ]cola zero|zero sugar cola/i,9.6],[/coca[- ]cola|\bcoke\b/i,9.7],[/pepsi max|pepsi zero/i,13],[/pepsi/i,10.5],[/dr ?pepper/i,12.4],[/irn[- ]bru/i,4.5],[/mountain dew/i,16],[/cold brew|iced coffee|frappuccino|latte|cappuccino|coffee/i,30],[/green tea|matcha/i,12],[/\btea\b/i,10]];
-{const _bp=bcProd;bcProd=function(j){const p=_bp.apply(this,arguments),P=j.product||{},n=P.nutriments||{},cats=(P.categories_tags||[]).join(' '),q=String(P.quantity||''),ss=String(P.serving_size||'');
+{hk('bcProd',function(next,j){const p=next.apply(this,[...arguments].slice(1)),P=j.product||{},n=P.nutriments||{},cats=(P.categories_tags||[]).join(' '),q=String(P.quantity||''),ss=String(P.serving_size||'');
  const vol=s=>{const m=String(s).match(/(\d+(?:[.,]\d+)?)\s*(ml|cl|l)\b/i);if(!m)return null;const v=+m[1].replace(',','.');return Math.round(m[2].toLowerCase()==='l'?v*1000:m[2].toLowerCase()==='cl'?v*10:v)};
  p.ml=vol(q)||(String(P.product_quantity_unit||'').toLowerCase()==='ml'&&+P.product_quantity?Math.round(+P.product_quantity):null);p.sml=vol(ss);
  p.drink=/en:(beverages|waters|drinks|sodas|energy-drinks|soft-drinks|juices|teas|coffees|milks|plant-milks)/.test(cats)||!!(p.ml&&!/\bg\b/i.test(q))||!!p.sml;
  p.sug100=n.sugars_100g!=null&&n.sugars_100g!==''?+n.sugars_100g:null;p.sugs=n.sugars_serving!=null&&n.sugars_serving!==''?+n.sugars_serving:null;
  if(p.caf100==null){const name=[p.b,p.n].join(' ');const g=CAFGUESS.find(([re])=>re.test(name));if(g&&(p.drink||/energy|cola|coffee|tea/i.test(name))&&!/decaf|caffeine[- ]free|0 ?caffeine/i.test(name)){p.caf100=g[1];p.cafGuess=1}}
- if(p.drink&&p.sml&&!p.sg)p.sg=p.sml;return p}}
+ if(p.drink&&p.sml&&!p.sg)p.sg=p.sml;return p});}
 // the amount screen talks in ml for drinks, and offers the whole bottle or can
-{const _bs=bpSheet;bpSheet=function(){_bs.apply(this,arguments);try{const p=BPD&&BPD.p;if(!p||!p.drink)return;const c=$('#sheet .mwc');if(!c)return;
+{hk('bpSheet',function(next){next.apply(this,[...arguments].slice(1));try{const p=BPD&&BPD.p;if(!p||!p.drink)return;const c=$('#sheet .mwc');if(!c)return;
   c.innerHTML=c.innerHTML.replace('How much did you have? (g)','How much did you drink? (ml)').replace(/>100 g</,'>100 ml<').replace(/\((\d+) g\)/,'($1 ml)');
   const ch=c.querySelector('.chips');if(ch&&p.ml&&!ch.querySelector(`[data-i="${p.ml}"]`))ch.insertAdjacentHTML('afterbegin',`<button class="chip ${BPD.g===p.ml?'on':''}" data-a="bpg" data-i="${p.ml}">Whole ${p.ml>=1000?(p.ml/1000)+' L':p.ml+' ml'}</button>`);
   const v=bpVals(),cafmg=p.caf100!=null?Math.round(p.caf100*BPD.g/100):0;const add=[`<b>${BPD.g} ml</b> towards your water`];if(cafmg>=20)add.push(`<b>${cafmg} mg</b> caffeine${p.cafGuess?' (typical for this drink)':''}`);
-  const btn=c.querySelector('[data-a=bpadd]');if(btn)btn.insertAdjacentHTML('beforebegin',`<p class="sm bpx" style="margin:4px 2px 10px">${add.join(' · ')}${bpTrivial(v)?'. Hardly any calories, so it stays out of your food log.':''}</p>`)}catch(_){}}}
+  const btn=c.querySelector('[data-a=bpadd]');if(btn)btn.insertAdjacentHTML('beforebegin',`<p class="sm bpx" style="margin:4px 2px 10px">${add.join(' · ')}${bpTrivial(v)?'. Hardly any calories, so it stays out of your food log.':''}</p>`)}catch(_){}});}
 const bpTrivial=v=>(+v.k||0)<5&&(+v.p||0)<1&&(+v.f||0)<1&&(+v.c||0)<1;
 // what happens when you tap Add
-function bpHook(v,nm,t){const p=BPD&&BPD.p;if(!p)return null;nm=niceName(p.b&&!String(p.n||'').toLowerCase().includes(String(p.b).toLowerCase())?`${p.b} ${p.n||''}`.trim():nm).slice(0,50);const g=+BPD.g||0,out=[];const cafmg=p.caf100!=null?Math.round(p.caf100*g/100):0;
+function bpHook(){return hrun('bpHook',bpHook_0,this,arguments)}
+function bpHook_0(v,nm,t){const p=BPD&&BPD.p;if(!p)return null;nm=niceName(p.b&&!String(p.n||'').toLowerCase().includes(String(p.b).toLowerCase())?`${p.b} ${p.n||''}`.trim():nm).slice(0,50);const g=+BPD.g||0,out=[];const cafmg=p.caf100!=null?Math.round(p.caf100*g/100):0;
  if(p.sug100!=null)v.sug=Math.round(p.sug100*g/10)/10;
  const food=!(p.drink&&bpTrivial(v))&&!(cafmg>=20&&bpTrivial(v));
  if(food){S.meals=S.meals||{};(S.meals[t]=S.meals[t]||[]).push({n:nm,...v,drink:p.drink?1:undefined,ml:p.drink?g:undefined});addTot(v,1);out.push(`${Math.round(v.k)} kcal`)}

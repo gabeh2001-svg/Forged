@@ -47,19 +47,22 @@ function remCtx(){const P=npGet(),t=realToday(),now=Date.now();try{ensureSched()
  return ctx}
 function remPlan(){return SWL.reminders.plan(remCtx())}
 let REMBUSY=false;
+function remSync(){return hrun('remSync',remSync_0,this,arguments)}
 async function remSync(force){if(!OS_ON||REMBUSY||pushState()!=='on'||!S.uid)return;const day=realToday();if(!force&&S.remDay===day&&S.remSig===remSig())return;REMBUSY=true;
  try{S.remIds=S.remIds||{};const want=remPlan(),wk=new Set(want.map(x=>x.k)),cancel=[],keep={};
   Object.entries(S.remIds).forEach(([k,v])=>{if(k.startsWith('rest'))return;if(wk.has(k)&&!(k==='miss'&&S.remDay!==day))keep[k]=v;else cancel.push(v.id)});
   const add=want.filter(x=>!keep[x.k]);if(!add.length&&!cancel.length){S.remDay=day;S.remSig=remSig();save();return}
   const r=await fetch(REM_URL,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({uid:S.uid,cancel,add:add.map(x=>({t:x.t,at:x.at.toISOString(),p:x.p}))})});if(!r.ok)return;const j=await r.json();
   const ids={};Object.entries(S.remIds).forEach(([k,v])=>{if(k.startsWith('rest'))ids[k]=v});Object.assign(ids,keep);add.forEach((x,i)=>{if(j.ids&&j.ids[i])ids[x.k]={id:j.ids[i]}});S.remIds=ids;S.remDay=day;S.remSig=remSig();save()}catch(_){}finally{REMBUSY=false}}
-function remSig(){const P=npGet();return JSON.stringify([P,S.eat||[],S.eodT||'',S.active||'',Object.keys(S.sch||{}).filter(d=>d>=realToday()).slice(0,8)])}
+function remSig(){return hrun('remSig',remSig_0,this,arguments)}
+function remSig_0(){const P=npGet();return JSON.stringify([P,S.eat||[],S.eodT||'',S.active||'',Object.keys(S.sch||{}).filter(d=>d>=realToday()).slice(0,8)])}
 setTimeout(()=>remSync(),6000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(()=>remSync(),1500)});
 /* rest timer: schedule a "rest's over" push when rest starts, cancel it if rest ends early */
+function restPush(){return hrun('restPush',restPush_0,this,arguments)}
 async function restPush(endMs,next){if(!OS_ON||pushState()!=='on'||!S.uid||!npGet().rest)return;await restCancel();try{const r=await fetch(REM_URL,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({uid:S.uid,add:[{t:'rest',at:new Date(endMs).toISOString(),p:{n:next}}]})});const j=await r.json();if(j.ids&&j.ids[0]){S.remIds=S.remIds||{};S.remIds.rest={id:j.ids[0],end:endMs};save()}}catch(_){}}
 async function restCancel(){const R=S.remIds&&S.remIds.rest;if(!R)return;delete S.remIds.rest;save();if(R.end<Date.now())return;try{await fetch(REM_URL,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({uid:S.uid,cancel:[R.id]})})}catch(_){}}
 let RPH=null;
-if(typeof awr==='function'){const _w=awr;awr=function(){_w.apply(this,arguments);const ph=AW&&AW.ph;if(ph!==RPH){if(ph==='rest'&&AW.end){const ms=Date.now()+Math.max(0,AW.end-performance.now());let nx='';try{nx=AW.d.ex[AW.e].n}catch(_){}restPush(ms,nx)}else if(RPH==='rest')restCancel();RPH=ph}}}
+if(typeof awr==='function'){hk('awr',function(next){const __args=[...arguments].slice(1);next.apply(this,__args);const ph=AW&&AW.ph;if(ph!==RPH){if(ph==='rest'&&AW.end){const ms=Date.now()+Math.max(0,AW.end-performance.now());let nx='';try{nx=AW.d.ex[AW.e].n}catch(_){}restPush(ms,nx)}else if(RPH==='rest')restCancel();RPH=ph}});}
 // don't double up: if Swell is open on screen, skip the rest push
 if(OS_ON)OneSignalDeferred.push(OS=>{try{OS.Notifications.addEventListener('foregroundWillDisplay',e=>{const d=e.notification&&e.notification.additionalData;if(d&&d.type==='rest'&&!document.hidden)e.preventDefault()})}catch(_){}});
 // news opt-out is a tag on the person's OneSignal record
@@ -69,7 +72,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!
  if(a==='npt'){const k=el.dataset.i,P=npGet();P[k]=!P[k];el.classList.toggle('on',P[k]);el.setAttribute('aria-checked',P[k]);save();if(k==='news')npNewsTag();if(k==='rest'&&!P.rest)restCancel();remSync(true);return}
  if(a==='nptest'){if(!S.uid)return;fetch(REM_URL,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({uid:S.uid,add:[{t:'test',at:new Date(Date.now()+8000).toISOString()}]})}).then(r=>toast(r.ok?'A test notification is on its way. Lock your phone to see it.':'Swell couldn’t send a test right now. Try again in a minute.'),()=>toast('You’re offline, so the test couldn’t be sent.'));return}},true);
 // after notifications are allowed, show the choices straight away and set everything up
-{const _pa=pushAsk;pushAsk=function(){_pa.apply(this,arguments);let n=0;const iv=setInterval(()=>{if(pushState()==='on'||++n>60){clearInterval(iv);if(pushState()==='on'){npNewsTag();remSync(true);notifSheet()}}},1000)}}
+{hk('pushAsk',function(next){next.apply(this,[...arguments].slice(1));let n=0;const iv=setInterval(()=>{if(pushState()==='on'||++n>60){clearInterval(iv);if(pushState()==='on'){npNewsTag();remSync(true);notifSheet()}}},1000)});}
 // logging food cancels tonight's reminder
 document.addEventListener('click',e=>{if(e.target.closest('[data-a=addm],[data-a=smyes]'))setTimeout(()=>remSync(true),800)});
 /* a one-time invitation, after What's new, for people who haven't chosen yet */

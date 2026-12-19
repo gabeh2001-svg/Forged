@@ -33,9 +33,9 @@ const AD_OF=()=>{try{return calcEst({...EST})}catch(_){return null}};
 function adaptBox(){const a=adaptKcal();if(!a.tdee){const p=Math.min(1,(a.days/a.need)*.6+(Math.min(a.wts,4)/4)*.4);return`<div class="adb"><span class="sm">Your real maintenance</span><p class="sm" style="margin:4px 0 0;color:inherit">Formulas are a starting point and can be out by 10% or more. Log your food most days and weigh in at least once a week, and after about two weeks Swell works out what actually holds your weight steady.</p><div class="pg2"><i style="width:${Math.round(p*100)}%"></i></div><span class="sm">${a.days} of ${a.need} days logged · ${Math.min(a.wts,4)} of 4 weigh-ins</span></div>`}
  const g=+S.setup.k||0,diff=a.tdee-g;return`<div class="adb"><span class="sm">From your own logs (last ${a.win} days)</span><b class="k">${a.tdee.toLocaleString('en-GB')} kcal</b><p class="sm" style="margin:0;color:inherit">keeps your weight steady. You’ve eaten about ${a.avg.toLocaleString('en-GB')} a day and your weight moved ${a.kgwk>0?'+':''}${U()==='lb'?Math.round(SWL.units.kgToLb(a.kgwk)*10)/10+' lb':a.kgwk+' kg'} a week.${typeof cycOn==='function'&&cycOn()?' This covers a full cycle, so period water weight evens out.':''}</p>
  ${Math.abs(diff)>=100?`<button class="btn on" data-a="aduse">Base my target on this</button><p class="sm" style="margin:6px 2px 0">${(()=>{const gt=String((S.goal2&&S.goal2.type)||(typeof EST!=='undefined'&&EST&&EST.goal)||'');return/lose/i.test(gt)?'As you’re losing weight, your target will be 400 kcal under this (about 0.4 kg a week).':/gain|muscle/i.test(gt)?'As you’re building, your target will be 250 kcal over this.':'Your target becomes this number.'})()}</p>`:'<p class="sm" style="margin:8px 0 0">Your target already matches. Nothing to change.</p>'}</div>`}
-{const _e=estForm;estForm=function(){let h=_e.apply(this,arguments);try{h=h.replace(/(<h2>Work out my food goals<\/h2>)/,'$1'+adaptBox());
+{hk('estForm',function(next){let h=next.apply(this,[...arguments].slice(1));try{h=h.replace(/(<h2>Work out my food goals<\/h2>)/,'$1'+adaptBox());
   const own=+S.setup.bmrM||'';const fld=`<label style="display:block;margin-top:12px">Know your BMR? (optional)<input type="number" inputmode="numeric" data-bmrm="1" value="${own}" placeholder="e.g. 1350, from a metabolic test or smart scale"></label><p class="sm" style="margin:4px 2px 0">Replaces the formula’s starting point. A test is most accurate; smart scales estimate it too.</p>`;
-  h=h.replace(/(<button class="btn big on" data-a="estuse")/,fld+'$1')}catch(_){}return h}}
+  h=h.replace(/(<button class="btn big on" data-a="estuse")/,fld+'$1')}catch(_){}return h});}
 document.addEventListener('change',e=>{const i=e.target.closest&&e.target.closest('[data-bmrm]');if(!i)return;const v=+i.value;S.setup.bmrM=v>500&&v<4000?v:undefined;save();try{sheet(estForm())}catch(_){}},true);
 window.addEventListener('click',e=>{const b=e.target.closest('[data-a=aduse],[data-a=adnudge]');if(!b)return;e.stopImmediatePropagation();e.preventDefault();
  if(b.dataset.a==='adnudge'){try{estOpen()}catch(_){}try{sheet(estForm())}catch(_){}return}
@@ -45,10 +45,10 @@ window.addEventListener('click',e=>{const b=e.target.closest('[data-a=aduse],[da
 /* (the target nudge is built by src/views/diet-build.js) */
 
 /* ---------- 3. medicines, inside Supplements ---------- */
-{const _ss=seSheet;seSheet=function(){const r=_ss.apply(this,arguments);try{const x=SE.x,sv=$('#sheet [data-a=sesave]');if(sv&&!$('#sheet [data-a=semed]')){
+{hk('seSheet',function(next){const r=next.apply(this,[...arguments].slice(1));try{const x=SE.x,sv=$('#sheet [data-a=sesave]');if(sv&&!$('#sheet [data-a=semed]')){
   const anc=$('#sheet .npr')||sv;anc.insertAdjacentHTML('beforebegin',`<div class="npr"><div><b>It’s a medicine</b><small>Reminders won’t show its name on your lock screen, and it’s listed in a doctor report.</small></div><button class="tg ${x.med?'on':''}" data-a="semed" role="switch" aria-checked="${!!x.med}" aria-label="It’s a medicine"></button></div>
   ${x.med?`<div class="npr"><div><b>It’s my contraception</b><small>Swell then keeps cycle targets steady.</small></div><button class="tg ${x.hc?'on':''}" data-a="sehc" role="switch" aria-checked="${!!x.hc}" aria-label="It’s my contraception"></button></div>`:''}`);
-  const h2=$('#sheet h2');if(h2&&x.med)h2.textContent=SE.id?'Edit medicine':'Add a medicine';if(x.med){const rg=$('#sheet [data-a=rtgo]');rg&&rg.remove()}}}catch(_){}return r}}
+  const h2=$('#sheet h2');if(h2&&x.med)h2.textContent=SE.id?'Edit medicine':'Add a medicine';if(x.med){const rg=$('#sheet [data-a=rtgo]');rg&&rg.remove()}}}catch(_){}return r});}
 window.addEventListener('click',e=>{const b=e.target.closest('[data-a=semed],[data-a=sehc]');if(!b||!SE)return;e.stopImmediatePropagation();e.preventDefault();document.querySelectorAll('#sheet [data-se]').forEach(i=>{SE.x[i.dataset.se]=i.value});
  if(b.dataset.a==='semed'){SE.x.med=SE.x.med?0:1;if(!SE.x.med)SE.x.hc=0}else{SE.x.hc=SE.x.hc?0:1}seSheet()},true);
 // contraception flag carries over to the cycle settings when saved
@@ -58,10 +58,10 @@ window.addEventListener('click',e=>{if(!e.target.closest('[data-a=sesave]')||!SE
 // lock screen: never a medicine's name
 // reminders for medicines never named on the lock screen: now part of src/lib/reminders.js (2.0 Phase 2)
 // the doctor report: medicines and how often they were taken
-{const _h=rpHTML;rpHTML=function(o){let h=_h.apply(this,arguments);try{const t=realToday(),from=addDays(t,-Math.round(o.m*30.44)),M=SUP().list.filter(x=>x.med);if(!M.length)return h;
+{hk('rpHTML',function(next,o){let h=next.apply(this,[...arguments].slice(1));try{const t=realToday(),from=addDays(t,-Math.round(o.m*30.44)),M=SUP().list.filter(x=>x.med);if(!M.length)return h;
   const row=x=>{let due=0,tk=0;for(let d=from;d<=t;d=addDays(d,1)){if(supDue(d).some(y=>y.id===x.id)){due++;if(((S.supl||{})[d]||[]).includes(x.id))tk++}}return`<tr><td>${esc(x.n)}</td><td>${esc(x.dose||'')}</td><td>${esc(hm12(toMin(supTime(x))))}${x.days&&x.days.length&&x.days.length<7?' · '+esc(daysTxt(x)):''}</td><td class="rpn">${due?Math.round(tk/due*100)+'%':'—'}</td><td class="rpn">${tk} of ${due}</td></tr>`};
   const tbl=`<h2>Medicines</h2><table><tr><th>Medicine</th><th>Dose</th><th>When</th><th class="rpn">Taken</th><th class="rpn">Days</th></tr>${M.map(row).join('')}</table><p class="rpmut" style="margin-top:4px">“Taken” is days ticked off in the app out of days it was due in this period.</p>`;
-  h=h.replace('<h2>Bleeding pattern against FIGO 2018 normal limits</h2>',tbl+'<h2>Bleeding pattern against FIGO 2018 normal limits</h2>')}catch(_){}return h}}
+  h=h.replace('<h2>Bleeding pattern against FIGO 2018 normal limits</h2>',tbl+'<h2>Bleeding pattern against FIGO 2018 normal limits</h2>')}catch(_){}return h});}
 {const R=RELEASES.find(r=>r.v===APP_VER);if(R){R.items.push({i:'<path d="M3 17l6-6 4 4 8-8"/>',h:'Targets that learn your metabolism',p:'After two weeks of logging and weigh-ins, Swell works out what really holds your weight steady and offers to update your target. You can also enter a measured BMR.'});
  R.items.push({i:'<rect x="4" y="9" width="16" height="7" rx="3.5"/><path d="M12 9v7"/>',h:'Medicines in Supplements',p:'Add a medicine to your supplements list for a tick and a reminder that never shows its name. It appears in your doctor report too.'})}}
 

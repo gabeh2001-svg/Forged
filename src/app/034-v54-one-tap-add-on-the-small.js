@@ -13,13 +13,13 @@
 /* no scroll bars anywhere: the pages are short, and on iPhone the bar could be grabbed by accident */
 html,body,*{scrollbar-width:none;-ms-overflow-style:none}
 ::-webkit-scrollbar,*::-webkit-scrollbar{display:none;width:0;height:0;background:transparent}`;document.head.appendChild(st)})();
-{const _nw=newW;newW=function(l){let h=_nw.apply(this,arguments);if(l.w!==1||l.h!==1||(l.id!=='water'&&l.id!=='caf'))return h;
+{hk('newW',function(next,l){let h=next.apply(this,[...arguments].slice(1));if(l.w!==1||l.h!==1||(l.id!=='water'&&l.id!=='caf'))return h;
  let a,lab;if(l.id==='water'){const b=WAT().btl;a=`data-a="wadd" data-i="${b.ml}"`;lab=`Add your ${esc(b.n.toLowerCase())}`}
  else{const r=CAFP().reg;a=r?'data-a="careg"':'data-a="dago" data-i="coffee"';lab=r?`Add your ${esc(DRK[r.type].n.toLowerCase())}`:'Add a coffee'}
  // small widget: name at the top, the bottle or cup large in the middle (tap it to add), one line of numbers underneath
  let ic,val;if(l.id==='water'){ic=btl('w',40,72);val=`<b>${L1(watOn())}</b> <span>of ${L1(watGoal())} L</span>`}
  else{const tot=cafLog(today()).reduce((x,y)=>x+y.mg,0),lim=cafLim();ic=cupSVG(tot/lim,'w1',70);val=`<b>${tot}</b> <span>of ${lim} mg</span>`}
- return`<div class="wqh">${wlab(l.id==='water'?'drop':'cup',l.id==='water'?'Water':'Caffeine')}</div><button class="wq" ${a} aria-label="${lab}">${ic}</button><div class="wqv">${val}</div>`}}
+ return`<div class="wqh">${wlab(l.id==='water'?'drop':'cup',l.id==='water'?'Water':'Caffeine')}</div><button class="wq" ${a} aria-label="${lab}">${ic}</button><div class="wqv">${val}</div>`});}
 // tapping the bottle or the cup adds your usual (the bottle sloshes, the cup ripples), and a tip explains it once
 window.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('#app .grid:not(.edit) .wq')&&!S.wqUsed){S.wqUsed=1;try{save()}catch(_){}document.querySelectorAll('.ftip').forEach(t=>t.remove())}},true);
 TIPS.push({id:'tap-wq',t:'home',q:'.wd .wq',w:3,u:1,ok:()=>!S.wqUsed&&!!document.querySelector('#app .wd .wq'),h:'One tap to add',p:'Tap the bottle to add your usual bottle of water, or the cup to add your regular coffee. Tap anywhere else on the widget to open it.'});

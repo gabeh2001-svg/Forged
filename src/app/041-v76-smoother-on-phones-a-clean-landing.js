@@ -20,5 +20,5 @@ html.busy #bgl.drift i,html.ovr #bgl.drift i{animation-play-state:paused}
 let FXQ=0;
 /* a fxApply layer, folded into src/views/motion.js (2.0 Phase 7) */
 /* a fsClose layer, folded into src/views/motion.js (2.0 Phase 7) */
-{const _g=goalW;goalW=function(l){const G=S.goal2;if(G&&G.due&&G.due<=realToday()&&l&&l.w===1&&l.h===1)return`<div class="gdl"><span class="when">Deadline reached</span><b>Did you hit “${esc(G.name)}”?</b><div class="gdb"><button class="btn on" data-a="gyes2">Yes</button><button class="btn" data-a="gno2">Not yet</button></div></div>`;return _g.apply(this,arguments)}}
+{hk('goalW',function(next,l){const G=S.goal2;if(G&&G.due&&G.due<=realToday()&&l&&l.w===1&&l.h===1)return`<div class="gdl"><span class="when">Deadline reached</span><b>Did you hit “${esc(G.name)}”?</b><div class="gdb"><button class="btn on" data-a="gyes2">Yes</button><button class="btn" data-a="gno2">Not yet</button></div></div>`;return next.apply(this,[...arguments].slice(1))});}
 

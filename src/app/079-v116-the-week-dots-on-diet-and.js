@@ -12,7 +12,8 @@
 .hdr .wk.wkp .wkn:active{color:#fff}
 .hdr .wk.wkp .wkr{display:contents}`;document.head.appendChild(st)})();
 const WKC=(d)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
-function wkpDress(){document.querySelectorAll('#app>.hdr .wk:not(.wkp)').forEach(w=>{w.classList.add('wkp');w.insertAdjacentHTML('afterbegin',`<button class="wkn" data-a="wkpn" data-i="-1" aria-label="Previous week">${WKC('M15 6l-6 6 6 6')}</button>`);w.insertAdjacentHTML('beforeend',`<button class="wkn" data-a="wkpn" data-i="1" aria-label="Next week">${WKC('M9 6l6 6-6 6')}</button>`)})}
+function wkpDress(){return hrun('wkpDress',wkpDress_0,this,arguments)}
+function wkpDress_0(){document.querySelectorAll('#app>.hdr .wk:not(.wkp)').forEach(w=>{w.classList.add('wkp');w.insertAdjacentHTML('afterbegin',`<button class="wkn" data-a="wkpn" data-i="-1" aria-label="Previous week">${WKC('M15 6l-6 6 6 6')}</button>`);w.insertAdjacentHTML('beforeend',`<button class="wkn" data-a="wkpn" data-i="1" aria-label="Next week">${WKC('M9 6l6 6-6 6')}</button>`)})}
 let WKIN=0;
 function wkpGo(dir){const nv=addDays(today(),dir*7);VDFROM=today();VDT=Date.now();VD=nv===realToday()?null:nv;WKIN=dir;render()}
 {RMW.push(function(next){const r=next();try{wkpDress();if(WKIN&&!MRM()){const d=WKIN;WKIN=0;document.querySelectorAll('#app>.hdr .wk.wkp .wd2').forEach((b,i)=>b.animate([{opacity:0,transform:`translateX(${d*36}px)`},{opacity:1,transform:'none'}],{duration:300,delay:i*18,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}))}else WKIN=0}catch(_){}return r});}

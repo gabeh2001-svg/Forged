@@ -55,9 +55,11 @@ const DTAG=[['pork',/\bpork|bacon|\bham\b|gammon|sausage|chorizo/i],['beef',/bee
  ['nuts',/almond|cashew|brazil|walnut|pistachio|hazelnut|pecan|macadamia|mixed nuts/i],['peanut',/peanut/i],['soya',/tofu|soya|\bsoy\b|edamame|tempeh/i]];
 const dTags=n=>{const t=new Set();DTAG.forEach(([k,r])=>{if(r.test(n))t.add(k)});if(t.has('pork')||t.has('beef'))t.add('meat');return t};
 const dietOf=()=>(S.setup&&S.setup.diet)||'omni';
-function dietBan(){const d=dietOf(),b=new Set((S.setup&&S.setup.avoid)||[]);if(d==='pesc'||d==='veg'||d==='vegan')b.add('meat');if(d==='veg'||d==='vegan'){b.add('fish');b.add('shell')}if(d==='vegan'){b.add('dairy');b.add('egg');b.add('honey')}return b}
+function dietBan(){return hrun('dietBan',dietBan_0,this,arguments)}
+function dietBan_0(){const d=dietOf(),b=new Set((S.setup&&S.setup.avoid)||[]);if(d==='pesc'||d==='veg'||d==='vegan')b.add('meat');if(d==='veg'||d==='vegan'){b.add('fish');b.add('shell')}if(d==='vegan'){b.add('dairy');b.add('egg');b.add('honey')}return b}
 const ANIMAL=['meat','fish','shell','dairy','egg'];
-function dietOK(n){const t=dTags(n),b=dietBan();for(const x of t)if(b.has(x))return false;if(dietOf()==='carn'&&!ANIMAL.some(a=>t.has(a)))return false;return true}
+function dietOK(){return hrun('dietOK',dietOK_0,this,arguments)}
+function dietOK_0(n){const t=dTags(n),b=dietBan();for(const x of t)if(b.has(x))return false;if(dietOf()==='carn'&&!ANIMAL.some(a=>t.has(a)))return false;return true}
 // keep what fits, top up from extra pools, plants first for flexitarians; never empty (falls back to the original list)
 function dietPick(L,...more){const seen=new Set(),out=[];[L,...more].forEach(A=>(A||[]).forEach(n=>{const k=n.toLowerCase();if(seen.has(k)||!dietOK(n))return;seen.add(k);out.push(n)}));
  if(dietOf()==='flexi')out.sort((a,b)=>ANIMAL.some(x=>dTags(a).has(x))-ANIMAL.some(x=>dTags(b).has(x)));return out}
@@ -84,7 +86,8 @@ function dietApply(){try{Object.keys(FOODX0).forEach(k=>{const L=dietPick(FOODX0
  Object.keys(MNF0).forEach(k=>{const s=MNF0[k];if(typeof s!=='string')return;const parts=s.replace(/\.$/,'').split(/,\s*/),keep=parts.filter(dietOK);MN[k][6]=keep.length?keep.join(', ').replace(/^./,c=>c.toUpperCase())+'.':s})}catch(_){}}
 dietApply();
 
-function dietSheet(){const d=S.setup.diet||'',av=S.setup.avoid||[];
+function dietSheet(){return hrun('dietSheet',dietSheet_0,this,arguments)}
+function dietSheet_0(){const d=S.setup.diet||'',av=S.setup.avoid||[];
  sheet(`<div class="dps"><h2>How do you eat?</h2><p class="sm" style="margin:4px 2px 0">Swell uses this for food ideas and tips, so it won’t suggest anything you don’t eat.</p>
  <p class="lab2">Your diet</p><div class="chips dgrid">${DIETS.map(x=>`<button class="chip ${d===x[0]?'on':''}" data-a="dpsty" data-i="${x[0]}">${x[1]}${x[2]?`<small>${x[2]}</small>`:''}</button>`).join('')}</div>
  <p class="lab2">Leave out (optional)</p><div class="chips">${DAVOID.map(x=>`<button class="chip ${av.includes(x[0])?'on':''}" data-a="dpav" data-i="${x[0]}">${x[1]}</button>`).join('')}</div>
@@ -154,7 +157,7 @@ function cyFoodCard(){const c=CYC(),n=cycNow();if(!n)return'';const ph=CYFOOD[n.
  <div class="npr"><div><b>Targets follow my cycle</b><small>More room before your period, a little less after. Same total.</small></div><button class="tg ${c.fd?'on':''}" data-a="cyfd" role="switch" aria-checked="${!!c.fd}" aria-label="Targets follow my cycle"></button></div>
  <p class="sm" style="margin:12px 2px 0">Do you use hormonal contraception (the pill, patch, ring, implant, injection or a hormonal coil)?</p><div class="chips">${[['n','No'],['y','Yes']].map(x=>`<button class="chip ${(c.hc||'n')===x[0]?'on':''}" data-a="cyhc" data-i="${x[0]}">${x[1]}</button>`).join('')}</div>
  <p class="gp">If PMS or period pain gets in the way of everyday life, a GP can help.</p></div>`}
-{const _v=cycV;cycV=function(){let h=_v.apply(this,arguments);try{const f=cyFoodCard();if(f)h=h.replace('<div class="card fset">',f+'<div class="card fset">')}catch(_){}return h};FSX.cyc=cycV}
+{hk('cycV',function(next){let h=next.apply(this,[...arguments].slice(1));try{const f=cyFoodCard();if(f)h=h.replace('<div class="card fset">',f+'<div class="card fset">')}catch(_){}return h});FSX.cyc=cycV}
 window.addEventListener('click',e=>{const el=e.target.closest('[data-a=cyfon],[data-a=cyfd],[data-a=cyhc],[data-a=cyfadd]');if(!el)return;e.stopImmediatePropagation();e.preventDefault();const a=el.dataset.a,c=CYC();
  if(a==='cyfon'||a==='cyfd'){c.fd=a==='cyfon'?1:c.fd?0:1;save();render();if(FS==='cyc')fsr();toast(c.fd?(c.hc==='y'?'Saved. With hormonal contraception your targets stay steady.':'Your targets now follow your cycle. Same total each cycle.'):'Your targets are back to the same every day.');return}
  if(a==='cyhc'){c.hc=el.dataset.i;save();render();if(FS==='cyc')fsr();return}

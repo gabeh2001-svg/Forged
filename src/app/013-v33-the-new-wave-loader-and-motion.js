@@ -38,7 +38,7 @@ function ghostOut(el){const all=[el,...el.querySelectorAll('*')];if(all.length>2
 /* a fxApply layer, folded into src/views/motion.js (2.0 Phase 7) */
 /* guided workouts: each step slides in from the side, so the flow reads as moving forward */
 let AWK='',AWPT=0;document.addEventListener('click',e=>{if(e.target.closest('[data-a=awpick]'))AWPT=Date.now()},true);
-if(typeof awr==='function'){const _w=awr;awr=function(){_w.apply(this,arguments);const o=$('#aw');if(!o||!AW){AWK='';return}const k=AW.e+'|'+AW.s+'|'+AW.ph;if(k===AWK)return;const first=!AWK;AWK=k;if(first||MRM()||Date.now()-AWPT<700)return;
- [...o.children].forEach((c,i)=>{if(getComputedStyle(c).position==='fixed'||c.classList.contains('pulse'))return;c.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:360,delay:Math.min(i,6)*30,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'})})}}
+if(typeof awr==='function'){hk('awr',function(next){const __args=[...arguments].slice(1);next.apply(this,__args);const o=$('#aw');if(!o||!AW){AWK='';return}const k=AW.e+'|'+AW.s+'|'+AW.ph;if(k===AWK)return;const first=!AWK;AWK=k;if(first||MRM()||Date.now()-AWPT<700)return;
+ [...o.children].forEach((c,i)=>{if(getComputedStyle(c).position==='fixed'||c.classList.contains('pulse'))return;c.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:360,delay:Math.min(i,6)*30,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'})})});}
 RELEASES.find(r=>r.v==='2026.10.27').items.push({i:'<path d="M3 15c3 0 4-6 8-6s4 6 8 6"/><path d="M3 19h18"/>',h:'Smoother everywhere',p:'A new wave loader, and every animation has been tuned: pop-ups ease away instead of vanishing, screens arrive in a gentle cascade and guided workout steps fade in.'});
 

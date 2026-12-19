@@ -30,14 +30,14 @@ function pmsLen(){if(PMSL&&PMSL.t===S.cyc?.d&&PMSL.n===Object.keys(S.cyc?.d||{})
 
 /* ---------- 2. every phase on the calendar ---------- */
 function cyPhaseOf(d){return SWL.cycle.phaseOf(CYC(),d,realToday(),pmsLen())}
-{const _m=cycMonth;cycMonth=function(ym){let h=_m.apply(this,arguments);const t=realToday();
+{hk('cycMonth',function(next,ym){let h=next.apply(this,[...arguments].slice(1));const t=realToday();
  return h.replace(/<button class="([^"]*)" data-a="cyday" data-i="(\d{4}-\d\d-\d\d)" aria-label="([^"]*)"/g,(m,cl,d,al)=>{if(/\b(p|pr)\b/.test(cl))return m;const ph=cyPhaseOf(d);if(!ph||ph==='period')return m;
-  const nm={f:'after your period',o:'around ovulation',l:'second half of your cycle',pms:'before your period'}[ph];return`<button class="${cl} ph-${ph}${d>t?' fut':''}" data-a="cyday" data-i="${d}" aria-label="${al}, ${nm}"`})}}
+  const nm={f:'after your period',o:'around ovulation',l:'second half of your cycle',pms:'before your period'}[ph];return`<button class="${cl} ph-${ph}${d>t?' fut':''}" data-a="cyday" data-i="${d}" aria-label="${al}, ${nm}"`})});}
 const CYLG=`<div class="cylg"><span><i style="background:#ff6f91"></i>Period</span><span><i style="box-shadow:inset 0 0 0 1.5px #ff6f91"></i>Period forecast</span><span><i class="lgt" style="background:rgba(127,214,160,.5)"></i>After period (follicular)</span><span><i class="lgt" style="background:rgba(127,208,255,.6)"></i>Ovulation (estimate)</span><span><i class="lgt" style="background:rgba(255,192,98,.45)"></i>Second half (luteal)</span><span><i class="lgt" style="background:rgba(255,138,92,.75)"></i>Before your period (PMS)</span></div>`;
 
 /* ---------- 3. a heads-up before PMS ---------- */
 // reminders for the PMS heads-up: now part of src/lib/reminders.js (2.0 Phase 2)
-{const _rs=remSig;remSig=function(){let v='';try{v=JSON.stringify([S.cyc&&S.cyc.pmsr,cycOn()?pmsLen():0])}catch(_){}return _rs.apply(this,arguments)+v}}
+{hk('remSig',function(next){let v='';try{v=JSON.stringify([S.cyc&&S.cyc.pmsr,cycOn()?pmsLen():0])}catch(_){}return next.apply(this,[...arguments].slice(1))+v});}
 window.addEventListener('click',e=>{const el=e.target.closest('[data-a=cypmsr]');if(!el)return;e.stopImmediatePropagation();e.preventDefault();const c=CYC();c.pmsr=c.pmsr===false;save();fsr();try{remSync&&remSync()}catch(_){}},true);
 
 /* ---------- 4. the cycle page, shorter ---------- */
@@ -60,10 +60,10 @@ cyFoodCard=function(){const c=CYC(),n=cycNow();if(!n)return'';const ph=CYFOOD[n.
  <div class="hcr"><b>Hormonal contraception?</b><div class="chips">${[['n','No'],['y','Yes']].map(x=>`<button class="chip ${(c.hc||'n')===x[0]?'on':''}" data-a="cyhc" data-i="${x[0]}">${x[1]}</button>`).join('')}</div></div>
  ${hc?'<p class="sm" style="margin:8px 2px 0">With hormonal contraception your targets stay steady.</p>':''}
  <details><summary>Why?</summary><p>${esc(CYHORM[n.ph]||'')}</p><p>${esc(ph[1])}</p><p>People eat about 170 kcal a day more in the second half of the cycle. With targets following your cycle you get that room before your period, taken back a little on other days, so your goal stays on track.</p><p>The pill, patch, ring, implant, injection and hormonal coil usually even out these hormone changes, so targets stay steady with them.</p><p>If PMS or period pain gets in the way of everyday life, a GP can help.</p></details></div>`};
-{const _v=cycV;cycV=function(){let h=_v.apply(this,arguments);try{h=h.replace(/<div class="cylg">[\s\S]*?<\/div>/,CYLG)
+{hk('cycV',function(next){let h=next.apply(this,[...arguments].slice(1));try{h=h.replace(/<div class="cylg">[\s\S]*?<\/div>/,CYLG)
   .replace('<p class="sm" style="margin:8px 2px 0">Tap any day to log your period, flow or how you feel.</p>','<p class="sm" style="margin:8px 2px 0">Tap a day to log it.</p>')
   .replace(/<p class="sm" style="margin:0 0 10px">Make a report of your cycles[^<]*<\/p>/,'<p class="sm" style="margin:0 0 10px">A summary of your cycles and symptoms for a GP.</p>')
-  .replace('<div class="npr"><div><b>Heads-up before my period</b>',`<div class="npr"><div><b>Heads-up before PMS</b><small>Around ${pmsLen()} days before your period${(()=>{try{return Object.values(CYC().d).filter(v=>(v.sy||[]).length).length>3?', from your logs':''}catch(_){return''}})()}.</small></div><button class="tg ${CYC().pmsr!==false?'on':''}" data-a="cypmsr" role="switch" aria-checked="${CYC().pmsr!==false}" aria-label="Heads-up before PMS"></button></div><div class="npr"><div><b>Heads-up before my period</b>`)}catch(_){}return h};FSX.cyc=cycV}
+  .replace('<div class="npr"><div><b>Heads-up before my period</b>',`<div class="npr"><div><b>Heads-up before PMS</b><small>Around ${pmsLen()} days before your period${(()=>{try{return Object.values(CYC().d).filter(v=>(v.sy||[]).length).length>3?', from your logs':''}catch(_){return''}})()}.</small></div><button class="tg ${CYC().pmsr!==false?'on':''}" data-a="cypmsr" role="switch" aria-checked="${CYC().pmsr!==false}" aria-label="Heads-up before PMS"></button></div><div class="npr"><div><b>Heads-up before my period</b>`)}catch(_){}return h});FSX.cyc=cycV}
 // the report questions, shorter
-{const _s=rpSheet;rpSheet=function(){const r=_s.apply(this,arguments);try{const p=$('#sheet .rps>p.sm');if(p)p.textContent='Your cycles and symptoms in one page for a GP. Stays on your phone unless you share it.'}catch(_){}return r}}
+{hk('rpSheet',function(next){const r=next.apply(this,[...arguments].slice(1));try{const p=$('#sheet .rps>p.sm');if(p)p.textContent='Your cycles and symptoms in one page for a GP. Stays on your phone unless you share it.'}catch(_){}return r});}
 

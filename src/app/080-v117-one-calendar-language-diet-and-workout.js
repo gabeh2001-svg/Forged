@@ -20,6 +20,6 @@
 .hdr .wk.wkp .wd2.on{background:#F3F1EC}.hdr .wk.wkp .wd2.on small,.hdr .wk.wkp .wd2.on .dn{color:#141412}
 .hdr .wk.wkp .wd2.on span{background:rgba(20,20,18,.3)!important}.hdr .wk.wkp .wd2.on span.ok{background:var(--ac)!important}
 .hdr .wk.wkp .wd2.fut .dn{opacity:.55}`;document.head.appendChild(st)})();
-{const _d=wkpDress;wkpDress=function(){_d.apply(this,arguments);const t=realToday();document.querySelectorAll('#app>.hdr .wk.wkp .wd2:not([data-dn])').forEach(b=>{const d=b.dataset.i;if(!d)return;b.dataset.dn=1;const sm=b.querySelector('small');sm&&sm.insertAdjacentHTML('afterend',`<b class="dn">${+d.slice(8)}</b>`);if(d>t)b.classList.add('fut')})}}
+{hk('wkpDress',function(next){next.apply(this,[...arguments].slice(1));const t=realToday();document.querySelectorAll('#app>.hdr .wk.wkp .wd2:not([data-dn])').forEach(b=>{const d=b.dataset.i;if(!d)return;b.dataset.dn=1;const sm=b.querySelector('small');sm&&sm.insertAdjacentHTML('afterend',`<b class="dn">${+d.slice(8)}</b>`);if(d>t)b.classList.add('fut')})});}
 
 

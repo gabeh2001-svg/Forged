@@ -59,13 +59,13 @@ function nestRing(m,g){const R=[22,17,12,7];let s='<svg viewBox="0 0 50 50" aria
   s+=`<circle cx="25" cy="25" r="${r}" fill="none" stroke="${MCOL[k]}" stroke-opacity=".17" stroke-width="4"/>`;
   if(p>0)s+=`<circle cx="25" cy="25" r="${r}" fill="none" stroke="${MCOL[k]}" stroke-width="4" stroke-linecap="round" stroke-dasharray="${Math.max(.01,p*C).toFixed(2)} ${C.toFixed(2)}" transform="rotate(-90 25 25)"/>`});
  return s+'</svg>'}
-{const _mw=macroW;macroW=function(l){if(!(l&&l.w===1&&l.h===1))return _mw.apply(this,arguments);const m=S.macros[today()]||{},g=S.setup||{};
+{hk('macroW',function(next,l){if(!(l&&l.w===1&&l.h===1))return next.apply(this,[...arguments].slice(1));const m=S.macros[today()]||{},g=S.setup||{};
  const lg=SZ.map((k,i)=>{const v=+m[k]||0,gg=+g[k]||0;return`<div><i style="background:${MCOL[k]}"></i><span>${['Cal','Prot','Fat','Carb'][i]}</span><b>${gg?Math.round(v/gg*100)+'%':Math.round(v)}</b></div>`}).join('');
  const lab=SZ.map((k,i)=>`${LBL[k][0]} ${Math.round(+m[k]||0)} of ${+g[k]||0}${k==='k'?' kcal':'g'}`).join(', ');
- return`<h2 style="margin:0 0 3px;font-size:16px;line-height:1.2">Macros</h2><div class="mnest" role="img" aria-label="${esc(lab)}">${nestRing(m,g)}<div class="nlg">${lg}</div></div>`}}
+ return`<h2 style="margin:0 0 3px;font-size:16px;line-height:1.2">Macros</h2><div class="mnest" role="img" aria-label="${esc(lab)}">${nestRing(m,g)}<div class="nlg">${lg}</div></div>`});}
 
 /* --- 22: sugar (and the nutrients that come with it) --- */
-{const _m=feMac;feMac=function(it){const m=_m.apply(this,arguments),r=FE.rows&&FE.rows[it.c&&it.c[it.pick]];m.sug=r&&r[7]>=0?Math.round(r[7]*it.g/100*10)/10:null;return m}}
+{hk('feMac',function(next,it){const m=next.apply(this,[...arguments].slice(1)),r=FE.rows&&FE.rows[it.c&&it.c[it.pick]];m.sug=r&&r[7]>=0?Math.round(r[7]*it.g/100*10)/10:null;return m});}
 const MK=['na','kp','ca','mg','fe','zn','se','io','va','vd','ve','vk','b1','b2','b3','b6','b9','b12','vc'];
 function rowMi(ri,g){const r=FE.rows&&FE.rows[ri];if(!r)return null;const o={};MK.forEach((k,j)=>{const v=r[9+j];if(v!=null&&v>=0)o[k]=v*g/100});return o}
 const miAdd=SWL.nutrition.add; // src/lib/nutrition.js
@@ -81,11 +81,11 @@ window.addEventListener('click',e=>{const el=e.target.closest('[data-a=addm]');i
   if(X.sug!=null&&x.sug==null)x.sug=Math.round(X.sug*f*10)/10;if(Object.keys(X.mi).length&&!x.mi){const o={};for(const k in X.mi)o[k]=X.mi[k]*f;x.mi=miRound(o)}MX=null;save();render()},0)},true);
 // scanned food: micronutrients from Open Food Facts (values per 100 g arrive in grams)
 const OFFMI={na:['sodium',1e3],kp:['potassium',1e3],ca:['calcium',1e3],mg:['magnesium',1e3],fe:['iron',1e3],zn:['zinc',1e3],se:['selenium',1e6],io:['iodine',1e6],va:['vitamin-a',1e6],vd:['vitamin-d',1e6],ve:['vitamin-e',1e3],vk:['vitamin-k',1e6],b1:['vitamin-b1',1e3],b2:['vitamin-b2',1e3],b3:['vitamin-pp',1e3],b6:['vitamin-b6',1e3],b9:['vitamin-b9',1e6],b12:['vitamin-b12',1e6],vc:['vitamin-c',1e3]};
-{const _bp=bcProd;bcProd=function(j){const p=_bp.apply(this,arguments),n=(j.product||{}).nutriments||{},v=x=>x==null||x===''||isNaN(+x)?null:+x;const a={},s={};
+{hk('bcProd',function(next,j){const p=next.apply(this,[...arguments].slice(1)),n=(j.product||{}).nutriments||{},v=x=>x==null||x===''||isNaN(+x)?null:+x;const a={},s={};
  for(const k in OFFMI){const [o,f]=OFFMI[k];const h=v(n[o+'_100g']),sv=v(n[o+'_serving']);if(h!=null)a[k]=Math.round(h*f*100)/100;if(sv!=null)s[k]=Math.round(sv*f*100)/100}
- if(a.na==null&&v(n.salt_100g)!=null)a.na=Math.round(v(n.salt_100g)*400);p.mi100=a;p.mis=s;p.elx=1;return p}}
-{const _h=bpHook;bpHook=function(v,nm,t){const L0=((S.meals||{})[t]||[]).length,r=_h.apply(this,arguments);try{const L=(S.meals||{})[t]||[],p=BPD&&BPD.p,g=+BPD.g||0;
- if(L.length===L0+1&&p&&p.mi100&&g){const o={};for(const k in p.mi100)o[k]=p.mi100[k]*g/100;const x=L[L.length-1];if(!x.mi&&Object.keys(o).length)x.mi=miRound(o)}}catch(_){}return r}}
+ if(a.na==null&&v(n.salt_100g)!=null)a.na=Math.round(v(n.salt_100g)*400);p.mi100=a;p.mis=s;p.elx=1;return p});}
+{hk('bpHook',function(next,v,nm,t){const L0=((S.meals||{})[t]||[]).length,r=next.apply(this,[...arguments].slice(1));try{const L=(S.meals||{})[t]||[],p=BPD&&BPD.p,g=+BPD.g||0;
+ if(L.length===L0+1&&p&&p.mi100&&g){const o={};for(const k in p.mi100)o[k]=p.mi100[k]*g/100;const x=L[L.length-1];if(!x.mi&&Object.keys(o).length)x.mi=miRound(o)}}catch(_){}return r});}
 // the Today card: carbs opens to show sugar
 let SUGX=false;
 const sugToday=()=>{let s=0,any=false;((S.meals||{})[today()]||[]).forEach(x=>{if(x.sug!=null&&!isNaN(+x.sug)){s+=+x.sug;any=true}});return any?s:null};
@@ -261,17 +261,17 @@ window.addEventListener('click',e=>{const el=e.target.closest('[data-a^=elx],[da
  if(a==='exadd'&&ELL){const x=E.p.find(y=>y.id===ELL.id);if(!x)return;const f=ELL.sv,d=today();(E.log[d]=E.log[d]||[]).push({id:x.id,n:x.n,u:x.u,sv:f,ml:ELL.ml,na:Math.round((x.na||0)*f),kp:Math.round((x.kp||0)*f),mg:Math.round((x.mg||0)*f),t:nowMin()});
   if((x.k||0)*f>=20){const v={k:Math.round(x.k*f),p:0,f:0,c:Math.round((x.c||0)*f*10)/10,sug:Math.round((x.sug||0)*f*10)/10,mi:miRound({na:(x.na||0)*f,kp:(x.kp||0)*f,mg:(x.mg||0)*f}),n:x.n,drink:1,ml:ELL.ml};S.meals=S.meals||{};(S.meals[d]=S.meals[d]||[]).push(v);addTot(v,1)}
   const ml=ELL.ml;ELL=null;sheet(null);setTimeout(()=>watAdd(ml),0);return}},true);
-{const _bd=bcDone;bcDone=function(p){if(!BC||BC.mode!=='elx')return _bd.apply(this,arguments);const code=BC.code;bcClose();ELD={...elxFrom(p),bc:code};elxEdit();toast(ELD.na!=null?'Found it. Check the values per serving.':'Found it, but it has no mineral values. Add them from the pack.')}}
-{const _br=bcRender;bcRender=function(){if(BC&&BC.mode==='elx'&&(BC.st==='nf'||BC.st==='off')){const code=BC.code;setTimeout(()=>{if(BC&&BC.mode==='elx'){bcClose();ELD={n:'',u:'sachet',na:null,kp:null,mg:null,bc:code};elxEdit();toast('Couldn’t find that one. Add the values from the pack.')}},0)}return _br.apply(this,arguments)}}
-{const _bl=bcLook;bcLook=function(code){if(BC&&BC.mode==='elx'){const c=String(code||'').replace(/\D/g,''),h=(S.bc||{})[c];if(h&&h.n&&!h.elx)delete S.bc[c]}return _bl.apply(this,arguments)}}
+{hk('bcDone',function(next,p){if(!BC||BC.mode!=='elx')return next.apply(this,[...arguments].slice(1));const code=BC.code;bcClose();ELD={...elxFrom(p),bc:code};elxEdit();toast(ELD.na!=null?'Found it. Check the values per serving.':'Found it, but it has no mineral values. Add them from the pack.')});}
+{hk('bcRender',function(next){if(BC&&BC.mode==='elx'&&(BC.st==='nf'||BC.st==='off')){const code=BC.code;setTimeout(()=>{if(BC&&BC.mode==='elx'){bcClose();ELD={n:'',u:'sachet',na:null,kp:null,mg:null,bc:code};elxEdit();toast('Couldn’t find that one. Add the values from the pack.')}},0)}return next.apply(this,[...arguments].slice(1))});}
+{hk('bcLook',function(next,code){if(BC&&BC.mode==='elx'){const c=String(code||'').replace(/\D/g,''),h=(S.bc||{})[c];if(h&&h.n&&!h.elx)delete S.bc[c]}return next.apply(this,[...arguments].slice(1))});}
 
 /* --- 20: supplements on training days --- */
 const trainDay=d=>{try{ensureSched()}catch(_){}return!!(activePlan()&&S.sch&&S.sch[d]!=null)||!!(S.fd||{})[d]||((S.clog||{})[d]||[]).length>0};
-{const _sd=supDue;supDue=function(d){return _sd.apply(this,arguments).filter(x=>!x.train||trainDay(d))}}
-{const _ss=seSheet;seSheet=function(){_ss.apply(this,arguments);try{const x=SE.x,dc=$('#sheet .dchips');if(!dc)return;
+/* (training-day supplements are in supDue itself now, 2.0 Phase 7) */
+{hk('seSheet',function(next){next.apply(this,[...arguments].slice(1));try{const x=SE.x,dc=$('#sheet .dchips');if(!dc)return;
  if(x.train)dc.querySelectorAll('.chip').forEach(b=>b.classList.remove('on'));
  const ev=dc.querySelector('.chip.all');(ev||dc).insertAdjacentHTML(ev?'afterend':'beforeend',`<button class="chip all" data-a="setr" aria-pressed="${!!x.train}">On days I’m training</button>`);const tb=dc.querySelector('[data-a=setr]');if(x.train)tb.classList.add('on');
- if(x.train&&/creatine/i.test(x.n||''))dc.insertAdjacentHTML('afterend','<p class="sm" style="margin:8px 2px 0">Creatine works best taken every day, rest days included.</p>')}catch(_){}}}
+ if(x.train&&/creatine/i.test(x.n||''))dc.insertAdjacentHTML('afterend','<p class="sm" style="margin:8px 2px 0">Creatine works best taken every day, rest days included.</p>')}catch(_){}});}
 window.addEventListener('pointerdown',e=>{const el=e.target.closest('#sheet [data-a=seday]');if(!el||!SE||!SE.x.train)return;SE.x.train=false;const t=$('#sheet [data-a=setr]');if(t){t.classList.remove('on');t.setAttribute('aria-pressed','false')}},true);
 window.addEventListener('click',e=>{const el=e.target.closest('#sheet [data-a=setr]');if(!el||!SE)return;e.stopImmediatePropagation();e.preventDefault();SE.x.train=!SE.x.train;if(SE.x.train)SE.x.days=[];seSheet()},true);
 // the list says "Training days" for these

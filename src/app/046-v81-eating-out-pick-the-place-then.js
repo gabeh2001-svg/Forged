@@ -33,9 +33,11 @@ function chSecs(b){const sec=n=>/fries|chips|hash|slaw|gravy|corn|onion|nugget|p
  const o={};CHN.forEach((x,i)=>{if(x.b!==b)return;const {off,ug}=chOff(x),f=ug/100;(o[sec(x.n)]=o[sec(x.n)]||[]).push([x.n,Math.round(off.k*f),Math.round(off.p*f*10)/10,Math.round(off.f*f*10)/10,Math.round(off.c*f*10)/10,off.sug!=null?Math.round(off.sug*f*10)/10:-1])});
  return Object.entries(o).map(([n,i])=>({n,i}))}
 function eoChains(){const L=Object.entries(CHB).map(([id,c])=>({id:'c_'+id,n:c.n.replace('’',"'"),re:c.re,src:'Published UK menu calories',s:null,b:id}));(MENUS&&MENUS.chains||[]).forEach(c=>L.push({id:c.id,n:c.n,re:new RegExp(c.re,'i'),src:c.src,s:c.s}));return L}
-function eoPlace(id){const own=REST().own[id];if(own)return{id,n:own.n,own:1,s:[{n:'Your usual items',i:own.items}]};const c=eoChains().find(x=>x.id===id);if(!c)return null;if(c.b&&!c.s)c.s=chSecs(c.b);return c}
+function eoPlace(){return hrun('eoPlace',eoPlace_0,this,arguments)}
+function eoPlace_0(id){const own=REST().own[id];if(own)return{id,n:own.n,own:1,s:[{n:'Your usual items',i:own.items}]};const c=eoChains().find(x=>x.id===id);if(!c)return null;if(c.b&&!c.s)c.s=chSecs(c.b);return c}
 let EO=null;// {id, q:{name:count}, open:{sec:true}, find}
-function eoPick(){const R=REST(),t=realToday(),mine=Object.entries(R.pl).sort((a,b)=>(b[1].at||'')>(a[1].at||'')?1:-1),q=(EO&&EO.find||'').toLowerCase().trim(),ch=eoChains();
+function eoPick(){return hrun('eoPick',eoPick_0,this,arguments)}
+function eoPick_0(){const R=REST(),t=realToday(),mine=Object.entries(R.pl).sort((a,b)=>(b[1].at||'')>(a[1].at||'')?1:-1),q=(EO&&EO.find||'').toLowerCase().trim(),ch=eoChains();
  const match=x=>!q||x.n.toLowerCase().includes(q)||x.re&&x.re.test(q);const fresh=ch.filter(c=>match(c)&&!R.pl[c.id]),own=Object.entries(R.own).filter(([id,o])=>match(o)&&!R.pl[id]);
  const mineL=mine.filter(([id,p])=>match({n:p.n}));
  const list=`${mineL.length?`<div class="eoh">Your places</div><div class="eopl">${mineL.map(([id,p])=>`<button data-a="eoopen" data-i="${id}"><span>${esc(p.n)}<small>Last time: ${esc((p.last||[]).slice(0,3).map(x=>(x.q>1?x.q+' × ':'')+x.n).join(', ')||'nothing saved')}</small></span><span class="tag">${p.c||1} visit${(p.c||1)===1?'':'s'}</span></button>`).join('')}</div>`:''}
@@ -82,8 +84,8 @@ window.addEventListener('click',e=>{const el=e.target.closest('[data-a^=eo]');if
   const d=today();S.meals=S.meals||{};(S.meals[d]=S.meals[d]||[]).push(x);addTot(x,1);const me=R.pl[EO.id]=R.pl[EO.id]||{n:P.n,c:0};me.n=P.n;me.c=(me.c||0)+1;me.at=d;me.last=picked;
   EO=null;save();sheet(null);render();try{evalDay()}catch(_){}try{fxBurst(null,innerWidth/2,innerHeight/2)}catch(_){}toast(`${P.n} logged: ${x.k} kcal.`);return}},true);
 // own places that are just a chain's extras stay out of the place list
-{const _p=eoPick;eoPick=function(){const R=REST(),hid={};for(const k in R.own)if(R.own[k].hide){hid[k]=R.own[k];delete R.own[k]}const h=_p.apply(this,arguments);Object.assign(R.own,hid);return h}}
-{const _e=eoPlace;eoPlace=function(id){const P=_e.apply(this,arguments);const x=P&&!P.own&&REST().own['x_'+id];if(x&&x.items.length&&!P.s.some(s=>s.n==='Your extras'))P.s=P.s.concat([{n:'Your extras',i:x.items}]);return P}}
+{hk('eoPick',function(next){const R=REST(),hid={};for(const k in R.own)if(R.own[k].hide){hid[k]=R.own[k];delete R.own[k]}const h=next.apply(this,[...arguments].slice(1));Object.assign(R.own,hid);return h});}
+{hk('eoPlace',function(next,id){const P=next.apply(this,[...arguments].slice(1));const x=P&&!P.own&&REST().own['x_'+id];if(x&&x.items.length&&!P.s.some(s=>s.n==='Your extras'))P.s=P.s.concat([{n:'Your extras',i:x.items}]);return P});}
 // the button sits with Describe a meal
 /* (this diet() wrapper is now part of src/views/diet-build.js, 2.0 Phase 7) */
 // describing a chain dish in the meal box also remembers the place

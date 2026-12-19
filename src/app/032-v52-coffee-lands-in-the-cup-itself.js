@@ -35,7 +35,8 @@ document.addEventListener('scroll',()=>btGo(),{capture:true,passive:true});
 // Timing follows the usual motion rules for launch screens: get to the app in about 3 seconds, enter with ease-out,
 // leave with ease-in and faster than you came in, stagger related things by 40 to 60 ms, hold the finished icon for
 // about 300 ms so it registers, and let a tap skip it at any point.
-function splash(){if(document.getElementById('splash'))return;
+function splash(){return hrun('splash',splash_0,this,arguments)}
+function splash_0(){if(document.getElementById('splash'))return;
  // shows when Swell was fully closed (a fresh launch), or the first time it's opened on a new day.
  // Not while sleep mode is on: then End sleep is the first thing you should see.
  let last=null,day=null;try{last=STORE.get('swDay');day=realToday();STORE.set('swDay',day)}catch(_){}
@@ -94,7 +95,7 @@ function spRun2(d,finish,rm){
 // paint water bottles straight after each render, so a new bottle never shows empty for a frame
 {RMW.push(function(next){next();try{const tg=btTarget();document.querySelectorAll('svg.btl').forEach(svg=>{const id=svg.dataset.b,b=BT[id]||(BT[id]={lv:tg,v:0,tilt:0,tv:0,amp:.6,bub:[]});btPaint(svg,b,performance.now()/1000)})}catch(_){}});}
 // every caffeine log can be undone from its toast, like water
-{const _ca=cafAdd;cafAdd=function(x){const d=today(),nm=(S.meals&&S.meals[d]||[]).length;_ca.apply(this,arguments);const L=cafLog(d),e=L[L.length-1],tot=L.reduce((a,y)=>a+y.mg,0),lim=cafLim();
+{hk('cafAdd',function(next,x){const d=today(),nm=(S.meals&&S.meals[d]||[]).length;next.apply(this,[...arguments].slice(1));const L=cafLog(d),e=L[L.length-1],tot=L.reduce((a,y)=>a+y.mg,0),lim=cafLim();
  
  toastUndo(tot>lim?`${x.n} added. ${tot} mg today, over your ${lim} mg guide.`:`${x.n} added. ${tot} of ${lim} mg today.`,()=>{const L2=cafLog(d),i=L2.lastIndexOf(e);if(i>=0)L2.splice(i,1);
-  const M=S.meals&&S.meals[d];if(M&&M.length>nm){const m=M.pop();if(m&&m.caf&&d===today())addTot({k:m.k,p:m.p,f:m.f,c:m.c},-1)}save();render();if(FS==='caf')fsr()})}}
+  const M=S.meals&&S.meals[d];if(M&&M.length>nm){const m=M.pop();if(m&&m.caf&&d===today())addTot({k:m.k,p:m.p,f:m.f,c:m.c},-1)}save();render();if(FS==='caf')fsr()})});}

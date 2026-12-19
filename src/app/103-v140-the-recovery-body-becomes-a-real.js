@@ -82,7 +82,8 @@ function m3Make(kind){const B=M3B[kind]||M3B.n,cr=(a,b,c,d,t)=>.5*((2*b)+(-a+c)*
    if(n)I[s]={c:[x/n,y/n,z/n],n:[nx/n,nz/n],h:y1-y0,w:x1-x0,y0,y1}});info[k]=I});
  return{kind,seg,str,info,quad,qmus,qn:QM.length,qt:QT}}
 let M3=m3Make(m3Kind());
-function m3Sync(){const k=m3Kind();if(M3.kind!==k){M3=m3Make(k);M3ORD=M3DEP=M3HT=null}}
+function m3Sync(){return hrun('m3Sync',m3Sync_0,this,arguments)}
+function m3Sync_0(){const k=m3Kind();if(M3.kind!==k){M3=m3Make(k);M3ORD=M3DEP=M3HT=null}}
 
 // ---- drawing
 const M3S={yaw:0,base:0,sel:null,ss:1,seen:0,inst:null};
@@ -125,7 +126,8 @@ function m3Paint(ctx,W,H,v,L,o){m3Sync();o=o||{};const dpr=o.dpr||1,sy=Math.sin(
  ctx.globalAlpha=1}
 const m3View=(W,H)=>({yaw:0,pitch:.16,z:1,s:H*.9/100,X:W/2,Y:H*.49,f:[0,50,0]});
 // small, still figures for widgets
-function m3Still(c){const W=c.clientWidth,H=c.clientHeight;if(!W||!H)return;const dpr=Math.min(3,window.devicePixelRatio||1);c.width=W*dpr;c.height=H*dpr;const v=m3View(W,H);v.yaw=(+c.dataset.yaw||0)*Math.PI/180;v.pitch=.1;m3Paint(c.getContext('2d'),W,H,v,muLoad().m,{dpr,thin:H<150});c.dataset.i=1}
+function m3Still(){return hrun('m3Still',m3Still_0,this,arguments)}
+function m3Still_0(c){const W=c.clientWidth,H=c.clientHeight;if(!W||!H)return;const dpr=Math.min(3,window.devicePixelRatio||1);c.width=W*dpr;c.height=H*dpr;const v=m3View(W,H);v.yaw=(+c.dataset.yaw||0)*Math.PI/180;v.pitch=.1;m3Paint(c.getContext('2d'),W,H,v,muLoad().m,{dpr,thin:H<150});c.dataset.i=1}
 muFig=function(B){return`<canvas class="m3s" data-yaw="${B===BODYB?180:0}" role="img" aria-label="Muscle recovery, ${B===BODYB?'back':'front'}"></canvas>`};
 muBody=function(L,lab){return lab?m3HTML():`<div class="mubody"><div>${muFig(BODYF)}</div><div>${muFig(BODYB)}</div></div>`};
 
@@ -135,7 +137,8 @@ muCard=function(){const miss=muMissing();
  return`<div class="card mucard"><div class="mut"><h2>Recovery</h2><button data-a="muopen">Details</button></div>${m3HTML()}${muLegend()}
  ${miss.length?`<div class="munudge"><span>${miss.length===1?`Swell can’t tell what “${esc(miss[0].n)}” works.`:`${miss.length} exercises need their muscles picked.`}</span><button class="btn" data-a="mufix">Pick</button></div>`:''}</div>`};
 const m3Wrap=a=>{a=(a+Math.PI)%(2*Math.PI);if(a<0)a+=2*Math.PI;return a-Math.PI};
-function m3Start(el){el.dataset.i=1;const c=el.querySelector('canvas'),ctx=c.getContext('2d'),ln=el.querySelector('.muxln'),rd=el.parentElement.querySelector('.muxrd'),rm=MRM();
+function m3Start(){return hrun('m3Start',m3Start_0,this,arguments)}
+function m3Start_0(el){el.dataset.i=1;const c=el.querySelector('canvas'),ctx=c.getContext('2d'),ln=el.querySelector('.muxln'),rd=el.parentElement.querySelector('.muxrd'),rm=MRM();
  const I={el,c,W:0,H:0,dpr:1,v:null,t:null,drag:null,vel:0,vis:false,raf:0,peel:0,scan:-1,scanT:0,labels:[],t0:performance.now(),dirty:true,lab:0};M3S.inst=I;
  const size=()=>{I.W=el.clientWidth;I.H=el.clientHeight;I.dpr=Math.min(3,window.devicePixelRatio||1);c.width=I.W*I.dpr;c.height=I.H*I.dpr;const yaw=I.v?I.v.yaw:M3S.yaw;I.v=m3View(I.W,I.H);I.v.yaw=yaw;I.t=m3Target(I);if(M3S.sel){Object.assign(I.v,{z:I.t.z,X:I.t.X,Y:I.t.Y,f:I.t.f.slice(),yaw:I.t.yaw,pitch:I.t.pitch});I.peel=1;el.classList.add('zm')}ln.setAttribute('viewBox',`0 0 ${I.W} ${I.H}`);I.dirty=true};
  size();
@@ -169,7 +172,8 @@ function m3Target(I){const W=I.W,H=I.H,s=H*.9/100,k=M3S.sel,inf=k&&M3.info[k]&&(
  if(!inf)return{yaw:M3S.base,pitch:.16,z:1,X:W/2,Y:H*.49,f:[0,50,0]};
  const face=Math.atan2(inf.n[0],inf.n[1]),off=(inf.c[0]>1?-1:inf.c[0]<-1?1:-1)*.42,z=Math.max(1.8,Math.min(2.9,H*.36/(Math.max(inf.h,inf.w*.9,7)*s)));
  let yaw=-face+off;yaw=I.v?I.v.yaw+m3Wrap(yaw-I.v.yaw):yaw;return{yaw,pitch:.24,z,X:W*.3,Y:H*.47,f:inf.c.slice()}}
-function m3Pick(I,x,y){const v=I.v,P=m3Proj(v),sy=Math.sin(v.yaw),cy=Math.cos(v.yaw);let best=null,bd=20*20;for(const k of Object.keys(M3.seg)){if(!k)continue;const f=M3.seg[k];for(let i=0;i<f.length;i+=9){if(f[i+6]*sy+f[i+7]*cy<=.05)continue;const p=P((f[i]+f[i+3])/2,f[i+1],(f[i+2]+f[i+5])/2),d=(p[0]-x)*(p[0]-x)+(p[1]-y)*(p[1]-y);if(d<bd){bd=d;best={k,s:f[i+8]||(Math.abs(f[i])>1?Math.sign(f[i]):0)}}}}return best}
+function m3Pick(){return hrun('m3Pick',m3Pick_0,this,arguments)}
+function m3Pick_0(I,x,y){const v=I.v,P=m3Proj(v),sy=Math.sin(v.yaw),cy=Math.cos(v.yaw);let best=null,bd=20*20;for(const k of Object.keys(M3.seg)){if(!k)continue;const f=M3.seg[k];for(let i=0;i<f.length;i+=9){if(f[i+6]*sy+f[i+7]*cy<=.05)continue;const p=P((f[i]+f[i+3])/2,f[i+1],(f[i+2]+f[i+5])/2),d=(p[0]-x)*(p[0]-x)+(p[1]-y)*(p[1]-y);if(d<bd){bd=d;best={k,s:f[i+8]||(Math.abs(f[i])>1?Math.sign(f[i]):0)}}}}return best}
 function m3Side(el){const on=Math.cos(M3S.base)>=0?'0':'180';el.parentElement.querySelectorAll('.muxsd button').forEach(b=>b.classList.toggle('on',b.dataset.i===on))}
 // after a pick or a turn: move the camera and rebuild the labels or the readout panel
 function m3Go(I,first){const el=I.el,M=muLoad(),L=M.m,rd=el.parentElement.querySelector('.muxrd'),k=M3S.sel;I.t=m3Target(I);I.lab=0;I.t0=performance.now()-0;

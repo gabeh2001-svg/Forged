@@ -92,7 +92,7 @@ window.addEventListener('click',e=>{const el=e.target.closest('#rt [data-a=svlat
  if(k>=0)L.splice(k,1);else L.unshift({c:o.code,n:o.R.n,b:o.R.b||'',s:rtScore(o.R).score,R:o.R,p:o.p||null,at:Date.now()});S.rsave=L.slice(0,40);save();const on=k<0;el.classList.toggle('on',on);el.textContent=on?'Saved':'Save for later';el.setAttribute('aria-pressed',on);try{navigator.vibrate&&navigator.vibrate(8)}catch(_){}},true);
 // scanning a barcode for food now opens the rated page first; Add to today goes on to the portion sheet
 let RTLOG=0;
-{const _d=bcDone;bcDone=function(p){try{if(!RTLOG&&BC&&BC.mode==='food'&&p&&p.rt){const code=BC.code;bcClose();rtOpen({R:{...p.rt},code,log:true,p});return}}catch(_){}return _d.apply(this,arguments)}}
+{hk('bcDone',function(next,p){try{if(!RTLOG&&BC&&BC.mode==='food'&&p&&p.rt){const code=BC.code;bcClose();rtOpen({R:{...p.rt},code,log:true,p});return}}catch(_){}return next.apply(this,[...arguments].slice(1))});}
 window.addEventListener('pointerdown',e=>{const el=e.target.closest('#rt [data-a=rtlog]');if(!el)return;RTLOG=1;setTimeout(()=>RTLOG=0,1500)},true);
 // the Diet page: things you saved for later
 /* (this diet() wrapper is now part of src/views/diet-build.js, 2.0 Phase 7) */

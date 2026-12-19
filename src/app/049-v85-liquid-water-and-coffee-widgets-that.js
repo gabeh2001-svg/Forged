@@ -24,13 +24,16 @@ const LRM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 function lqState(k){let s=LQS[k];if(!s){const n=36;s=LQS[k]={n,h:new Float32Array(n),v:new Float32Array(n),tilt:0,tt:0,bub:[],t:0,lvl:null,live:0}}return s}
 /* a wd() layer: now a handler in src/views/widgets.js (2.0 Phase 7) */
 // draw
-function lqBind(){document.querySelectorAll('#app [data-liquid]').forEach(el=>{const c=el.querySelector('canvas');el.closest('.wd')&&el.closest('.wd').classList.add('lqon');const k=el.dataset.liquid,s=lqState(k),r=c.getBoundingClientRect();if(!r.width)return;
+function lqBind(){return hrun('lqBind',lqBind_0,this,arguments)}
+function lqBind_0(){document.querySelectorAll('#app [data-liquid]').forEach(el=>{const c=el.querySelector('canvas');el.closest('.wd')&&el.closest('.wd').classList.add('lqon');const k=el.dataset.liquid,s=lqState(k),r=c.getBoundingClientRect();if(!r.width)return;
  const dpr=Math.min(2,devicePixelRatio||1);if(c.width!==Math.round(r.width*dpr)){c.width=Math.round(r.width*dpr);c.height=Math.round(r.height*dpr)}if(c._k!==k){c._k=k;s.live=performance.now();lqObs().observe(c)}c._s=s;s.c=c;s.dpr=dpr});lqKick()}
 let LQIO=null;const lqObs=()=>LQIO||(LQIO=new IntersectionObserver(es=>{es.forEach(e=>{e.target._vis=e.isIntersecting});lqKick()}));
 const LQV={};const lqV=k=>{const n=performance.now(),o=LQV[k];if(o&&n-o.t<400)return o.V;const V=lqVal(k);LQV[k]={t:n,V};return V};
 let LQRAF=0,LQLAST=0;
-function lqKick(){if(!LQRAF)LQRAF=requestAnimationFrame(lqFrame)}
-function lqFrame(now){LQRAF=0;const dt=Math.min(40,now-(LQLAST||now))/16.7;LQLAST=now;let busy=false;
+function lqKick(){return hrun('lqKick',lqKick_0,this,arguments)}
+function lqKick_0(){if(!LQRAF)LQRAF=requestAnimationFrame(lqFrame)}
+function lqFrame(){return hrun('lqFrame',lqFrame_0,this,arguments)}
+function lqFrame_0(now){LQRAF=0;const dt=Math.min(40,now-(LQLAST||now))/16.7;LQLAST=now;let busy=false;
  for(const k in LQS){const s=LQS[k],c=s.c;if(!c||!c.isConnected||c._vis===false)continue;const V=lqV(k),target=Math.max(V.v>0?.04:0,V.v>=V.g?.985:Math.min(.95,V.v/Math.max(1,V.g)));if(s.lvl==null)s.lvl=target;s.lvl+=(target-s.lvl)*.08*dt;
   s.tilt+=(s.tt-s.tilt)*.08*dt;s.t+=dt;let e=Math.abs(target-s.lvl)*40+Math.abs(s.tt-s.tilt)*10;
   if(!LRM()){const n=s.n,st=Math.min(dt,1.5);for(let i=0;i<n;i++){s.v[i]+=(-.02*s.h[i]-.035*s.v[i])*st;s.h[i]+=s.v[i]*st;if(s.h[i]>10)s.h[i]=10;if(s.h[i]<-10)s.h[i]=-10}
@@ -41,7 +44,8 @@ function lqFrame(now){LQRAF=0;const dt=Math.min(40,now-(LQLAST||now))/16.7;LQLAS
    if(Math.random()<.04*dt&&s.bub.length<6)s.bub.push({x:Math.random(),y:1.02,r:1+Math.random()*2.2,sp:.003+Math.random()*.004});s.bub=s.bub.filter(b=>(b.y-=b.sp*dt)>1-s.lvl);if(s.bub.length)e+=.05}
   lqDraw(k,s,V);if(e>.05)busy=true}
  if(busy&&!document.hidden)LQRAF=requestAnimationFrame(lqFrame);else LQLAST=0}
-function lqDraw(k,s,V){const c=s.c,x=c.getContext('2d'),W=c.width,H=c.height,d=s.dpr,K=LQK[k],n=s.n,base=H*(1-s.lvl);
+function lqDraw(){return hrun('lqDraw',lqDraw_0,this,arguments)}
+function lqDraw_0(k,s,V){const c=s.c,x=c.getContext('2d'),W=c.width,H=c.height,d=s.dpr,K=LQK[k],n=s.n,base=H*(1-s.lvl);
  x.clearRect(0,0,W,H);const sy=i=>base+s.h[i]*d*2.2+(i/(n-1)-.5)*W*s.tilt*.55+(s.idle||0)*Math.sin(i/(n-1)*Math.PI*2.2+s.t*.06)*2.2*d;
  const path=()=>{x.beginPath();x.moveTo(0,sy(0));for(let i=1;i<n;i++){const x0=(i-1)/(n-1)*W,x1=i/(n-1)*W;x.quadraticCurveTo(x0,sy(i-1),(x0+x1)/2,(sy(i-1)+sy(i))/2)}x.lineTo(W,sy(n-1))};
  // body
@@ -73,7 +77,8 @@ let LQSH=0;MOT.listeners.add(ev=>{const g=ev.accelerationIncludingGravity,a=ev.a
  if(a&&a.x!=null){const m=Math.hypot(a.x,a.y,a.z);if(m>16&&Date.now()-LQSH>600){LQSH=Date.now();for(const k in LQS)lqSplash(k,Math.random(),8);spillShake()}}});
 // spill: when today's total crosses the goal
 const LQP={};
-function lqCheck(){for(const k of ['water','caf']){const el=$(`#app [data-liquid="${k}"]`);const V=lqVal(k),was=LQP[k];LQP[k]=V.v;if(!el||was==null||LRM())continue;if(was<V.g&&V.v>=V.g||was>=V.g&&V.v>was)spill(el,k,Math.min(2.5,Math.max(.4,(V.v-Math.max(was,V.g))/Math.max(1,V.g)*8)))}}
+function lqCheck(){return hrun('lqCheck',lqCheck_0,this,arguments)}
+function lqCheck_0(){for(const k of ['water','caf']){const el=$(`#app [data-liquid="${k}"]`);const V=lqVal(k),was=LQP[k];LQP[k]=V.v;if(!el||was==null||LRM())continue;if(was<V.g&&V.v>=V.g||was>=V.g&&V.v>was)spill(el,k,Math.min(2.5,Math.max(.4,(V.v-Math.max(was,V.g))/Math.max(1,V.g)*8)))}}
 let SP=null,SPRAF=0;
 // The spill lives in page coordinates, so it scrolls with the widgets; it's drawn as one liquid by summing a soft field
 // for each drop on a small canvas (half resolution) and shading it, which is far cheaper on a phone than a blur filter.
@@ -82,7 +87,8 @@ function spill(el,k,amt){spillStop();const r=el.getBoundingClientRect(),cx=inner
  const K=LQK[k];SP={c,q,k,K,ox:left?r.left+10:r.right-10,oy:r.bottom-8+Y,dir:left?-1:1,left:Math.round(46*amt),P:[],t:0,t0:performance.now(),src:el.closest('.wd'),R:[],rt:0,img:null};
  lqSplash(k,left?0:1,6);SP.src&&SP.src.animate([{transform:'none'},{transform:`translateX(${left?-2:2}px) rotate(${left?-.6:.6}deg)`},{transform:'none'}],{duration:320,easing:'ease-out'});
  SPRAF=requestAnimationFrame(spFrame)}
-function spillStop(){if(SPRAF)cancelAnimationFrame(SPRAF);SPRAF=0;const c=$('#lqspill');c&&c.remove();SP=null}
+function spillStop(){return hrun('spillStop',spillStop_0,this,arguments)}
+function spillStop_0(){if(SPRAF)cancelAnimationFrame(SPRAF);SPRAF=0;const c=$('#lqspill');c&&c.remove();SP=null}
 function spillShake(){if(!SP)return;SP.P.forEach(p=>{p.on=-1;p.vx+=(Math.random()-.5)*12;p.vy=-2-Math.random()*4});SP.left=0}
 function spRects(S2){const Y=scrollY;S2.R=[...document.querySelectorAll('#app .wd,#app>.card,#app .card.cal,#app .whero,#app .pills2')].filter(e=>e!==S2.src&&e.offsetParent).map(e=>{const r=e.getBoundingClientRect();return{l:r.left+6,r:r.right-6,t:r.top+Y+1}})}
 function spFrame(now){SPRAF=0;const S2=SP;if(!S2||document.hidden)return spillStop();const age=now-S2.t0;S2.t++;

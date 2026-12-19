@@ -66,10 +66,10 @@ function cyFactors(){const t=realToday(),out=[];try{
  const tr=(a,b)=>{let n=0;for(let d=a;d<=b;d=addDays(d,1))if((S.fd||{})[d])n++;return n},a=tr(addDays(t,-42),t),bb=tr(addDays(t,-126),addDays(t,-43));
  if(a>=6&&a>bb/2*1.5)out.push('training more than usual');
  const sl=dsum(addDays(t,-42),t,d=>{const x=(S.sleep||{})[d];return x&&x.b>x.a?(x.b-x.a)/60:null});if(sl&&sl.n>=10&&sl.avg<6.5)out.push('short sleep');}catch(_){}return out}
-{const _v=cycV;cycV=function(){let h=_v.apply(this,arguments);try{const n=cycNow(),st=cycStats();if(!n)return h;
+{hk('cycV',function(next){let h=next.apply(this,[...arguments].slice(1));try{const n=cycNow(),st=cycStats();if(!n)return h;
   if(st.n>=3&&st.sd>=1&&n.ph!=='period'&&n.toNext>0)h=h.replace(` · next around ${cyFmt(n.next)}`,` · next around ${cyFmt(n.next)}, give or take ${Math.max(1,Math.round(st.sd))} day${Math.round(st.sd)>1?'s':''}`);
   const lastLen=st.L[st.L.length-1],long=lastLen&&st.n>=3&&lastLen-st.len>=7,F=(n.ph==='late'||long)?cyFactors():[];
-  if(F.length)h=h.replace('<div class="cyb">',`<p class="sm" style="margin:10px 2px 0"><b style="color:inherit">From your logs:</b> ${esc(F.join(', '))}. These can delay a period.</p><div class="cyb">`)}catch(_){}return h};FSX.cyc=cycV}
+  if(F.length)h=h.replace('<div class="cyb">',`<p class="sm" style="margin:10px 2px 0"><b style="color:inherit">From your logs:</b> ${esc(F.join(', '))}. These can delay a period.</p><div class="cyb">`)}catch(_){}return h});FSX.cyc=cycV}
 
 /* ---------- 2. the hero ring ---------- */
 const GZP={};

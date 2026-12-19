@@ -22,23 +22,23 @@ const muFit=(day,M)=>SWL.recovery.fit(day,M||muLoad()),muBest=SWL.recovery.best,
 function muAdvice(){const t=today();if(t!==realToday())return null;let p=null,d=null;try{p=activePlan();d=dayWork(t)}catch(_){}if(!p||!d||(S.fd||{})[t])return null;
  const M=muLoad(),f=muFit(d,M);if(!f)return null;const alt=muBest(p,M,d);const better=alt&&alt.f.score>=f.score+20&&!alt.f.red.length?alt:null;return{d,f,alt:better,p}}
 // the card on Home and the Workout page
-{const _w=wHero;wHero=function(){let h=_w.apply(this,arguments);try{const A=muAdvice();if(!A||!A.f.red.length)return h;const nm=muNames(A.f.red),cap=nm.charAt(0).toUpperCase()+nm.slice(1);
+{hk('wHero',function(next){let h=next.apply(this,[...arguments].slice(1));try{const A=muAdvice();if(!A||!A.f.red.length)return h;const nm=muNames(A.f.red),cap=nm.charAt(0).toUpperCase()+nm.slice(1);
   const box=`<div class="wfit"><b>${esc(cap)} ${A.f.red.length===1&&!/ and /.test(nm)?'is':'are'} still recovering</b> (ready ${muReady(A.f.ready)}). ${A.alt?`${esc(A.alt.d.name)} suits today better: ${A.alt.f.score}% fresh.`:'Go a little lighter today, or leave a rep or two in the tank.'}
    <div class="row5">${A.alt?`<button data-a="muswap" data-i="${A.alt.i}">Swap to ${esc(A.alt.d.name)}</button>`:''}<button class="gh" data-a="muopen">See recovery</button></div></div>`;
-  return h.replace(/(<div class="whp">[\s\S]*)(<\/div><\/div>)$/,`$1${box}$2`)}catch(_){return h}}}
+  return h.replace(/(<div class="whp">[\s\S]*)(<\/div><\/div>)$/,`$1${box}$2`)}catch(_){return h}});}
 // swapping: today's session trades places with the next day that has the fresher one
 window.addEventListener('click',e=>{const el=e.target.closest('[data-a=muswap]');if(!el)return;e.stopImmediatePropagation();e.preventDefault();const p=activePlan(),t=realToday(),i=+el.dataset.i;if(!p)return;ensureSched();
  const L=p.days.length,cur=S.sch[t];let swapped=false;for(let k=1;k<=14;k++){const d=addDays(t,k),s=S.sch[d];if(s!=null&&s%L===i){S.sch[d]=cur;S.sch[t]=s;swapped=true;break}}
  if(!swapped){const base=cur!=null?cur-((cur%L+L)%L):0;S.sch[t]=base+i}
  save();try{navigator.vibrate&&navigator.vibrate(10)}catch(_){}render();try{pressOk()}catch(_){}},true);
 // the start sheet: how the chosen session fits today
-{const _m=mwr;mwr=function(){_m.apply(this,arguments);try{const o=$('#mw');if(!o)return;const old=o.querySelector('.mwfit');if(old)old.remove();const k=W.k||defK();if(!k)return;const [pi,di]=k.split('|'),pl=S.plans.find(x=>x.id===pi),d=pl&&pl.days[+di];if(!d)return;
+{hk('mwr',function(next){next.apply(this,[...arguments].slice(1));try{const o=$('#mw');if(!o)return;const old=o.querySelector('.mwfit');if(old)old.remove();const k=W.k||defK();if(!k)return;const [pi,di]=k.split('|'),pl=S.plans.find(x=>x.id===pi),d=pl&&pl.days[+di];if(!d)return;
   const M=muLoad(),f=muFit(d,M);if(!f)return;const sel=o.querySelector('label');if(!sel)return;
-  sel.insertAdjacentHTML('afterend',f.red.length?`<p class="mwfit">${esc(muNames(f.red).replace(/^./,c=>c.toUpperCase()))} still recovering (ready ${muReady(f.ready)}). ${(()=>{const b=muBest(pl,M,d);return b&&b.f.score>=f.score+20&&!b.f.red.length?`${esc(b.d.name)} is fresher.`:''})()}</p>`:`<p class="mwfit ok">Everything this session works is ready (${f.score}% fresh).</p>`)}catch(_){}}}
+  sel.insertAdjacentHTML('afterend',f.red.length?`<p class="mwfit">${esc(muNames(f.red).replace(/^./,c=>c.toUpperCase()))} still recovering (ready ${muReady(f.ready)}). ${(()=>{const b=muBest(pl,M,d);return b&&b.f.score>=f.score+20&&!b.f.red.length?`${esc(b.d.name)} is fresher.`:''})()}</p>`:`<p class="mwfit ok">Everything this session works is ready (${f.score}% fresh).</p>`)}catch(_){}});}
 document.addEventListener('change',e=>{if(e.target.matches&&e.target.matches('#mw select[data-b="W.k"]'))setTimeout(()=>{try{mwr()}catch(_){}},0)});
 // rest days: which session would suit if you train anyway
-{const _w=wHero;wHero=function(){let h=_w.apply(this,arguments);try{const t=today();if(t!==realToday())return h;let p=null,d=null;try{p=activePlan();d=dayWork(t)}catch(_){}if(!p||d||!/Rest day/.test(h))return h;const b=muBest(p,muLoad());if(!b||b.f.score<80)return h;
-  return h.replace(/(<div class="whp">[\s\S]*)(<\/div><\/div>)$/,`$1<div class="wfit ok">If you train anyway, <b>${esc(b.d.name)}</b> is ${b.f.score}% fresh.</div>$2`)}catch(_){return h}}}
+{hk('wHero',function(next){let h=next.apply(this,[...arguments].slice(1));try{const t=today();if(t!==realToday())return h;let p=null,d=null;try{p=activePlan();d=dayWork(t)}catch(_){}if(!p||d||!/Rest day/.test(h))return h;const b=muBest(p,muLoad());if(!b||b.f.score<80)return h;
+  return h.replace(/(<div class="whp">[\s\S]*)(<\/div><\/div>)$/,`$1<div class="wfit ok">If you train anyway, <b>${esc(b.d.name)}</b> is ${b.f.score}% fresh.</div>$2`)}catch(_){return h}});}
 
 {const R=RELEASES.find(r=>r.v===APP_VER);if(R)R.items.push({i:'<path d="M4 12h16M14 6l6 6-6 6"/>',h:'Train what’s fresh',p:'If today’s workout hits muscles that are still recovering, the workout card says so and offers to swap to the session that suits today better.'})}
 

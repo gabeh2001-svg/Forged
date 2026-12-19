@@ -20,7 +20,7 @@ function flRects(src){const Y=scrollY,out=[];document.querySelectorAll('#app .wd
 function flSDF(B,x,y){const dx=x-B.cx,dy=y-B.cy,ax=Math.abs(dx)-B.hw+B.R,ay=Math.abs(dy)-B.hh+B.R,sx=dx<0?-1:1,sy=dy<0?-1:1;
  if(ax>0&&ay>0){const l=Math.hypot(ax,ay)||1e-4;return[l-B.R,sx*ax/l,sy*ay/l]}if(ax>ay)return[ax-B.R,sx,0];return[ay-B.R,0,sy]}
 /* spill: an older version, replaced outright later (removed in 2.0 Phase 7) */
-const _spStop=spillStop;spillStop=function(){_spStop();document.documentElement.classList.remove('lqrun')};
+hk('spillStop',function(next){next();document.documentElement.classList.remove('lqrun')});
 /* spillShake: an older version, replaced outright later (removed in 2.0 Phase 7) */
 spFrame=function(now){SPRAF=0;const S2=SP;if(!S2||document.hidden)return spillStop();const age=now-S2.t0;S2.t++;
  if(S2.t%12===1)S2.R=flRects(S2.src);
@@ -62,4 +62,4 @@ function spDraw2(S2,Y,fade){const {c,q,K}=S2,x=c.getContext('2d'),cw=c.width,ch=
   D[o+3]=(a*(.74+.22*edge)+hi*.2)*255*fade}
  x.putImageData(im,x0,y0)}
 // lighter tanks: cap the canvas resolution, and pause the background while anything's moving
-{const _k=lqKick;lqKick=function(){document.documentElement.classList.add('lqrun');clearTimeout(lqKick.t);lqKick.t=setTimeout(()=>{if(!SP&&!LQRAF)document.documentElement.classList.remove('lqrun')},1500);return _k.apply(this,arguments)}}
+{hk('lqKick',function(next){document.documentElement.classList.add('lqrun');clearTimeout(lqKick.t);lqKick.t=setTimeout(()=>{if(!SP&&!LQRAF)document.documentElement.classList.remove('lqrun')},1500);return next.apply(this,[...arguments].slice(1))});}

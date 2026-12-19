@@ -98,8 +98,8 @@ window.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el
  darrm:()=>{const c=CAFP();c.reg=null;c.regOff=1;DA=null;save();sheet(null);render();if(FS==='caf')fsr();toast('Regular removed. + Coffee is back on the widget.')}};
  const f=H[el.dataset.a];if(f){e.stopImmediatePropagation();e.preventDefault();f()}},true);
 // one tap for your regular, on the widget and on the page
-{const _nw=newW;newW=function(l){let h=_nw.apply(this,arguments);if(l.id!=='caf')return h;const r=CAFP().reg;if(!r)return h;const nm=DRK[r.type]?DRK[r.type].n:'Coffee';
- return h.replace('<button class="btn on" data-a="dago" data-i="coffee">+ Coffee</button>',`<button class="btn on" data-a="careg">+ ${esc(nm)}</button>`).replace('<span>Last caffeine by ','<span>Last by ')}}
+{hk('newW',function(next,l){let h=next.apply(this,[...arguments].slice(1));if(l.id!=='caf')return h;const r=CAFP().reg;if(!r)return h;const nm=DRK[r.type]?DRK[r.type].n:'Coffee';
+ return h.replace('<button class="btn on" data-a="dago" data-i="coffee">+ Coffee</button>',`<button class="btn on" data-a="careg">+ ${esc(nm)}</button>`).replace('<span>Last caffeine by ','<span>Last by ')});}
 /* a page wrapper, now part of src/views/pages.js (2.0 Phase 7) */
 
 /* ---------- reminder switches only ask about themselves ---------- */
@@ -107,13 +107,13 @@ function pushNeed(){const st=pushState();if(st==='on')return;const msg={off:'All
  sheet(`<h2 data-pn="1">One more step</h2><p class="sm">${msg}${st==='off'?' Your choice is saved either way.':''}</p>${st==='off'?'<button class="btn big on" data-a="pushask">Allow notifications</button>':''}<button class="btn big" data-a="shx">${st==='off'?'Not now':'OK'}</button>`)}
 
 /* ---------- the plan counts drinks you've had against the right slot ---------- */
-{const _cp=cafPlan;cafPlan=function(d){d=d||today();const L=cafLog(d),lim=cafLim(),now=d===realToday()?nowMin():(d<realToday()?1e9:-1);
+{hk('cafPlan',function(next,d){d=d||today();const L=cafLog(d),lim=cafLim(),now=d===realToday()?nowMin():(d<realToday()?1e9:-1);
  // build the plan as if nothing had been drunk, then match what was
- const save0=S.cafl&&S.cafl[d];if(S.cafl)S.cafl[d]=[];let P;try{P=_cp.call(this,d)}finally{if(S.cafl)S.cafl[d]=save0}
+ const save0=S.cafl&&S.cafl[d];if(S.cafl)S.cafl[d]=[];let P;try{P=next.call(this,d)}finally{if(S.cafl)S.cafl[d]=save0}
  const used=new Set();P.forEach(p=>{let k=L.findIndex((x,j)=>!used.has(j)&&Math.abs(x.t-p.t)<120);if(k<0)k=L.findIndex((x,j)=>!used.has(j)&&x.t<p.t);if(k>=0){used.add(k);p.done=1;p.mg=L[k].mg}});
  let left=lim-L.reduce((a,x)=>a+x.mg,0);
  P.forEach(p=>{if(p.done||p.skip)return;if(p.t<now-60){p.missed=1;return}p.mg=Math.min(p.mg,Math.max(0,left));if(p.mg<40){p.skip=1;p.why='You’ve already had most of today’s caffeine, so skip this one.'}else left-=p.mg});
- return P}}
+ return P});}
 /* a page wrapper, now part of src/views/pages.js (2.0 Phase 7) */
 
 // (closing the sheet after a one-off reminder is set now lives on the Reminders page)

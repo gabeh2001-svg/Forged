@@ -77,8 +77,8 @@
 /* a wd() layer: now a handler in src/views/widgets.js (2.0 Phase 7) */
 
 // ---- Goal, large: an arc from start to target, with a mark for where you'd need to be today
-{const _g=goalW;goalW=function(l){const G=S.goal2;if(!G||!(l&&l.w===2&&l.h===2)||(G.due&&G.due<=realToday())||G.type==='Custom'||G.type==='Develop')return _g.apply(this,arguments);
- try{const c=gCalc(G);if(c.now==null||!isFinite(c.start)||!isFinite(c.target))return _g.apply(this,arguments);const pct=Math.max(0,Math.min(1,c.pct||0)),t=realToday(),tot=G.sd&&G.due?Math.max(1,dn(G.due)-dn(G.sd)):0,el=tot?Math.max(0,Math.min(1,(dn(t)-dn(G.sd))/tot)):null;
+{hk('goalW',function(next,l){const G=S.goal2;if(!G||!(l&&l.w===2&&l.h===2)||(G.due&&G.due<=realToday())||G.type==='Custom'||G.type==='Develop')return next.apply(this,[...arguments].slice(1));
+ try{const c=gCalc(G);if(c.now==null||!isFinite(c.start)||!isFinite(c.target))return next.apply(this,[...arguments].slice(1));const pct=Math.max(0,Math.min(1,c.pct||0)),t=realToday(),tot=G.sd&&G.due?Math.max(1,dn(G.due)-dn(G.sd)):0,el=tot?Math.max(0,Math.min(1,(dn(t)-dn(G.sd))/tot)):null;
   const R=132,cx=150,cy=146,pt=f=>{const a=Math.PI*(1-f);return[cx+R*Math.cos(a),cy-R*Math.sin(a)]},arc=f=>{const [x,y]=pt(f);return`M${cx-R},${cy} A${R},${R} 0 0 1 ${x.toFixed(1)},${y.toFixed(1)}`},len=Math.PI*R,[px,py]=pt(pct),pm=el!=null?pt(el):null,pm2=el!=null?(()=>{const a=Math.PI*(1-el);return[cx+(R+9)*Math.cos(a),cy-(R+9)*Math.sin(a),cx+(R-9)*Math.cos(a),cy-(R-9)*Math.sin(a)]})():null;
   const gap=Math.abs(c.target-c.now),r1x=v=>Math.round(v*10)/10,wk=c.left!=null&&c.left>0?gap/(c.left/7):null,keep=!!c.tol;
   const behind=el!=null&&!keep?el-pct:0,pace=keep?`Holding within <b>±${c.tol}${c.u}</b> of ${c.fmt(c.start)}.`:pct>=1?'<b>Target reached.</b> Set the next one when you’re ready.':el==null?esc(c.sugg||''):behind>.12?`<b>Behind the line.</b> ${esc(c.sugg||'')}`:behind<-.05?`<b>Ahead of the line.</b> ${esc(c.sugg||'')}`:`<b>On the line.</b> ${esc(c.sugg||'')}`;
@@ -87,7 +87,7 @@
     <div class="mid"><b>${c.fmt(c.now)}</b><span>${keep?'now':`${Math.round(pct*100)}% of the way`}</span></div></div>
    <div class="ends"><span>Start <b>${c.fmt(c.start)}</b></span><span>${keep?'Range':'Target'} <b>${keep?'±'+c.tol+c.u:c.fmt(c.target)}</b></span></div>
    <div class="st3"><div><b>${keep?'-':r1x(gap)+c.u}</b><span>to go</span></div><div><b>${wk!=null&&!keep?r1x(wk)+c.u:'-'}</b><span>a week needed</span></div><div><b>${c.left!=null?c.left:'-'}</b><span>day${c.left===1?'':'s'} left</span></div></div>
-   <div class="pace">${pace}</div></div>`}catch(_){return _g.apply(this,arguments)}}}
+   <div class="pace">${pace}</div></div>`}catch(_){return next.apply(this,[...arguments].slice(1))}});}
 
 // ---- Calm replaces Mood: the orb breathes at about 5.5 breaths a minute; tap it for a session
 NM.mood='Calm';WDESC.mood=['Calm','A slow breathing orb. Tap it for a minute of breathing, stillness or a body scan.','mood','Body'];
@@ -102,7 +102,7 @@ brSheet=function(){const D=S.brDur||3,all=!!brSheet.all,row=([k,n,d])=>`<button 
  sheet(`<div class="cls brl"><i class="corb" style="display:block"></i><p class="lead">What do you need?</p><div class="seg4">${[1,3,5,10].map(m=>`<button class="${D===m?'on':''}" data-a="brdur" data-i="${m}">${m} min</button>`).join('')}</div>${CALM.slice(0,all?CALM.length:5).map(row).join('')}${all?'':'<button class="more" data-a="brmore">More</button>'}</div>`)};
 window.addEventListener('click',e=>{const el=e.target.closest&&e.target.closest('[data-a=brmore]');if(!el)return;e.stopImmediatePropagation();e.preventDefault();brSheet.all=true;brSheet()},true);
 // minutes of calm, for the widget's "this week"
-{const _d=brDone;brDone=function(){try{if(BR&&BR.b){const m=BR.b.power?3:Math.max(1,Math.round((S.brDur||3)));(S.brLog=S.brLog||[]).unshift({t:Date.now(),k:BR.k,m});S.brLog=S.brLog.slice(0,60);save()}}catch(_){}return _d.apply(this,arguments)}}
+{hk('brDone',function(next){try{if(BR&&BR.b){const m=BR.b.power?3:Math.max(1,Math.round((S.brDur||3)));(S.brLog=S.brLog||[]).unshift({t:Date.now(),k:BR.k,m});S.brLog=S.brLog.slice(0,60);save()}}catch(_){}return next.apply(this,[...arguments].slice(1))});}
 
 {const R=RELEASES.find(r=>r.v===APP_VER);if(R){R.items.push({i:'<circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="9" opacity=".5"/>',h:'Calm',p:'The Mood widget is now Calm: a slow breathing orb. Tap it and pick what you need, from calming down to a body scan.'});R.items.push({i:'<path d="M4 18a8 8 0 0116 0"/><circle cx="12" cy="10" r="1.6"/>',h:'Clearer Goal and Meal prep',p:'The large Goal widget shows an arc from start to target with a mark for where you’d need to be today. Meal prep shows the week, today’s jobs and what gets cooked.'})}}
 

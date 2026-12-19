@@ -23,7 +23,8 @@ const TIPS=[
  {id:'timer',t:'timer',q:'[data-a=tal]',ok:()=>true,h:'Counting sets',p:'Tap +1 set after each set. Turn on Auto-start rest and your rest timer begins on its own.'},
  {id:'stimer',t:'timer',q:'[data-a=tnew]',ok:()=>(S.timers||[]).length===0&&(S.tal&&Object.keys(S.tal).length>0),h:'Saved timers',p:'Save your sets and rest as a timer, like an alarm, and run it in one tap next time.'}];
 let TIPT=0,TIPGAP=180000;
-function tipCheck(){if(!S.user||!S.setup||!S.setup.done||!S.tourDone||TU!=null||ED||AW||$('.ftip')||$('#sheet,#wn,#req,#lx2,#wr,#aw,#sc,#splash,#imp,#tour'))return;if(Date.now()-TIPT<20000||Date.now()-(S.tourAt||0)<TIPGAP)return;
+function tipCheck(){return hrun('tipCheck',tipCheck_0,this,arguments)}
+function tipCheck_0(){if(!S.user||!S.setup||!S.setup.done||!S.tourDone||TU!=null||ED||AW||$('.ftip')||$('#sheet,#wn,#req,#lx2,#wr,#aw,#sc,#splash,#imp,#tour'))return;if(Date.now()-TIPT<20000||Date.now()-(S.tourAt||0)<TIPGAP)return;
  S.tips=S.tips||{};const tp=TIPS.find(x=>!S.tips[x.id]&&x.t===tab&&(()=>{try{return x.ok()&&document.querySelector(x.q)}catch(_){return false}})());if(!tp)return;
  setTimeout(()=>{if(tab!==tp.t||$('.ftip')||$('#sheet,#wn,#req,#lx2,#wr,#aw,#sc,#tour')||TU!=null||ED)return;TIPT=Date.now();S.tips[tp.id]=1;save();
   const d=document.createElement('div');d.className='ftip';d.setAttribute('role','status');d.innerHTML=`<b>${esc(tp.h)}</b><p>${esc(tp.p)}</p><div class="row"><button class="btn on" type="button">Got it</button></div>`;

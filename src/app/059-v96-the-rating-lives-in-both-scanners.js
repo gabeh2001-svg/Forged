@@ -27,12 +27,12 @@ function rtLabelR(){if(!SCAN||!SCAN.cols)return null;const c=SCAN.cols.find(x=>x
 // the preview's sample yoghurt has a score too
 RTDEMO['5000159459228']={product_name:'Greek style yoghurt',brands:'Sample (preview)',categories_tags:['en:dairies','en:fermented-milk-products','en:yogurts','en:greek-style-yogurts'],nutriments:{'energy-kcal_100g':97,proteins_100g:5.7,fat_100g:6.7,'saturated-fat_100g':4.4,carbohydrates_100g:3.6,sugars_100g:3.6,salt_100g:.12},additives_tags:[],nova_group:1,serving_quantity:150,serving_size:'150 g pot',ingredients_text:'Whole milk, cream, live cultures'};
 // changing exercise: a plain, quick fade
-{const _w=awr;let busy=false;const key=()=>AW?AW.e+'|'+AW.s+'|'+AW.ph:'';
+{let busy=false;const key=()=>AW?AW.e+'|'+AW.s+'|'+AW.ph:'';
  const kids=o=>[...o.children].filter(c=>{const p=getComputedStyle(c).position;return p!=='fixed'&&p!=='absolute'});
- awr=function(){const o=$('#aw'),k=key(),args=arguments,self=this;
-  if(busy)return;if(!o||!AW||!o.dataset.k||o.dataset.k===k||MRM())return _w.apply(self,args);
+ hk('awr',function(next){const __args=[...arguments].slice(1);const o=$('#aw'),k=key(),args=__args,self=this;
+  if(busy)return;if(!o||!AW||!o.dataset.k||o.dataset.k===k||MRM())return next.apply(self,args);
   busy=true;const K=kids(o);K.forEach(c=>c.getAnimations().forEach(a=>a.cancel()));
   const out=K.map(c=>c.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateX(-12px)'}],{duration:200,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'}));
-  const go=()=>{busy=false;const cur=$('#aw');if(cur)cur.dataset.k=key();_w.apply(self,args);const n=$('#aw');if(!n)return;n.dataset.k=key();
+  const go=()=>{busy=false;const cur=$('#aw');if(cur)cur.dataset.k=key();next.apply(self,args);const n=$('#aw');if(!n)return;n.dataset.k=key();
    kids(n).forEach((c,i)=>{c.getAnimations().forEach(a=>{if(!(a instanceof CSSAnimation))a.cancel()});c.animate([{opacity:0,transform:'translateX(16px)'},{opacity:1,transform:'none'}],{duration:320,delay:Math.min(i,5)*35,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'})})};
-  Promise.all(out.map(a=>a.finished)).then(go,go)}}
+  Promise.all(out.map(a=>a.finished)).then(go,go)});}

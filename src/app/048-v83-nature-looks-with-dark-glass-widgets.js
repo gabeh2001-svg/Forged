@@ -37,7 +37,8 @@ html[data-ground=l] .card,html[data-ground=l] .wd,html[data-ground=l] #sheet,htm
 .natl button{border:1px solid var(--edge);border-radius:18px;overflow:hidden;padding:0;background:rgba(255,255,255,.04);color:inherit;font:inherit;text-align:left}
 .natl button.on{outline:2px solid #fff;outline-offset:1px}.natl .sw{height:64px;display:flex}.natl .sw i{flex:6}.natl .sw i+i{flex:3}.natl .sw i+i+i{flex:1}
 .natl b{display:block;padding:8px 10px 0;font-size:14px}.natl small{display:block;padding:0 10px 10px;color:var(--dim);font-size:12px}`;document.head.appendChild(st)})();
-function natApply(){const R=document.documentElement,L=S.nat&&NAT[S.nat];if(!L){delete R.dataset.look;delete R.dataset.ground;return}
+function natApply(){return hrun('natApply',natApply_0,this,arguments)}
+function natApply_0(){const R=document.documentElement,L=S.nat&&NAT[S.nat];if(!L){delete R.dataset.look;delete R.dataset.ground;return}
  R.dataset.look=S.nat;R.dataset.ground=L.g;R.style.setProperty('--ac',L.ac);R.style.setProperty('--on-ac',L.on);R.style.setProperty('--cg',L.cg)}
 function natSet(id){if(!NAT[id])id='basalt'; /* no classic look since 2.0 */const L=NAT[id];S.nat=id;S.p=L.p;S.s=L.s;S.tone=L.tone;S.lights=null;save();natApply();try{applyBg()}catch(_){}try{applyLights()}catch(_){}render()}
 {RMW.push(function(next){natApply();return next()});}

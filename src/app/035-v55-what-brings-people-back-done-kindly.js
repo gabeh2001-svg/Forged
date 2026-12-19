@@ -38,7 +38,8 @@
 function showed(d){return SWL.streaks.showed(S,d)}
 const dGap=SWL.dates.dayGap;
 function stk2(){return SWL.streaks.streak(realToday(),showed)}
-function stkSheet(){const K=stk2(),r=realToday(),t=showed(r),mon=addDays(r,-((new Date(r+'T12:00').getDay()+WKO)%7));const w=SWL.streaks.weekWins(S.wins||{},mon);
+function stkSheet(){return hrun('stkSheet',stkSheet_0,this,arguments)}
+function stkSheet_0(){const K=stk2(),r=realToday(),t=showed(r),mon=addDays(r,-((new Date(r+'T12:00').getDay()+WKO)%7));const w=SWL.streaks.weekWins(S.wins||{},mon);
  sheet(`<h2>${K.n?`${K.n} day${K.n===1?'':'s'} in a row`:'Start a streak today'}</h2><p class="sm">${t?'Today already counts.':K.n?'Log anything today to keep it going.':'Log anything today and it starts.'} A day counts when you log something: a meal, a glass of water, a coffee, a supplement or a workout.</p>
  <p class="sm">Miss a day and it’s covered as a rest day, once a week, so one off day never undoes your progress. Rest days show with a dashed outline in your week.</p>
  <p class="sm">Ticks are winning days, when every goal was hit. ${w?`You have ${w} this week.`:'They’re a bonus, not the bar.'}</p><button class="btn big" data-a="shx">Got it</button>`)}
@@ -49,7 +50,8 @@ function mealStamp(){const d=realToday(),M=(S.meals||{})[d];if(!M)return;const h
 function usuals(){const t=today(),y=addDays(t,-1),now=new Date().getHours(),seen={},today0=new Set(((S.meals||{})[t]||[]).map(m=>m.n.toLowerCase()));
  for(let i=1;i<=28;i++){const d=addDays(t,-i);((S.meals||{})[d]||[]).forEach(m=>{if(m.caf||!m.n||!(+m.k>0))return;const k=m.n.trim().toLowerCase();const o=seen[k]||(seen[k]={m,c:0,h:[],y:0});o.c+=1/(1+i/14);if(m.h!=null)o.h.push(m.h);if(d===y)o.y=1;if(i<o.last||o.last==null){o.m=m;o.last=i}})}
  return Object.values(seen).filter(o=>!today0.has(o.m.n.trim().toLowerCase())).map(o=>{const hh=o.h.length?Math.min(...o.h.map(h=>Math.min(Math.abs(h-now),24-Math.abs(h-now)))):6;return{...o,sc:o.c*(1.6-Math.min(hh,8)/8)+(o.y?.6:0)}}).sort((a,b)=>b.sc-a.sc).slice(0,8)}
-function qaHTML(){if(typeof M!=='undefined'&&M.n)return'';const U=usuals();if(!U.length)return'';
+function qaHTML(){return hrun('qaHTML',qaHTML_0,this,arguments)}
+function qaHTML_0(){if(typeof M!=='undefined'&&M.n)return'';const U=usuals();if(!U.length)return'';
  return`<p class="sm" style="margin:2px 2px 8px">Your usuals <span style="opacity:.7">· tap to add</span></p><div class="qa">${U.map((o,i)=>`<button class="chip ${o.y?'yd':''}" data-a="qadd" data-i="${i}"><span>${esc(o.m.n)}</span><small>${Math.round(o.m.k)} kcal${o.y?' · yesterday':''}</small></button>`).join('')}</div>`}
 let QA=[];
 /* (this diet() wrapper is now part of src/views/diet-build.js, 2.0 Phase 7) */
@@ -79,7 +81,8 @@ function wkDue(){const r=realToday(),now=new Date(),dow=(now.getDay()+WKO)%7;let
  const last=addDays(target,-7);if((S.wkSeen||'')>=target)return null;
  // only once there's a real week to look back on
  const st=wkStats(last);if(st.sh<3)return null;return{target,last,st}}
-function wkSheet(w){w=w||wkDue();if(!w)return false;S.wkSeen=w.target;save();const st=w.st,g=S.setup||{};
+function wkSheet(){return hrun('wkSheet',wkSheet_0,this,arguments)}
+function wkSheet_0(w){w=w||wkDue();if(!w)return false;S.wkSeen=w.target;save();const st=w.st,g=S.setup||{};
  const wins=[];if(st.sh>=7)wins.push(`You logged something every day.`);if(st.pl&&st.wo>=st.pl)wins.push(`Every planned workout done.`);if(st.wa>=5)wins.push(`Water goal hit on ${st.wa} days.`);if(+g.p&&st.pr>=4)wins.push(`Protein goal hit on ${st.pr} days.`);if(!wins.length&&st.wo)wins.push(`${st.wo} workout${st.wo>1?'s':''} done.`);if(!wins.length)wins.push(`You showed up on ${st.sh} days.`);
  const opts=[['water',st.wa/7],['protein',+g.p?st.pr/7:1],['log',st.sh/7],['train',st.pl?st.wo/st.pl:1]].sort((a,b)=>a[1]-b[1]),sug=opts[0][0];
  const tip={water:'Water was the lowest this week. Keeping a bottle where you work is the simplest fix.',protein:'Protein was the hardest to hit. A protein-heavy breakfast makes the rest of the day easier.',log:'A few days had nothing logged. Even one glass of water keeps the day counted.',train:'Some planned sessions slipped. Moving one to your best day is easier than adding a new one.'}[sug];
@@ -102,10 +105,10 @@ function focusBar(){const f=S.focus,mon=monOf(realToday());if(!f||f.wk!==mon||!F
 
 /* ---------- 6. coffee and tea count towards water ---------- */
 const DVOL={espresso:[30],americano:[250,350],flatwhite:[180],latte:[300,380],cappuccino:[220,280],mocha:[280,360],iced:[300],filter:[250],coldbrew:[250],instant:[250],tea:[250,350],green:[250],matcha:[300,380]};
-{const _dc=daCalc;daCalc=function(a){const v=_dc.apply(this,arguments),x=a||DA;if(x&&(x.cat==='coffee'||x.cat==='tea')&&DVOL[x.type]){const z=DVOL[x.type];v.ml=z[Math.min(x.size||0,z.length-1)]}return v}}
-{const _ca=cafAdd;cafAdd=function(x){_ca.apply(this,arguments);try{if(x&&x.ml){const L=cafLog(today()),e=L[L.length-1];if(e&&!e.ml){e.ml=x.ml;save();render();if(FS)fsr()}}}catch(_){}}}
+{hk('daCalc',function(next,a){const v=next.apply(this,[...arguments].slice(1)),x=a||DA;if(x&&(x.cat==='coffee'||x.cat==='tea')&&DVOL[x.type]){const z=DVOL[x.type];v.ml=z[Math.min(x.size||0,z.length-1)]}return v});}
+{hk('cafAdd',function(next,x){next.apply(this,[...arguments].slice(1));try{if(x&&x.ml){const L=cafLog(today()),e=L[L.length-1];if(e&&!e.ml){e.ml=x.ml;save();render();if(FS)fsr()}}}catch(_){}});}
 const cafWat=d=>WAT().cafw===false?0:cafLog(d||today()).reduce((a,x)=>a+(+x.ml||0),0);
-{const _w=watOn;watOn=d=>_w(d)+cafWat(d)}
+/* (coffee and tea counting towards water is in watOn itself now, 2.0 Phase 7) */
 /* a page wrapper, now part of src/views/pages.js (2.0 Phase 7) */
 window.addEventListener('click',e=>{const el=e.target.closest('[data-a=cafw]');if(!el)return;e.stopImmediatePropagation();const w=WAT();w.cafw=w.cafw===false?true:false;save();render();if(FS)fsr()},true);
 

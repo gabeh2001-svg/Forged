@@ -33,7 +33,7 @@ const RM2=()=>{try{return MRM()}catch(_){return matchMedia('(prefers-reduced-mot
 /* ---------- 2. shopping done: no tip line; spend if known, otherwise a plain line ---------- */
 /* a wd() layer: now a handler in src/views/widgets.js (2.0 Phase 7) */
 // on the list itself, once everything's got: an opt-in for ways to spend less
-{const _l=fpListTab;fpListTab=function(){let h=_l.apply(this,arguments);try{const st=fpCur(),I=fpItems(st);if(!I.n&&I.got.length)h+=`<div class="card shsave"><h2>Want to spend less next week?</h2><p class="sm" style="margin:0">A few ways to get the same food for less.</p><button class="btn" data-a="shsave">Show me</button></div>`}catch(_){}return h}}
+{hk('fpListTab',function(next){let h=next.apply(this,[...arguments].slice(1));try{const st=fpCur(),I=fpItems(st);if(!I.n&&I.got.length)h+=`<div class="card shsave"><h2>Want to spend less next week?</h2><p class="sm" style="margin:0">A few ways to get the same food for less.</p><button class="btn" data-a="shsave">Show me</button></div>`}catch(_){}return h});}
 window.addEventListener('click',e=>{const el=e.target.closest('[data-a=shsave]');if(!el)return;e.stopImmediatePropagation();e.preventDefault();
  sheet(`<h2>Spend less, eat the same</h2><div class="svl">${SAVE.map(t=>`<div>${esc(t)}</div>`).join('')}</div><button class="btn big on" data-a="shx" style="margin-top:8px">Done</button>`)},true);
 
@@ -47,7 +47,7 @@ let HROWH=0;{RMW.push(function(next){const r=next();try{const R=$('#app>.hdr>.ro
 
 /* ---------- 4. no pop-ups for things you can see happen; a landing instead ---------- */
 let QUIET=0;
-{const _t=toast;toast=function(){if(QUIET)return;return _t.apply(this,arguments)}}
+{hk('toast',function(next){if(QUIET)return;return next.apply(this,[...arguments].slice(1))});}
 const quiet=f=>function(){QUIET++;try{return f.apply(this,arguments)}finally{QUIET--}};
 let LAND=null;
 function fpLand(){const L=LAND;LAND=null;if(!L||RM2())return;requestAnimationFrame(()=>{try{let el=null;
@@ -58,14 +58,14 @@ function fpLand(){const L=LAND;LAND=null;if(!L||RM2())return;requestAnimationFra
 {const _p=fpPut;fpPut=quiet(function(d,id){const r=_p.apply(this,arguments);const L=fpOf(d);LAND={d,e:L[L.length-1]};FPH=null;return r})}
 {const _m=fpMove;fpMove=quiet(function(d,i,nd){const e=fpOf(d)[i];const r=_m.apply(this,arguments);LAND={d:nd,e};return r})}
 {const _l=fpLater;fpLater=quiet(function(d,i){const e=fpOf(d)[i];const r=_l.apply(this,arguments);let nd=d;for(const k of Object.keys(FP().d))if(fpOf(k).includes(e))nd=k;LAND={d:nd,e};return r})}
-{const _f=fsr;fsr=function(){const r=_f.apply(this,arguments);if(LAND)fpLand();return r}}
+{hk('fsr',function(next){const r=next.apply(this,[...arguments].slice(1));if(LAND)fpLand();return r});}
 {RMW.push(function(next){const r=next();if(LAND&&FS!=='food')fpLand();return r});}
 // widget Later: the next meal slides in rather than a message
 window.addEventListener('click',e=>{const el=e.target.closest('#app .wd[data-id=food] [data-a=fplater]');if(!el||RM2())return;setTimeout(()=>{const n=$('#app .wd[data-id=food] .fpnx');n&&n.animate([{opacity:0,transform:'translateX(16px)'},{opacity:1,transform:'none'}],{duration:280,easing:'cubic-bezier(.2,.8,.2,1)'})},0)});
 
 /* ---------- 5. drag a recipe from the tray, or tap it then a day (lets go after one drop) ---------- */
-{const _p=fpPlanTab;fpPlanTab=function(){let h=_p.apply(this,arguments);
- return h.replace(/data-a="fphold"/g,'data-a="fphold2"').replace('Tap a recipe, then a day, or drag it onto a day. Hold a planned meal to drag it to another day.','Drag a recipe onto a day, or tap it and then a day. Hold a planned meal to move it.').replace('Now tap a day to drop it in. Tap the recipe again to let go.','Now tap a day to drop it in.')}}
+{hk('fpPlanTab',function(next){let h=next.apply(this,[...arguments].slice(1));
+ return h.replace(/data-a="fphold"/g,'data-a="fphold2"').replace('Tap a recipe, then a day, or drag it onto a day. Hold a planned meal to drag it to another day.','Drag a recipe onto a day, or tap it and then a day. Hold a planned meal to move it.').replace('Now tap a day to drop it in. Tap the recipe again to let go.','Now tap a day to drop it in.')});}
 {let D=null,tm=null;
  const over=(x,y)=>{const t=document.elementFromPoint(x,y);return t&&t.closest('#fs .fpd[data-fpd]')};
  const start=()=>{if(!D||D.on)return;D.on=true;D.b.classList.add('lift');const g=document.createElement('div');g.className='fpghost v109';g.textContent=D.b.childNodes[0].textContent;document.body.appendChild(g);D.g=g;g.style.left=D.x+'px';g.style.top=D.y+'px';try{navigator.vibrate&&navigator.vibrate(10)}catch(_){}};

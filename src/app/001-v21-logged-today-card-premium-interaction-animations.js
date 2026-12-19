@@ -44,12 +44,13 @@ function fxBase(root,pre,same){if(!root||FXRM.matches)return;const post=fxSnap(r
   root.querySelectorAll('.ring2').forEach((r,i)=>{const c=r.querySelectorAll('circle')[1],p=pre.rings.get(i);if(!c||!p)return;const n=c.getAttribute('stroke-dasharray');if(n===p)return;const a=parseFloat(p),b=parseFloat(n),rest=n.split(' ')[1],t0=performance.now();(function st(t){const k=Math.min(1,(t-t0)/800),e=1-Math.pow(1-k,3);c.setAttribute('stroke-dasharray',(a+(b-a)*e).toFixed(1)+' '+rest);if(k<1)requestAnimationFrame(st)})(t0)})}
  else if(post.m.size){[...root.children].forEach(c=>{if(c.classList.contains('nav')||getComputedStyle(c).position==='fixed')return;c.animate([{opacity:0},{opacity:1}],{duration:220,easing:'ease-out'})})}}
 function fxFloat(h,t,d){const f=document.createElement('div');f.className='fx-float';f.textContent=t;h.style.position='relative';f.style.left='50%';f.style.bottom='100%';f.style.animationDelay=(d||0)+'ms';f.style.opacity=0;h.appendChild(f);setTimeout(()=>f.remove(),1700+(d||0))}
-function fxBurst(el,x,y){if(FXRM.matches)return;if(el&&el.isConnected){const r=el.getBoundingClientRect();if(r.width){x=r.left+r.width/2;y=r.top+r.height/2}}if(x==null)return;const b=document.createElement('div');b.className='fx-burst';b.style.left=x+'px';b.style.top=y+'px';
+function fxBurst(){return hrun('fxBurst',fxBurst_0,this,arguments)}
+function fxBurst_0(el,x,y){if(FXRM.matches)return;if(el&&el.isConnected){const r=el.getBoundingClientRect();if(r.width){x=r.left+r.width/2;y=r.top+r.height/2}}if(x==null)return;const b=document.createElement('div');b.className='fx-burst';b.style.left=x+'px';b.style.top=y+'px';
  b.innerHTML='<div class="ck"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M4 9.5l3.2 3.2L14 6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>'+Array.from({length:8},(_,k)=>`<i style="--r:${k*45+22}deg"></i>`).join('');document.body.appendChild(b);setTimeout(()=>b.remove(),1000);navigator.vibrate&&navigator.vibrate(10)}
 /* wrap renderers so every change is animated */
 {RMW.push(function(next){const a=$('#app'),c=fxCtx(),same=c===FXCTX,pre=same?fxSnap(a):null;next();FXCTX=c;try{fxApply(a,pre,same)}catch(_){}});}
 {SMW.push(function(next,h){const o=$('#sheet'),pre=o&&h?fxSnap(o):null;next(h);if(pre)try{fxApply($('#sheet'),pre,true)}catch(_){}});}
-if(typeof awr==='function'){const _w=awr;awr=function(){const o=$('#aw'),pre=o?fxSnap(o):null;_w.apply(this,arguments);if(pre)try{fxApply($('#aw'),pre,true)}catch(_){}}}
+if(typeof awr==='function'){hk('awr',function(next){const __args=[...arguments].slice(1);const o=$('#aw'),pre=o?fxSnap(o):null;next.apply(this,__args);if(pre)try{fxApply($('#aw'),pre,true)}catch(_){}});}
 /* moments: a tick burst where you tapped whenever something is added or recorded */
 const FXADD=/^(addm|smyes|usem|adde|addx2?|addw|savt|gsave|grec|gyes2|awsave|egsave|estuse|conf2?|lxadd|reqsave|fin|edone|nyes)$/;
 let FXTAP=null;
@@ -58,5 +59,5 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!
  /* deletes slide out first, then the list closes the gap */
  if(/^del[a-z]$/.test(a)&&!el._fxgo&&!FXRM.matches){const row=el.closest('.sr');if(row){e.stopImmediatePropagation();e.preventDefault();row.style.height=row.offsetHeight+'px';row.classList.add('fx-out');setTimeout(()=>{el._fxgo=1;el.click();el._fxgo=0},240);return}}
  if(FXADD.test(a)){const r=el.getBoundingClientRect();FXTAP={x:r.left+r.width/2,y:r.top+r.height/2,t:Date.now()};setTimeout(()=>{if(!FXTAP)return;const err=document.querySelector('#app .err:not([hidden]),#sheet .err:not([hidden])');if(err&&err.textContent.trim())return;fxBurst(el.isConnected?el:null,FXTAP.x,FXTAP.y);FXTAP=null},30)}},true);
-{const _c=completeSet;completeSet=function(){const r=_c.apply(this,arguments);try{navigator.vibrate&&navigator.vibrate(10)}catch(_){}return r}}
+{hk('completeSet',function(next){const r=next.apply(this,[...arguments].slice(1));try{navigator.vibrate&&navigator.vibrate(10)}catch(_){}return r});}
 

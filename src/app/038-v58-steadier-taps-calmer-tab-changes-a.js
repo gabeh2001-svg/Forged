@@ -31,7 +31,7 @@ body.hcompact .grid{gap:10px}body.hcompact .grid .wd{padding:12px;border-radius:
 
 
 // totals are kept to one decimal place, so they never show as 45.9000001
-{const _a=addTot;addTot=function(x,s){_a.apply(this,arguments);const m=(S.macros||{})[today()];if(m)SZ.forEach(k=>{if(m[k]!=null)m[k]=Math.round(+m[k]*10)/10})}}
+{hk('addTot',function(next,x,s){next.apply(this,[...arguments].slice(1));const m=(S.macros||{})[today()];if(m)SZ.forEach(k=>{if(m[k]!=null)m[k]=Math.round(+m[k]*10)/10})});}
 try{Object.values(S.macros||{}).forEach(m=>SZ.forEach(k=>{if(m&&m[k]!=null&&String(m[k]).length>6)m[k]=Math.round(+m[k]*10)/10}))}catch(_){}
 
 /* ---------- 2. tab changes: a short slide in the direction you're going, never a blank screen ---------- */
@@ -61,22 +61,22 @@ function bglPaint(){const LS=S.lights&&S.lights.length?S.lights:defLights();let 
  o.innerHTML=LS.map((l,i)=>{const rx=l.r/100*W,ry=l.r*.7/100*H,cx=l.x/100*W,cy=l.y/100*H,a=Math.min(W,H)*.06,ph=i*7.3;
   const v=(k,m)=>`${(Math.sin(ph+k)*a*m).toFixed(0)}px`;
   return`<i style="left:${(cx-rx).toFixed(0)}px;top:${(cy-ry).toFixed(0)}px;width:${(rx*2).toFixed(0)}px;height:${(ry*2).toFixed(0)}px;background:radial-gradient(closest-side,color-mix(in srgb,${lcol(l.c)} ${l.a}%,transparent),transparent 62%);--d:${(28+i*9)}s;--dl:-${(i*11)}s;--dx1:${v(1,1)};--dy1:${v(2,.8)};--dx2:${v(3,-1)};--dy2:${v(4,.9)};--dx3:${v(5,.7)};--dy3:${v(6,-.8)}"></i>`}).join('')}
-{const _al=applyLights;applyLights=function(){_al.apply(this,arguments);try{const R=document.documentElement.style;R.setProperty('--g1',lcol('p'));R.setProperty('--g2',lcol('s'));document.documentElement.style.background=S.tone||'#080b13';document.body.style.background='transparent';document.body.style.backgroundAttachment='';bglPaint()}catch(_){}return true}}
+{hk('applyLights',function(next){next.apply(this,[...arguments].slice(1));try{const R=document.documentElement.style;R.setProperty('--g1',lcol('p'));R.setProperty('--g2',lcol('s'));document.documentElement.style.background=S.tone||'#080b13';document.body.style.background='transparent';document.body.style.backgroundAttachment='';bglPaint()}catch(_){}return true});}
 addEventListener('resize',()=>{try{bglPaint()}catch(_){}});setInterval(()=>{try{bglPaint()}catch(_){}},10*60e3);
 document.addEventListener('visibilitychange',()=>{const o=$('#bgl');if(o)o.style.animationPlayState=document.hidden?'paused':'';if(!document.hidden)try{bglPaint()}catch(_){}});
 const homeSp=()=>document.body.classList.toggle('hcompact',S.hsp==='compact');
 {RMW.push(function(next){next();try{homeSp()}catch(_){}});}
 // the Customise look bar gains a Looks tab first, and Background moves into "More" with Home spacing
-{const _r2=lx2r;lx2r=function(){if(!LX2.tab||LX2.tab==='col'&&!LX2.seen){LX2.tab='look';LX2.seen=1}
- if(LX2.tab!=='look'&&LX2.tab!=='more'){_r2.apply(this,arguments);const o=$('#lx2');if(!o)return;
+{hk('lx2r',function(next){if(!LX2.tab||LX2.tab==='col'&&!LX2.seen){LX2.tab='look';LX2.seen=1}
+ if(LX2.tab!=='look'&&LX2.tab!=='more'){next.apply(this,[...arguments].slice(1));const o=$('#lx2');if(!o)return;
   const tabs=o.querySelector('.tabs');if(tabs)tabs.innerHTML=lxTabs();
   if(LX2.tab==='lit'){const b=o.querySelector('.lxb>div');if(b)b.insertAdjacentHTML('beforeend',`<div class="tgrow"><span>Drift slowly<small>The lights move very gently, like daylight</small></span><button class="tg ${S.lxdrift!==false?'on':''}" data-a="lxdrift" role="switch" aria-checked="${S.lxdrift!==false}" aria-label="Drift slowly"></button></div><div class="tgrow"><span>Softer at night<small>Dims a little in the evening and overnight</small></span><button class="tg ${S.lxnight!==false?'on':''}" data-a="lxnight" role="switch" aria-checked="${S.lxnight!==false}" aria-label="Softer at night"></button></div>`)}
   return}
- let o=$('#lx2');if(!o){_r2.apply(this,arguments);o=$('#lx2')}const cur=lookOn();let body='';
+ let o=$('#lx2');if(!o){next.apply(this,[...arguments].slice(1));o=$('#lx2')}const cur=lookOn();let body='';
  if(LX2.tab==='look')body=`<p class="lab">Looks made for Swell. Tap one to try it.</p><div class="rowx">${LOOKS.map(L=>`<button class="look ${cur&&cur[0]===L[0]?'on':''}" data-a="lxlook" data-i="${L[0]}"><i style="${lookPv(L)}"></i>${esc(L[1])}</button>`).join('')}</div>`;
  else body=`<p class="lab">Background</p><div class="rowx">${TONES.map(t=>`<button class="ch ${(S.tone||'#080b13')===t[1]?'on':''}" data-a="lx2tone" data-i="${t[1]}"><span class="dot" style="background:${t[1]}"></span>${t[0]}</button>`).join('')}</div>
   <p class="lab">Home spacing</p><div class="rowx">${[['comfy','Comfortable'],['compact','Compact']].map(([k,n])=>`<button class="ch ${(S.hsp||'comfy')===k?'on':''}" data-a="lxsp" data-i="${k}" style="padding-left:14px">${n}</button>`).join('')}</div>`;
- const keepMin=o.classList.contains('min');o.innerHTML=`<div class="lxh"><div class="tabs" role="tablist">${lxTabs()}</div><button class="mini" data-a="lx2exp"><i style="background:linear-gradient(135deg,${lcol('p')},${lcol('s')})"></i><span>Customise look<small>Scroll to preview. Tap here to keep editing.</small></span></button><button class="dn" data-a="lx2done">Done</button></div><div class="lxb"><div>${body}</div></div>`;if(keepMin)o.classList.add('min');applyBg()}}
+ const keepMin=o.classList.contains('min');o.innerHTML=`<div class="lxh"><div class="tabs" role="tablist">${lxTabs()}</div><button class="mini" data-a="lx2exp"><i style="background:linear-gradient(135deg,${lcol('p')},${lcol('s')})"></i><span>Customise look<small>Scroll to preview. Tap here to keep editing.</small></span></button><button class="dn" data-a="lx2done">Done</button></div><div class="lxb"><div>${body}</div></div>`;if(keepMin)o.classList.add('min');applyBg()});}
 function lxTabs(){return[['look','Looks'],['col','Colours'],['lit','Lights'],['more','More']].map(x=>`<button role="tab" aria-selected="${LX2.tab===x[0]}" class="${LX2.tab===x[0]?'on':''}" data-a="lx2tab" data-i="${x[0]}">${x[1]}</button>`).join('')}
 window.addEventListener('click',e=>{const el=e.target.closest('[data-a=lxlook],[data-a=lxsp],[data-a=lxdrift],[data-a=lxnight]');if(!el)return;e.stopImmediatePropagation();e.preventDefault();const a=el.dataset.a;
  if(a==='lxlook'){const L=LOOKS.find(x=>x[0]===el.dataset.i);if(!L)return;S.p=L[2];S.s=L[3];S.tone=L[4];S.lxl=L[5];S.lxs=L[6];S.lxm=0;LX2.cust=false;lx2Lights();try{navigator.vibrate&&navigator.vibrate(6)}catch(_){}}

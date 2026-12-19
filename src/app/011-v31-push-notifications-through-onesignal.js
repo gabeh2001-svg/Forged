@@ -3,9 +3,10 @@ const OS_APP='77fd5321-a090-4c4e-93c4-2568f5524442',OS_ON=location.hostname==='e
 window.OneSignalDeferred=window.OneSignalDeferred||[];
 function osWho(OS){if(!S.user)return;S.uid=S.uid||('u'+Date.now().toString(36)+Math.random().toString(36).slice(2,8));save();try{OS.login(S.uid);OS.User.addTags({name:S.full||S.user})}catch(_){}}
 if(OS_ON)OneSignalDeferred.push(async OS=>{try{await OS.init({appId:OS_APP,serviceWorkerPath:'sw.js',serviceWorkerParam:{scope:'/'},autoResubscribe:true,notifyButton:{enable:false},welcomeNotification:{title:'You’re all set',message:'Swell will only send the reminders you choose. Change them any time in Settings.'}});osWho(OS);OS.Notifications.addEventListener('permissionChange',()=>{if($('#sheet .setl'))settingsSheet()})}catch(_){}});
-{const _li=login;login=function(){const r=_li.apply(this,arguments);if(OS_ON)OneSignalDeferred.push(OS=>osWho(OS));return r}}
+{hk('login',function(next){const r=next.apply(this,[...arguments].slice(1));if(OS_ON)OneSignalDeferred.push(OS=>osWho(OS));return r});}
 function pushState(){if(!('Notification' in window))return isStandalone()?'none':'home';const p=Notification.permission;return p==='granted'?'on':p==='denied'?'blocked':'off'}
-function pushAsk(){const st=pushState();
+function pushAsk(){return hrun('pushAsk',pushAsk_0,this,arguments)}
+function pushAsk_0(){const st=pushState();
  if(st==='home'){toast('Add Swell to your Home Screen first, then open it from there to turn on notifications.');return}
  if(st==='none'){toast('This phone or browser doesn’t support notifications. iPhones need iOS 16.4 or later.');return}
  if(st==='blocked'){toast(/iPhone|iPad/.test(navigator.userAgent)?'Notifications are switched off for Swell. Turn them on in your iPhone’s Settings, then Notifications, then Swell.':'Notifications are blocked. Allow them for Swell in your browser or phone settings.');return}

@@ -17,5 +17,5 @@ function glRefresh(){const sig=JSON.stringify([S.lights,S.p,S.s,S.gi]);if(sig===
 /* glTick: an older version, replaced outright later (removed in 2.0 Phase 7) */
 /* glStop: an older version, replaced outright later (removed in 2.0 Phase 7) */
 {RMW.push(function(next){next();try{glRefresh()}catch(_){}});}
-if(typeof applyLights==='function'){const _al=applyLights;applyLights=function(){const r=_al.apply(this,arguments);try{glRefresh()}catch(_){}return r}}
+if(typeof applyLights==='function'){hk('applyLights',function(next){const r=next.apply(this,[...arguments].slice(1));try{glRefresh()}catch(_){}return r});}
 try{glRefresh()}catch(_){}

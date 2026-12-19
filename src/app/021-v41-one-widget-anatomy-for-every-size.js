@@ -43,16 +43,16 @@ function smallW(l){const id=l.id;
  return null}
 /* a wd() layer: now a handler in src/views/widgets.js (2.0 Phase 7) */
 /* keep the page behind still while a guided workout is open, so nothing peeks round the edges */
-{const _w0=awr;awr=function(){_w0.apply(this,arguments);const on=!!$('#aw'),h=document.documentElement;if(on)h.classList.add('lock');else if(!$('#sheet,#tour,#wn,#req,#lx2'))h.classList.remove('lock')}}
+{hk('awr',function(next){const __args=[...arguments].slice(1);next.apply(this,__args);const on=!!$('#aw'),h=document.documentElement;if(on)h.classList.add('lock');else if(!$('#sheet,#tour,#wn,#req,#lx2'))h.classList.remove('lock')});}
 /* guided workout: the old screen eases out, the new one eases in. No sliding, no morphing, no glows */
 AWPT=1e15;
 /* a fxApply layer, folded into src/views/motion.js (2.0 Phase 7) */
-{const _w=awr;let busy=false,again=false;
+{let busy=false,again=false;
  const key=()=>AW?AW.e+'|'+AW.s+'|'+AW.ph:'';
  const enter=o=>{if(!o||MRM())return;[...o.children].filter(c=>getComputedStyle(c).position!=='fixed'&&getComputedStyle(c).position!=='absolute'&&!c.classList.contains('pulse')).forEach((c,i)=>{c.getAnimations().forEach(x=>{if(!(x instanceof CSSAnimation))x.cancel()});c.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:320,delay:60+i*24,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'})})};
- awr=function(){const o=$('#aw'),k=key(),args=arguments,self=this;
+ hk('awr',function(next){const __args=[...arguments].slice(1);const o=$('#aw'),k=key(),args=__args,self=this;
   if(busy){again=true;return}
-  if(!o||!AW||!o.dataset.k||o.dataset.k===k||MRM()){_w.apply(self,args);const n=$('#aw');if(n){const fresh=!o;n.dataset.k=key();if(fresh)enter(n)}return}
+  if(!o||!AW||!o.dataset.k||o.dataset.k===k||MRM()){next.apply(self,args);const n=$('#aw');if(n){const fresh=!o;n.dataset.k=key();if(fresh)enter(n)}return}
   // v62: crossfade instead of fade-out, redraw, fade-in. A copy of the old step fades away on top while the new one is already
   // in place, so there is never an empty frame (the jitter when swapping a taken machine).
   const flow=c=>{const p=getComputedStyle(c).position;return p!=='fixed'&&p!=='absolute'};
@@ -60,5 +60,5 @@ AWPT=1e15;
   Object.assign(gh.style,{position:'fixed',inset:'0',zIndex:71,pointerEvents:'none'});
   [...o.children].filter(flow).forEach(c=>{const r=c.getBoundingClientRect(),k=c.cloneNode(true);k.removeAttribute('id');k.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));
    Object.assign(k.style,{position:'fixed',left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',margin:'0',boxSizing:'border-box',animation:'none'});gh.appendChild(k)});
-  document.body.appendChild(gh);_w.apply(self,args);const n=$('#aw');if(n){n.dataset.k=key();enter(n)}
-  gh.animate([{opacity:1},{opacity:0}],{duration:160,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'}).onfinish=()=>gh.remove();setTimeout(()=>gh.remove(),400)}}
+  document.body.appendChild(gh);next.apply(self,args);const n=$('#aw');if(n){n.dataset.k=key();enter(n)}
+  gh.animate([{opacity:1},{opacity:0}],{duration:160,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'}).onfinish=()=>gh.remove();setTimeout(()=>gh.remove(),400)});}

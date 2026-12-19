@@ -30,11 +30,11 @@ function watchList(d){return SWL.nutrition.watch({meals:(S.meals||{})[d]||[],day
 const SWRE=SWL.nutrition.SWRE;
 function sweetToday(d){return{n:SWL.nutrition.sweetCount({meals:(S.meals||{})[d]||[],drk:(S.drk||{})[d]||[],cafl:(S.cafl||{})[d]||[]})}}
 // scanned products: additives tell us about sweeteners; trivial drinks are remembered for this even though they stay out of the food log
-{const _bp=bcProd;bcProd=function(j){const p=_bp.apply(this,arguments),P=j.product||{},n=P.nutriments||{},ad=(P.additives_tags||[]).join(' '),nm=`${P.product_name||''} ${P.product_name_en||''}`;
- p.sw=/en:e9(5\d|6[0-9])\b/.test(ad)||SWRE.test(nm)?1:0;const v=x=>x==null||x===''||isNaN(+x)?null:+x;p.sf100=v(n['saturated-fat_100g']);return p}}
-{const _h=bpHook;bpHook=function(v,nm,t){const p=BPD&&BPD.p,g=+(BPD&&BPD.g)||0,L0=((S.meals||{})[t]||[]).length,C0=((S.cafl||{})[t]||[]).length;const r=_h.apply(this,arguments);try{const L=(S.meals||{})[t]||[];
+{hk('bcProd',function(next,j){const p=next.apply(this,[...arguments].slice(1)),P=j.product||{},n=P.nutriments||{},ad=(P.additives_tags||[]).join(' '),nm=`${P.product_name||''} ${P.product_name_en||''}`;
+ p.sw=/en:e9(5\d|6[0-9])\b/.test(ad)||SWRE.test(nm)?1:0;const v=x=>x==null||x===''||isNaN(+x)?null:+x;p.sf100=v(n['saturated-fat_100g']);return p});}
+{hk('bpHook',function(next,v,nm,t){const p=BPD&&BPD.p,g=+(BPD&&BPD.g)||0,L0=((S.meals||{})[t]||[]).length,C0=((S.cafl||{})[t]||[]).length;const r=next.apply(this,[...arguments].slice(1));try{const L=(S.meals||{})[t]||[];
  if(L.length===L0+1){const x=L[L.length-1];if(p&&p.sw)x.sw=1;if(p&&p.sf100!=null&&g)x.sf=Math.round(p.sf100*g/10)/10}
- else if(p&&p.drink){S.drk=S.drk||{};(S.drk[t]=S.drk[t]||[]).push({n:nm,ml:g,sw:p.sw?1:0});const C=(S.cafl||{})[t]||[];if(C.length===C0+1&&p.sw)C[C.length-1].sw=1}}catch(_){}return r}}
+ else if(p&&p.drink){S.drk=S.drk||{};(S.drk[t]=S.drk[t]||[]).push({n:nm,ml:g,sw:p.sw?1:0});const C=(S.cafl||{})[t]||[];if(C.length===C0+1&&p.sw)C[C.length-1].sw=1}}catch(_){}return r});}
 // saturated fat for described meals, from the food tables
 {window.addEventListener('pointerdown',e=>{const el=e.target.closest('[data-a=dsuse]');if(!el||!DSC||!DSC.items)return;let sf=0,any=false;DSC.items.forEach(x=>{const ri=x.off?x.off.ri:x.c&&x.c[x.pick];const r=ri!=null&&FE.rows[ri];if(r&&r[8]>=0){sf+=r[8]*x.g/100;any=true}});if(MX)MX.sf=any?Math.round(sf*10)/10:null},true)}
 window.addEventListener('click',e=>{const el=e.target.closest('[data-a=addm]');if(!el||!MX||MX.sf==null)return;const before=((S.meals||{})[today()]||[]).length,sf=MX.sf,k=MX.k;setTimeout(()=>{const L=(S.meals||{})[today()]||[];if(L.length!==before+1)return;const x=L[L.length-1];if(x.sf==null)x.sf=Math.round(sf*(k>0?(+x.k||0)/k:1)*10)/10;save()},0)},true);

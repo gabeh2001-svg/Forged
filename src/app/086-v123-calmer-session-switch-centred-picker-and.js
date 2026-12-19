@@ -35,10 +35,10 @@ function selWrap(){document.querySelectorAll('.wkst>label>select:not([data-sw])'
 /* ---------- 3. wording that matches the phone ---------- */
 const DEV=(()=>{const u=navigator.userAgent||'',ios=/iPhone|iPad|iPod/.test(u)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1,and=/Android/.test(u),sam=/SM-|Samsung/i.test(u);return{ios,and,sam,health:ios?'the Health app':sam?'Samsung Health':and?'Google Fit or Health Connect':'your phone’s health or fitness app'}})();
 const devCopy=s=>String(s).replace(/your phone’s Health app shows this/g,`${DEV.health} shows this`).replace(/your phone's Health app/g,DEV.health);
-{const _s=obStep;obStep=function(){return devCopy(_s.apply(this,arguments))}}
-{const _e=estForm;estForm=function(){return devCopy(_e.apply(this,arguments))}}
+{hk('obStep',function(next){return devCopy(next.apply(this,[...arguments].slice(1)))});}
+{hk('estForm',function(next){return devCopy(next.apply(this,[...arguments].slice(1)))});}
 // saving the report: say how on this phone
-{const _o=rpOpen;rpOpen=function(){_o.apply(this,arguments);try{const b=$('#rpt .rpbar b');if(b&&!b.dataset.dv){b.dataset.dv=1;b.title=DEV.ios?'Save as PDF opens the print sheet: tap the share button there to save or send the PDF.':DEV.and?'Save as PDF opens Print: choose “Save as PDF” as the printer.':''}}catch(_){}}}
+{hk('rpOpen',function(next){next.apply(this,[...arguments].slice(1));try{const b=$('#rpt .rpbar b');if(b&&!b.dataset.dv){b.dataset.dv=1;b.title=DEV.ios?'Save as PDF opens the print sheet: tap the share button there to save or send the PDF.':DEV.and?'Save as PDF opens Print: choose “Save as PDF” as the printer.':''}}catch(_){}});}
 window.addEventListener('click',e=>{if(!e.target.closest('[data-a=rppdf]'))return;if(DEV.ios)toast('In the print sheet, tap Share to save or send the PDF.');else if(DEV.and)toast('Choose “Save as PDF” as the printer.')},true);
 
 

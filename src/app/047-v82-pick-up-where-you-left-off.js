@@ -20,7 +20,7 @@ function resSave(){try{const o=$('#fs'),snap={t:Date.now(),d:realToday(),tab,fs:
 document.addEventListener('visibilitychange',()=>{if(document.hidden)resSave()});addEventListener('pagehide',resSave);
 const RES=(()=>{try{const s=STORE.getJSON(RES_KEY);if(s&&Date.now()-s.t<RES_MAX&&s.d===realToday())return s}catch(_){}return null})();
 // a quick relaunch skips the intro
-{const _s=splash;splash=function(){if(RES&&performance.now()<8000)return;return _s.apply(this,arguments)}}
+{hk('splash',function(next){if(RES&&performance.now()<8000)return;return next.apply(this,[...arguments].slice(1))});}
 if(RES&&S.user&&S.setup&&S.setup.done){try{
  document.querySelectorAll('#splash').forEach(e=>e.remove());document.body.classList.remove('spon');
  if(['home','diet','plan','timer'].includes(RES.tab))tab=RES.tab;

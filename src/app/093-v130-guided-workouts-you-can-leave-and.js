@@ -42,24 +42,24 @@
 // (the start sheet and tour wording now say this in the base; Solo removed in 2.0 Phase 7)
 
 /* ---------- 2. holds per set ---------- */
-{const _x=xTargetBox;xTargetBox=function(){let h=_x.apply(this,arguments);try{if((X.t||'')==='Time Under Tension'){h=h.replace('How long is each set?','How long is each hold?');
-  h=h.replace(/<\/div>$/,`<div class="xcalc" style="margin-top:8px"><label>Holds each set<input type="number" inputmode="numeric" data-b="X.hn" value="${esc(X.hn||'')}" placeholder="1"></label><label>Rest between holds (s)<input type="number" inputmode="numeric" data-b="X.hr" value="${esc(X.hr??'')}" placeholder="10"></label></div><small>For reps with a hold, like 8 holds of 5 seconds, set holds to 8.</small></div>`)}}catch(_){}return h}}
+{hk('xTargetBox',function(next){let h=next.apply(this,[...arguments].slice(1));try{if((X.t||'')==='Time Under Tension'){h=h.replace('How long is each set?','How long is each hold?');
+  h=h.replace(/<\/div>$/,`<div class="xcalc" style="margin-top:8px"><label>Holds each set<input type="number" inputmode="numeric" data-b="X.hn" value="${esc(X.hn||'')}" placeholder="1"></label><label>Rest between holds (s)<input type="number" inputmode="numeric" data-b="X.hr" value="${esc(X.hr??'')}" placeholder="10"></label></div><small>For reps with a hold, like 8 holds of 5 seconds, set holds to 8.</small></div>`)}}catch(_){}return h});}
 window.addEventListener('click',e=>{if(!e.target.closest('[data-a=addx2]')||typeof X==='undefined'||!X||!D)return;const ei=X.ei,n=D.days[D.sel].ex.length,t=X.t,hn=Math.round(+X.hn||0),hr=X.hr===''||X.hr==null?null:Math.max(0,+X.hr||0);
  setTimeout(()=>{try{const L=D.days[D.sel].ex,ex=ei!=null?L[ei]:L.length>n?L[L.length-1]:null;if(!ex||t!=='Time Under Tension')return;if(hn>1)ex.hn=Math.min(50,hn);else delete ex.hn;if(hr!=null)ex.hr=hr;else delete ex.hr}catch(_){}},0)},true);
 const holdsOf=x=>x&&x.t==='Time Under Tension'?Math.max(1,Math.min(50,+x.hn||1)):1;
-{const _c=completeSet;completeSet=function(now){try{const x=AW&&AW.d.ex[AW.e];if(x&&AW.ph==='tut'&&holdsOf(x)>1){const hi=AW.hi||1;if(hi<holdsOf(x)){AW.hi=hi+1;const t0=now||performance.now(),hr=(x.hr==null?10:Math.max(0,+x.hr))*1000;
-   if(hr>0){AW.ph='hrest';AW.left=hr;AW.end=t0+hr;AW.run=true}else{AW.ph='tut';AW.left=(+x.v||30)*1000;AW.end=t0+AW.left;AW.run=true}return}AW.hi=1}}catch(_){}return _c.apply(this,arguments)}}
+{hk('completeSet',function(next,now){try{const x=AW&&AW.d.ex[AW.e];if(x&&AW.ph==='tut'&&holdsOf(x)>1){const hi=AW.hi||1;if(hi<holdsOf(x)){AW.hi=hi+1;const t0=now||performance.now(),hr=(x.hr==null?10:Math.max(0,+x.hr))*1000;
+   if(hr>0){AW.ph='hrest';AW.left=hr;AW.end=t0+hr;AW.run=true}else{AW.ph='tut';AW.left=(+x.v||30)*1000;AW.end=t0+AW.left;AW.run=true}return}AW.hi=1}}catch(_){}return next.apply(this,[...arguments].slice(1))});}
 (function hl(){try{if(AW&&AW.ph==='hrest'){const b=$('#awht');if(b)b.textContent=fmt(awLeft());if(AW.run&&awLeft()<=0){try{navigator.vibrate&&navigator.vibrate([80,60,80])}catch(_){}const x=AW.d.ex[AW.e];AW.ph='tut';AW.left=(+x.v||30)*1000;AW.end=performance.now()+AW.left;AW.run=true;awr()}}}catch(_){}requestAnimationFrame(hl)})();
 window.addEventListener('click',e=>{const el=e.target.closest('#aw [data-a=awhs]');if(!el||!AW)return;e.stopImmediatePropagation();e.preventDefault();const x=AW.d.ex[AW.e];AW.ph='tut';AW.left=(+x.v||30)*1000;AW.end=performance.now()+AW.left;AW.run=true;awr()},true);
 
 /* ---------- 3. setup that fits the exercise ---------- */
-{const _s=setup2;setup2=function(e){let r=_s.apply(this,arguments);try{const M='Find a clear space and grab a mat if you use one';if(r.includes(M)){const n=String(e.n||'').toLowerCase();let t='Find a clear space';
+{hk('setup2',function(next,e){let r=next.apply(this,[...arguments].slice(1));try{const M='Find a clear space and grab a mat if you use one';if(r.includes(M)){const n=String(e.n||'').toLowerCase();let t='Find a clear space';
   if(/bench dips?|chair dips?/.test(n))t='Find a bench or a sturdy chair';else if(/\bdips?\b/.test(n))t='Find the dip bars';
   else if(/pull.?ups?|chin.?ups?|muscle.?ups?|dead ?hangs?|\bhangs?\b|toes.?to.?bar|hanging/.test(n))t='Find a pull-up bar';
   else if(/step.?ups?|box jumps?|box squats?/.test(n))t='Find a sturdy box or step';
   else if(/inverted rows?|ring rows?|\brings?\b/.test(n))t='Find a low bar or rings';
   else if(/plank|push.?ups?|press.?ups?|crunch|sit.?ups?|glute bridge|hip thrust|bird.?dog|dead.?bug|superman|hollow|v.?ups?|flutter|russian twist|leg raise|side plank|stretch|yoga|clamshell|fire hydrant/.test(n))t=M;
-  r=r.replace(M,t)}}catch(_){}return r}}
+  r=r.replace(M,t)}}catch(_){}return r});}
 
 /* ---------- 4. leave, resume and end ---------- */
 let AWH=null;
@@ -72,7 +72,8 @@ function awLog(early){try{const A=AW;if(!A)return;const t=today(),n=(A.d.ex||[])
  if(early){const ck=S.checks[t]=S.checks[t]||[];Object.keys(A.dn||{}).forEach(i=>ck[+i]=true)}save()}catch(_){}}
 function awEndNow(){if(!AW)return;const n=(AW.d.ex||[]).length,dn=awDoneN(AW);awLog(true);AW=null;AWH=null;delete S.awp;save();awr();render();toast(dn?`Workout ended early. ${dn} of ${n} exercise${n===1?'':'s'} logged.`:'Workout ended. Sets you finished are still saved.')}
 // the guided screen: Back keeps the session, End workout asks first
-function awDress(){try{const o=$('#aw');if(!o||!AW)return;
+function awDress(){return hrun('awDress',awDress_0,this,arguments)}
+function awDress_0(){try{const o=$('#aw');if(!o||!AW)return;
   if(AW.ph==='hrest'&&!o.querySelector('#awht')){const e=AW.d.ex[AW.e]||{},hn=holdsOf(e);o.className='rest';const keep=`<button class="btn" data-a="awleave" data-v130="1" aria-label="Leave for now. Resume from Home." style="position:absolute;top:calc(14px + env(safe-area-inset-top,0px));left:16px;margin:0">Back</button><small style="position:absolute;top:calc(22px + env(safe-area-inset-top,0px))">Exercise ${AW.e+1} of ${AW.d.ex.length}</small>`;
    o.innerHTML=keep+`<small>${esc(e.n)}, set ${AW.s} of ${e.s}</small><div class="num" id="awht">${fmt(awLeft())}</div><small>Rest, then hold ${AW.hi} of ${hn}</small><div class="row" style="justify-content:center"><button class="btn on" data-a="awhs">Start hold ${AW.hi} now</button></div>`}
   if(AW.ph==='set'||AW.ph==='tut'){const e=AW.d.ex[AW.e]||{},hn=holdsOf(e);if(hn>1){const hi=AW.hi||1;
@@ -81,7 +82,7 @@ function awDress(){try{const o=$('#aw');if(!o||!AW)return;
   const x=o.querySelector('[data-a=awx]');if(AW.ph!=='done'){if(x&&!x.dataset.v130){x.dataset.v130=1;x.textContent='Back';x.setAttribute('aria-label','Leave for now. Resume from Home.');x.dataset.a='awleave'}
    if(!o.querySelector('[data-a=awend]'))o.insertAdjacentHTML('beforeend','<button class="btn awend" data-a="awend">End workout</button>')}
   const pb=o.querySelector('.prb');if(pb&&!pb.dataset.v130){pb.dataset.v130=1;pb.insertAdjacentHTML('beforeend','<small style="display:block;font-size:11px;font-weight:600;opacity:.7;margin-top:2px">Saved in Achievements</small>')}}catch(_){}}
-{const _r=awr;awr=function(){_r.apply(this,arguments);try{awDress();if(!AW)return;if(AW.ph==='done'&&!AW.logged){AW.logged=1;awLog(false);delete S.awp;save()}else if(AW.ph!=='done')awSnap()}catch(_){}}}
+{hk('awr',function(next){const __args=[...arguments].slice(1);next.apply(this,__args);try{awDress();if(!AW)return;if(AW.ph==='done'&&!AW.logged){AW.logged=1;awLog(false);delete S.awp;save()}else if(AW.ph!=='done')awSnap()}catch(_){}});}
 // the guided screen redraws after its fade, so dress it whenever it changes
 {let mo=null;new MutationObserver(()=>{const o=$('#aw');if(o&&!o.__v130){o.__v130=1;mo=new MutationObserver(()=>awDress());mo.observe(o,{childList:true});awDress()}}).observe(document.body,{childList:true})}
 window.addEventListener('click',e=>{const el=e.target.closest('#aw [data-a=awleave],#aw [data-a=awend],#aw [data-a=awendy],#aw [data-a=awendn],[data-a=awres],[data-a=awhomeend]');if(!el)return;e.stopImmediatePropagation();e.preventDefault();const a=el.dataset.a;
@@ -101,20 +102,20 @@ window.addEventListener('click',e=>{if(e.target.closest('[data-a=awres]'))sheet(
 // Home: a resume card while one is paused
 /* Home is drawn by src/views/home.js (2.0 Phase 3) */
 // the workout card says when today's session ended early
-{const _w=wHero;wHero=function(){let h=_w.apply(this,arguments);try{const t=today(),L=(S.wlog||[]).filter(x=>x.d===t);if(L.length&&L[0].early&&!(S.fd||{})[t]&&!S.awp)h=h.replace(/(<div class="whp">[\s\S]*?)(<\/div><\/div>)$/,`$1<p class="wearly">Ended early: ${L[0].done} of ${L[0].of} exercises done.</p>$2`)}catch(_){}return h}}
+{hk('wHero',function(next){let h=next.apply(this,[...arguments].slice(1));try{const t=today(),L=(S.wlog||[]).filter(x=>x.d===t);if(L.length&&L[0].early&&!(S.fd||{})[t]&&!S.awp)h=h.replace(/(<div class="whp">[\s\S]*?)(<\/div><\/div>)$/,`$1<p class="wearly">Ended early: ${L[0].done} of ${L[0].of} exercises done.</p>$2`)}catch(_){}return h});}
 // a quick relaunch that reopens the workout: put the timers right
 setTimeout(()=>{try{if(AW&&S.awp&&S.awp.d===realToday()){const A=awFromSave();if(A){AW=A;awr()}}}catch(_){}},60);
 
 /* ---------- 5. achievements ---------- */
-{const _p=prCheck;prCheck=function(ex,set){const b=AW&&AW.prt;const r=_p.apply(this,arguments);try{if(AW&&AW.prm&&AW.prt!==b){(S.prl=S.prl||[]).unshift({d:today(),t:AW.prm,k:xKey(ex)});S.prl=S.prl.slice(0,150);save()}}catch(_){}return r}}
-{const _b=boom;boom=function(kind){try{if(kind==='week'||kind==='month'){(S.prl=S.prl||[]).unshift({d:today(),t:kind==='week'?'Won the week':'Won the whole month',k:'_'+kind});save()}}catch(_){}return _b.apply(this,arguments)}}
+{hk('prCheck',function(next,ex,set){const b=AW&&AW.prt;const r=next.apply(this,[...arguments].slice(1));try{if(AW&&AW.prm&&AW.prt!==b){(S.prl=S.prl||[]).unshift({d:today(),t:AW.prm,k:xKey(ex)});S.prl=S.prl.slice(0,150);save()}}catch(_){}return r});}
+{hk('boom',function(next,kind){try{if(kind==='week'||kind==='month'){(S.prl=S.prl||[]).unshift({d:today(),t:kind==='week'?'Won the week':'Won the whole month',k:'_'+kind});save()}}catch(_){}return next.apply(this,[...arguments].slice(1))});}
 NM.ach='Achievements';
 const achName=k=>{for(const p of S.plans||[])for(const d of p.days||[])for(const e of d.ex||[])if(xKey(e)===k)return e.n||e.act;return k.replace(/^\w/,c=>c.toUpperCase())};
 const achDate=d=>new Date(d+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'});
 // the Achievements page is now the Progress view: src/views/progress.js (2.0 Phase 5)
 const ACHIC='<path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>';
 // (Progress is no longer a Settings row: it opens from the Workout page and Home; 2.0 Phase 6)
-{const _k=stkSheet;stkSheet=function(){const r=_k.apply(this,arguments);try{const c=$('#sheet .mwc');if(c&&!c.querySelector('[data-a=achopen]')){const b=c.querySelector('.btn.big');const h=`<button class="btn big" data-a="achopen" style="margin-top:10px">See your progress</button>`;if(b)b.insertAdjacentHTML('beforebegin',h);else c.insertAdjacentHTML('beforeend',h)}}catch(_){}return r}}
+{hk('stkSheet',function(next){const r=next.apply(this,[...arguments].slice(1));try{const c=$('#sheet .mwc');if(c&&!c.querySelector('[data-a=achopen]')){const b=c.querySelector('.btn.big');const h=`<button class="btn big" data-a="achopen" style="margin-top:10px">See your progress</button>`;if(b)b.insertAdjacentHTML('beforebegin',h);else c.insertAdjacentHTML('beforeend',h)}}catch(_){}return r});}
 window.addEventListener('click',e=>{const el=e.target.closest('[data-a=achopen]');if(!el)return;e.stopImmediatePropagation();e.preventDefault();sheet(null);fsOpen('ach')},true);
 
 {const R=RELEASES.find(r=>r.v===APP_VER);if(R)R.items.push(

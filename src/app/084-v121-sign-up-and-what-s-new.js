@@ -24,11 +24,11 @@
 #wn [data-a=wnx].btn{background:var(--ac,#E0643A)!important;color:var(--on-ac,#141412)!important;border:0!important}
 #wn [data-a=wntour].btn{background:rgba(255,255,255,.08)!important;color:#F3F1EC!important}`;document.head.appendChild(st)})();
 // page 1: the welcome, in the same style as the steps after it
-{const _o=onb;onb=function(){const h=_o.apply(this,arguments);if(S.user||!/class="card sgn"/.test(h))return h;
+{hk('onb',function(next){const h=next.apply(this,[...arguments].slice(1));if(S.user||!/class="card sgn"/.test(h))return h;
  if(!S.nat){try{natSet(Object.keys(NAT)[0])}catch(_){}}
  const sug=NS.sug?`<p class="why" style="margin-top:12px"><span>Are you <b style="color:#F3F1EC">${esc(NS.sug)}</b>?</span></p><div class="act"><button class="btn big on" data-a="nyes">Yes, that’s me</button><button class="btn big" data-a="snew">No, I’m new</button></div>`:`${NS.err?`<p class="err">${NS.err}</p>`:''}<div class="act"><button class="btn big on" data-a="sgo">Let’s go</button></div>`;
  return`<div class="obw"><span class="obey">Welcome to Swell</span><h1>Your name</h1><p class="why">${LOCK}<span>No email, no password. Everything stays on this phone.</span></p>
  <div class="card"><div class="obr"><span class="lab3">First name</span></div><input id="nmf" autocomplete="given-name" autocapitalize="words" autocorrect="off" spellcheck="false" value="${esc(NS.f||'')}" placeholder="First name">
  <div class="obr"><span class="lab3">Last name (optional)</span></div><input id="nml" autocomplete="family-name" autocapitalize="words" autocorrect="off" spellcheck="false" value="${esc(NS.l||'')}" placeholder="Last name"></div>
- ${sug}<button class="rst" data-a="rspick">Already use Swell? <b>Restore a backup</b></button></div>`}}
+ ${sug}<button class="rst" data-a="rspick">Already use Swell? <b>Restore a backup</b></button></div>`});}
 

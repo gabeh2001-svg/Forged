@@ -1,5 +1,5 @@
 /* ===== v27: a one-time hello for Oscar ===== */
-{const _li=login;login=function(u){const r=_li.apply(this,arguments);if(nrm(u)===nrm('Oscar Smith')&&!S.pookie){S.pookie=1;save();setTimeout(pookie,60)}return r}}
+{hk('login',function(next,u){const r=next.apply(this,[...arguments].slice(1));if(nrm(u)===nrm('Oscar Smith')&&!S.pookie){S.pookie=1;save();setTimeout(pookie,60)}return r});}
 function pookie(){if($('#pk'))return;const o=document.createElement('div');o.id='pk';o.setAttribute('role','status');
  o.style.cssText='position:fixed;inset:0;z-index:210;display:grid;place-items:center;background:#080b13;padding:24px';
  o.innerHTML='<p style="margin:0;font-size:40px;font-weight:700;letter-spacing:-.01em;text-align:center;color:#fff">Hey Pookie 🙈</p>';document.body.appendChild(o);

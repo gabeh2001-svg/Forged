@@ -200,7 +200,8 @@ document.addEventListener('input',e=>{const el=e.target;
  const m=el.dataset&&el.dataset.b&&el.dataset.b.match(/^M\.([kpfc])$/);if(m&&SCAN){SCAN.u[m[1]]=0;el.removeAttribute('data-uns')}});
 /* tap a logged meal to edit it */
 let ME=null;
-function meForm(){const x=ME.x,f=(k,l)=>`<label>${l}<input type="number" inputmode="decimal" data-me="${k}" value="${esc(x[k])}"></label>`;
+function meForm(){return hrun('meForm',meForm_0,this,arguments)}
+function meForm_0(){const x=ME.x,f=(k,l)=>`<label>${l}<input type="number" inputmode="decimal" data-me="${k}" value="${esc(x[k])}"></label>`;
  return`<h2>Edit meal</h2><input placeholder="Meal name" data-me="n" value="${esc(x.n)}"><div class="row">${f('k','Calories')}${f('p','Protein (g)')}</div><div class="row">${f('f','Fat (g)')}${f('c','Carbs (g)')}</div><p class="sm">Your totals for the day update to match.</p><button class="btn big on" data-a="mesave">Save changes</button><div class="row"><button class="btn" data-a="medel">Delete meal</button><button class="btn" data-a="shx">Cancel</button></div>`}
 document.addEventListener('click',e=>{const r=e.target.closest('.logc .sr .in');if(!r||e.target.closest('button,input,[data-a]'))return;const sr=r.parentNode;if(sr.classList.contains('open')||Date.now()-swd<400)return;
  const all=[...document.querySelectorAll('.logc .sr')],i=all.indexOf(sr),ml=(S.meals||{})[today()]||[];if(i<0||!ml[i])return;ME={i,x:{...ml[i]}};sheet(meForm())});

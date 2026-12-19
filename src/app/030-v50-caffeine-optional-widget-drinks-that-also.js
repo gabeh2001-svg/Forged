@@ -60,7 +60,8 @@ const SLEEPSAFE=30;
 function cutoffFor(mg){let c=bedMin()-cafHL()*Math.log2(Math.max(mg,SLEEPSAFE)/SLEEPSAFE);if(lateEater())c-=30;return Math.round(c/5)*5}
 function lateEater(){const T=S.mealT||{},r=realToday();let n=0;for(let i=1;i<=7;i++){const v=T[addDays(r,-i)];if(v!=null&&v>=21*60)n++}return n>=3}
 const SHOT=63;
-function cafPlan(d){d=d||today();const c=CAFP(),kg=kgNow(),lim=cafLim(),wk=wakeMin(),win=[wk+60,wk+90],ts=trainStart(d),P=[];let budget=lim-cafLog(d).reduce((a,x)=>a+x.mg,0);
+function cafPlan(){return hrun('cafPlan',cafPlan_0,this,arguments)}
+function cafPlan_0(d){d=d||today();const c=CAFP(),kg=kgNow(),lim=cafLim(),wk=wakeMin(),win=[wk+60,wk+90],ts=trainStart(d),P=[];let budget=lim-cafLog(d).reduce((a,x)=>a+x.mg,0);
  const add=(o)=>{const cut=cutoffFor(o.mg);if(o.t>cut){if(o.flex){const mg=Math.max(0,Math.floor(SLEEPSAFE*Math.pow(2,(bedMin()-o.t)/cafHL())/10)*10);if(mg>=40){o.mg=mg;o.why+=` Kept to ${mg} mg so it’s mostly gone by bedtime.`}else{o.skip=1;o.why='Too close to bedtime for caffeine to clear in time. Skip it today, or try a decaf.'}}else{o.skip=1}}
   if(!o.skip){o.mg=Math.min(o.mg,Math.max(0,budget));if(o.mg<40){o.skip=1;o.why='You’ve already had most of today’s caffeine, so skip this one.'}else budget-=o.mg}P.push(o)};
  const firstT=c.first?toMin(c.first):win[0];
@@ -79,7 +80,8 @@ const DRK={espresso:{n:'Espresso',shots:1,milk:[0,0,0]},americano:{n:'Americano'
  tea:{n:'Black tea',mg:[35,45,60],milk:[25,30,35],splash:1},green:{n:'Green tea',mg:[20,30,40],milk:[0,0,0]},matcha:{n:'Matcha latte',mg:[50,70,90],milk:[200,280,360]}};
 let DA=null;
 function daNew(cat){DA={cat:cat||'coffee',type:'latte',size:1,shots:2,milk:'semi',sugar:0,syrup:0,t:hhmm(nowMin()),name:'',mg:'',kcal:'',ml:250};return DA}
-function daCalc(){const a=DA;if(a.cat!=='coffee'&&a.cat!=='tea')return{mg:+a.mg||0,k:+a.kcal||0,p:0,f:0,c:+a.carbs||0,n:a.name||'Caffeine'};
+function daCalc(){return hrun('daCalc',daCalc_0,this,arguments)}
+function daCalc_0(){const a=DA;if(a.cat!=='coffee'&&a.cat!=='tea')return{mg:+a.mg||0,k:+a.kcal||0,p:0,f:0,c:+a.carbs||0,n:a.name||'Caffeine'};
  const D=DRK[a.type],ml=a.milk==='none'?0:D.milk[a.size],M=MILK[a.milk],sz=['Small','Regular','Large'][a.size];
  let mg=D.mg?D.mg[a.size]:SHOT*a.shots,k=M[1]*ml/100,p=M[2]*ml/100,f=M[3]*ml/100,c=M[4]*ml/100;
  if(D.choc){k+=70*(a.size+1)/2;p+=1;f+=2;c+=12*(a.size+1)/2}k+=a.sugar*16+a.syrup*20;c+=a.sugar*4+a.syrup*5;
@@ -106,7 +108,8 @@ function daSheet(){const a=DA,v=daCalc(),D=DRK[a.type];const cats=[['coffee','Co
  <p class="sm" style="margin:0 2px 10px">${v.k>=5?'Also added to today’s food, so your macros stay right.':'No calories worth counting, so nothing is added to your food.'}</p>
  <button class="btn big on" data-a="daadd">Add</button><button class="btn big" data-a="shx">Cancel</button>`)}
 function daRefresh(){const c=$('#sheet .mwc');if(!c)return daSheet();const t=document.createElement('div'),_s=sheet;sheet=h=>{t.innerHTML=h};try{daSheet()}finally{sheet=_s}const y=c.scrollTop;c.innerHTML=t.innerHTML;c.scrollTop=y}
-function cafAdd(x){S.cafl=S.cafl||{};const d=today();(S.cafl[d]=S.cafl[d]||[]).push({t:x.t,mg:x.mg,n:x.n,k:x.k||0});
+function cafAdd(){return hrun('cafAdd',cafAdd_0,this,arguments)}
+function cafAdd_0(x){S.cafl=S.cafl||{};const d=today();(S.cafl[d]=S.cafl[d]||[]).push({t:x.t,mg:x.mg,n:x.n,k:x.k||0});
  if((x.k||0)>=5){S.meals=S.meals||{};(S.meals[d]=S.meals[d]||[]).push({n:x.n,k:x.k,p:x.p||0,f:x.f||0,c:x.c||0,caf:1});addTot({k:x.k,p:x.p||0,f:x.f||0,c:x.c||0},1)}
  save();render();if(FS==='caf')fsr();try{evalDay()}catch(_){}const tot=cafLog(d).reduce((a,y)=>a+y.mg,0),lim=cafLim();
  toast(tot>lim?`${x.n} added. That’s ${tot} mg today, over your ${lim} mg guide.`:`${x.n} added. ${tot} of ${lim} mg today.`)}
@@ -140,11 +143,11 @@ function cupSVG(f,id,size){f=Math.max(0,Math.min(1,f||0));const lv=78-f*48,s=siz
  <g clip-path="url(#cc${id})"><rect x="0" y="0" width="80" height="90" fill="rgba(255,255,255,.08)"/><rect x="0" y="${lv}" width="80" height="90" fill="url(#cg${id})"/><rect x="0" y="${lv}" width="80" height="3" fill="#e8c39e" opacity=".8"/></g>
  <path d="M10 26h48v34a16 16 0 0 1-16 16H26a16 16 0 0 1-16-16z" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="3"/><path d="M58 34h5a10 10 0 0 1 0 20h-5" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="3"/>
  ${f>0?'<path d="M26 8c0 5 5 5 5 10M38 6c0 5 5 5 5 10" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="3" stroke-linecap="round"/>':''}</svg>`}
-{const _nw=newW;newW=function(l){if(l.id!=='caf')return _nw.apply(this,arguments);const d=today(),L=cafLog(d),tot=L.reduce((a,x)=>a+x.mg,0),lim=cafLim(),cut=cutoffFor(100);
+{hk('newW',function(next,l){if(l.id!=='caf')return next.apply(this,[...arguments].slice(1));const d=today(),L=cafLog(d),tot=L.reduce((a,x)=>a+x.mg,0),lim=cafLim(),cut=cutoffFor(100);
  if(l.w===1&&l.h===1)return`${wlab('cup','Caffeine')}<div class="wm"><b>${tot} mg</b><span>Last by ${hm12(cut)}</span></div><span class="wbt">${cupSVG(tot/lim,'w1',30)}</span>`;
  if(l.h===1)return`<div class="cafw">${cupSVG(tot/lim,'w',46)}<div class="ct">${wlab('cup','Caffeine')}<b>${tot} <span>of ${lim} mg</span></b><span>Last caffeine by ${hm12(cut)}</span></div><button class="btn on" data-a="dago" data-i="coffee">+ Coffee</button></div>`;
  const P=cafPlan(d).filter(p=>!p.skip&&(d!==realToday()||p.t>nowMin()))[0];
- return`<div class="w22">${wlab('cup','Caffeine')}${cupSVG(tot/lim,'w2',62)}<b style="font-size:24px;font-variant-numeric:tabular-nums">${tot} <span style="font-size:14px;color:var(--dim)">of ${lim} mg</span></b><span class="sm" style="margin:0">${P?`Next: ${P.h.toLowerCase()} at ${hm12(P.t)}`:`Last caffeine by ${hm12(cut)}`}</span><button class="btn on" data-a="dago" data-i="coffee">+ Coffee</button></div>`}}
+ return`<div class="w22">${wlab('cup','Caffeine')}${cupSVG(tot/lim,'w2',62)}<b style="font-size:24px;font-variant-numeric:tabular-nums">${tot} <span style="font-size:14px;color:var(--dim)">of ${lim} mg</span></b><span class="sm" style="margin:0">${P?`Next: ${P.h.toLowerCase()} at ${hm12(P.t)}`:`Last caffeine by ${hm12(cut)}`}</span><button class="btn on" data-a="dago" data-i="coffee">+ Coffee</button></div>`});}
 
 /* ---------- caffeine actions ---------- */
 window.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;const a=el.dataset.a,i=el.dataset.i;const H={
@@ -167,11 +170,11 @@ document.addEventListener('change',e=>{const el=e.target;if(!el.dataset)return;
  if(el.dataset.clim){const v=Math.round(+el.value);CAFP().lim=v>0?Math.min(1000,v):0;save();fsr();render()}
  if(el.dataset.trt){S.trainT=el.value||null;save();render();try{remSync(true)}catch(_){}}});
 // barcode for energy drinks: read the caffeine from Open Food Facts when it's there
-{const _bp=bcProd;bcProd=function(j){const p=_bp.apply(this,arguments),n=(j.product||{}).nutriments||{};let c=n.caffeine_100g??n['caffeine_100ml'];if(c!=null&&c!==''){c=+c;if(c<1)c*=1000;p.caf100=Math.round(c*10)/10}return p}}
-{const _bd=bcDone;bcDone=function(p){const mode=BC&&BC.mode;if(mode!=='caf')return _bd.apply(this,arguments);bcClose();
+{hk('bcProd',function(next,j){const p=next.apply(this,[...arguments].slice(1)),n=(j.product||{}).nutriments||{};let c=n.caffeine_100g??n['caffeine_100ml'];if(c!=null&&c!==''){c=+c;if(c<1)c*=1000;p.caf100=Math.round(c*10)/10}return p});}
+{hk('bcDone',function(next,p){const mode=BC&&BC.mode;if(mode!=='caf')return next.apply(this,[...arguments].slice(1));bcClose();
  const ml=p.sg||(p.ss&&/500/.test(p.ss)?500:250);DA=DA||daNew('energy');DA.cat='energy';DA.name=[p.b,p.n].filter(Boolean).join(' ').slice(0,40);DA.mg=p.caf100!=null?String(Math.round(p.caf100*ml/100)):'';DA.kcal=p.k100!=null?String(Math.round(p.k100*ml/100)):'';DA.carbs=p.c100!=null?Math.round(p.c100*ml/10)/10:0;
- daSheet();toast(p.caf100!=null?`Found it. ${DA.mg} mg in a ${ml} ml can.`:'Found it, but it doesn’t list caffeine. Most cans say it on the side.')}}
-{const _bl=bcLook;bcLook=function(code){if(BC&&BC.mode==='caf'){const h=(S.bc||{})[String(code).replace(/\D/g,'')];if(h&&h.n){BC.code=String(code).replace(/\D/g,'');return bcDone(h)}}return _bl.apply(this,arguments)}}
+ daSheet();toast(p.caf100!=null?`Found it. ${DA.mg} mg in a ${ml} ml can.`:'Found it, but it doesn’t list caffeine. Most cans say it on the side.')});}
+{hk('bcLook',function(next,code){if(BC&&BC.mode==='caf'){const h=(S.bc||{})[String(code).replace(/\D/g,'')];if(h&&h.n){BC.code=String(code).replace(/\D/g,'');return bcDone(h)}}return next.apply(this,[...arguments].slice(1))});}
 window.addEventListener('click',e=>{const el=e.target.closest('[data-a=bcgo][data-i=caf]');if(!el)return;e.stopImmediatePropagation();e.preventDefault();bcOpen('caf')},true);
 
 /* ---------- bedtime that eases you in ---------- */
@@ -197,7 +200,7 @@ function usage(){const L=S.logH||[],eve=L.filter(h=>h>=17),cnt={};eve.forEach(h=
  const days=new Set(Object.keys(S.useD||{}).map(k=>k.split('|')[0])).size,mid=Object.keys(S.useD||{}).filter(k=>{const h=+k.split('|')[1];return h>=11&&h<17}).length;
  return{n:L.length,days,batch:L.length>=10&&eve.length/L.length>=.7,logHour:top&&top[1]>=4?+top[0]:null,midday:days?mid/days:0}}
 // reminders for bedtime easing, training-time workouts, evening loggers and caffeine: now part of src/lib/reminders.js (2.0 Phase 2)
-{const _rs=remSig;remSig=function(){return _rs.apply(this,arguments)+JSON.stringify([S.cafp||0,S.trainAt||'',S.trainT||'',(S.slp||{}).step,(S.slp||{}).ease,S.adapt,usage().batch,usage().logHour,(cafLog(realToday())||[]).length])}}
+{hk('remSig',function(next){return next.apply(this,[...arguments].slice(1))+JSON.stringify([S.cafp||0,S.trainAt||'',S.trainT||'',(S.slp||{}).step,(S.slp||{}).ease,S.adapt,usage().batch,usage().logHour,(cafLog(realToday())||[]).length])});}
 NT.push(['caf','Caffeine','Your first-coffee window, pre-workout dose and a last call, if you use the Caffeine widget.',false]);
 // (the caffeine row, workout wording and "Fit reminders to my day" now live on the Reminders page)
 window.addEventListener('click',e=>{if(!e.target.closest('[data-a=adapt]'))return;e.stopImmediatePropagation();S.adapt=S.adapt===false?true:false;save();notifSheet();try{remSync(true)}catch(_){}},true);

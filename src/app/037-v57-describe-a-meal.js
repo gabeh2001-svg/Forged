@@ -59,7 +59,8 @@ function fePortion(q,row){const s=q.toLowerCase();let g=null,lbl='',n=1,mult=1;
  let base;if(cw){base=cw*n;lbl=nm?(n===.5?'half':String(nm[1]==='a'||nm[1]==='an'?'one':nm[1])):'one'}else if(dish){base=350*n;lbl='portion'}else{for(const [re,w] of DEFP)if(re.test(name)){base=w*n;break}base=base||100*n;lbl='portion'}
  return{base:Math.round(base),g:Math.round(base*mult),sz,lbl}}
 function feEstimate(text){return feSplit(text).map(part=>{const c=feMatch(part);const row=c.length?FE.rows[c[0]]:null;const p=fePortion(part,row);return{q:part,c,pick:0,g:p.g,base:p.base,sz:p.sz||null,asked:!!p.sz,lbl:p.lbl,fixed:p.fixed}})}
-function feMac(it){const r=FE.rows[it.c[it.pick]];if(!r)return{k:0,p:0,f:0,c:0};const x=it.g/100;return{k:Math.round(r[1]*x),p:Math.round(r[2]*x*10)/10,f:Math.round(r[3]*x*10)/10,c:Math.round(r[4]*x*10)/10}}
+function feMac(){return hrun('feMac',feMac_0,this,arguments)}
+function feMac_0(it){const r=FE.rows[it.c[it.pick]];if(!r)return{k:0,p:0,f:0,c:0};const x=it.g/100;return{k:Math.round(r[1]*x),p:Math.round(r[2]*x*10)/10,f:Math.round(r[3]*x*10)/10,c:Math.round(r[4]*x*10)/10}}
 /* ---------- describe a meal: offline estimates from food tables, plus shop-bought products from Open Food Facts ---------- */
 // Data: UK CoFID 2021 (McCance and Widdowson's, PHE/Quadram, Open Government Licence) first, then CIQUAL 2020 (ANSES, Etalab Open Licence),
 // USDA SR Legacy (public domain) and the Canadian Nutrient File (Health Canada, OGL), the last three via the NutrienTrackeR package. Per 100 g; 17,700 foods; loaded the first time someone describes a meal, then kept on the phone.

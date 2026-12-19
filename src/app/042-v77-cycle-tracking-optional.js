@@ -52,14 +52,16 @@ const cyFmt=d=>new Date(d+'T12:00').toLocaleDateString('en-GB',{weekday:'short',
 /* cycRing(): an older copy, replaced later (removed in 2.0 Phase 7) */
 const cycLine=n=>!n?'Log your last period to start the forecast.':n.ph==='period'?`Period day ${n.day}${n.ongoing?'':''}`:n.toNext<0||n.ph==='late'?`Period ${Math.max(1,-n.toNext)} day${-n.toNext===1?'':'s'} late`:n.toNext===0?'Period due today':n.toNext===1?'Period due tomorrow':`Period in about ${n.toNext} days`;
 let CYMO=null;
-function cycMonth(ym){const c=CYC(),n=cycNow(),st=cycStats(),t=realToday(),[y,m]=ym.split('-').map(Number),first=new Date(y,m-1,1),off=(first.getDay()+6)%7,days=new Date(y,m,0).getDate();
+function cycMonth(){return hrun('cycMonth',cycMonth_0,this,arguments)}
+function cycMonth_0(ym){const c=CYC(),n=cycNow(),st=cycStats(),t=realToday(),[y,m]=ym.split('-').map(Number),first=new Date(y,m-1,1),off=(first.getDay()+6)%7,days=new Date(y,m,0).getDate();
  const per=new Set();st.P.forEach(x=>{const e=x.e||(cyDD(x.s,t)<10?(t>x.s?t:x.s):addDays(x.s,st.pl-1));for(let d=x.s;d<=e;d=addDays(d,1))per.add(d)});
  const pred=new Set(),fw=new Set();if(n){for(let k=0;k<13;k++){const s=addDays(n.next,k*st.len);for(let i=0;i<st.pl;i++){const d=addDays(s,i);if(d>t)pred.add(d)}if(c.fert){const o=addDays(s,-14);for(let i=-5;i<=1;i++)fw.add(addDays(o,i))}}if(n.ph!=='period'&&n.toNext<0)pred.clear()}
  let h=['M','T','W','T','F','S','S'].map(x=>`<span class="dw">${x}</span>`).join('');for(let i=0;i<off;i++)h+='<span></span>';
  for(let i=1;i<=days;i++){const d=`${y}-${String(m).padStart(2,'0')}-${String(i).padStart(2,'0')}`,lg=c.d[d],cl=[per.has(d)?'p':pred.has(d)&&!per.has(d)?'pr':'',fw.has(d)&&!per.has(d)?'fw':'',d===t?'td':'',d>t&&!pred.has(d)?'':''].filter(Boolean).join(' ');
   h+=`<button class="${cl}" data-a="cyday" data-i="${d}" aria-label="${cyFmt(d)}${per.has(d)?', period':pred.has(d)?', period forecast':''}">${i}${lg&&(lg.sy&&lg.sy.length||lg.note)?'<i></i>':''}</button>`}
  return h}
-function cycV(){const c=CYC();cycTidy();const n=cycNow(),st=cycStats(),t=realToday();CYMO=CYMO||t.slice(0,7);const [y,m]=CYMO.split('-').map(Number),mn=new Date(y,m-1,1).toLocaleDateString('en-GB',{month:'long',year:'numeric'});
+function cycV(){return hrun('cycV',cycV_0,this,arguments)}
+function cycV_0(){const c=CYC();cycTidy();const n=cycNow(),st=cycStats(),t=realToday();CYMO=CYMO||t.slice(0,7);const [y,m]=CYMO.split('-').map(Number),mn=new Date(y,m-1,1).toLocaleDateString('en-GB',{month:'long',year:'numeric'});
  const ph=n?CYPH[n.ph]:null,ongoing=n&&n.ongoing&&n.day<=10;
  const btns=!n?`<button class="btn on" data-a="cystart">My period started today</button><button class="btn" data-a="cypast">It started earlier</button>`:ongoing?`<button class="btn on" data-a="cyend">My period has ended</button><button class="btn" data-a="cyday" data-i="${t}">Log today</button>`:`<button class="btn on" data-a="cystart">Period started today</button><button class="btn" data-a="cyday" data-i="${t}">Log today</button>`;
  const irr=st.n>=3&&(st.sd>7||st.L.some(x=>x<21||x>40));
@@ -113,8 +115,8 @@ document.addEventListener('input',e=>{if(e.target.matches&&e.target.matches('[da
 // full page and widget
 const FSX={};
 FSX.cyc=cycV;
-{const _f=fsr;fsr=function(){if(!FS||!FSX[FS])return _f.apply(this,arguments);let o=$('#fs');if(!o){o=document.createElement('div');o.id='fs';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');document.body.appendChild(o);lockOn()}
- o.style.backgroundColor='#080b13';o.setAttribute('aria-label',NM[FS]||'');const top=o.scrollTop;o.innerHTML=`<div class="fsw"><div class="fsh"><button class="fsx" data-a="fsx" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>${FSX[FS]()}</div>`;o.scrollTop=top}}
+{hk('fsr',function(next){if(!FS||!FSX[FS])return next.apply(this,[...arguments].slice(1));let o=$('#fs');if(!o){o=document.createElement('div');o.id='fs';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');document.body.appendChild(o);lockOn()}
+ o.style.backgroundColor='#080b13';o.setAttribute('aria-label',NM[FS]||'');const top=o.scrollTop;o.innerHTML=`<div class="fsw"><div class="fsh"><button class="fsx" data-a="fsx" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>${FSX[FS]()}</div>`;o.scrollTop=top});}
 if(cycOn())NM.cyc='Cycle';
 WIS.drop2=WIS.drop2||'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16"/></svg>';
 /* a wd() layer: now a handler in src/views/widgets.js (2.0 Phase 7) */
@@ -126,6 +128,6 @@ window.addEventListener('click',e=>{const el=e.target.closest('[data-a=cyset]');
 /* Home is drawn by src/views/home.js (2.0 Phase 3) */
 // discreet heads-up two days before
 // reminders for the period heads-up: now part of src/lib/reminders.js (2.0 Phase 2)
-{const _rs=remSig;remSig=function(){let n=null;try{n=cycOn()?cycNow():null}catch(_){}return _rs.apply(this,arguments)+JSON.stringify([n&&n.next,S.cyc&&S.cyc.rem])}}
+{hk('remSig',function(next){let n=null;try{n=cycOn()?cycNow():null}catch(_){}return next.apply(this,[...arguments].slice(1))+JSON.stringify([n&&n.next,S.cyc&&S.cyc.rem])});}
 {const R=RELEASES.find(r=>r.v===APP_VER);if(R)R.items.push({i:'<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16"/>',h:'Cycle tracking',p:'Optional, in Settings. Log your period and symptoms, see your next period forecast and how your cycles run, with training tips for each phase. It stays on your phone.'})}
 

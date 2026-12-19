@@ -18,10 +18,10 @@ async function budCheck(force){if(!BUD_SITE||BUDBUSY||!navigator.onLine)return;c
 setTimeout(()=>budCheck(),4000);setInterval(()=>budCheck(),6*36e5);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)budCheck()});
 // the brakes
-if(typeof remSync==='function'){const _rs=remSync;remSync=function(){if(budLv()>=3){S.remHold=1;save();return Promise.resolve()}return _rs.apply(this,arguments)}}
-if(typeof restPush==='function'){const _rp=restPush;restPush=function(){if(budLv()>=3)return Promise.resolve();return _rp.apply(this,arguments)}}
-{const _sf=scanFx;scanFx=function(src){if(budLv()<2)return _sf.apply(this,arguments);
- Promise.resolve(window.caches?caches.match(new URL('ocr/eng.traineddata',location.href).href):null).then(hit=>{if(hit||OCRW)return _sf.call(this,src);toast('Label scanning is resting until the new month to keep Swell online. You can type the numbers in for now.')}).catch(()=>_sf.call(this,src))}}
+if(typeof remSync==='function'){hk('remSync',function(next){if(budLv()>=3){S.remHold=1;save();return Promise.resolve()}return next.apply(this,[...arguments].slice(1))});}
+if(typeof restPush==='function'){hk('restPush',function(next){if(budLv()>=3)return Promise.resolve();return next.apply(this,[...arguments].slice(1))});}
+{hk('scanFx',function(next,src){if(budLv()<2)return next.apply(this,[...arguments].slice(1));
+ Promise.resolve(window.caches?caches.match(new URL('ocr/eng.traineddata',location.href).href):null).then(hit=>{if(hit||OCRW)return next.call(this,src);toast('Label scanning is resting until the new month to keep Swell online. You can type the numbers in for now.')}).catch(()=>next.call(this,src))});}
 const NEXT1=()=>{const st=new Date(monthNow()+'T12:00:00Z');return new Date(Date.UTC(st.getUTCFullYear(),st.getUTCMonth()+1,RESET_DAY,12)).toLocaleDateString('en-GB',{day:'numeric',month:'short'})};
 const budNote=()=>{const lv=budLv();if(!lv)return'';const what=['','updates arrive a little slower','updates arrive a little slower and label scanning rests on phones that haven’t used it yet','reminders and updates are paused'][lv];
  return`<div class="npst budn"><i style="background:var(--A)"></i><span>Saver mode is on until ${NEXT1()}: ${what}, so Swell stays online. Everything else works as normal.</span></div>`};

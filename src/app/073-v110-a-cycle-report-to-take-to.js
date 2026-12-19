@@ -48,7 +48,8 @@
 let RPO=null;
 const rpDef=()=>({m:6,food:1,body:1,imp:'',q:[],note:''});
 const RPQ=[['leak','Leaking onto clothes or bedding'],['dbl','Needing two products at once (like a pad and a tampon)'],['hr','Changing protection every hour or two'],['clot','Clots bigger than a 10p coin (2.5 cm)'],['miss','Missing work, school or plans'],['pain','Pain that painkillers don’t help'],['sex','Bleeding after sex'],['meno','Hot flushes or night sweats']];
-function rpSheet(){RPO=RPO||rpDef();const o=RPO,ch=(a,v,l,on)=>`<button class="chip ${on?'on':''}" data-a="${a}" data-i="${v}">${l}</button>`;
+function rpSheet(){return hrun('rpSheet',rpSheet_0,this,arguments)}
+function rpSheet_0(){RPO=RPO||rpDef();const o=RPO,ch=(a,v,l,on)=>`<button class="chip ${on?'on':''}" data-a="${a}" data-i="${v}">${l}</button>`;
  sheet(`<div class="rps"><h2>Report for a doctor</h2><p class="sm" style="margin:4px 2px 0">A clear summary of your cycles and symptoms to show a GP or nurse. Made on your phone; nothing is sent anywhere unless you share it.</p>
  <p class="lab2">How far back</p><div class="chips">${[[3,'3 months'],[6,'6 months'],[12,'12 months']].map(([v,l])=>ch('rpm',v,l,o.m===v)).join('')}</div>
  <p class="lab2">Include</p><div class="chips">${ch('rpinc','food','Food and drink each day',o.food)}${ch('rpinc','body','Weight, training and sleep',o.body)}</div>
@@ -95,7 +96,8 @@ function rpLen(cyc){const R=cyc.filter(x=>x.len).slice(-14),W=520,H=120,l=26,b=1
  R.forEach((r,i)=>{const x=l+i*bw+bw*.2,out=r.len<24||r.len>38;g+=`<rect x="${x}" y="${y(r.len)}" width="${bw*.6}" height="${y(0)-y(r.len)}" rx="2" fill="${out?'#b3123c':'#6b6b6b'}"/><text x="${x+bw*.3}" y="${y(r.len)-3}" font-size="8" text-anchor="middle" fill="#333">${r.len}</text><text x="${x+bw*.3}" y="${H-5}" font-size="7.5" text-anchor="middle" fill="#777">${rpS(r.s)}</text>`});
  return g+'</svg>'}
 
-function rpHTML(o){const D=rpData(o),c=D.c,g=S.setup||{},u=U(),fl={h:'Heavy',m:'Medium',l:'Light',s:'Spotting'};
+function rpHTML(){return hrun('rpHTML',rpHTML_0,this,arguments)}
+function rpHTML_0(o){const D=rpData(o),c=D.c,g=S.setup||{},u=U(),fl={h:'Heavy',m:'Medium',l:'Light',s:'Spotting'};
  const med=rpMed(D.L),mn=D.L.length?Math.min(...D.L):null,mxx=D.L.length?Math.max(...D.L):null,vr=D.L.length>1?mxx-mn:null,pm=rpMed(D.PL),pmx=D.PL.length?Math.max(...D.PL):null,imbN=D.cyc.reduce((s,x)=>s+x.imb.length,0),gap90=D.gaps.some(x=>x>=90)||(D.since!=null&&D.since>=90);
  const flag=(ok,txt)=>ok==null?'<span class="rpfl rpna">Not enough data</span>':ok?'<span class="rpfl rpok">Within range</span>':`<span class="rpfl rpout">${txt}</span>`;
  const rows=[['Cycle length (start to start)',med!=null?`${med} days typical; ${mn} to ${mxx} days`:'Not enough cycles yet','24 to 38 days',med==null?null:(mn>=24&&mxx<=38),mn!=null&&mn<24?'Shorter than usual':'Longer than usual'],
@@ -135,7 +137,8 @@ function rpHTML(o){const D=rpData(o),c=D.c,g=S.setup||{},u=U(),fl={h:'Heavy',m:'
   <div class="rpft">Shaded rows are period days. Low energy intake and heavy training can affect periods (Gordon CM et al. Functional hypothalamic amenorrhea: an Endocrine Society clinical practice guideline, 2017). Intake is only what was logged.</div></div>`}
  return h+'</div>'}
 
-function rpOpen(){const o=RPO||rpDef();let el=$('#rpt');if(!el){el=document.createElement('div');el.id='rpt';document.body.appendChild(el)}
+function rpOpen(){return hrun('rpOpen',rpOpen_0,this,arguments)}
+function rpOpen_0(){const o=RPO||rpDef();let el=$('#rpt');if(!el){el=document.createElement('div');el.id='rpt';document.body.appendChild(el)}
  el.innerHTML=`<div class="rpbar"><button data-a="rpx">Close</button><b>Report for a doctor</b><button data-a="rpshare">Share</button><button class="on" data-a="rppdf">Save as PDF</button></div>${rpHTML(o)}`;el.scrollTop=0}
 function rpFile(){const css=[...document.head.querySelectorAll('style')].map(s=>s.textContent).filter(t=>t.includes('.rp ')).join('\n');
  return`<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Menstrual cycle report</title><style>body{margin:0;background:#e9e7e2}${css}</style></head><body>${rpHTML(RPO||rpDef())}</body></html>`}
@@ -151,7 +154,7 @@ window.addEventListener('click',e=>{const el=e.target.closest('[data-a^=rp]');if
  if(a==='rppdf'){try{window.print()}catch(_){toast('Printing isn’t available here. Try Share instead.')}return}
  if(a==='rpshare'){const f=new File([rpFile()],`cycle-report-${realToday()}.html`,{type:'text/html'});if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],title:'Menstrual cycle report'}).catch(()=>{});else toast('Sharing isn’t available here. Use Save as PDF.');return}},true);
 // the way in, on the cycle page
-{const _v=cycV;cycV=function(){let h=_v.apply(this,arguments);try{if(CYC().p.length)h=h.replace('<div class="card fset">',`<div class="card"><h2>Seeing a doctor?</h2><p class="sm" style="margin:0 0 10px">Make a report of your cycles, flow and symptoms against the ranges doctors use. You can add food, weight, training and sleep too.</p><button class="btn on" data-a="rpopen" style="width:100%;margin:0">Make a report</button></div><div class="card fset">`)}catch(_){}return h};FSX.cyc=cycV}
+{hk('cycV',function(next){let h=next.apply(this,[...arguments].slice(1));try{if(CYC().p.length)h=h.replace('<div class="card fset">',`<div class="card"><h2>Seeing a doctor?</h2><p class="sm" style="margin:0 0 10px">Make a report of your cycles, flow and symptoms against the ranges doctors use. You can add food, weight, training and sleep too.</p><button class="btn on" data-a="rpopen" style="width:100%;margin:0">Make a report</button></div><div class="card fset">`)}catch(_){}return h});FSX.cyc=cycV}
 {const R=RELEASES.find(r=>r.v===APP_VER);if(R)R.items.push({i:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>',h:'Report for a doctor',p:'From the cycle page, make a clear report of your cycles, flow and symptoms to show a GP, with food, weight, training and sleep if you want. Save it as a PDF or share it.'})}
 // preview: a few cycles with symptoms so the report has something to show
 setTimeout(()=>{try{if(typeof PREVIEW!=='undefined'&&PREVIEW&&S.cyc&&S.cyc.p&&!S.cyc.rpSeed){S.cyc.rpSeed=1;const c=S.cyc;c.p.forEach(x=>{if(!x.e)return;['h','h','m','l','s'].forEach((f,k)=>{const d=addDays(x.s,k);if(d<=x.e){c.d[d]=c.d[d]||{};c.d[d].fl=c.d[d].fl||f;if(k<2)c.d[d].sy=[...new Set([...(c.d[d].sy||[]),'Cramps'])]}});

@@ -18,10 +18,10 @@ function a2Steps(){const {ios,and,b}=whichBrowser(),SH='<path d="M12 15V4M8 8l4-
  else s=[[MENU,'Open your browser’s menu','Look for Install Swell, or Add to Home Screen.'],[ADD,'Install it','Then open Swell from your apps.']];
  s.push([OK,'Open Swell from your Home Screen','It opens full screen like a normal app, and you’ll go straight to sign up.']);
  return{ios,and,b,ok,s}}
-{const _a2=a2hsCard;a2hsCard=function(){const A=a2Steps(),st=(n,ic,h,p)=>`<div style="display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-top:1px solid rgba(255,255,255,.12)"><span style="flex:none;width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.12);display:grid;place-items:center">${ico(ic)}</span><div><b>${n}. ${h}</b><div class="sm">${p}</div></div></div>`;
+{hk('a2hsCard',function(next){const A=a2Steps(),st=(n,ic,h,p)=>`<div style="display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-top:1px solid rgba(255,255,255,.12)"><span style="flex:none;width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.12);display:grid;place-items:center">${ico(ic)}</span><div><b>${n}. ${h}</b><div class="sm">${p}</div></div></div>`;
  const dev=A.ios?'iPhone':A.and?'Android':'computer';
  return`<div class="card" style="margin-top:8vh"><h1 style="margin-bottom:6px">Swell</h1><p class="hero" style="margin-top:0">First, add Swell to your Home Screen</p><p class="sm">It opens full screen like a normal app, and works even with no signal. It looks like you’re using ${esc(A.b)} on ${dev}.</p>
  ${BIP?'<button class="btn big on" data-a="inst">Install Swell</button>':A.s.map((x,i)=>st(i+1,...x)).join('')}
- ${!A.ok||!BIP?`<button class="btn" data-a="a2copy" style="margin-top:10px">Copy the link</button>`:''}<button class="btn" data-a="a2" style="margin-top:10px">Continue in the browser instead</button></div>`}}
+ ${!A.ok||!BIP?`<button class="btn" data-a="a2copy" style="margin-top:10px">Copy the link</button>`:''}<button class="btn" data-a="a2" style="margin-top:10px">Continue in the browser instead</button></div>`});}
 document.addEventListener('click',e=>{const el=e.target.closest('[data-a=a2copy]');if(!el)return;const u=location.origin+location.pathname;const ok=()=>toast('Link copied. Paste it into Safari’s address bar.'),no=()=>toast('Copy this link: '+u);try{navigator.clipboard.writeText(u).then(ok,no)}catch(_){no()}});
 

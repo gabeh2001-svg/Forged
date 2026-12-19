@@ -30,7 +30,8 @@ const WI={moon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok
  bag:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>'};
 const wkName=d=>new Date(d+'T12:00').toLocaleDateString('en-GB',{weekday:'long'});
 function nextSession(){const p=activePlan();if(!p||!p.days.length)return null;try{ensureSched()}catch(_){}for(let k=1;k<=14;k++){const d=addDays(today(),k),v=S.sch&&S.sch[d];if(v!=null){const day=p.days[v%p.days.length];return{d,name:day&&day.name||'Workout'}}}return null}
-function bigWork(){const p=activePlan(),t=today();try{ensureSched()}catch(_){}
+function bigWork(){return hrun('bigWork',bigWork_0,this,arguments)}
+function bigWork_0(){const p=activePlan(),t=today();try{ensureSched()}catch(_){}
  if(!p)return`<h2>Today’s workout</h2><div class="wbig"><div class="wic">${WI.lift}</div><b class="t">Build your first plan</b><p class="sm">Add your workout days once, and Swell fills your week and guides every set.</p><button class="btn on" data-a="tab" data-i="plan">Create a plan</button></div>`;
  const v=S.sch&&S.sch[t];
  if(v==null){const n=nextSession();return`<h2>Rest day</h2><div class="wbig"><div class="wic">${WI.moon}</div><b class="t">Recovery counts too</b><p class="sm">${n?`Next up: <b style="color:#fff">${esc(n.name)}</b> ${n.d===addDays(t,1)?'tomorrow':'on '+wkName(n.d)}.`:'No workout planned today.'}</p><button class="btn" data-a="awgo">Start one anyway</button></div>`}

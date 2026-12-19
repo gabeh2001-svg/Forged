@@ -53,9 +53,9 @@ const MPNT=d=>{const p=MP();p.nt=p.nt||{};return p.nt[d]=p.nt[d]||[]};
 const tnIds=T=>[...T.make.map(r=>'m'+rcId(r)),...T.thaw.map(r=>'t'+rcId(r))];
 
 /* ---------- 2. the calendar: drag the Prep tag, and "+ Prep" on the day you've opened ---------- */
-{const _c=cal2;cal2=function(){let h=_c.apply(this,arguments);try{const t=today(),r=realToday();
+{hk('cal2',function(next){let h=next.apply(this,[...arguments].slice(1));try{const t=today(),r=realToday();
   h=h.replace(/(<div class="cday [^"]*" data-date="(\d{4}-\d\d-\d\d)"[\s\S]*?)(<span class="dts">)/g,(m,a,d,b)=>{let x=a.replace('<div class="mpc" aria-label="Meal prep day">',`<div class="mpc" data-mp="${d}" aria-label="Meal prep day. Drag to move it.">`);
-   if(d===t&&d>=r&&!/class="chipw/.test(a)&&!/class="mpc/.test(a))x+=`<button class="mpadd" data-a="mpadd" data-i="${d}" aria-label="Make this a meal prep day">+ Prep</button>`;return x+b})}catch(_){}return h}}
+   if(d===t&&d>=r&&!/class="chipw/.test(a)&&!/class="mpc/.test(a))x+=`<button class="mpadd" data-a="mpadd" data-i="${d}" aria-label="Make this a meal prep day">+ Prep</button>`;return x+b})}catch(_){}return h});}
 function mpMove(a,b){const p=MP();if(a===b)return;if(isPrep(b)){toast(`${longDay(b)} is already a prep day.`);return}
  if(p.add[a])delete p.add[a];else p.skip[a]=1;if(p.skip[b])delete p.skip[b];else if(!p.w.includes(wdOf(b)))p.add[b]=1;
  if(p.done[a]){p.done[b]=p.done[a];delete p.done[a]}save();toast(`Meal prep moved to ${longDay(b)}.`)}

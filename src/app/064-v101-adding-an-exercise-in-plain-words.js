@@ -69,13 +69,15 @@ html[data-look] #ov.on .lwb i{animation:lwfill 3.4s cubic-bezier(.4,0,.2,1) forw
 // the exercise form
 const XTT=[['Target Reps','Reps'],['Rep Range','A range'],['Until Failure','To failure'],['Time Under Tension','Timed'],['Custom','Something else']];
 const XEQ=[['Bar','Barbell'],['Free Weights','Dumbbells'],['Machine','Machine'],['Body Weight','Bodyweight']];
-function xWeightBox(u){const eq=X.eq;
+function xWeightBox(){return hrun('xWeightBox',xWeightBox_0,this,arguments)}
+function xWeightBox_0(u){const eq=X.eq;
  if(eq==='Bar'){const bar=X.bar===''||X.bar==null?(u==='lb'?45:20):+X.bar;if(X.pl==null&&+X.w>0)X.pl=Math.max(0,(+X.w-bar)/2);const pl=+X.pl||0,tot=bar+2*pl;
   return`<div class="xl"><span>How heavy?</span><small>Tell Swell the bar and what goes on each side. It adds it up.</small><div class="xcalc"><label>The bar (${u})<input type="number" inputmode="decimal" step="0.5" data-b="X.bar" value="${esc(X.bar===''||X.bar==null?bar:X.bar)}"></label><label>On each side (${u})<input type="number" inputmode="decimal" step="0.5" data-b="X.pl" value="${X.pl==null?'':esc(X.pl)}" placeholder="e.g. 20"></label></div>
   <div class="xtot"><span>Total on the bar<small data-xpl>${pl?esc(plates(pl))+' each side':'Just the bar'}</small></span><b data-xtot>${tot} ${u}</b></div></div>`}
  if(eq==='Body Weight')return`<label class="xl"><span>Adding any weight?</span><small>A vest, a belt or a dumbbell between your feet. Leave it empty if not.</small><input type="number" inputmode="decimal" step="0.5" data-b="X.w" value="${esc(X.w)}" placeholder="${u}"></label>`;
  return`<label class="xl"><span>${eq==='Free Weights'?'How heavy is each dumbbell?':'What’s the stack set to?'}</span><input type="number" inputmode="decimal" step="0.5" data-b="X.w" value="${esc(X.w)}" placeholder="${u}"></label>`}
-function xTargetBox(){const t=X.t||'Target Reps';
+function xTargetBox(){return hrun('xTargetBox',xTargetBox_0,this,arguments)}
+function xTargetBox_0(){const t=X.t||'Target Reps';
  const val=t==='Until Failure'?'<small>Each set goes until you can’t do another rep.</small>':t==='Custom'?`<input placeholder="e.g. 5 lengths or 40 metres" data-b="X.cv" value="${esc(X.cv??X.v??'')}">`:t==='Rep Range'?`<div class="xcalc"><label>From<input type="number" inputmode="numeric" data-b="X.v1" value="${esc(X.v1)}" placeholder="8"></label><label>To<input type="number" inputmode="numeric" data-b="X.v2" value="${esc(X.v2)}" placeholder="12"></label></div>`:`<input type="number" inputmode="numeric" data-b="X.v" value="${esc(X.v)}" placeholder="${t==='Time Under Tension'?'Seconds':'e.g. 10'}">`;
  return`<div class="xl"><span>${t==='Time Under Tension'?'How long is each set?':'How many reps each set?'}</span><div class="chips">${XTT.map(([k,l])=>`<button class="chip ${t===k?'on':''}" data-a="xtt" data-i="${k}">${l}</button>`).join('')}</div>${val}</div>`}
 function xSuperBox(d){const L=d.ex,me=X.ei,others=L.map((e,i)=>({e,i})).filter(o=>o.i!==me);if(!others.length)return'';
@@ -84,7 +86,8 @@ function xSuperBox(d){const L=d.ex,me=X.ei,others=L.map((e,i)=>({e,i})).filter(o
  ${on?`<div class="xssb"><p>Which exercises go with it?</p><div class="chips">${others.map(o=>`<button class="chip ${M.includes(o.i)?'on':''}" data-a="xssm" data-i="${o.i}">${esc(o.e.n||o.e.act||'Exercise')}</button>`).join('')}</div>
   ${names.length?`<div class="xssl">${names.map(n=>`<span>${esc(n)}</span><em>+</em>`).join('')}<span>${esc(X.n||'This one')}</span></div>`:''}
   <label class="xl" style="margin:0"><span style="font-size:13.5px">Rest after each round (seconds)</span><input type="number" inputmode="numeric" data-b="X.gro" value="${esc(X.gro??'')}" placeholder="Uses the day’s rest time"></label></div>`:''}`}
-function xForm(d){const cardio=X.eq==='Cardio',u=U(),rest=(()=>{try{return D.days[D.sel].rest}catch(_){return null}})();
+function xForm(){return hrun('xForm',xForm_0,this,arguments)}
+function xForm_0(d){const cardio=X.eq==='Cardio',u=U(),rest=(()=>{try{return D.days[D.sel].rest}catch(_){return null}})();
  let cf='';if(cardio){cf=cardioFields().replace('>Activity<','>What are you doing?<').replace('>Style<','>Steady or intervals?<').replace('Duration (min)','How long? (minutes)').replace('Work (sec)','Work (seconds)').replace('Rest (sec)','Rest (seconds)').replace(/<div class="row">/g,'<div class="xcalc">')}
  return`<h2>${X.ei!=null?'Edit exercise':'Add exercise'}</h2><div class="xf">
  <div class="seg"><button class="${cardio?'':'on'}" data-a="xk" data-i="Strength">Strength</button><button class="${cardio?'on':''}" data-a="xk" data-i="Cardio">Cardio</button></div>

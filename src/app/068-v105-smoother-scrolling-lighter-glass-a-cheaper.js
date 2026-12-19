@@ -24,7 +24,7 @@ html[data-look] #ov:not(.on) .lw path,html[data-look] #ov:not(.on) #q{animation:
 #bgl.drift i{will-change:transform}
 html[data-look] .edit .wd{padding-bottom:26px!important}html[data-look] .edit .wd.lqon{padding-bottom:0!important}`;document.head.appendChild(st)})();
 // a more solid glass for widgets, since they no longer blur what's behind
-{const _n=natApply;natApply=function(){const r=_n.apply(this,arguments);try{const L=S.nat&&NAT[S.nat];if(L){const m=String(L.cg).match(/rgba\(([^)]+),\s*([\d.]+)\)/);if(m){const a=Math.min(.92,+m[2]+(L.g==='l'?.08:.22));document.documentElement.style.setProperty('--cgs',`rgba(${m[1]},${a})`)}}}catch(_){}return r}}
+{hk('natApply',function(next){const r=next.apply(this,[...arguments].slice(1));try{const L=S.nat&&NAT[S.nat];if(L){const m=String(L.cg).match(/rgba\(([^)]+),\s*([\d.]+)\)/);if(m){const a=Math.min(.92,+m[2]+(L.g==='l'?.08:.22));document.documentElement.style.setProperty('--cgs',`rgba(${m[1]},${a})`)}}}catch(_){}return r});}
 try{natApply()}catch(_){}
 // the water and coffee rest while the page is moving
 // (v107: the water no longer pauses while scrolling; it runs a light 30 fps sway instead)

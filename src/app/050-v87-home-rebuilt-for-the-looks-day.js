@@ -106,7 +106,8 @@ function hdrDress(){if(!S.nat||!NAT[S.nat]||tab!=='home')return;const H=$('#app>
 const row=H.querySelector('.row');if(row&&!H.querySelector('.hsub')){const L=row.firstElementChild;const w=document.createElement('div');row.insertBefore(w,L);w.appendChild(L);w.insertAdjacentHTML('beforeend',`<span class="hsub">${esc(hdrLine(t))}</span>`)}
  const sb=H.querySelector('.stkb');if(sb){const n=(sb.textContent||'').trim();sb.innerHTML=`<b>${esc(n)}</b><small>DAY STREAK</small>`}}
 // the workout card that replaces the Start workout button
-function wHero(){const t=today();let p=null,d=null;try{p=activePlan();d=dayWork(t)}catch(_){}
+function wHero(){return hrun('wHero',wHero_0,this,arguments)}
+function wHero_0(){const t=today();let p=null,d=null;try{p=activePlan();d=dayWork(t)}catch(_){}
  if(!p)return`<div class="whero nocv"><div class="wbg"></div><span class="wlb">Workout</span><div class="whp"><div class="top"><div><span class="k">No plan yet</span><span class="n">Build a plan</span></div><button class="go" data-a="tab" data-i="plan">Create</button></div><p>Add your workout days once, and Swell fills your week.</p></div></div>`;
  if(!d){let n=null;try{n=nextSession()}catch(_){}return`<div class="whero nocv"><div class="wbg"></div><span class="wlb">Workout</span><div class="whp"><div class="top"><div><span class="k">Recovery</span><span class="n">Rest day</span></div><button class="go ghost" data-a="wsel">Train anyway</button></div>${n?`<p>Next: ${esc(n.name)} ${n.d===addDays(t,1)?'tomorrow':'on '+wkName(n.d)}.</p>`:''}</div></div>`}
  const ex=d.ex||[],sets=ex.reduce((a,e)=>a+(+e.s||3),0),min=Math.max(10,Math.round(sets*2.6/5)*5),img=typeof cvImg==='function'?cvImg(d):null;

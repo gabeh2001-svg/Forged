@@ -46,7 +46,8 @@ setInterval(storeCheck,20000);document.addEventListener('visibilitychange',()=>{
 const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const ymOf=d=>d.slice(0,7),ymLabel=ym=>MON[+ym.slice(5)-1]+' '+ym.slice(0,4),monName=ym=>MON[+ym.slice(5)-1];
 const DAYKEYS=['macros','meals','checks','fd','wins','tal'];
-function mrep(ym){const t=realToday(),first=ym+'-01';let days=[];for(let d=first;ymOf(d)===ym&&d<=t;d=addDays(d,1))days.push(d);
+function mrep(){return hrun('mrep',mrep_0,this,arguments)}
+function mrep_0(ym){const t=realToday(),first=ym+'-01';let days=[];for(let d=first;ymOf(d)===ym&&d<=t;d=addDays(d,1))days.push(d);
  const g=S.setup,M=S.macros||{},ML=S.meals||{},FD=S.fd||{},W=S.wins||{};let logged=0,onT=0,sk=0,sp=0,pHit=0,done=0,wins=0,bestLog=0,bestOn=0,cl=0,co=0;const wk={};
  days.forEach(d=>{const m=M[d]||{},lg=SZ.some(k=>+m[k]>0)||(ML[d]||[]).length>0;if(lg){logged++;sk+=+m.k||0;sp+=+m.p||0;if(g.p&&+m.p>=+g.p)pHit++}
   const ok=lg&&SZ.every(k=>!+g[k]||RULES[k](+m[k]||0,+g[k])===0);if(ok)onT++;cl=lg?cl+1:0;co=ok?co+1:0;bestLog=Math.max(bestLog,cl);bestOn=Math.max(bestOn,co);
@@ -73,7 +74,8 @@ function yrep(y){const R=Object.values(S.reports||{}).filter(r=>r.ym.startsWith(
 /* --- story player --- */
 const ck='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" stroke-opacity=".35"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>';
 const fmtN=n=>Number(n).toLocaleString('en-GB');
-function wrSlides(r,yr){const nm=esc(S.user||'you'),L=[],chg=(a,b,u,dp=1)=>{const d=Math.round((b-a)*10**dp)/10**dp;return(d>0?'+':d<0?'−':'')+Math.abs(d)+u};
+function wrSlides(){return hrun('wrSlides',wrSlides_0,this,arguments)}
+function wrSlides_0(r,yr){const nm=esc(S.user||'you'),L=[],chg=(a,b,u,dp=1)=>{const d=Math.round((b-a)*10**dp)/10**dp;return(d>0?'+':d<0?'−':'')+Math.abs(d)+u};
  if(yr){L.push(`<div class="sl"><span class="k wi">Swell Wrapped</span><div class="ttl wi">${r.y}</div><p class="p wi">Your year in Swell, ${nm}. ${r.months} month${r.months>1?'s':''} of showing up.</p></div>`);
   L.push(`<div class="sl"><span class="k wi">You showed up</span><div class="big wi" data-n="${r.done}">0</div><p class="h wi">workouts this year</p><div class="stat wi"><b data-n="${r.logged}">0</b><span>days of food logged</span></div><div class="stat wi"><b data-n="${r.onT}">0</b><span>days with every macro on target</span></div></div>`);
   L.push(`<div class="sl"><span class="k wi">Your best month</span><div class="ttl wi">${r.best}</div><p class="p wi">${r.bestDone} workouts, your strongest month of the year.</p>${r.planned?`<div class="stat wi"><b>${Math.min(100,Math.round(r.done/r.planned*100))}%</b><span>of all your planned workouts done</span></div>`:''}</div>`);

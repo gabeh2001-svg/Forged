@@ -74,7 +74,7 @@ document.addEventListener('change',e=>{if(e.target.matches&&e.target.matches('[d
 /* Diet: arranged by src/views/diet.js (2.0 Phase 4) */
 setInterval(()=>{try{const b=$('#app [data-fstl]');if(b&&FST().on){const N=fstNow();if(N.left<=0)render();else b.textContent=fdur(N.left)}}catch(_){}},30000);
 // reminders for fasting reminders: now part of src/lib/reminders.js (2.0 Phase 2)
-{const _rs=remSig;remSig=function(){let v='';try{v=JSON.stringify(S.fast||{})}catch(_){}return _rs.apply(this,arguments)+v}}
+{hk('remSig',function(next){let v='';try{v=JSON.stringify(S.fast||{})}catch(_){}return next.apply(this,[...arguments].slice(1))+v});}
 
 /* ---------- 2. strength standards ---------- */
 // the lifts, levels and best estimated maxes live in src/lib/training.js (2.0 Phase 5)
@@ -119,7 +119,8 @@ function brPower(){const o=$('#br');if(!o||!BR)return;brStage(o);BR.n=0;const br
  const hold=()=>{const t0=Date.now();brAnim(.5,1500);brTxt('Breathe out and hold','0s','Tap when you need to breathe');o.onclick=ev=>{if(ev.target.closest('.bx'))return;o.onclick=null;clearInterval(BR.iv);rec()};BR.iv=setInterval(()=>{brTxt(null,Math.round((Date.now()-t0)/1000)+'s')},500)};
  const rec=()=>{brAnim(1,1800);brTxt('Big breath in and hold','15',`Round ${BR.round} of 3`);let n=15;BR.iv=setInterval(()=>{n--;brTxt(null,String(Math.max(0,n)));if(n<=0){clearInterval(BR.iv);brAnim(.55,2000);if(BR.round>=3){BR.t=setTimeout(brDone,2000)}else{BR.round++;BR.t=setTimeout(breath,2600)}}},1000)};
  breath()}
-function brDone(){const o=$('#br');if(!o)return;clearTimeout(BR&&BR.t);clearInterval(BR&&BR.iv);const k=BR?BR.k:'';BR=null;const t=today();S.brl=S.brl||[];S.brl.unshift({d:t,k,at:Date.now()});S.brl=S.brl.slice(0,100);save();
+function brDone(){return hrun('brDone',brDone_0,this,arguments)}
+function brDone_0(){const o=$('#br');if(!o)return;clearTimeout(BR&&BR.t);clearInterval(BR&&BR.iv);const k=BR?BR.k:'';BR=null;const t=today();S.brl=S.brl||[];S.brl.unshift({d:t,k,at:Date.now()});S.brl=S.brl.slice(0,100);save();
  o.innerHTML=`<button class="bx" data-a="brx" aria-label="Close">×</button><div class="end"><h2>Nicely done</h2><p>How do you feel now?</p><div class="chips">${MDW.map((w,i)=>`<button class="chip ${MD(t).m===i+1?'on':''}" data-a="brmd" data-i="${i+1}">${w}</button>`).join('')}</div><button class="btn big on" data-a="brx">Done</button></div>`}
 function brClose(){if(BR){clearTimeout(BR.t);clearInterval(BR.iv)}BR=null;const o=$('#br');if(o){o.remove();try{lockOff()}catch(_){}}render()}
 window.addEventListener('click',e=>{const el=e.target.closest('[data-a=bropen],[data-a=brgo],[data-a=brdur],[data-a=brx],[data-a=brpow],[data-a=brmd],[data-a=awbr]');if(!el)return;e.stopImmediatePropagation();e.preventDefault();const a=el.dataset.a;
@@ -128,11 +129,11 @@ window.addEventListener('click',e=>{const el=e.target.closest('[data-a=bropen],[
  if(a==='awbr'){const k=el.dataset.i||'sigh';AW=null;awr();brOpen(k,3)}},true);
 // the Timer tab's Breathe card is drawn by src/views/timer.js (2.0 Phase 6)
 // end of a workout: offer it, and make it the main button if the day is set to finish with breathing
-{const _d=awDoneDress;awDoneDress=function(o){_d.apply(this,arguments);try{const q=o.querySelector('.awq');if(!q||q.querySelector('[data-a=awbr]'))return;const on=AW&&AW.d&&AW.d.brth;const done=q.querySelector('[data-a=awx]');
-  q.insertAdjacentHTML('beforeend',`<button class="btn big ${on?'on':''}" data-a="awbr" data-i="${on||'sigh'}">${on?'Start your breathing':'Wind down: 3 minutes of breathing'}</button>`);if(on&&done)done.classList.remove('on')}catch(_){}}}
+{hk('awDoneDress',function(next,o){next.apply(this,[...arguments].slice(1));try{const q=o.querySelector('.awq');if(!q||q.querySelector('[data-a=awbr]'))return;const on=AW&&AW.d&&AW.d.brth;const done=q.querySelector('[data-a=awx]');
+  q.insertAdjacentHTML('beforeend',`<button class="btn big ${on?'on':''}" data-a="awbr" data-i="${on||'sigh'}">${on?'Start your breathing':'Wind down: 3 minutes of breathing'}</button>`);if(on&&done)done.classList.remove('on')}catch(_){}});}
 // the start sheet: finish this day with breathing
-{const _m=mwr;mwr=function(){_m.apply(this,arguments);try{const o=$('#mw');if(!o||o.querySelector('.mwbr'))return;const k=W.k||defK();if(!k)return;const [pi,di]=k.split('|'),d=(S.plans.find(x=>x.id===pi)||{days:[]}).days[+di];if(!d)return;const b=o.querySelector('[data-a=awgo]');if(!b)return;
-  b.insertAdjacentHTML('beforebegin',`<div class="npr mwbr" style="margin:0 0 12px"><div><b>Finish with breathing</b><small>A short session when you’re done. Good after yoga.</small></div><button class="tg ${d.brth?'on':''}" data-a="mwbrt" role="switch" aria-checked="${!!d.brth}"></button></div>`)}catch(_){}}}
+{hk('mwr',function(next){next.apply(this,[...arguments].slice(1));try{const o=$('#mw');if(!o||o.querySelector('.mwbr'))return;const k=W.k||defK();if(!k)return;const [pi,di]=k.split('|'),d=(S.plans.find(x=>x.id===pi)||{days:[]}).days[+di];if(!d)return;const b=o.querySelector('[data-a=awgo]');if(!b)return;
+  b.insertAdjacentHTML('beforebegin',`<div class="npr mwbr" style="margin:0 0 12px"><div><b>Finish with breathing</b><small>A short session when you’re done. Good after yoga.</small></div><button class="tg ${d.brth?'on':''}" data-a="mwbrt" role="switch" aria-checked="${!!d.brth}"></button></div>`)}catch(_){}});}
 window.addEventListener('click',e=>{const el=e.target.closest('[data-a=mwbrt]');if(!el)return;e.stopImmediatePropagation();e.preventDefault();const k=W.k||defK(),[pi,di]=k.split('|'),d=(S.plans.find(x=>x.id===pi)||{days:[]}).days[+di];if(!d)return;if(d.brth)delete d.brth;else d.brth='sigh';save();el.classList.toggle('on',!!d.brth);el.setAttribute('aria-checked',!!d.brth)},true);
 
 {const R=RELEASES.find(r=>r.v===APP_VER);if(R)R.items.push(

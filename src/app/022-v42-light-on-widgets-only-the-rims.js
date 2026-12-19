@@ -7,7 +7,8 @@
 @media (prefers-reduced-motion:reduce){.grid .wd::before{background:linear-gradient(135deg,rgba(255,255,255,.16),transparent 40%)}}`;document.head.appendChild(st)})();
 const GL={on:false,tx:0,ty:0,x:0,y:0,raf:0,last:'',need:typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function'};
 const glOn=()=>S.glint!==false&&!MRM();
-function glOrient(e){if(e.gamma==null)return;GL.tx=Math.max(-35,Math.min(35,e.gamma));GL.ty=Math.max(-35,Math.min(35,(e.beta||0)-45));if(!GL.raf&&!document.hidden)GL.raf=requestAnimationFrame(glTick)}
+function glOrient(){return hrun('glOrient',glOrient_0,this,arguments)}
+function glOrient_0(e){if(e.gamma==null)return;GL.tx=Math.max(-35,Math.min(35,e.gamma));GL.ty=Math.max(-35,Math.min(35,(e.beta||0)-45));if(!GL.raf&&!document.hidden)GL.raf=requestAnimationFrame(glTick)}
 function glTick(){GL.raf=0;GL.x+=(GL.tx-GL.x)*.12;GL.y+=(GL.ty-GL.y)*.12;
  // light sits up and to the left (like a window); tilting the phone swings the glint round the rim the way real glass would, and a stronger tilt catches a touch more light
  const la=315-GL.x*2.2+GL.y*1.1,mag=Math.min(1,Math.hypot(GL.x,GL.y)/26),lo=.22+.3*mag,v=la.toFixed(1)+'|'+lo.toFixed(3);
@@ -15,6 +16,7 @@ function glTick(){GL.raf=0;GL.x+=(GL.tx-GL.x)*.12;GL.y+=(GL.ty-GL.y)*.12;
  if(Math.abs(GL.tx-GL.x)>.2||Math.abs(GL.ty-GL.y)>.2)GL.raf=requestAnimationFrame(glTick)}
 function glStart(){if(GL.on||!glOn())return;GL.on=true;addEventListener('deviceorientation',glOrient,{passive:true})}
 function glStop(){if(!GL.on)return;GL.on=false;removeEventListener('deviceorientation',glOrient);cancelAnimationFrame(GL.raf);GL.raf=0;const r=document.documentElement.style;r.removeProperty('--la');r.removeProperty('--lo')}
+function glAsk(){return hrun('glAsk',glAsk_0,this,arguments)}
 async function glAsk(){if(!GL.need){glStart();return true}try{const r=await DeviceOrientationEvent.requestPermission();if(r==='granted'){glStart();return true}}catch(_){}return false}
 // iPhone needs a tap before it shares tilt; once you've said yes, the first tap of each visit quietly picks it back up
 if(GL.need){const once=()=>{removeEventListener('pointerup',once,true);if(S.glint===true&&glOn())glAsk()};addEventListener('pointerup',once,true)}else if(glOn())glStart();

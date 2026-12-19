@@ -119,8 +119,8 @@ document.addEventListener('change',e=>{const s=e.target;if(!s.dataset||!(s.datas
  if(s.dataset.mpit){const x=(r.items||[])[+j];if(x)x.pt=s.value}else{r.stt=r.stt||[];r.stt[+j]=s.value}
  if(k!=='rcd'){save();if(FS)fsr();render()}mpEdPaint(k)});
 // the builder: show it under the method, keep it when saving, and keep step timings in line with the steps
-{const _s=rcSheet;rcSheet=function(){if(RCD&&RCD.i!=null&&RCD.pm===undefined&&S.recipes[RCD.i]){const o=S.recipes[RCD.i];RCD.pm=o.pm||null;RCD.stt=(o.stt||[]).slice()}_s.apply(this,arguments);try{const t=$('#sheet .rctot');if(t&&RCD&&!$('#sheet .mped'))t.insertAdjacentHTML('beforebegin',mpEdHTML(RCD,'rcd'))}catch(_){}}}
-{const _p=rcPaint;rcPaint=function(){_p.apply(this,arguments);try{if(RCD)mpEdPaint('rcd')}catch(_){}}}
+{hk('rcSheet',function(next){if(RCD&&RCD.i!=null&&RCD.pm===undefined&&S.recipes[RCD.i]){const o=S.recipes[RCD.i];RCD.pm=o.pm||null;RCD.stt=(o.stt||[]).slice()}next.apply(this,[...arguments].slice(1));try{const t=$('#sheet .rctot');if(t&&RCD&&!$('#sheet .mped'))t.insertAdjacentHTML('beforebegin',mpEdHTML(RCD,'rcd'))}catch(_){}});}
+{hk('rcPaint',function(next){next.apply(this,[...arguments].slice(1));try{if(RCD)mpEdPaint('rcd')}catch(_){}});}
 window.addEventListener('pointerdown',e=>{const el=e.target.closest('#sheet [data-a=rcsrm]');if(el&&RCD&&RCD.stt)RCD.stt.splice(+el.dataset.i,1)},true);
 ['pointerup','keyup'].forEach(t=>document.addEventListener(t,e=>{if(RCD&&(e.target.closest&&e.target.closest('#sheet [data-a=rcsadd],#sheet [data-a=rcsrm]')||(t==='keyup'&&e.key==='Enter'&&e.target.matches&&e.target.matches('[data-rcsq]'))))setTimeout(()=>mpEdPaint('rcd'),60)}));
 let MPS2=null;window.addEventListener('pointerdown',e=>{if(!e.target.closest('[data-a=rcsave]')||!RCD)return;MPS2={i:RCD.i,n:(S.recipes||[]).length,pm:RCD.pm||null,stt:(RCD.stt||[]).slice(),at:Date.now()}},true);
@@ -130,7 +130,7 @@ let MPS2=null;window.addEventListener('pointerdown',e=>{if(!e.target.closest('[d
 {SMW.push(function(next,h){next(h);try{if(h&&typeof FPE!=='undefined'&&FPE&&String(h).includes('data-a="fprm"')){const e2=fpOf(FPE.d)[FPE.k],b=$('#sheet [data-a=fprm]');if(e2&&b)b.insertAdjacentHTML('beforebegin',`<div class="npr" style="margin-top:14px"><div><b>Make it all on the day</b><small>Just this meal: skip the prep day and cook it from scratch on ${esc(longDay(FPE.d))}.</small></div><button class="tg ${e2.fr?'on':''}" data-a="mpfr" role="switch" aria-checked="${!!e2.fr}" aria-label="Make it all on the day"></button></div>`)}}catch(_){}});}
 window.addEventListener('click',e=>{const el=e.target.closest('[data-a=mpfr]');if(!el||!FPE)return;e.stopImmediatePropagation();e.preventDefault();const e2=fpOf(FPE.d)[FPE.k];if(!e2)return;if(e2.fr)delete e2.fr;else e2.fr=1;save();el.classList.toggle('on',!!e2.fr);el.setAttribute('aria-checked',!!e2.fr);try{navigator.vibrate&&navigator.vibrate(6)}catch(_){}if(FS)fsr();render()},true);
 // the plan shows which meals are cooked on the day
-{const _f=fpPlanTab;fpPlanTab=function(){let h=_f.apply(this,arguments);try{h=h.replace(/(<button class="pl" data-a="fpent" data-i="(\d{4}-\d\d-\d\d)\|(\d+)">)/g,(m,a,d,i)=>{const e=fpOf(d)[+i];return e&&e.fr?a+'<span class="sl" style="color:#7FD6A0">ON THE DAY</span>':m})}catch(_){}return h}}
+{hk('fpPlanTab',function(next){let h=next.apply(this,[...arguments].slice(1));try{h=h.replace(/(<button class="pl" data-a="fpent" data-i="(\d{4}-\d\d-\d\d)\|(\d+)">)/g,(m,a,d,i)=>{const e=fpOf(d)[+i];return e&&e.fr?a+'<span class="sl" style="color:#7FD6A0">ON THE DAY</span>':m})}catch(_){}return h});}
 
 /* ---------- 7. the Meal prep page ---------- */
 FSX.prep=function(){const t=today(),p=MP(),np=nextPrepFrom(t),Tk=mpTasks(t).filter(x=>!x.b||np!==t),sd=shopDay(),R=S.recipes||[],MN2=mealNotes(t);

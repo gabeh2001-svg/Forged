@@ -59,23 +59,23 @@
 /* ---------- 1. large widgets ---------- */
 const slpWeek=()=>{const k=slpKey(),o=[];for(let i=6;i>=0;i--){const d=addDays(k,-i),n=(S.sleep||{})[d];o.push({d,m:n?n.b-n.a:0})}return o};
 const shortSug=s=>{const t=String(s||'').split(/(?<=\.)\s+/).filter(Boolean);const pick=t.find(x=>/^(Aim|On track|You’re|You're|Ahead|Behind|Keep)/.test(x))||t[0]||'';return pick.length>110?pick.slice(0,107).replace(/\s+\S*$/,'')+'…':pick};
-{const _nw=newW;newW=function(l){const id=l.id;
+{hk('newW',function(next,l){const id=l.id;
  if(l.w===2&&l.h===2&&id==='sleep'&&!SLP().on){const sl=SLP(),L=slpLast(),len=L?L.n.b-L.n.a:0,wk=slpWeek(),mx=Math.max(sl.goal+60,...wk.map(x=>x.m)),eve=new Date().getHours()>=19||new Date().getHours()<3;
   return`<div class="w22">${wlab('bed','Sleep')}<div class="ssl"><b class="d">${L?durTxt(len):'Not logged'}</b><span class="sm" style="margin:0">${L?'Last night · '+gdTxt(len).replace(/^R/,'r'):'Tap to log last night'}</span>
   <div class="wk">${wk.map((x,i)=>`<i class="${i===6?'now':''}" style="height:${Math.max(3,x.m/mx*46).toFixed(1)}px"></i>`).join('')}</div><div class="wl7">${wk.map(x=>`<span>${WK7[new Date(x.d+'T12:00').getDay()].slice(0,1)}</span>`).join('')}</div>
   ${eve?'<button class="btn on" data-a="bedgo">Going to bed</button>':''}</div></div>`}
- if(id==='supp'){const mk=supMissed();let h=_nw.apply(this,arguments);if(!h)return h;
+ if(id==='supp'){const mk=supMissed();let h=next.apply(this,[...arguments].slice(1));if(!h)return h;
   if(mk&&l.w===2&&l.h===2){h=h.replace('<div class="wsl">',`<div class="wsl">${smkRow(mk)}`);const t=document.createElement('template');t.innerHTML=h;const rows=t.content.querySelectorAll('.wsl .sprow');for(let k=3;k<rows.length;k++)rows[k].remove();h=t.innerHTML}
   else if(mk)h=h.replace(/<span>([^<]*)<\/span>(<\/div>)?$/,`<span style="color:var(--A)">Missed ${esc(mk.n)} yesterday</span>$2`);
   return h.replace('<div class="w22" style="justify-content:flex-start">','<div class="w22">')}
- return _nw.apply(this,arguments)}}
+ return next.apply(this,[...arguments].slice(1))});}
 // the goal widget at full size: name and time left, one big number, a progress bar, the chart, and one short line of advice
-{const _g=goalW;goalW=function(l){const G=S.goal2;if(!G||!(l&&l.w===2&&l.h===2)||(G.due&&G.due<=realToday()))return _g.apply(this,arguments);
- let c;try{c=gCalc(G)}catch(_){return _g.apply(this,arguments)}const left=c.left!=null?`${c.left} day${c.left===1?'':'s'} left`:'Ongoing',pct=Math.max(0,Math.min(1,c.pct||0));
+{hk('goalW',function(next,l){const G=S.goal2;if(!G||!(l&&l.w===2&&l.h===2)||(G.due&&G.due<=realToday()))return next.apply(this,[...arguments].slice(1));
+ let c;try{c=gCalc(G)}catch(_){return next.apply(this,[...arguments].slice(1))}const left=c.left!=null?`${c.left} day${c.left===1?'':'s'} left`:'Ongoing',pct=Math.max(0,Math.min(1,c.pct||0));
  const sub=G.type==='Develop'?'Develop '+tidy(G.focus||''):G.type;
  const num=G.type==='Custom'?`<b>${Math.round(pct*100)}%</b><span>of the way there</span>`:G.type==='Develop'?`<b>${c.now!=null?c.now:0}</b><span>of ${c.target} sessions</span>`:`<b>${c.now!=null?c.fmt(c.now):'-'}</b><span>${c.tol?'aim '+c.fmt(c.start)+' ±'+c.tol+c.u:'target '+c.fmt(c.target)}</span>`;
  return`<div class="gbig" data-a="gopen">${wlab('flag','Goal')}<div class="gh"><div style="min-width:0"><div class="gt">${esc(G.name)}</div><div class="gs">${esc(sub)}</div></div><span class="gpl">${left}</span></div>
- <div class="gn">${num}</div><div class="gbar"><i style="width:${(pct*100).toFixed(1)}%"></i></div>${G.type==='Custom'?'':gChart(G,c,300,70,true)}<div class="g1">${esc(shortSug(c.sugg))}</div></div>`}}
+ <div class="gn">${num}</div><div class="gbar"><i style="width:${(pct*100).toFixed(1)}%"></i></div>${G.type==='Custom'?'':gChart(G,c,300,70,true)}<div class="g1">${esc(shortSug(c.sugg))}</div></div>`});}
 // the goal sheet: tap a session count or a weight and you get the number pad
 const _gfx=()=>document.querySelectorAll('input[type=number]:not([inputmode])').forEach(i=>{const k=(i.dataset.b||i.dataset.k||i.name||'')+'';i.setAttribute('inputmode',/(^|\.)(ts|freq|age|thr|s|sets|reps|min|sec|ms|perWeek|cm|ft|in)$|sut|wbm/i.test(k)||i.step==='1'?'numeric':'decimal')});
 TIDY.push(()=>_gfx());_gfx();
@@ -91,7 +91,7 @@ supToggle=function(id){S.supl=S.supl||{};const d=today(),l=S.supl[d]=supTaken(d)
 function supMissed(){const t=realToday();if(today()!==t)return null;const y=addDays(t,-1),dy=new Date(y+'T12:00').getDay(),dt=new Date(t+'T12:00').getDay(),tk=supTaken(y),skip=(S.supx||{})[t]||[];
  return SUP().list.find(x=>x.days&&x.days.length&&x.days.length<7&&x.days.includes(dy)&&!x.days.includes(dt)&&!tk.includes(x.id)&&!skip.includes(x.id)&&!((S.supmk||{})[t]||[]).includes(x.id))||null}
 const smkRow=x=>`<div class="smk"><span><b>Missed ${esc(x.n)} yesterday</b>Take it today instead?</span><button class="btn on" data-a="smktake" data-i="${x.id}">Take today</button><button class="x" data-a="smkskip" data-i="${x.id}" aria-label="No thanks">×</button></div>`;
-{const _sd=supDue;supDue=function(d){const L=_sd.apply(this,arguments),mk=(S.supmk||{})[d]||[];SUP().list.forEach(x=>{if(mk.includes(x.id)&&!L.includes(x))L.push(x)});return L}}
+/* (moved days for supplements are in supDue itself now, 2.0 Phase 7) */
 /* a page wrapper, now part of src/views/pages.js (2.0 Phase 7) */
 // days and own-time switch change in place, so the sheet doesn't jump
 function seRefresh(){const c=$('#sheet .mwc');if(!c||!SE)return seSheet();const tmp=document.createElement('div');const _s=sheet;
@@ -108,7 +108,7 @@ let FSO=null;const FSE='cubic-bezier(.32,.72,0,1)';
 const fsClip=r=>`inset(${Math.max(0,r.top)}px ${Math.max(0,innerWidth-r.right)}px ${Math.max(0,innerHeight-r.bottom)}px ${Math.max(0,r.left)}px round 26px)`;
 /* fsOpen: an older version, replaced outright later (removed in 2.0 Phase 7) */
 /* fsClose: an older version, replaced outright later (removed in 2.0 Phase 7) */
-{const _f=fsr;fsr=function(){_f.apply(this,arguments);const b=$('#fs .fsx');if(b&&!b.querySelector('svg')){b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';b.setAttribute('aria-label','Close')}}}
+{hk('fsr',function(next){next.apply(this,[...arguments].slice(1));const b=$('#fs .fsx');if(b&&!b.querySelector('svg')){b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';b.setAttribute('aria-label','Close')}});}
 // pull down from the top of a page to close it
 {let st=null;window.addEventListener('pointerdown',e=>{const o=e.target.closest('#fs');if(!o||!e.target.closest('.fsh')||e.target.closest('button'))return;st={y:e.clientY,o,dy:0}},true);
  window.addEventListener('pointermove',e=>{if(!st)return;st.dy=Math.max(0,e.clientY-st.y);if(st.dy>6){const k=Math.min(1,st.dy/260);st.o.style.transform=`translateY(${st.dy*.55}px) scale(${1-k*.04})`;st.o.style.borderRadius=Math.min(26,st.dy/4)+'px'}},true);
@@ -142,8 +142,8 @@ TIPS.push(
  {id:'u-bed',t:'home',q:'.wd[data-id=sleep]',w:2,u:1,ok:()=>Object.keys(S.sleep||{}).length>=3&&!S.bedUsed,h:'Let Swell time your night',p:'Tap Going to bed on the Sleep screen at night and I’m awake in the morning. Swell logs it for you.'},
  {id:'u-rest',t:'timer',q:'[data-a=tal]',w:2,u:1,ok:()=>Object.keys(S.tal||{}).length>=3&&!S.restAuto,h:'Rest that starts itself',p:'Turn on Auto-start rest and your rest timer begins the moment you tap +1 set.'});
 TIPS.sort((a,b)=>(b.w||2)-(a.w||2));
-{const _sc=scanFx;scanFx=function(){S.scanned=1;save();return _sc.apply(this,arguments)}}
-{const _bg=bedGo;bedGo=function(){S.bedUsed=1;return _bg.apply(this,arguments)}}
+{hk('scanFx',function(next){S.scanned=1;save();return next.apply(this,[...arguments].slice(1))});}
+{hk('bedGo',function(next){S.bedUsed=1;return next.apply(this,[...arguments].slice(1))});}
 const TIPOPT=3; // on the third tip, ask whether they're wanted
 tipCheck=function(){if(S.tipsOff||!S.user||!S.setup||!S.setup.done||!S.tourDone||TU!=null||ED||AW||FS||$('.ftip')||$('#sheet,#wn,#req,#lx2,#wr,#aw,#sc,#splash,#imp,#tour,#fs,#bed,#bcs'))return;
  if(Date.now()-TIPT<(PREVIEW?9000:20000)||Date.now()-(S.tourAt||0)<TIPGAP)return;
@@ -164,8 +164,8 @@ window.addEventListener('click',e=>{if(!e.target.closest('[data-a=tipst]'))retur
 // the short tour ends by pointing to the full one; ending early lands on that same last card
 window.addEventListener('click',e=>{const el=e.target.closest('[data-a=tskip2]');if(!el||typeof MINI!=='undefined'&&MINI||TU==null||TU>=TOUR.length)return;e.stopImmediatePropagation();e.preventDefault();TU=TOUR.length;tourShow()},true);
 window.addEventListener('click',e=>{const el=e.target.closest('[data-a=tdone2]');if(!el||typeof MINI!=='undefined'&&MINI)return;if(!TOURESS){S.fullTour=1;save()}},true);
-{const _sw=swapCard;swapCard=function(cd,pos,html,k){if(k==='end'&&!(typeof MINI!=='undefined'&&MINI))html=TOURESS
+{hk('swapCard',function(next,cd,pos,html,k){if(k==='end'&&!(typeof MINI!=='undefined'&&MINI))html=TOURESS
   ?`<h2>That’s the essentials</h2><p>Want to see everything? Settings has a full guided tour of every feature. Until then, Swell will point out handy things as you go.</p><button class="btn big on" data-a="tdone2">Let’s go</button>`
   :`<h2>You’ve seen it all</h2><p>That’s every feature. You can replay this tour any time from Settings.</p><button class="btn big on" data-a="tdone2">Let’s go</button>`;
- return _sw.call(this,cd,pos,html,k)}}
+ return next.call(this,cd,pos,html,k)});}
 

@@ -35,9 +35,9 @@ const ALG14=[['gluten','Gluten','wheat, barley, rye'],['crust','Crustaceans','pr
 const ALGOTH=[['pork','Pork'],['beef','Beef'],['alcohol','Alcohol'],['lactose','Lactose only'],['caffeine','Caffeine'],['mushroom','Mushrooms']];
 // map the new tags onto the food matcher (crustaceans and molluscs replace the old single shellfish tag)
 try{DTAG.push(['crust',/prawn|shrimp|\bcrab|lobster|langoustine|crayfish/i],['mollusc',/mussel|oyster|scallop|squid|calamari|octopus|clam|cockle|whelk/i],['celery',/celery|celeriac/i],['mustard',/mustard/i],['sesame',/sesame|tahini|houmous|hummus/i],['sulph',/dried apricot|dried fruit|raisin|sultana|\bwine\b|vinegar/i],['lupin',/lupin/i],['alcohol',/\bwine\b|beer|lager|spirit|cider|alcohol/i],['lactose',/(?<!oat |soya |almond |plant |coconut )\bmilk\b|yoghurt|yogurt|cream\b|soft cheese|ice cream/i],['caffeine',/coffee|espresso|\btea\b|cola|energy drink|matcha/i],['mushroom',/mushroom/i])}catch(_){}
-{const _b=dietBan;dietBan=function(){const b=_b.apply(this,arguments);if(b.has('shell')){b.add('crust');b.add('mollusc')}if(b.has('crust')&&b.has('mollusc'))b.add('shell');return b}}
+{hk('dietBan',function(next){const b=next.apply(this,[...arguments].slice(1));if(b.has('shell')){b.add('crust');b.add('mollusc')}if(b.has('crust')&&b.has('mollusc'))b.add('shell');return b});}
 // your own words: anything containing them is left out too
-{const _ok=dietOK;dietOK=function(n){if(!_ok.apply(this,arguments))return false;const own=(S.setup&&S.setup.avoidOwn)||[];return!own.some(w=>w&&new RegExp('\\b'+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i').test(n))}}
+{hk('dietOK',function(next,n){if(!next.apply(this,[...arguments].slice(1)))return false;const own=(S.setup&&S.setup.avoidOwn)||[];return!own.some(w=>w&&new RegExp('\\b'+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i').test(n))});}
 const algName=k=>((ALG14.find(x=>x[0]===k)||ALGOTH.find(x=>x[0]===k)||[0,k])[1]);
 function algPanel(sel,own,pre){const ch=(k,l,s)=>`<button class="chip ${sel.includes(k)?'on':''}" data-a="${pre}av" data-i="${k}">${l}${s?`<small>${s}</small>`:''}</button>`;
  return`<div class="algw"><p class="lab4">Allergies <small>the UK’s 14 allergens</small></p><div class="algs">${ALG14.map(([k,l,s])=>ch(k,l,s)).join('')}</div>
@@ -47,24 +47,24 @@ function algPanel(sel,own,pre){const ch=(k,l,s)=>`<button class="chip ${sel.incl
  <p class="sm" style="margin:12px 2px 0">Swell leaves these out of its ideas and warns you on products you scan. Always check the label too.</p></div>`}
 const algSummary=(sel,own)=>{const n=[...sel.map(algName),...own];return n.length?n.join(', '):'None'};
 // Settings sheet: replace the old short list with the full panel
-{const _ds=dietSheet;dietSheet=function(){_ds.apply(this,arguments);try{const L=[...document.querySelectorAll('#sheet .dps .lab2')].find(p=>/Leave out/i.test(p.textContent));if(!L)return;const old=L.nextElementSibling;
+{hk('dietSheet',function(next){next.apply(this,[...arguments].slice(1));try{const L=[...document.querySelectorAll('#sheet .dps .lab2')].find(p=>/Leave out/i.test(p.textContent));if(!L)return;const old=L.nextElementSibling;
   DPD.own=DPD.own||((S.setup.avoidOwn)||[]).slice();const w=document.createElement('div');w.innerHTML=algPanel(DPD.avoid,DPD.own,'dp');L.textContent='Allergies and things to leave out';old.replaceWith(w.firstElementChild);
-  const p=[...document.querySelectorAll('#sheet .dps>p.sm')].find(x=>/allergy/i.test(x.textContent));p&&p.remove()}catch(_){}}}
+  const p=[...document.querySelectorAll('#sheet .dps>p.sm')].find(x=>/allergy/i.test(x.textContent));p&&p.remove()}catch(_){}});}
 window.addEventListener('click',e=>{const el=e.target.closest('[data-a=dpown],[data-a=dpownx],[data-a=dpsave]');if(!el||!DPD)return;const a=el.dataset.a;DPD.own=DPD.own||[];
  if(a==='dpsave'){S.setup.avoidOwn=DPD.own.slice();return}
  e.stopImmediatePropagation();e.preventDefault();if(a==='dpown'){const i=$('#sheet [data-algown=dp]'),v=(i&&i.value||'').trim().toLowerCase();if(v&&!DPD.own.includes(v))DPD.own.push(v)}else{DPD.own=DPD.own.filter(x=>x!==el.dataset.i)}
  DPD.avoid=DPD.avoid||[];dietSheet()},true);
 // sign-up: the list sits behind one row, so step 3 stays short
-{const _s=obStep;obStep=function(){let h=_s.apply(this,arguments);if(OB.i!==2)return h;OB.own=OB.own||[];
+{hk('obStep',function(next){let h=next.apply(this,[...arguments].slice(1));if(OB.i!==2)return h;OB.own=OB.own||[];
  const i0=h.indexOf('<span class="lab3">Leave anything out? (optional)</span>'),i1=h.indexOf('</div></div>',i0);if(i0<0||i1<0)return h;
  const block=OB.algOpen?algPanel(OB.av,OB.own,'ob'):`<button class="algsum" data-a="obalg"><b>Allergies or foods to avoid</b><span>${esc(algSummary(OB.av,OB.own))}</span></button>`;
- return h.slice(0,i0)+block+h.slice(i1+6)}}
+ return h.slice(0,i0)+block+h.slice(i1+6)});}
 window.addEventListener('click',e=>{const el=e.target.closest('[data-a=obalg],[data-a=obown],[data-a=obownx]');if(!el)return;e.stopImmediatePropagation();e.preventDefault();OB.own=OB.own||[];const a=el.dataset.a;
  if(a==='obalg')OB.algOpen=1;else if(a==='obown'){const i=$('[data-algown=ob]'),v=(i&&i.value||'').trim().toLowerCase();if(v&&!OB.own.includes(v))OB.own.push(v)}else OB.own=OB.own.filter(x=>x!==el.dataset.i);render()},true);
-{const _f=obFinish;obFinish=function(){S.setup.avoidOwn=(OB.own||[]).slice();if(OB.av.length||(OB.own||[]).length){S.setup.avoid=OB.av.slice()}return _f.apply(this,arguments)}}
+{hk('obFinish',function(next){S.setup.avoidOwn=(OB.own||[]).slice();if(OB.av.length||(OB.own||[]).length){S.setup.avoid=OB.av.slice()}return next.apply(this,[...arguments].slice(1))});}
 // scanned products: a clear warning when one of yours is listed
 {const OFFMAP={gluten:'gluten',crustaceans:'crust',eggs:'egg',fish:'fish',peanuts:'peanut',soybeans:'soya',milk:'dairy',nuts:'nuts',celery:'celery',mustard:'mustard','sesame-seeds':'sesame','sulphur-dioxide-and-sulphites':'sulph',lupin:'lupin',molluscs:'mollusc'};
- const _bp=bcProd;bcProd=function(j){const p=_bp.apply(this,arguments);try{const P=j.product||{},T=[...(P.allergens_tags||[]),...(P.traces_tags||[]).map(x=>x+'#t')];p.alg=T.map(t=>{const tr=/#t$/.test(t),k=OFFMAP[t.replace(/#t$/,'').replace(/^en:/,'')];return k?(tr?'~':'')+k:null}).filter(Boolean)}catch(_){}return p}}
+ hk('bcProd',function(next,j){const p=next.apply(this,[...arguments].slice(1));try{const P=j.product||{},T=[...(P.allergens_tags||[]),...(P.traces_tags||[]).map(x=>x+'#t')];p.alg=T.map(t=>{const tr=/#t$/.test(t),k=OFFMAP[t.replace(/#t$/,'').replace(/^en:/,'')];return k?(tr?'~':'')+k:null}).filter(Boolean)}catch(_){}return p});}
 function algHit(p){const mine=new Set([...(S.setup.avoid||[])]);if(mine.has('lactose'))mine.add('dairy');const has=(p&&p.alg)||[],c=[],t=[];has.forEach(x=>{const tr=x[0]==='~',k=tr?x.slice(1):x;if(mine.has(k))(tr?t:c).push(algName(k))});return{c:[...new Set(c)],t:[...new Set(t)]}}
 TIDY.push(()=>{try{const box=document.querySelector('#bcs .bpc, #bcs [data-a=bpadd]');if(!box||typeof BPD==='undefined'||!BPD||!BPD.p)return;const host=box.closest('#bcs');if(!host||host.querySelector('.rtalg'))return;const H=algHit(BPD.p);if(!H.c.length&&!H.t.length)return;
  const at=host.querySelector('[data-a=bpadd]')||box;at.insertAdjacentHTML('beforebegin',`<div class="rtalg"><b>${H.c.length?'Contains '+esc(H.c.join(', ').toLowerCase()):'May contain '+esc(H.t.join(', ').toLowerCase())}.</b> You’ve said to leave ${H.c.length+H.t.length>1?'these':'this'} out.</div>`)}catch(_){}});
@@ -74,7 +74,7 @@ const burnParts=E=>SWL.metabolism.burnParts(E,metCtx()); // src/lib/metabolism.j
 // burn from the sign-up answers: now part of calcEst (src/lib/metabolism.js)
 // sign-up step 2: steps, job and training instead of one activity guess
 const STEPQ=[[3000,'Under 5,000'],[6500,'5,000 to 8,000'],[10000,'8,000 to 12,000'],[14000,'Over 12,000']],JOBQ=[['desk','Mostly sitting'],['feet','On my feet a lot'],['phys','Physical work']],WKQ=[[0,'None'],[2,'1 or 2'],[3.5,'3 or 4'],[5.5,'5 or more']],TYQ=[['weights','Weights'],['cardio','Cardio'],['mixed','Both']];
-{const _s=obStep;obStep=function(){let h=_s.apply(this,arguments);if(OB.i!==1)return h;const X=S.setup.est=S.setup.est||{},ch=(a,v,l)=>`<button class="chip ${String(X[a])===String(v)?'on':''}" data-a="obx" data-k="${a}" data-i="${v}">${l}</button>`;
+{hk('obStep',function(next){let h=next.apply(this,[...arguments].slice(1));if(OB.i!==1)return h;const X=S.setup.est=S.setup.est||{},ch=(a,v,l)=>`<button class="chip ${String(X[a])===String(v)?'on':''}" data-a="obx" data-k="${a}" data-i="${v}">${l}</button>`;
  const i0=h.indexOf('<span class="lab3">How active are you?</span>'),i1=h.indexOf('<div class="res">');if(i0<0||i1<0)return h;
  const q=`<div class="obq"><span class="lab3">Steps on a normal day <small style="text-transform:none;letter-spacing:0;font-weight:500">(your phone’s Health app shows this)</small></span><div class="chips">${STEPQ.map(([v,l])=>ch('steps',v,l)).join('')}</div></div>
  <div class="obq"><span class="lab3">Your job or day</span><div class="chips">${JOBQ.map(([v,l])=>ch('job',v,l)).join('')}</div></div>
@@ -82,15 +82,15 @@ const STEPQ=[[3000,'Under 5,000'],[6500,'5,000 to 8,000'],[10000,'8,000 to 12,00
  ${+X.wk>0?`<div class="obq"><span class="lab3">Mostly</span><div class="chips">${TYQ.map(([v,l])=>ch('type',v,l)).join('')}</div></div><div class="obq"><span class="lab3">About how long?</span><div class="chips">${[[30,'30 min'],[45,'45 min'],[60,'1 hour'],[90,'90 min']].map(([v,l])=>ch('min',v,l)).join('')}</div></div>`:''}`;
  h=h.slice(0,i0)+q+h.slice(i1);
  const r=obEst();if(r&&r.parts){const b=r.parts;h=h.replace('<div class="mx">',`<p class="sm" style="margin:6px 0 0">Resting ${b.bmr} + steps ${b.stepK} + ${b.jobK?'job '+b.jobK+' + ':''}training ${b.exK} + digestion ${b.tef} = ${b.tdee.toLocaleString('en-GB')} kcal to stay the same.</p><div class="mx">`)}
- return h}}
+ return h});}
 window.addEventListener('click',e=>{const el=e.target.closest('[data-a=obx]');if(!el)return;e.stopImmediatePropagation();e.preventDefault();const X=S.setup.est=S.setup.est||{},k=el.dataset.k,v=el.dataset.i;X[k]=isNaN(+v)?v:+v;
  OB.act=X.wk>=5.5?4:X.wk>=3.5?3:X.wk>=2?2:1;if(X.job==='phys')OB.act=5;render()},true);
 // body fat, optional, on step 1
-{const _s=obStep;obStep=function(){let h=_s.apply(this,arguments);if(OB.i!==0)return h;const bf=(S.setup.est||{}).bf||'';
- return h.replace('</div>\n <div class="act">',`<div class="obr"><span class="lab3">Body fat % <small style="text-transform:none;letter-spacing:0;font-weight:500">(optional, from a smart scale)</small></span></div><input type="number" inputmode="decimal" data-obbf="1" value="${bf}" placeholder="Leave blank if you don’t know"></div>\n <div class="act">`)}}
+{hk('obStep',function(next){let h=next.apply(this,[...arguments].slice(1));if(OB.i!==0)return h;const bf=(S.setup.est||{}).bf||'';
+ return h.replace('</div>\n <div class="act">',`<div class="obr"><span class="lab3">Body fat % <small style="text-transform:none;letter-spacing:0;font-weight:500">(optional, from a smart scale)</small></span></div><input type="number" inputmode="decimal" data-obbf="1" value="${bf}" placeholder="Leave blank if you don’t know"></div>\n <div class="act">`)});}
 document.addEventListener('input',e=>{if(!e.target.dataset||!e.target.dataset.obbf)return;const v=+e.target.value;S.setup.est=S.setup.est||{};S.setup.est.bf=v>3&&v<60?v:undefined},true);
 // existing users: the estimate sheet asks for steps too
-{const _e=estForm;estForm=function(){let h=_e.apply(this,arguments);try{const X=S.setup.est=S.setup.est||{};const q=`<p class="sm" style="margin:14px 2px 6px">Steps on a normal day (your phone’s Health app shows this)</p><div class="chips">${STEPQ.map(([v,l])=>`<button class="chip ${+X.steps===v?'on':''}" data-a="esst" data-i="${v}">${l}</button>`).join('')}</div>`;
-  h=h.replace(/(<label style="display:block;margin-top:12px">Know your BMR\?)/,q+'$1')}catch(_){}return h}}
+{hk('estForm',function(next){let h=next.apply(this,[...arguments].slice(1));try{const X=S.setup.est=S.setup.est||{};const q=`<p class="sm" style="margin:14px 2px 6px">Steps on a normal day (your phone’s Health app shows this)</p><div class="chips">${STEPQ.map(([v,l])=>`<button class="chip ${+X.steps===v?'on':''}" data-a="esst" data-i="${v}">${l}</button>`).join('')}</div>`;
+  h=h.replace(/(<label style="display:block;margin-top:12px">Know your BMR\?)/,q+'$1')}catch(_){}return h});}
 window.addEventListener('click',e=>{const el=e.target.closest('[data-a=esst]');if(!el)return;e.stopImmediatePropagation();e.preventDefault();const X=S.setup.est=S.setup.est||{};X.steps=+el.dataset.i;save();sheet(estForm())},true);
 

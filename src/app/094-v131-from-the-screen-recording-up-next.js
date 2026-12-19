@@ -35,7 +35,7 @@ function awSetupLine(e){try{const eq=EQN(e),u=U();let w=0;try{const c=awCur();w=
   if(w&&WEQ(e))t=setup2({...e,eq,w});else if(w)t=`Add ${fmtW(w)}${u}`;
   if(e.o&&!t.includes(esc(e.o)))t+=`<div class="sm" style="font-size:15px;margin-top:6px">${esc(e.o)}</div>`;return t}catch(_){return''}}
 const awWuDue=()=>AW&&!AW.wuSeen&&AW.ph==='go'&&AW.e===0&&AW.s===1&&!S.wuOff&&!(AW.dn&&Object.keys(AW.dn).length);
-{const _r=awr;awr=function(){try{if(AW&&AW.ph==='load'){const e=AW.d.ex[AW.e]||{};if(e.eq!=='Cardio')AW.ph='begin'}}catch(_){}return _r.apply(this,arguments)}}
+{hk('awr',function(next){const __args=[...arguments].slice(1);try{if(AW&&AW.ph==='load'){const e=AW.d.ex[AW.e]||{};if(e.eq!=='Cardio')AW.ph='begin'}}catch(_){}return next.apply(this,__args)});}
 window.addEventListener('click',e=>{const el=e.target.closest('#aw [data-a=awn]');if(!el||!AW||AW.ph!=='go')return;const x=AW.d.ex[AW.e]||{};if(x.eq==='Cardio')return;e.stopImmediatePropagation();e.preventDefault();AW.ph='begin';awr()},true);
 function awUpDress(o){if(!AW||AW.ph!=='go'||o.dataset.up===AW.e+'|'+AW.s)return;const e=AW.d.ex[AW.e]||{};if(e.eq==='Cardio')return;const b2=o.querySelector('.big2');if(!b2||!/^Go to the /.test(b2.textContent))return;o.dataset.up=AW.e+'|'+AW.s;
  const sm=[...o.querySelectorAll('small')];const nu=sm.find(s=>s.textContent.trim()==='Next up');if(nu){nu.className='awup';nu.textContent='Up next'}
@@ -111,29 +111,30 @@ const WQ=[
  ['Frankly, my dear, I don’t give a damn. I’ve done my workout.','Gone with the Wind, sort of'],
  ['May the gains be with you.','Star Wars, sort of']];
 function wqPick(){const L=WQ;let i;const last=S.wqLast;do{i=Math.floor(Math.random()*L.length)}while(L.length>1&&i===last);S.wqLast=i;save();return L[i]}
-function awDoneDress(o){if(!AW||AW.ph!=='done'||o.querySelector('.awq'))return;const t=today(),q=AW.wq||(AW.wq=wqPick()),n=(AW.d.ex||[]).length,prs=(S.prl||[]).filter(x=>x.d===t&&x.k&&x.k[0]!=='_').length;
+function awDoneDress(){return hrun('awDoneDress',awDoneDress_0,this,arguments)}
+function awDoneDress_0(o){if(!AW||AW.ph!=='done'||o.querySelector('.awq'))return;const t=today(),q=AW.wq||(AW.wq=wqPick()),n=(AW.d.ex||[]).length,prs=(S.prl||[]).filter(x=>x.d===t&&x.k&&x.k[0]!=='_').length;
  let sets=0;try{(AW.d.ex||[]).forEach(x=>{const h=xHist(x),s=h.filter(y=>y.d===t);s.forEach(y=>sets+=(y.s||[]).length)})}catch(_){}
  o.className='done';o.innerHTML=`<div class="awq"><div class="k">Workout complete</div><blockquote>${esc(q[0])}</blockquote>
  <div class="st"><span><b>${n}</b>exercise${n===1?'':'s'}</span>${sets?`<span><b>${sets}</b>set${sets===1?'':'s'}</span>`:''}${prs?`<span><b>${prs}</b>personal best${prs===1?'':'s'}</span>`:''}</div>
  <button class="btn big on" data-a="awx">Done</button>${prs?'<button class="btn big" data-a="awach">See your bests</button>':''}</div>`}
 window.addEventListener('click',e=>{const el=e.target.closest('#aw [data-a=awach]');if(!el)return;e.stopImmediatePropagation();e.preventDefault();AW=null;awr();render();fsOpen('ach')},true);
 // hook both into the guided screen's dressing (it redraws after its fade)
-{const _d=awDress;awDress=function(){_d.apply(this,arguments);try{const o=$('#aw');if(!o||!AW)return;awUpDress(o);awDoneDress(o)}catch(_){}}}
+{hk('awDress',function(next){next.apply(this,[...arguments].slice(1));try{const o=$('#aw');if(!o||!AW)return;awUpDress(o);awDoneDress(o)}catch(_){}});}
 
 /* ---------- 3. scores on scan, in the preview too ---------- */
 // the preview has no camera and can't reach Open Food Facts, so Barcode offers photos of the pack; the result goes to the
 // usual "add this food" sheet, which shows the score
-{const _br=bcRender;bcRender=function(){const r=_br.apply(this,arguments);try{const o=$('#bcs');if(PREVIEW&&BC&&BC.mode==='food'&&o&&/nocam|off|nf/.test(BC.st)&&!o.querySelector('[data-a=rtphoto]')){const box=o.querySelector('.bcp');if(box){const h=box.querySelector('h2'),pp=h&&h.nextElementSibling&&h.nextElementSibling.tagName==='P'?h.nextElementSibling:h;
+{hk('bcRender',function(next){const r=next.apply(this,[...arguments].slice(1));try{const o=$('#bcs');if(PREVIEW&&BC&&BC.mode==='food'&&o&&/nocam|off|nf/.test(BC.st)&&!o.querySelector('[data-a=rtphoto]')){const box=o.querySelector('.bcp');if(box){const h=box.querySelector('h2'),pp=h&&h.nextElementSibling&&h.nextElementSibling.tagName==='P'?h.nextElementSibling:h;
   const why=BC.st==='nocam'?'The preview can’t use the camera. Photos of the front, nutrition table and ingredients work instead.':'The preview can’t reach Open Food Facts. Photos of the pack work instead.';
   if(BC.st==='off'&&h)h.textContent='Can’t look it up here';if(BC.st==='off'){const p2=box.querySelector('p');if(p2&&p2!==pp)p2.remove()}
-  pp.insertAdjacentHTML('afterend',`<div class="rtph"><button class="btn on" data-a="rtphoto">Read the pack from photos</button><small>${why}</small></div>`);box.querySelectorAll('.btn.on:not([data-a=rtphoto])').forEach(b=>b.classList.remove('on'))}}}catch(_){}return r}}
-{const _g=rtPhotoGo;rtPhotoGo=async function(files){if(!BC||BC.mode!=='food')return _g.apply(this,arguments);
+  pp.insertAdjacentHTML('afterend',`<div class="rtph"><button class="btn on" data-a="rtphoto">Read the pack from photos</button><small>${why}</small></div>`);box.querySelectorAll('.btn.on:not([data-a=rtphoto])').forEach(b=>b.classList.remove('on'))}}}catch(_){}return r});}
+{hk('rtPhotoGo',async function(next,files){if(!BC||BC.mode!=='food')return next.apply(this,[...arguments].slice(1));
  // same reading as Rate, then hand the product to the usual food sheet
  const smp=await rtSample();if(!smp){toast('Reading photos needs Claude, which isn’t available here.');return}let lim=null;try{lim=await smp.limits()}catch(_){}if(!lim||!lim.images){toast('This view can’t send photos to Claude.');return}
  files=files.slice(0,Math.min(3,lim.images.maxCount||3));bcStop();BC.st='rtai';bcRender();
  try{const P=await smp.json(RTPH_PROMPT,{images:files,modelTier:'default'});if(!BC)return;if(!P||P.error){BC.st='rterr';BC.err='Swell couldn’t read a product from those photos. Try the front and the nutrition table, close up and in good light.';bcRender();return}
   const prod={...P,brands:P.brands||'',nutriments:Object.fromEntries(Object.entries(P.nutriments||{}).filter(([,v])=>v!=null&&v!==''))};const p=bcProd({product:prod});p.at=Date.now();p.photo=1;const code='photo-'+Date.now().toString(36);BC.code=code;S.bc=S.bc||{};S.bc[code]=p;bcDone(p)}
- catch(e){if(!BC)return;BC.st='rterr';BC.err=e&&e.code==='rate_limited'?'Claude is busy right now. Try again in a minute.':e&&/not_granted|sampling_disabled|capability_disabled|not_declared/.test(e.code||'')?'Claude isn’t allowed for this preview. You can allow it from the page’s Permissions menu.':'Something went wrong reading the photos. Try again.';bcRender()}}}
+ catch(e){if(!BC)return;BC.st='rterr';BC.err=e&&e.code==='rate_limited'?'Claude is busy right now. Try again in a minute.':e&&/not_granted|sampling_disabled|capability_disabled|not_declared/.test(e.code||'')?'Claude isn’t allowed for this preview. You can allow it from the page’s Permissions menu.':'Something went wrong reading the photos. Try again.';bcRender()}});}
 
 {const R=RELEASES.find(r=>r.v===APP_VER);if(R)R.items.push(
  {i:'<path d="M5 12h14M13 6l6 6-6 6"/>',h:'Up next',p:'Guided workouts skip the directions: you see what’s up next, the sets and what to load, then go.'},

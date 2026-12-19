@@ -40,7 +40,7 @@ html[data-look] #sheet .mwc.setv.lkv{padding:16px 16px calc(env(safe-area-inset-
 .lkg .lkp.cu b{width:34px;height:34px;border-radius:50%;background:rgba(14,14,14,.7);color:#fff;display:grid;place-items:center;font-size:22px}
 .lkh{margin:18px 4px 8px;font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(243,241,236,.55)}`;document.head.appendChild(st)})();
 // the page behind everything takes the look's colour, so nothing from an old colour shows round the edges
-{const _n=natApply;natApply=function(){const r=_n.apply(this,arguments);try{const L=S.nat&&NAT[S.nat];if(L){const R=document.documentElement;R.style.background=L.tone;R.style.setProperty('--tone0',L.tone);document.body.style.background=L.tone;const m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',L.tone)}}catch(_){}return r}}
+{hk('natApply',function(next){const r=next.apply(this,[...arguments].slice(1));try{const L=S.nat&&NAT[S.nat];if(L){const R=document.documentElement;R.style.background=L.tone;R.style.setProperty('--tone0',L.tone);document.body.style.background=L.tone;const m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',L.tone)}}catch(_){}return r});}
 try{natApply()}catch(_){}
 // Settings: groups as cards, switches for on/off, one Look row, and an X to close
 /* SETG/SETON: the groups are in src/views/settings.js (2.0 Phase 7) */

@@ -21,8 +21,8 @@ spill=function(el,k,amt){const s=LQS[k];if(!s||!s.c)return;const left=(()=>{cons
  s.live=performance.now();lqKick()};
 spillShake=function(){};
 // draw the spray, and an empty tank as empty
-{const _d=lqDraw;lqDraw=function(k,s,V){if(V.v<=0&&s.lvl<.01){const c=s.c,x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);x.drawImage(lqText(k,V,c.width,c.height,s.dpr),0,0);return}
- _d.apply(this,arguments);const D=s.drops;if(!D||!D.length)return;const c=s.c,x=c.getContext('2d'),W=c.width,H=c.height,d=s.dpr,base=H*(1-s.lvl),K=LQK[k];
+{hk('lqDraw',function(next,k,s,V){if(V.v<=0&&s.lvl<.01){const c=s.c,x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);x.drawImage(lqText(k,V,c.width,c.height,s.dpr),0,0);return}
+ next.apply(this,[...arguments].slice(1));const D=s.drops;if(!D||!D.length)return;const c=s.c,x=c.getContext('2d'),W=c.width,H=c.height,d=s.dpr,base=H*(1-s.lvl),K=LQK[k];
  for(const p of D){p.vy+=.0016;p.x+=p.vx;p.y+=p.vy}s.drops=D.filter(p=>p.y<.02&&p.x>-.05&&p.x<1.05);
  x.save();for(const p of s.drops){const px=p.x*W,py=base+p.y*H;if(py>base+2*d)continue;x.beginPath();x.arc(px,py,p.r*d,0,7);x.fillStyle=`rgba(${K.top},.95)`;x.fill();x.beginPath();x.arc(px-p.r*d*.35,py-p.r*d*.35,p.r*d*.35,0,7);x.fillStyle='rgba(255,255,255,.85)';x.fill()}x.restore();
- if(s.drops.length){s.live=performance.now()}}}
+ if(s.drops.length){s.live=performance.now()}});}

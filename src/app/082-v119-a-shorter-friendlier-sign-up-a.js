@@ -44,7 +44,8 @@ const OBN=4;
 function obEst(){const u=U(),sx=OB.sex==='f'?'Female':OB.sex==='m'?'Male':'';if(!sx||!(+OB.w>0)||!(+OB.age>0)||!(+S.setup.h>0))return null;
  const g=OB.goal||'maintain',goal=g==='muscle'?'gain':g,rate=g==='muscle'?.25:g==='gain'?.5:.5;const days=[0,2,4,6,5][(+OB.act||2)-1],life=+OB.act===5?(LIFE.find(l=>/phys|active|feet|manual/i.test(l[0]+l[1]))||LIFE[LIFE.length-1])[0]:LIFE[0][0];try{return calcEst({w:OB.w,age:OB.age,sex:sx,act:OB.act,days,life,goal,rate})}catch(_){return null}}
 function obH(){const u=U(),hu=u==='lb'?'ft':'cm';if(hu==='cm')S.setup.h=+OB.h||S.setup.h||0;else{const t=(+OB.ft||0)*12+(+OB.inch||0);if(t)S.setup.h=Math.round(SWL.units.inchesToCm(t))}S.setup.hu=hu}
-function obStep(){const u=U(),ch=(a,v,l,on)=>`<button class="chip ${on?'on':''}" data-a="${a}" data-i="${v}">${l}</button>`,prog=`<div class="obp">${[...Array(OBN)].map((_,i)=>`<i class="${i<=OB.i?'on':''}"></i>`).join('')}</div>`;
+function obStep(){return hrun('obStep',obStep_0,this,arguments)}
+function obStep_0(){const u=U(),ch=(a,v,l,on)=>`<button class="chip ${on?'on':''}" data-a="${a}" data-i="${v}">${l}</button>`,prog=`<div class="obp">${[...Array(OBN)].map((_,i)=>`<i class="${i<=OB.i?'on':''}"></i>`).join('')}</div>`;
  const skip=`<button class="skip" data-a="obskip">Skip for now</button>`,next=l=>`<button class="btn big on" data-a="obnext">${l||'Next'}</button>`;
  if(OB.i===0){const seg=`<span class="obseg">${['kg','lb'].map(v=>`<button class="${u===v?'on':''}" data-a="obu" data-i="${v}">${v==='kg'?'kg / cm':'lb / ft'}</button>`).join('')}</span>`;
  return`${prog}<span class="obey">Hi ${esc(S.user||'')}</span><h1>A bit about you</h1><p class="why">${LOCK}<span>Used to work out your calories, protein and water. It stays on this phone and is never uploaded.</span></p>
@@ -66,8 +67,9 @@ function obStep(){const u=U(),ch=(a,v,l,on)=>`<button class="chip ${on?'on':''}"
  return`${prog}<span class="obey">Last step</span><h1>Pick a look</h1><p class="why"><span>Each one comes from something in nature. Change it whenever you like.</span></p>
  <div class="card"><div class="lkg">${E.map(([k,L])=>`<button class="${S.nat===k?'on':''}" data-a="obnat" data-i="${k}" aria-label="${esc(L.n)}">${typeof lkBig==='function'?lkBig(k,L):lkTile(k,L)}${esc(L.n)}</button>`).join('')}</div></div>
  <div class="act">${next('Start using Swell')}</div>`}
-{const _o=onb;onb=function(){if(!S.user||S.setup.done)return _o.apply(this,arguments);if(!S.nat){try{natSet(Object.keys(NAT)[0])}catch(_){}}return`<div class="obw">${obStep()}</div>`}}
-function obFinish(){const s=S.setup;obH();if(!S.layOwn)S.lay=homeForGoal(OB.goal); /* a new person's Home, from their goal (src/views/home.js) */if(+OB.w>0)s.w=+OB.w;if(+OB.age>0)s.age=+OB.age;if(OB.sex==='f'||OB.sex==='m')s.sex=OB.sex;s.act=(ACT[(+OB.act||2)-1]||ACT[1])[1];s.freq=[1,2,4,6,6][(+OB.act||2)-1];s.thr=s.thr||80;
+{hk('onb',function(next){if(!S.user||S.setup.done)return next.apply(this,[...arguments].slice(1));if(!S.nat){try{natSet(Object.keys(NAT)[0])}catch(_){}}return`<div class="obw">${obStep()}</div>`});}
+function obFinish(){return hrun('obFinish',obFinish_0,this,arguments)}
+function obFinish_0(){const s=S.setup;obH();if(!S.layOwn)S.lay=homeForGoal(OB.goal); /* a new person's Home, from their goal (src/views/home.js) */if(+OB.w>0)s.w=+OB.w;if(+OB.age>0)s.age=+OB.age;if(OB.sex==='f'||OB.sex==='m')s.sex=OB.sex;s.act=(ACT[(+OB.act||2)-1]||ACT[1])[1];s.freq=[1,2,4,6,6][(+OB.act||2)-1];s.thr=s.thr||80;
  const r=obEst();if(r){s.k=r.k;s.p=r.p;s.f=r.f;s.c=r.c}else if(!(+s.k>0)){s.k=2000;s.p=150;s.f=65;s.c=225}
  if(OB.diet){s.diet=OB.diet;s.avoid=OB.av.slice();S.dietAsk=1;try{dietApply()}catch(_){}}
  s.done=true;S.cuAsk=APP_VER;try{periodic()}catch(_){}save();tab='home';render();

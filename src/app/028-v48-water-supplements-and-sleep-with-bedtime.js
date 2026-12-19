@@ -132,7 +132,8 @@ const lockOff=()=>{if(!$('#sheet,#tour,#wn,#req,#lx2,#aw,#wr,#fs,#bed,#bcs'))doc
 let FS=null;
 /* fsOpen(): now src/views/motion.js (2.0 Phase 7) */
 /* fsClose(): now src/views/motion.js (2.0 Phase 7) */
-function fsr(){if(!FS)return;let o=$('#fs');const fresh=!o;
+function fsr(){return hrun('fsr',fsr_0,this,arguments)}
+function fsr_0(){if(!FS)return;let o=$('#fs');const fresh=!o;
  if(fresh){o=document.createElement('div');o.id='fs';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');document.body.appendChild(o);lockOn()}
  o.style.background=document.body.style.background||'';o.style.backgroundColor='#080b13';o.style.backgroundAttachment='fixed';
  const top=o.scrollTop,ae=document.activeElement,keep=ae&&o.contains(ae)&&ae.matches('input')?ae.dataset.k:null;
@@ -149,7 +150,8 @@ const WAT=()=>{S.wat=S.wat||{};const w=S.wat;w.glass=w.glass||250;w.btl=w.btl||{
 const isWorkDay=d=>{try{ensureSched();return!!(activePlan()&&S.sch&&S.sch[d]!=null)}catch(_){return false}};
 const watBase=()=>S.setup&&S.setup.sex==='f'?1600:2000;
 const watGoal=d=>WAT().goal||watBase()+(isWorkDay(d||today())?500:0);
-let watOn=d=>+((S.water||{})[d||today()]||0);
+/* water you logged plus what coffee and tea count for (v55; merged in 2.0 Phase 7). cafWat is defined later but only called at run time */
+let watOn=d=>+((S.water||{})[d||today()]||0)+cafWat(d);
 const L1=ml=>(Math.round(ml/100)/10).toFixed(1);
 function watLeft(){const g=watGoal(),ml=watOn(),rem=g-ml,b=WAT().btl.ml||750,bn=WAT().btl.n||'bottle';
  if(rem<=0)return'Goal reached. Nicely done.';if(rem<=Math.min(b,250)*1.2)return'Nearly there, just a glass to go.';
@@ -173,7 +175,8 @@ function btLoop(now){BTraf=0;const t=now/1000,tg=btTarget(),rm=MRM();let more=fa
  if(more&&!document.hidden)BTraf=requestAnimationFrame(btLoop)}
 function btGo(){if(!BTraf)BTraf=requestAnimationFrame(btLoop)}
 function btKick(dir){Object.values(BT).forEach(b=>{b.tv+=dir*2.4;b.amp=3.2;if(dir>0)for(let i=0;i<7;i++)b.bub.push({x:14+Math.random()*34,y:104-Math.random()*6,r:.8+Math.random()*1.6,s:.35+Math.random()*.5})});btGo()}
-function watAdd(ml){S.water=S.water||{};const d=today(),g=watGoal(d),was=watOn(d);S.water[d]=Math.max(0,(+S.water[d]||0)+ml);save();btKick(ml>0?1:-1);try{navigator.vibrate&&navigator.vibrate(8)}catch(_){}
+function watAdd(){return hrun('watAdd',watAdd_0,this,arguments)}
+function watAdd_0(ml){S.water=S.water||{};const d=today(),g=watGoal(d),was=watOn(d);S.water[d]=Math.max(0,(+S.water[d]||0)+ml);save();btKick(ml>0?1:-1);try{navigator.vibrate&&navigator.vibrate(8)}catch(_){}
  const now=watOn(d);render();if(FS==='water')fsr();
  if(was<g&&now>=g){toast('Water goal reached. Nicely done.');try{remSync(true)}catch(_){}}
  else if(ml>0)toastUndo(`${ml>=1000?L1(ml)+' L':ml+' ml'} added.`,()=>{S.water[d]=Math.max(0,(+S.water[d]||0)-ml);btKick(-1);if(FS==='water')setTimeout(fsr,0)})}
@@ -182,14 +185,16 @@ function watAdd(ml){S.water=S.water||{};const d=today(),g=watGoal(d),was=watOn(d
 /* ---------- supplements ---------- */
 const SUP=()=>{S.sup=S.sup||{};S.sup.t=S.sup.t||'08:00';S.sup.list=S.sup.list||[];return S.sup};
 const supTime=x=>x.t||SUP().t;
-let supDue=d=>SUP().list.filter(x=>!x.days||!x.days.length||x.days.includes(new Date(d+'T12:00').getDay())).sort((a,b)=>supTime(a)<supTime(b)?-1:1);
+/* what's due on a day: its days of the week, plus any you moved to it (v49), minus training-day ones on rest days (v75); merged in 2.0 Phase 7 */
+let supDue=d=>{const L=SUP().list.filter(x=>!x.days||!x.days.length||x.days.includes(new Date(d+'T12:00').getDay())).sort((a,b)=>supTime(a)<supTime(b)?-1:1),mk=(S.supmk||{})[d]||[];SUP().list.forEach(x=>{if(mk.includes(x.id)&&!L.includes(x))L.push(x)});return L.filter(x=>!x.train||trainDay(d))};
 const supTaken=d=>((S.supl||{})[d]||[]);
 const daysTxt=x=>!x.days||!x.days.length||x.days.length===7?'Every day':x.days.length===5&&[1,2,3,4,5].every(n=>x.days.includes(n))?'Weekdays':x.days.slice().sort((a,b)=>((a+6)%7)-((b+6)%7)).map(n=>WK7[n].slice(0,3)).join(', ');
 function supToggle(id){S.supl=S.supl||{};const d=today(),l=S.supl[d]=supTaken(d).slice(),i=l.indexOf(id);if(i>=0)l.splice(i,1);else l.push(id);save();try{navigator.vibrate&&navigator.vibrate(8)}catch(_){}
  render();if(FS==='supp')fsr();const due=supDue(d);if(i<0&&due.length&&due.every(x=>S.supl[d].includes(x.id)))toast('All your supplements are done for today.')}
 /* suppV(): now src/views/pages.js (2.0 Phase 7) */
 let SE=null;
-function seSheet(){const x=SE.x,own=!!x.t,dd=x.days&&x.days.length?x.days:[];
+function seSheet(){return hrun('seSheet',seSheet_0,this,arguments)}
+function seSheet_0(){const x=SE.x,own=!!x.t,dd=x.days&&x.days.length?x.days:[];
  sheet(`<h2>${SE.id?'Edit supplement':'Add a supplement'}</h2>
  <button class="btn" data-a="bcgo" data-i="sup" style="width:100%;margin:0 0 10px">${ico('<path d="M4 6v12M7 6v12M10 6v12M14 6v12M16 6v12M20 6v12"/>')} Scan its barcode</button>
  <input placeholder="Name, like Magnesium" data-se="n" value="${esc(x.n||'')}" maxlength="40">
@@ -237,7 +242,8 @@ function bedShow(){if($('#bed')||!SLP().on)return;const o=document.createElement
  document.body.appendChild(o);lockOn();setTimeout(()=>o.isConnected&&o.classList.add('dim'),9000);
  if(!MRM()){o.animate([{opacity:0},{opacity:1}],{duration:900,easing:'ease-out'});o.querySelectorAll('.bm>*').forEach((c,i)=>c.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:900,delay:300+i*220,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'}))}}
 function bedHide(){const o=$('#bed');if(!o)return;const done=()=>{o.remove();lockOff()};if(MRM())return done();o.style.pointerEvents='none';o.animate([{opacity:1},{opacity:0}],{duration:450,easing:'ease-in',fill:'forwards'}).onfinish=done}
-function bedGo(){SLP().on=Date.now();save();if(FS)fsClose();setTimeout(bedShow,FS?220:0)}
+function bedGo(){return hrun('bedGo',bedGo_0,this,arguments)}
+function bedGo_0(){SLP().on=Date.now();save();if(FS)fsClose();setTimeout(bedShow,FS?220:0)}
 function bedWake(){const sl=SLP(),st=sl.on,en=Date.now();sl.on=null;save();bedHide();if(!st)return;
  if(en-st<20*60e3){toast('Not logged, as that was under 20 minutes.');render();return}
  const wake=new Date(en),key=realToday(),base=new Date(addDays(key,-1)+'T00:00:00');base.setHours(20,0,0,0);
@@ -247,7 +253,8 @@ function bedWake(){const sl=SLP(),st=sl.on,en=Date.now();sl.on=null;save();bedHi
 {RMW.push(function(next){next();try{if(SLP().on&&Date.now()-SLP().on<20*36e5&&!$('#bed,#splash'))bedShow();else if(SLP().on&&Date.now()-SLP().on>=20*36e5){SLP().on=null;save()}}catch(_){}});}
 
 /* ---------- widgets ---------- */
-function newW(l){const id=l.id;
+function newW(){return hrun('newW',newW_0,this,arguments)}
+function newW_0(l){const id=l.id;
  if(id==='water'){const w=WAT(),ml=watOn(),g=watGoal();
   if(l.w===1&&l.h===1)return`${wlab('drop','Water')}<div class="wm"><b>${L1(ml)} L</b><span>of ${L1(g)} L</span></div><span class="wbt">${btl('w',30,54)}</span>`;
   if(l.h===1)return`<div class="wwat">${btl('w',38,69)}<div class="wtx">${wlab('drop','Water')}<b>${L1(ml)} <span>of ${L1(g)} L</span></b><span class="w1l">${watLeft()}</span></div><button class="btn on" data-a="wadd" data-i="${w.glass}">+ Glass</button></div>`;
@@ -328,7 +335,7 @@ document.addEventListener('change',e=>{const el=e.target;if(!el.dataset)return;
 NT.push(['water','Water','At the times you picked on the Water screen, until you hit your goal.',false],['supp','Supplements','At each supplement’s time, if you haven’t ticked it off.',false],['bed','Bedtime','Your bedtime reminder, set up on the Sleep screen.',false]);
 // (the bedtime row and the weekly check-in wording now live on the Reminders page)
 // reminders for water, supplements, bedtime and the weekly check-in: now part of src/lib/reminders.js (2.0 Phase 2)
-{const _rs=remSig;remSig=function(){const d=realToday();return _rs.apply(this,arguments)+JSON.stringify([S.wat||0,S.sup||0,(S.slp||{}).bed||'',(S.slp||{}).lead,S.wkEnd,watOn(d)>=watGoal(d),supTaken(d)])}}
+{hk('remSig',function(next){const d=realToday();return next.apply(this,[...arguments].slice(1))+JSON.stringify([S.wat||0,S.sup||0,(S.slp||{}).bed||'',(S.slp||{}).lead,S.wkEnd,watOn(d)>=watGoal(d),supTaken(d)])});}
 
 /* ---------- barcode: scan, look up on Open Food Facts, add ---------- */
 /* EAN-13, UPC-A and EAN-8 reader: scans rows of a greyscale image and decodes bar widths. No library, works offline */
@@ -400,7 +407,8 @@ const BCD=(()=>{
 let BC=null; // {mode:'food'|'sup', st, stream, timer}
 const BCMAX=15;
 function bcOpen(mode){BC={mode,st:'cam',last:null};let o=$('#bcs');if(o)o.remove();o=document.createElement('div');o.id='bcs';o.setAttribute('role','dialog');o.setAttribute('aria-label','Scan a barcode');document.body.appendChild(o);lockOn();bcRender();bcCam()}
-function bcRender(x){const o=$('#bcs');if(!o||!BC)return;const st=BC.st;o.classList.toggle('nocam',st!=='cam');
+function bcRender(){return hrun('bcRender',bcRender_0,this,arguments)}
+function bcRender_0(x){const o=$('#bcs');if(!o||!BC)return;const st=BC.st;o.classList.toggle('nocam',st!=='cam');
  const vid=o.querySelector('video');
  const panel={
   cam:()=>`<div class="bcf"><i class="ln"></i></div><div class="bct"><b>Point at the barcode</b><span>Hold it flat inside the box. It reads on its own.</span></div><div class="bca">${BC.mode==='food'?'<button class="btn" data-a="bclabel">It’s a label</button>':''}<button class="btn" data-a="bctype">Type the number</button><button class="btn" data-a="bcx">Close</button></div>`,
@@ -438,10 +446,12 @@ document.addEventListener('change',e=>{if(e.target.id!=='bcfi'||!e.target.files[
   for(const rot of [0,90]){const s=Math.min(1,1400/Math.max(im.width,im.height)),w=Math.round(im.width*s),h=Math.round(im.height*s);cv.width=rot?h:w;cv.height=rot?w:h;cx.save();if(rot){cx.translate(h,0);cx.rotate(Math.PI/2)}cx.drawImage(im,0,0,w,h);cx.restore();
    const r=BCD.scan(cx.getImageData(0,0,cv.width,cv.height),40,.9);if(r){code=r.code;break}}}
  if(code)bcLook(code);else toast('Swell couldn’t find a barcode in that photo. Try again closer, or type the number.')};im.src=u});
-function bcProd(j){const p=j.product||{},n=p.nutriments||{},num=v=>v==null||v===''||isNaN(+v)?null:+v;
+function bcProd(){return hrun('bcProd',bcProd_0,this,arguments)}
+function bcProd_0(j){const p=j.product||{},n=p.nutriments||{},num=v=>v==null||v===''||isNaN(+v)?null:+v;
  const k100=num(n['energy-kcal_100g'])??(num(n.energy_100g)!=null?SWL.units.kjToKcal(num(n.energy_100g)):null),ks=num(n['energy-kcal_serving'])??(num(n.energy_serving)!=null?SWL.units.kjToKcal(num(n.energy_serving)):null);
  return{n:(p.product_name_en||p.product_name||'').trim()||'Unnamed product',b:(p.brands||'').split(',')[0].trim(),k100,p100:num(n.proteins_100g),f100:num(n.fat_100g),c100:num(n.carbohydrates_100g),
   ks,ps:num(n.proteins_serving),fs:num(n.fat_serving),cs:num(n.carbohydrates_serving),sg:num(p.serving_quantity),ss:(p.serving_size||'').slice(0,30),at:Date.now()}}
+function bcLook(){return hrun('bcLook',bcLook_0,this,arguments)}
 async function bcLook(code){if(!BC)return;code=String(code||'').replace(/\D/g,'');if(code.length===12)code='0'+code;BC.code=code;
  if(!/^\d{8}$|^\d{13}$|^\d{14}$/.test(code)){toast('That doesn’t look like a full barcode. Check the number and try again.');BC.st='type';bcRender();return}
  S.bc=S.bc||{};const hit=S.bc[code];
@@ -461,11 +471,14 @@ async function bcLook(code){if(!BC)return;code=String(code||'').replace(/\D/g,''
  const keys=Object.keys(S.bc);if(keys.length>150)keys.sort((a,b)=>(S.bc[a].at||0)-(S.bc[b].at||0)).slice(0,keys.length-150).forEach(k=>delete S.bc[k]);
  S.bc[code]={...(S.bc[code]||{}),...prod};save();bcDone(S.bc[code])}
 let BPD=null;
-function bcDone(p){const mode=BC&&BC.mode,code=BC&&BC.code;bcClose();
+function bcDone(){return hrun('bcDone',bcDone_0,this,arguments)}
+function bcDone_0(p){const mode=BC&&BC.mode,code=BC&&BC.code;bcClose();
  if(mode==='sup'){if(!SE)SE={id:null,x:{n:'',dose:'',t:null,days:[]}};SE.x.n=p.sn||[p.b,p.n].filter(Boolean).join(' ').slice(0,40);SE.x.dose=p.sd||p.ss||SE.x.dose||'';SE.x.bc=code;seSheet();toast('Found it. Check the name and dose.');return}
  const has100=p.k100!=null,hasS=p.ks!=null;BPD={p,code,g:p.sg&&(has100||hasS)?p.sg:100,srv:!!(p.sg&&(hasS||has100))};if(!has100&&!hasS){toast('Found it, but it has no nutrition values. Scan the label instead.');return}bpSheet()}
-function bpVals(){const {p,g,srv}=BPD;const f=(v100,vs)=>v100!=null?v100*g/100:vs!=null&&p.sg?vs*g/p.sg:vs!=null&&srv?vs:0;return{k:Math.round(f(p.k100,p.ks)),p:Math.round(f(p.p100,p.ps)*10)/10,f:Math.round(f(p.f100,p.fs)*10)/10,c:Math.round(f(p.c100,p.cs)*10)/10}}
-function bpSheet(){const {p,g}=BPD,v=bpVals(),only=p.k100==null;
+function bpVals(){return hrun('bpVals',bpVals_0,this,arguments)}
+function bpVals_0(){const {p,g,srv}=BPD;const f=(v100,vs)=>v100!=null?v100*g/100:vs!=null&&p.sg?vs*g/p.sg:vs!=null&&srv?vs:0;return{k:Math.round(f(p.k100,p.ks)),p:Math.round(f(p.p100,p.ps)*10)/10,f:Math.round(f(p.f100,p.fs)*10)/10,c:Math.round(f(p.c100,p.cs)*10)/10}}
+function bpSheet(){return hrun('bpSheet',bpSheet_0,this,arguments)}
+function bpSheet_0(){const {p,g}=BPD,v=bpVals(),only=p.k100==null;
  sheet(`<h2>${esc(p.n)}</h2><p class="sm" style="margin:-2px 0 10px">${p.b?esc(p.b)+' · ':''}Values from Open Food Facts</p>
  <div class="chips">${p.sg?`<button class="chip ${g===p.sg?'on':''}" data-a="bpg" data-i="${p.sg}">1 serving${p.ss?` (${esc(p.ss)})`:` (${p.sg} g)`}</button>`:''}${only?'':`<button class="chip ${g===100&&p.sg!==100?'on':''}" data-a="bpg" data-i="100">100 g</button>`}</div>
  ${only?'':`<label class="sm" style="display:block;margin-top:8px">How much did you have? (g)<input type="number" inputmode="decimal" data-bpg value="${g}"></label>`}
@@ -503,10 +516,10 @@ window.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el
 .pdr .pdc{flex:none;display:flex;flex-direction:column;align-items:flex-end;line-height:1.1;font-variant-numeric:tabular-nums}
 .pdr .pdc b{font-size:15px}.pdr .pdc span{font-size:11px;color:var(--dim)}`;document.head.appendChild(st)})();
 const tidy=s=>String(s).replace(/\s*:+\s*$/,'').trim();
-{const _p=planner0;planner0=function(){let h=_p.apply(this,arguments);
+{hk('planner0',function(next){let h=next.apply(this,[...arguments].slice(1));
  h=h.replace(/(?:<p class="sm" style="margin:6px 0 0"><b>(.*?)<\/b>, (.*?): (\d+) exercises(?:\. Bring (.*?)\.)?<\/p>)+/g,grp=>{const rows=[];grp.replace(/<p class="sm" style="margin:6px 0 0"><b>(.*?)<\/b>, (.*?): (\d+) exercises(?:\. Bring (.*?)\.)?<\/p>/g,(m,n,b,k,eq)=>{const nf=b==='no focus set';
   rows.push(`<div class="pdr"><span class="pdn">${n}</span><span class="pdb"><b class="${nf?'nf':''}">${nf?'No focus set':tidy(b)}</b>${eq?`<small>Bring ${eq}</small>`:''}</span><span class="pdc"><b>${k}</b><span>exercise${k==='1'?'':'s'}</span></span></div>`);return''});return`<div class="pdl">${rows.join('')}</div>`});
- return h}}
+ return h});}
 
 /* ---------- share a plan or meal as an image, and add one from an image ---------- */
 // the picture carries everything twice: hidden inside the PNG (exact, if the file arrives untouched) and in a QR code (survives screenshots and messaging apps)
@@ -593,16 +606,16 @@ window.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el
 
 /* ---------- reports: water, sleep and supplements ---------- */
 DAYKEYS.push('water','sleep','supl');
-{const _m=mrep;mrep=function(ym){const r=_m.apply(this,arguments);const t=realToday();let wl=0,wHit=0,wSum=0,sN=0,sSum=0,sQ=0,sQn=0,due=0,tk=0;
+{hk('mrep',function(next,ym){const r=next.apply(this,[...arguments].slice(1));const t=realToday();let wl=0,wHit=0,wSum=0,sN=0,sSum=0,sQ=0,sQn=0,due=0,tk=0;
  for(let d=ym+'-01';ymOf(d)===ym&&d<=t;d=addDays(d,1)){const w=+((S.water||{})[d]||0);if(w>0){wl++;wSum+=w;if(w>=watGoal(d))wHit++}
   const n=(S.sleep||{})[d];if(n){sN++;sSum+=n.b-n.a;if(n.q){sQ+=n.q;sQn++}}
   const du=supDue(d);if(du.length&&(S.supl||{})[d]!==undefined||du.length&&d<t){due+=du.length;tk+=du.filter(x=>((S.supl||{})[d]||[]).includes(x.id)).length}}
  Object.assign(r,{wl,wHit,wAvg:wl?Math.round(wSum/wl):0,sN,sAvg:sN?Math.round(sSum/sN):0,sQ:sQn?Math.round(sQ/sQn*10)/10:0,supP:due?Math.round(tk/due*100):null});
  if(wHit>=10)r.ms.push(`Water goal hit on ${wHit} days`);if(sN>=10&&r.sAvg>=SLP().goal)r.ms.push(`Averaged ${durTxt(r.sAvg)} of sleep`);if(r.supP!=null&&r.supP>=90&&due>=20)r.ms.push(`${r.supP}% of supplements taken`);
- return r}}
-{const _w=wrSlides;wrSlides=function(r,yr){const L=_w.apply(this,arguments);if(yr||!(r.wl||r.sN||r.supP!=null))return L;
+ return r});}
+{hk('wrSlides',function(next,r,yr){const L=next.apply(this,[...arguments].slice(1));if(yr||!(r.wl||r.sN||r.supP!=null))return L;
  const s=`<div class="sl"><span class="k wi">Recovery</span>${r.sN?`<div class="big wi">${durTxt(r.sAvg)}</div><p class="h wi">average sleep across ${r.sN} night${r.sN>1?'s':''}</p>`:''}${r.wl?`<div class="stat wi"><b data-n="${r.wHit}">0</b><span>day${r.wHit===1?'':'s'} you hit your water goal</span></div>`:''}${r.supP!=null?`<div class="stat wi"><b>${r.supP}%</b><span>of your supplements taken</span></div>`:''}</div>`;
- const k=L.findIndex(x=>x.includes('>Milestones<'));L.splice(k>=0?k:L.length-1,0,s);return L}}
+ const k=L.findIndex(x=>x.includes('>Milestones<'));L.splice(k>=0?k:L.length-1,0,s);return L});}
 
 /* ---------- tips for features you haven't found yet ---------- */
 TIPS.push(
@@ -637,6 +650,6 @@ if(PREVIEW&&!S.v48demo){S.v48demo=1;const t=realToday();S.water=S.water||{};S.sl
 
 
 /* starting again on a new phone, or after re-adding Swell: bring a backup straight back from the first screen */
-{const _o=onb;onb=function(){const h=_o.apply(this,arguments);if(S.user||!/class="card sgn"/.test(h))return h;
- return h+`<div class="card" style="margin-top:14px"><h2>Already use Swell?</h2><p class="sm" style="margin:0 0 10px">Swell keeps your data on your phone, not in an online account. If you saved a backup from Settings, restore it and everything comes back.</p><button class="btn big" data-a="rspick">Restore my backup</button></div>`}}
+{hk('onb',function(next){const h=next.apply(this,[...arguments].slice(1));if(S.user||!/class="card sgn"/.test(h))return h;
+ return h+`<div class="card" style="margin-top:14px"><h2>Already use Swell?</h2><p class="sm" style="margin:0 0 10px">Swell keeps your data on your phone, not in an online account. If you saved a backup from Settings, restore it and everything comes back.</p><button class="btn big" data-a="rspick">Restore my backup</button></div>`});}
 

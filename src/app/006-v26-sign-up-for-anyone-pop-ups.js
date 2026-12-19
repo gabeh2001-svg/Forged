@@ -11,10 +11,10 @@ new MutationObserver(()=>{if(document.documentElement.classList.contains('kbon')
 document.addEventListener('focusin',e=>{const el=e.target;if(!el.matches||!el.matches('input,select,textarea'))return;const box=el.closest('.mwc');if(!box)return;setTimeout(()=>{vvFix();el.scrollIntoView({block:'center',behavior:'smooth'})},350)});
 // sign up: anyone can create an account on their own phone, once
 const tcase=v=>v.trim().replace(/\s+/g,' ').toLowerCase().replace(/(^|[\s'-])\p{L}/gu,m=>m.toUpperCase());
-{const _onb=onb;onb=function(){if(S.user||(!S.seenA2HS&&!isStandalone()))return _onb.apply(this,arguments);
+{hk('onb',function(next){if(S.user||(!S.seenA2HS&&!isStandalone()))return next.apply(this,[...arguments].slice(1));
  return`<div class="card sgn" style="margin-top:12vh"><h1>Welcome to Swell</h1><p>Create your account. You only do this once, and everything stays saved on this phone.</p>
  <div class="row"><label>First name<input id="nmf" autocomplete="given-name" autocapitalize="words" autocorrect="off" spellcheck="false" value="${esc(NS.f||'')}"></label><label>Last name<input id="nml" autocomplete="family-name" autocapitalize="words" autocorrect="off" spellcheck="false" value="${esc(NS.l||'')}"></label></div>
- ${NS.sug?`<p class="hero" style="font-size:19px;margin:14px 0 4px">Are you ${esc(NS.sug)}?</p><div class="row"><button class="btn on" data-a="nyes">Yes, that’s me</button><button class="btn" data-a="snew">No, I’m new</button></div>`:`${NS.err?`<p class="err">${NS.err}</p>`:''}<button class="btn big on" data-a="sgo">Create my account</button>`}</div>`}}
+ ${NS.sug?`<p class="hero" style="font-size:19px;margin:14px 0 4px">Are you ${esc(NS.sug)}?</p><div class="row"><button class="btn on" data-a="nyes">Yes, that’s me</button><button class="btn" data-a="snew">No, I’m new</button></div>`:`${NS.err?`<p class="err">${NS.err}</p>`:''}<button class="btn big on" data-a="sgo">Create my account</button>`}</div>`});}
 document.addEventListener('input',e=>{if(e.target.id==='nmf')NS.f=e.target.value;if(e.target.id==='nml')NS.l=e.target.value},true);
 document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el||S.user)return;const a=el.dataset.a;if(a!=='sgo'&&a!=='snew')return;e.stopImmediatePropagation();
  const f=tcase(NS.f||''),l=tcase(NS.l||''),full=(f+' '+l).trim();

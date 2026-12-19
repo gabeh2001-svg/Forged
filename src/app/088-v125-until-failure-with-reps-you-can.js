@@ -18,8 +18,8 @@
 #aw .awfb b{font-weight:800}`;document.head.appendChild(st)})();
 
 /* ---------- 1. the plan: an optional range to aim for ---------- */
-{const _f=xForm;xForm=function(){let h=_f.apply(this,arguments);try{if(X&&X.t==='Until Failure'&&X.eq!=='Cardio'){const box=`<div class="xfa"><small>Aim for a range (optional). Swell shows what to beat each set, and suggests more weight when you reach the top on every set.</small><div class="two"><input type="number" inputmode="numeric" placeholder="Low, e.g. 8" data-b="X.flo" value="${esc(X.flo||'')}"><input type="number" inputmode="numeric" placeholder="High, e.g. 12" data-b="X.fhi" value="${esc(X.fhi||'')}"></div></div>`;
-  h=h.replace('<small>Each set goes until you can’t do another rep.</small>','<small>Each set goes until you can’t do another rep.</small>'+box)}}catch(_){}return h}}
+{hk('xForm',function(next){let h=next.apply(this,[...arguments].slice(1));try{if(X&&X.t==='Until Failure'&&X.eq!=='Cardio'){const box=`<div class="xfa"><small>Aim for a range (optional). Swell shows what to beat each set, and suggests more weight when you reach the top on every set.</small><div class="two"><input type="number" inputmode="numeric" placeholder="Low, e.g. 8" data-b="X.flo" value="${esc(X.flo||'')}"><input type="number" inputmode="numeric" placeholder="High, e.g. 12" data-b="X.fhi" value="${esc(X.fhi||'')}"></div></div>`;
+  h=h.replace('<small>Each set goes until you can’t do another rep.</small>','<small>Each set goes until you can’t do another rep.</small>'+box)}}catch(_){}return h});}
 // the plan's save builds a fresh object, so carry the range across once it's saved
 window.addEventListener('click',e=>{if(!e.target.closest('[data-a=addx2]')||typeof X==='undefined'||!X||!D)return;const ei=X.ei,L=D.days[D.sel].ex,n=L.length,lo=+X.flo||0,hi=+X.fhi||0,t=X.t;
  setTimeout(()=>{try{const L2=D.days[D.sel].ex,ex=ei!=null?L2[ei]:L2.length>n?L2[L2.length-1]:null;if(!ex||t!=='Until Failure')return;if(lo>0&&hi>=lo){ex.flo=lo;ex.fhi=hi}else{delete ex.flo;delete ex.fhi}}catch(_){}},0)},true);
@@ -30,13 +30,13 @@ const failAim=e=>e&&e.t==='Until Failure'&&+e.flo>0&&+e.fhi>=+e.flo?{lo:+e.flo,h
 
 /* ---------- 2. the guided set: log reps if you like, and see what to beat ---------- */
 const failLastSet=(e,n)=>{try{const L=xLast(e);if(!L||!L.s.length)return null;const s=L.s[Math.min(n-1,L.s.length-1)];return s&&+s.r>0?s:null}catch(_){return null}};
-{const _l=awLogHTML;awLogHTML=function(e){if(!e||e.t!=='Until Failure'||e.eq==='Cardio')return _l.apply(this,arguments);const c=awCur();if(c.fr===undefined)c.fr=null;
+{hk('awLogHTML',function(next,e){if(!e||e.t!=='Until Failure'||e.eq==='Cardio')return next.apply(this,[...arguments].slice(1));const c=awCur();if(c.fr===undefined)c.fr=null;
  const A=failAim(e),last=AW?failLastSet(e,AW.s||1):null;c.r=c.fr==null?0:c.fr;let tb='';if(last)tb=`To beat: <b>${+last.r+1} reps</b>`;if(A)tb+=`${tb?' · ':''}aim <b>${A.lo} to ${A.hi}</b>`;
- let h=(tb?`<div class="awfb">${tb}</div>`:'')+_l.apply(this,arguments);return h.replace('<small>Reps done</small>','<small>Reps you managed <span style="opacity:.6">(optional)</span></small>').replace(/data-a="awlr"/g,'data-a="awfr"').replace(/<b data-awv="r">[^<]*<\/b>/,`<b data-awv="r" class="${c.fr==null?'empty':''}">${c.fr==null?'–':c.fr}</b>`)}}
-{const _s=awSugHTML;awSugHTML=function(e){const h=_s.apply(this,arguments);if(!e||e.t!=='Until Failure'||e.eq==='Cardio'||!AW)return h;const a=failAim(e),last=failLastSet(e,AW.s||1);let t='';
+ let h=(tb?`<div class="awfb">${tb}</div>`:'')+next.apply(this,[...arguments].slice(1));return h.replace('<small>Reps done</small>','<small>Reps you managed <span style="opacity:.6">(optional)</span></small>').replace(/data-a="awlr"/g,'data-a="awfr"').replace(/<b data-awv="r">[^<]*<\/b>/,`<b data-awv="r" class="${c.fr==null?'empty':''}">${c.fr==null?'–':c.fr}</b>`)});}
+{hk('awSugHTML',function(next,e){const h=next.apply(this,[...arguments].slice(1));if(!e||e.t!=='Until Failure'||e.eq==='Cardio'||!AW)return h;const a=failAim(e),last=failLastSet(e,AW.s||1);let t='';
  if(last)t=`Set ${AW.s||1} last time: <b>${last.r} reps</b>${+last.w>0?' at '+fmtW(+last.w)+U():''}. Beat it with <b>${+last.r+1}</b>.`;
  if(a)t+=`${t?' ':''}Aim for <b>${a.lo} to ${a.hi}</b>.`;
- return h+(t?`<div class="awfb">${t}</div>`:'')}}
+ return h+(t?`<div class="awfb">${t}</div>`:'')});}
 window.addEventListener('click',e=>{const el=e.target.closest('#aw [data-a=awfr]');if(!el||!AW)return;e.stopImmediatePropagation();e.preventDefault();const c=awCur(),ex=AW.d.ex[AW.e],d=+el.dataset.i;
  if(c.fr==null){if(d<0)return;const last=failLastSet(ex,AW.s||1),a=failAim(ex);c.fr=last?+last.r:a?a.lo:8}else{c.fr=Math.max(0,Math.min(200,c.fr+d));if(c.fr===0&&d<0)c.fr=null}
  c.r=c.fr||0;const v=$('#aw [data-awv=r]');if(v){v.textContent=c.fr==null?'–':c.fr;v.classList.toggle('empty',c.fr==null)}try{navigator.vibrate&&navigator.vibrate(5)}catch(_){}},true);

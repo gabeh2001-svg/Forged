@@ -45,7 +45,7 @@ function pressOk(){if(MRM())return;let el=Date.now()-PT.at<3000?PT.el:null;
  if(x==null){x=innerWidth/2;y=innerHeight-150}
  const t=document.createElement('div');t.className='okt';t.innerHTML=OKSVG;t.style.left=x+'px';t.style.top=y+'px';document.body.appendChild(t);
  t.animate([{transform:'scale(.3)',opacity:0},{transform:'scale(1.15)',opacity:1,offset:.25},{transform:'scale(1)',opacity:1,offset:.4},{transform:'scale(1)',opacity:1,offset:.8},{transform:'scale(.8)',opacity:0}],{duration:1000,easing:'cubic-bezier(.2,.8,.2,1)'}).onfinish=()=>t.remove()}
-{const _t=toast;toast=function(m){try{const s=String(m||'');if(TOK.test(s)&&!TKEEP.test(s)){pressOk();try{navigator.vibrate&&navigator.vibrate(8)}catch(_){}return}}catch(_){}return _t.apply(this,arguments)}}
+{hk('toast',function(next,m){try{const s=String(m||'');if(TOK.test(s)&&!TKEEP.test(s)){pressOk();try{navigator.vibrate&&navigator.vibrate(8)}catch(_){}return}}catch(_){}return next.apply(this,[...arguments].slice(1))});}
 
 /* ---------- 3. the line under the day: the workout (or rest) and bedtime ---------- */
 hdrLine=function(t){const r=realToday(),out=[];if(t!==r)out.push(new Date(t+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'}));

@@ -29,6 +29,7 @@ Rules:
 - If the photos don't show a food, drink or supplement package, return {"error":"not a product"}.`;
 function rtPhotoPick(){const i=document.createElement('input');i.type='file';i.accept='image/*';i.multiple=true;i.setAttribute('capture','environment');i.style.display='none';document.body.appendChild(i);
  i.addEventListener('change',()=>{const f=[...(i.files||[])];i.remove();if(f.length)rtPhotoGo(f)});i.click()}
+function rtPhotoGo(){return hrun('rtPhotoGo',rtPhotoGo_0,this,arguments)}
 async function rtPhotoGo(files){const smp=await rtSample();if(!smp){toast('Rating from photos needs Claude, which isn’t available here.');return}
  let lim=null;try{lim=await smp.limits()}catch(_){}if(!lim||!lim.images){toast('This view can’t send photos to Claude.');return}
  files=files.filter(f=>!lim.images.mediaTypes||lim.images.mediaTypes.includes(f.type)||/^image\//.test(f.type)).slice(0,Math.min(3,lim.images.maxCount||3));
@@ -42,15 +43,15 @@ async function rtPhotoGo(files){const smp=await rtSample();if(!smp){toast('Ratin
  catch(e){if(!BC)return;const c=e&&e.code;if(c==='cancelled')return;BC.st='rterr';
   BC.err=c==='not_granted'||c==='sampling_disabled'||c==='capability_disabled'||c==='not_declared'?'Claude isn’t allowed for this preview, so photos can’t be read. You can allow it from the page’s Permissions menu.':c==='rate_limited'?'Claude is busy right now. Try again in a minute.':c==='image_rejected'?'Those photos couldn’t be used. Try smaller JPEG or PNG photos.':c==='refused'?'Claude couldn’t read those photos. Try different ones.':'Something went wrong reading the photos. Try again.';bcRender()}}
 // the scanner's panels, in Rate mode, in the preview: offer photos where the barcode route can't work
-{const _br=bcRender;bcRender=function(){const o=$('#bcs');if(o&&BC&&(BC.st==='rtai'||BC.st==='rterr')){o.classList.add('nocam');
+{hk('bcRender',function(next){const o=$('#bcs');if(o&&BC&&(BC.st==='rtai'||BC.st==='rterr')){o.classList.add('nocam');
   o.innerHTML=BC.st==='rtai'?`<div class="bcp"><h2>Reading the pack</h2><div class="rtspin" aria-hidden="true"></div><p>Claude is reading the label. This takes a few seconds.</p><button class="glink" data-a="bcx" style="align-self:center">Cancel</button></div>`
    :`<div class="bcp"><h2>Couldn’t rate that</h2><p>${esc(BC.err||'')}</p><button class="btn on" data-a="rtphoto">Try other photos</button><button class="glink" data-a="bcx" style="align-self:center">Close</button></div>`;return}
- const r=_br.apply(this,arguments);try{if(PREVIEW&&BC&&BC.mode==='rate'&&o&&!o.querySelector('[data-a=rtphoto]')){const box=o.querySelector('.bcp')||o.querySelector('.bca');
+ const r=next.apply(this,[...arguments].slice(1));try{if(PREVIEW&&BC&&BC.mode==='rate'&&o&&!o.querySelector('[data-a=rtphoto]')){const box=o.querySelector('.bcp')||o.querySelector('.bca');
   if(box&&/nocam|off|nf|type/.test(BC.st)){const why=BC.st==='off'||BC.st==='nf'?'<small>The preview can’t reach Open Food Facts. Photos of the pack work instead.</small>':BC.st==='nocam'?'<small>The preview can’t use the camera. Pick or take photos of the front, nutrition table and ingredients.</small>':'';
    const h2=box.querySelector('h2');if(BC.st==='off'&&h2)h2.textContent='Can’t look it up here';if(BC.st==='off'){const pp=box.querySelector('p');if(pp)pp.remove()}
    const hh=box.querySelector('h2'),pp2=hh&&hh.nextElementSibling&&hh.nextElementSibling.tagName==='P'?hh.nextElementSibling:hh,html=`<div class="rtph"><button class="btn on" data-a="rtphoto">Rate from photos</button>${why}</div>`;
    if(pp2)pp2.insertAdjacentHTML('afterend',html);else box.insertAdjacentHTML('afterbegin',html);
-   box.querySelectorAll('.btn.on:not([data-a=rtphoto])').forEach(b=>b.classList.remove('on'))}}}catch(_){}return r}}
+   box.querySelectorAll('.btn.on:not([data-a=rtphoto])').forEach(b=>b.classList.remove('on'))}}}catch(_){}return r});}
 window.addEventListener('click',e=>{const el=e.target.closest('[data-a=rtphoto]');if(!el)return;e.stopImmediatePropagation();e.preventDefault();rtPhotoPick()},true);
 // cancelling while Claude reads: close the scanner; the answer is ignored when it lands
 

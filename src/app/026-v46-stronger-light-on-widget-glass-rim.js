@@ -9,11 +9,11 @@
 function inkFor(c){const [r,g,b]=glRGB(c).map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)}),L=.2126*r+.7152*g+.0722*b;return (L+.05)/(.0118+.05)>(1.05)/(L+.05)?'#10131c':'#fff'}
 let INKSIG='';function inkSet(){const c=S.p||'#2f6bff';if(c===INKSIG)return;INKSIG=c;document.documentElement.style.setProperty('--on1',inkFor(c))}
 {RMW.push(function(next){next();try{inkSet()}catch(_){}});}
-if(typeof applyLights==='function'){const _al2=applyLights;applyLights=function(){const r=_al2.apply(this,arguments);try{inkSet()}catch(_){}return r}}
+if(typeof applyLights==='function'){hk('applyLights',function(next){const r=next.apply(this,[...arguments].slice(1));try{inkSet()}catch(_){}return r});}
 try{inkSet()}catch(_){}
 /* glint: brighter peak, wider swing, and a soft sheen that drifts across the glass. Content still never moves */
 GL.seen=0;
-const glOrient0=glOrient;glOrient=function(e){if(e&&e.gamma!=null)GL.seen++;return glOrient0.apply(this,arguments)};
+hk('glOrient',function(next,e){if(e&&e.gamma!=null)GL.seen++;return next.apply(this,[...arguments].slice(1))});
 glPaint=function(la,lo){const [r,g,b]=GLS.rgb,t=.28,mix=v=>Math.round(255*(1-t)+v*t),tr=mix(r),tg=mix(g),tb=mix(b),R=document.documentElement.style;
  R.setProperty('--la',la.toFixed(1)+'deg');R.setProperty('--gp',`rgba(255,255,255,${lo.toFixed(3)})`);R.setProperty('--gf',`rgba(${tr},${tg},${tb},${(lo*.48).toFixed(3)})`);R.setProperty('--go',`rgba(${tr},${tg},${tb},${(lo*.36).toFixed(3)})`);
  const rad=(la-90)*Math.PI/180;R.setProperty('--sx',(50+Math.cos(rad)*42).toFixed(1)+'%');R.setProperty('--sy',(50+Math.sin(rad)*55).toFixed(1)+'%');R.setProperty('--sh',(.03+.07*Math.max(0,(lo-.34)/.56)).toFixed(3))};

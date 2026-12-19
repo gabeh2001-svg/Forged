@@ -4,7 +4,7 @@
 // and following your phone's tilt is a choice you make in Settings, knowing your iPhone will ask each time.
 GL.tap=0;
 window.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('[data-a=glset]'))GL.tap=Date.now()},true);
-{const _ga=glAsk;glAsk=function(){if(GL.need&&!S.glTilt&&Date.now()-GL.tap>4000)return Promise.resolve(false);return _ga.apply(this,arguments)}}
+{hk('glAsk',function(next){if(GL.need&&!S.glTilt&&Date.now()-GL.tap>4000)return Promise.resolve(false);return next.apply(this,[...arguments].slice(1))});}
 const glWant=()=>(GL.need?S.glint===true:S.glint!==false)&&!MRM();
 if(!S.glTilt)glStop();
 setInterval(()=>{if(document.hidden||!glWant()||(S.glTilt&&GL.on&&GL.seen))return;const t=Date.now();

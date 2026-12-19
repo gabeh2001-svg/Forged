@@ -48,7 +48,7 @@ function prepList(d){const nx=prepNext(d),end=nx?addDays(nx,-1):addDays(d,6),day
  return{days,end,L,portions:L.reduce((a,o)=>a+o.n,0),other:Object.values(skipd)}}
 
 /* ---------- 2. the calendar: a PREP tag on prep days ---------- */
-{const _c=cal2;cal2=function(){const h=_c.apply(this,arguments);try{return h.replace(/(<div class="cday [^"]*" data-date="(\d{4}-\d\d-\d\d)"[\s\S]*?)(<span class="dts">)/g,(m,a,d,b)=>isPrep(d)?`${a}<div class="mpc" aria-label="Meal prep day">Prep</div>${b}`:m)}catch(_){return h}}}
+{hk('cal2',function(next){const h=next.apply(this,[...arguments].slice(1));try{return h.replace(/(<div class="cday [^"]*" data-date="(\d{4}-\d\d-\d\d)"[\s\S]*?)(<span class="dts">)/g,(m,a,d,b)=>isPrep(d)?`${a}<div class="mpc" aria-label="Meal prep day">Prep</div>${b}`:m)}catch(_){return h}});}
 
 /* ---------- 3. Home on a prep day: the cook list ---------- */
 const dayList=L=>{const s=L.map(shortDay);return s.length>2?s.slice(0,-1).join(', ')+' and '+s[s.length-1]:s.join(' and ')};
@@ -93,10 +93,10 @@ window.addEventListener('click',e=>{const el=e.target.closest('[data-a=mpck],[da
  document.addEventListener('contextmenu',e=>{if(e.target.closest('#app .cal .cday'))e.preventDefault()},true)}
 
 /* ---------- 5. the food plan knows about prep days ---------- */
-{const _f=fpPlanTab;fpPlanTab=function(){let h=_f.apply(this,arguments);try{const p=MP(),w=[1,2,3,4,5,6,0].filter(n=>p.w.includes(n));
+{hk('fpPlanTab',function(next){let h=next.apply(this,[...arguments].slice(1));try{const p=MP(),w=[1,2,3,4,5,6,0].filter(n=>p.w.includes(n));
   h=h.replace(/(data-fpd="(\d{4}-\d\d-\d\d)"><div class="dl [^"]*"><small>[^<]*<\/small><b>\d+<\/b>)/g,(m,a,d)=>isPrep(d)?a+'<i>Prep</i>':m);
   const row=`<div class="fpmp"><span>${w.length?`<b>Meal prep</b> every ${w.map(n=>WK7[n]).join(' and ')}`:'<b>Meal prep?</b> Pick a day to batch cook'}</span><button class="btn" data-a="mpedit">${w.length?'Change':'Set'}</button></div>`;
-  h=h.replace('<div class="card"><p class="sm" style="margin:0 0 8px">','<div class="card">'+row+'<p class="sm" style="margin:0 0 8px">')}catch(_){}return h}}
+  h=h.replace('<div class="card"><p class="sm" style="margin:0 0 8px">','<div class="card">'+row+'<p class="sm" style="margin:0 0 8px">')}catch(_){}return h});}
 
 {const R=RELEASES.find(r=>r.v===APP_VER);if(R){R.items.push({i:'<path d="M4 11h16v3a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6z"/><path d="M2 11h20M9 7c0-1.5 1-2 1-3M14 7c0-1.5 1-2 1-3"/>',h:'Meal prep days',p:'Hold a day on the calendar to make it a meal prep day. On the day, Home lists what to cook from your food plan, how many portions, and which go in the fridge or freezer.'});
  (R.tour=R.tour||[]).push({t:'home',q:'#app .cal',h:'Meal prep days',p:'Hold any day to make it a meal prep day, once or every week. It gets a Prep tag here.'})}}
