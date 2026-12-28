@@ -1,6 +1,6 @@
 # Swell status
 
-Last updated 19/12/2026. Live: version 2.0 (rolled out 19/12/2026, Gabe: "Push!"; budget couldn't be checked from this session, Gabe chose to push anyway).
+Last updated 19/12/2026. Live: version 2.1 (rolled out 28/12/2026: Update-line fix and find foods by typing; first publish of the cycle that started 22/12).
 
 ## Built
 - Everything up to v144 is live (see CHANGELOG.md).
