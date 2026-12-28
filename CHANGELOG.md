@@ -1,6 +1,6 @@
 # Swell changelog
 
-## Next (on pending)
+## 2.2 (28/12/2026)
 - Sheets stop short of the status bar, so the pull tab can always be reached (Muscles worked went under it).
 - One dumbbell now says “Dumbbell 20kg, just one”; a pair says “Each dumbbell 20kg, a pair”. No more “Each hand” halving the weight. The guided workout says the same.
 - Kettlebell is an equipment option (one or a pair).

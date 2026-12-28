@@ -109,7 +109,7 @@ J.body=async({p})=>{await p.evaluate(()=>{tab='plan';render()});await wait(400);
 
 // Home (src/views/home.js): one suggestion at most, the paused workout card, edit mode
 J.home=async({p})=>{const q=sel=>p.evaluate(s=>document.querySelectorAll('#app '+s).length,sel);
- await p.evaluate(()=>{S.cyc={on:false};delete S.cyc.asked;S.lay=[{id:'water',w:1,h:1},{id:'caf',w:1,h:1},{id:'goal',w:2,h:1}];delete S.motion;window.LIQUID=window.LIQUID||1;tab='home';render()});await wait(300);
+ await p.evaluate(()=>{S.eodT='23:59';S.cyc={on:false};delete S.cyc.asked;S.lay=[{id:'water',w:1,h:1},{id:'caf',w:1,h:1},{id:'goal',w:2,h:1}];delete S.motion;window.LIQUID=window.LIQUID||1;tab='home';render()});await wait(300);
  const offers=await p.evaluate(()=>['.cyoffer','.motc','.nud','.wofr'].map(s=>document.querySelectorAll('#app '+s).length));
  ok(offers.reduce((a,b)=>a+b,0)===1,`expected one suggestion on Home, saw ${offers}`);ok(offers[0]===1,'the cycle offer should win');
  await p.evaluate(()=>{S.cyc.asked=1;render()});await wait(200);ok(await q('.motc')===1&&await q('.cyoffer')===0,'with cycle answered, the water-motion offer is next');

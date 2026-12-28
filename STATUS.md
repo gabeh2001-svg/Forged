@@ -1,6 +1,6 @@
 # Swell status
 
-Last updated 19/12/2026. Live: version 2.1 (rolled out 28/12/2026: Update-line fix and find foods by typing; first publish of the cycle that started 22/12).
+Last updated 19/12/2026. Live: version 2.2 (rolled out 28/12/2026 evening: builder fixes, supersets in the list, copy day, kettlebells; second publish of the cycle from 22/12). Declutter audit doc waiting for Gabe's ticks.
 
 ## Built
 - Everything up to v144 is live (see CHANGELOG.md).
