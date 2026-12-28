@@ -65,6 +65,8 @@ Last updated 19/12/2026. Live: version 2.0 (rolled out 19/12/2026, Gabe: "Push!"
 
 - 2.1 fix (19/12 evening): endless Update line on 2.0 (OneSignal's sw.js?appId=… vs the app's plain sw.js register on each open). Fixed in v28 (register only if none) and v145 (`swVer`: same-version waiting worker skips quietly). Version 2.1; settingsx re-recorded (version text only). On `pending`, needs a publish.
 
+- Find foods by typing (28/12, Gabe's screen recording: typing “scrambled eggs” only offered Estimate): Log sheet gets a Foods section from `feMatch` over foods-4.json (UK CoFID rows first), and a weight sheet (`lfSheet` in src/views/log.js) that logs name + grams with fibre, sugar and micronutrients. What's new entry under key 2026.12.28 (APP_VER moved on; the Workout tiles line now targets 2026.12.22 by key).
+
 ## Next
 - 2.0 is live. Next publish: check `/.netlify/functions/budget` first (credits reset on the 22nd).
 - Run `node tests/migrate/run.mjs` on the testers' backups when they arrive (Sarah, Mum, Gabe).

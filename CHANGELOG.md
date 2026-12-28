@@ -1,6 +1,7 @@
 # Swell changelog
 
-## 2.1 (fix, waiting to roll out)
+## 2.1 (waiting to roll out)
+- Find any food by typing: the Log box now lists everyday foods from the built-in food table (UK tables first) under Foods. Tap one to choose the weight (common weights or grams), see kcal and macros update, and add it with Undo. Nutrients come with it. Journey `findfood`.
 - Fixed: the “A new version is ready” line kept coming back after tapping Update. Push notifications (OneSignal) register Swell’s background worker under a slightly different address, and Swell re-registered its own on every open, so the two kept replacing each other. Swell now registers only when there is no worker, and a waiting worker with the same version takes over quietly. New test: `tests/update/onesignal.mjs` (part of `tests/update/run.sh`).
 
 ## 2.0 (19/12/2026)

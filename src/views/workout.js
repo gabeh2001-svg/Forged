@@ -50,4 +50,4 @@ function planner(){if(D)return builder();const has=(S.plans||[]).length>0;
   +`<div class="card" style="margin-top:14px"><h2>Workout reports</h2><p class="sm">Your training each month, with your Wrapped.</p>${repList('work')}</div>`}
 const WKR={open:false};
 document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.matches&&d.matches('#app .wkst details.wrest'))WKR.open=d.open},true);
-{const r=RELEASES.find(x=>x.v===APP_VER);if(r)r.items.push({i:'<rect x="3" y="6" width="7" height="12" rx="2"/><rect x="14" y="6" width="7" height="12" rx="2"/>',h:'Pick a workout at a glance',p:'On Workout, swipe the tiles under “Different one?” to see each workout’s exercises and time, then tap to choose.'})}
+{const r=RELEASES.find(x=>x.v==='2026.12.22');if(r)r.items.push({i:'<rect x="3" y="6" width="7" height="12" rx="2"/><rect x="14" y="6" width="7" height="12" rx="2"/>',h:'Pick a workout at a glance',p:'On Workout, swipe the tiles under “Different one?” to see each workout’s exercises and time, then tap to choose.'})}
