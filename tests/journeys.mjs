@@ -43,6 +43,18 @@ J.findfood=async({p})=>{await p.evaluate(()=>{tab='diet';render()});await wait(3
  await p.click('#sheet [data-a=lfadd]');await wait(400);
  const m=await p.evaluate(()=>((S.meals||{})[today()]||[]).slice(-1)[0]);ok(await p.evaluate(()=>((S.meals||{})[today()]||[]).length)===k0+1&&/150 g/.test(m.n)&&m.k>150&&m.mi,'food not logged with its weight and nutrients');
  ok(await p.evaluate(()=>!!document.querySelector('.sw-pill.u button')),'no Undo after adding');};
+J.builder=async({p})=>{await p.evaluate(()=>{tab='plan';render();const pl=S.plans[0];D=JSON.parse(JSON.stringify(pl));D.total=D.days.length;D.sel=0;D.eid=pl.id;X={eq:'Bar',t:'Target Reps',bar:20};view='builder';render()});await wait(400);
+ const g=()=>p.evaluate(()=>D.days[0].ex.map(e=>e.g?'s':'-').join(''));
+ await p.click('#app [data-a=sslk]');await wait(300);ok((await g()).startsWith('ss'),'linking didn’t make a superset');
+ await p.click('#app [data-a=sslk].on');await wait(300);ok(!(await g()).includes('s'),'unlinking didn’t split the superset');
+ await p.fill('.xf [data-b="X.n"]','Goblet squat');await p.click('.xf [data-a=xeq][data-i=KB]');await wait(150);await p.click('.xf [data-a=xdn][data-i="1"]');await wait(150);
+ await p.evaluate(()=>{X.s='3';X.v='10';X.w='16'});await p.click('.xf [data-a=addx2]');await wait(500);
+ const e=await p.evaluate(()=>D.days[0].ex.slice(-1)[0]);ok(e.n==='Goblet squat'&&e.kb===1&&e.dn===1,'one kettlebell not saved');
+ ok(await p.evaluate(()=>/Kettlebell\s*16kg, just one/.test(document.querySelector('#app .card .sr:last-of-type .kv,#app .sr:last-child .kv')?.textContent||[...document.querySelectorAll('#app .kv')].map(x=>x.textContent).join('|'))),'one kettlebell shown wrong');
+ ok(await p.evaluate(()=>!/Each hand/.test(document.querySelector('#app').textContent)),'still says Each hand');
+ await p.click('#app [data-a=cpday]');await wait(300);await p.click('#sheet [data-a=cpto][data-i="1"]');await wait(300);
+ ok(await p.evaluate(()=>D.sel===1&&D.days[1].ex.some(x=>x.n==='Goblet squat')),'copy into Lower didn’t copy');
+ await p.click('.sw-pill.u button');await wait(300);ok(await p.evaluate(()=>!D.days[1].ex.some(x=>x.n==='Goblet squat')),'Undo didn’t put Lower back');};
 J.workout=async({p})=>{await p.evaluate(()=>{W.k='p1|0'});await fake(p,'awgo');await wait(700);ok(await p.evaluate(()=>!!AW&&!!document.querySelector('#aw')),'guided workout didn’t open');
  await act(p,'wuskip');await wait(700);ok(await p.evaluate(()=>AW.ph)==='go','not on the first exercise after skipping the warm-up');
  await act(p,'awn');await wait(700);await act(p,'awn');await wait(700);ok(await p.evaluate(()=>AW.ph)==='set','not logging a set');

@@ -1,5 +1,13 @@
 # Swell changelog
 
+## Next (on pending)
+- Sheets stop short of the status bar, so the pull tab can always be reached (Muscles worked went under it).
+- One dumbbell now says “Dumbbell 20kg, just one”; a pair says “Each dumbbell 20kg, a pair”. No more “Each hand” halving the weight. The guided workout says the same.
+- Kettlebell is an equipment option (one or a pair).
+- Supersets are set up in the exercise list: tap the link between two exercises to pair them, tap “Linked” to split them, with Undo. The superset switch in the form is gone.
+- Copy a day into another day of the plan, or as a new day, with Undo.
+- Shorter labels in the exercise form (Exercise, Sets, Reps per set, Equipment, Weight, Notes).
+
 ## 2.1 (28/12/2026)
 - Find any food by typing: the Log box now lists everyday foods from the built-in food table (UK tables first) under Foods. Tap one to choose the weight (common weights or grams), see kcal and macros update, and add it with Undo. Nutrients come with it. Journey `findfood`.
 - Fixed: the “A new version is ready” line kept coming back after tapping Update. Push notifications (OneSignal) register Swell’s background worker under a slightly different address, and Swell re-registered its own on every open, so the two kept replacing each other. Swell now registers only when there is no worker, and a waiting worker with the same version takes over quietly. New test: `tests/update/onesignal.mjs` (part of `tests/update/run.sh`).

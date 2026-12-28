@@ -254,7 +254,7 @@ function startCard(){const o=S.plans.flatMap(p=>p.days.map((d,i)=>[p.id+'|'+i,`$
  return`<div class="card"><h2>Start workout</h2><label>Which workout and day?<select data-b="W.k" data-r>${o.map(x=>`<option value="${x[0]}" ${x[0]===W.k?'selected':''}>${esc(x[1])}</option>`).join('')}</select></label><button class="btn big on" data-a="wsel">Start workout</button><h2 style="margin-top:18px">Personalised workout timer</h2><p class="sm">Rest between sets for this day. It is saved with the workout and used every time you start it.</p><div class="row"><label>Rest min<input type="number" inputmode="numeric" data-b="W.rm" value="${Math.floor(r/6e4)}"></label><label>Rest sec<input type="number" inputmode="numeric" data-b="W.rs" value="${Math.floor(r%6e4/1e3)}"></label></div><button class="btn" data-a="awsave">Save rest times</button></div>`}
 /* planner(): an older copy, replaced later (removed in 2.0 Phase 7) */
 const awLeft=()=>AW.run?Math.max(0,AW.end-performance.now()):AW.left;
-const setupText=e=>{const l=load(e);let t=e.eq==='Bar'?(l?'Load the bar. '+esc(l):'Load the bar with your working weight'):e.eq==='Free Weights'?(l?'Pick up '+esc(l):'Pick up your dumbbells'):e.eq==='Machine'?(l?esc(l):'Adjust the machine to your setting'):'Get your mat or space ready'+(l?'. '+esc(l):'');return t+(e.o?`<div class="sm" style="font-size:16px;margin-top:8px">${esc(e.o)}</div>`:'')};
+const setupText=e=>{const l=load(e);let t=e.eq==='Bar'?(l?'Load the bar. '+esc(l):'Load the bar with your working weight'):e.eq==='Free Weights'?'Pick up '+esc(fwPick(e,+e.w,U())):e.eq==='Machine'?(l?esc(l):'Adjust the machine to your setting'):'Get your mat or space ready'+(l?'. '+esc(l):'');return t+(e.o?`<div class="sm" style="font-size:16px;margin-top:8px">${esc(e.o)}</div>`:'')};
 /* awr(): an older copy, replaced later (removed in 2.0 Phase 7) */
 (function t3(){if(AW&&AW.ph==='rest'){const t=$('#awt');if(t)t.textContent=fmt(awLeft());if(AW.run&&awLeft()<=0){AW.ph='set';navigator.vibrate&&navigator.vibrate([200,100,200]);awr()}}requestAnimationFrame(t3)})();
 function flip(g,fn,skip){const k=[...g.children].filter(c=>c!==skip),b=k.map(c=>c.getBoundingClientRect());fn();k.forEach((c,i)=>{const a=c.getBoundingClientRect(),dx=b[i].left-a.left,dy=b[i].top-a.top;if(!dx&&!dy)return;c.style.transition='none';c.style.translate=`${dx}px ${dy}px`;c.dataset.dir=Math.abs(dx)>Math.abs(dy)?(dx<0?'r':'l'):(dy<0?'d':'u');c.getBoundingClientRect();c.style.transition='translate .32s cubic-bezier(.3,1.2,.5,1)';c.style.translate='';setTimeout(()=>delete c.dataset.dir,800)})}
@@ -306,22 +306,24 @@ function onb_0(){
   `<h2>Pick your colours</h2><p class="sm">Choose a preset or make your own. You can change this later from Home.</p><div class="pset">${PRE.map((p,i)=>`<button class="pc ${S.p===p[1]&&S.s===p[2]?'on':''}" data-a="pre" data-i="${i}"><i style="background:linear-gradient(135deg,${p[1]},${p[2]})"></i>${p[0]}</button>`).join('')}</div><button class="btn big ${CO?'on':''}" data-a="cown" style="margin:6px 0 0">Create my own</button>${CO?`<div class="row"><label>Primary<input type="color" data-b="S.p" data-r value="${S.p}"></label><label>Secondary<input type="color" data-b="S.s" data-r value="${S.s}"></label></div><label>Glow intensity<input type="range" min="0" max="100" data-b="S.gi" data-r value="${S.gi}"></label>`:''}`];
  return`<div class="card" style="margin-top:8vh"><small>Step ${st+1} of 4</small>${steps[st]}<button class="btn big on" data-a="st">${st<3?'Next':'Get started'}</button></div>`}
 /* plates(): an older copy, replaced later (removed in 2.0 Phase 7) */
-function load(e){const w=+e.w,u=U();if(!w)return'';if(e.eq==='Bar'){const bar=+e.bar||BAR(),side=(w-bar)/2;return side<0?'Total is below the bar weight':side===0?'Just the bar':`${plates(side)} on each side`}if(e.eq==='Free Weights')return`${w/2}${u} in each hand`;if(e.eq==='Body Weight')return`Add ${w}${u}`;return`Set the machine to ${w}${u}`}
+const fwN=e=>e&&e.kb?'kettlebell':'dumbbell';
+const fwPick=(e,w,u)=>w?(e.dn===1?`one ${w}${u} ${fwN(e)}`:`a ${w}${u} ${fwN(e)} in each hand`):(e.dn===1?`your ${fwN(e)}`:`your ${fwN(e)}s`);
+function load(e){const w=+e.w,u=U();if(!w)return'';if(e.eq==='Bar'){const bar=+e.bar||BAR(),side=(w-bar)/2;return side<0?'Total is below the bar weight':side===0?'Just the bar':`${plates(side)} on each side`}if(e.eq==='Free Weights')return fwPick(e,w,u);if(e.eq==='Body Weight')return`Add ${w}${u}`;return`Set the machine to ${w}${u}`}
 const repTxt=e=>e.t==='Until Failure'?(+e.flo>0&&+e.fhi>=+e.flo?`until failure (aim ${+e.flo} to ${+e.fhi})`:'until failure'):e.t==='Custom'?(e.v||'?'):e.t==='Time Under Tension'?(+e.hn>1?`${+e.hn} holds of ${e.v||'?'} seconds`:`${e.v||'?'} second hold`):`${e.v||'?'} reps`;const tgt2=e=>`${e.s||'?'} × ${repTxt(e)}`;
 const restOf=(e,d)=>+e.ro?e.ro*1000:((d&&d.rest)||90000);
 function exBlock0(e){const u=U(),w=+e.w,r=[];
- if(w)r.push([e.eq==='Body Weight'?'Added weight':'Total weight',w+u]);
+ if(w&&e.eq==='Free Weights'){const n=e.kb?'Kettlebell':'Dumbbell';r.push(e.dn===1?[n,`${w}${u}, just one`]:[`Each ${n.toLowerCase()}`,`${w}${u}, a pair`])}
+ else if(w)r.push([e.eq==='Body Weight'?'Added weight':'Total weight',w+u]);
  if(w&&e.eq==='Bar')r.push(['To load',`${load(e)}<span class="sm" style="font-weight:400"> (${+e.bar||BAR()}${u} bar)</span>`]);
- else if(w&&e.eq==='Free Weights')r.push(['Each hand',w/2+u]);
  if(+e.ro)r.push(['Rest',mmss(e.ro*1000)]);
  return`<div class="exn">${esc(e.n)}</div><div class="ext">${tgt2(e)}</div>${r.length?`<dl class="kv">${r.map(x=>`<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join('')}</dl>`:''}${e.o?`<div class="exnote">${esc(e.o)}</div>`:''}`}
 function builder(){return hrun('builder',builder_0,this,arguments)}
 function builder_0(){const d=D.days[D.sel],u=U(),opt=(a,v)=>a.map(x=>`<option ${x===v?'selected':''}>${x}</option>`).join('');
  const vf=X.t==='Until Failure'?'<p class="sm" style="margin:8px 0">Each set goes until you can’t do another rep.</p>':X.t==='Custom'?`<label>Target per set<input placeholder="e.g. 5 lengths or 40 metres" data-b="X.cv" value="${esc(X.cv??X.v??'')}"></label>`:X.t==='Rep Range'?`<label>Min reps<input type="number" data-b="X.v1" value="${esc(X.v1)}"></label><label>Max reps<input type="number" data-b="X.v2" value="${esc(X.v2)}"></label>`:`<label>${X.t==='Time Under Tension'?'Seconds per set':'Reps per set'}<input type="number" data-b="X.v" value="${esc(X.v)}"></label>`;
  return`<h1>${D.eid?'Edit plan':'New plan'}</h1><div class="card"><input placeholder="e.g. Yoga" data-b="D.name" value="${esc(D.name)}"><div class="row"><label>Total days<input type="number" min="1" max="14" data-b="D.total" data-r value="${D.total}"></label><label>Days per week<input type="number" min="1" max="7" data-b="D.perWeek" data-r value="${D.perWeek}"></label></div><p class="sm">Finishes in ${Math.ceil(D.total/(D.perWeek||1))} weeks.</p></div>
- <div class="chips">${D.days.map((x,i)=>`<button class="chip ${i===D.sel?'on':''}" data-a="sel" data-i="${i}">${esc(x.name)}</button>`).join('')}</div>
+ <div class="chips">${D.days.map((x,i)=>`<button class="chip ${i===D.sel?'on':''}" data-a="sel" data-i="${i}">${esc(x.name)}</button>`).join('')}${D.days[D.sel]&&D.days[D.sel].ex.length?`<button class="chip cpd" data-a="cpday">Copy ${esc(D.days[D.sel].name)}</button>`:''}</div>
  <div class="card"><label>Day name<input data-b="day.name" data-r value="${esc(d.name)}"></label><label>Body part(s) trained<input data-b="day.body" value="${esc(d.body)}"></label><label>Need to bring anything to the gym for this day?<input data-b="day.equip" placeholder="e.g. yoga mat, towel" value="${esc(d.equip)}"></label></div>
- <div class="card"><h2>Exercises</h2>${exList(d.ex,(e,i)=>`<div class="sr"><div class="del" data-a="delx" data-i="${i}">Delete</div><div class="in" data-a="xedit" data-i="${i}" style="cursor:pointer">${exBlock(e)}</div></div>`)||'<p class="sm">None yet.</p>'}${d.ex.length?'<p class="sm">Tap an exercise to edit it. Swipe left to delete.</p>':''}</div>
+ <div class="card"><h2>Exercises</h2>${bldList(d)||'<p class="sm">None yet.</p>'}</div>
  <div class="card"><h2>${X.ei!=null?'Edit exercise':'Add exercise'}</h2><div class="chips" style="padding:0 0 10px">${['Strength','Cardio'].map(k=>`<button class="chip ${(X.eq==='Cardio')===(k==='Cardio')?'on':''}" data-a="xk" data-i="${k}">${k}</button>`).join('')}</div><label>Exercise name<input placeholder="${X.eq==='Cardio'?'Optional, e.g. Hill walk':'e.g. Bench press'}" data-b="X.n" value="${esc(X.n)}"></label>${X.eq==='Cardio'?'':ssChip(d)}${X.eq==='Cardio'?cardioFields():`<div class="row"><label>Target type<select data-b="X.t" data-r>${opt(['Target Reps','Rep Range','Until Failure','Time Under Tension','Custom'],X.t)}</select></label><label>Sets<input type="number" min="1" data-b="X.s" value="${esc(X.s)}"></label></div><div class="row">${vf}</div>
  <label>Equipment used<select data-b="X.eq" data-r>${opt(['Bar','Free Weights','Machine','Body Weight'],X.eq)}</select></label><div class="row"><label>${X.eq==='Body Weight'?`Added weight (${u}, optional)`:`Total weight (${u})`}<input type="number" step="0.5" data-b="X.w" value="${esc(X.w)}"></label>${X.eq==='Bar'?`<label>Bar weight (${u})<input type="number" step="0.5" data-b="X.bar" value="${esc(X.bar)}"></label>`:''}</div>`}
  <div class="prev" ${X.n?'':'hidden'}>${prevX()}</div>
@@ -530,7 +532,7 @@ function parseEx(b,grp){const notes=[];let m=b.match(/^(.*?)\s+[-–—]\s+(?:(\
   else if(q=br.match(/^([\d.]+)\s*(?:kg|lbs?)?\s*((?:on |in )?(?:each|per) (?:arm|side|hand|leg))?$/i)){w=+q[1];perSide=!!q[2]}
   else notes.push(br)}
  let eq=kind(nm);if(!eq)eq=perSide==='set'?'Machine':'Body Weight';
- let tw=w;if(w!=null){if(eq==='Bar')tw=w+BAR();else if(eq==='Free Weights')tw=w*2}
+ let tw=w;if(w!=null){if(eq==='Bar')tw=w+BAR();/* dumbbells: the weight is per dumbbell */}
  const s=grp?grp.s:(+sets||1);
  return{n:nm,t,v,s:String(s),eq,bar:eq==='Bar'?BAR():undefined,w:tw!=null?+(+tw).toFixed(2):'',o:notes.filter(Boolean).join('. '),g:grp?grp.id:undefined}}
 function parsePlan(txt){const lines=String(txt).replace(/\r/g,'').split('\n');let name='',days=[],cur=null,grp=null,k=0;
@@ -567,7 +569,7 @@ function setup2(){return hrun('setup2',setup2_0,this,arguments)}
 function setup2_0(e){const w=+e.w,u=U();let t;
  if(e.eq==='Bar'&&w){const bar=+e.bar||BAR(),side=(w-bar)/2;t=`<div class="sm" style="font-size:15px;font-weight:500">Total weight</div><div style="font-size:46px;font-weight:800;letter-spacing:-.02em;margin:2px 0 12px">${w}${u}</div><div style="font-size:22px;line-height:1.3">${side>0?`${plates(side)} on each side<div class="sm" style="font-size:16px;font-weight:500;margin-top:8px">on a ${bar}${u} bar</div>`:side===0?'Just the bar':'The total is less than the bar weight'}</div>`}
  else if(e.eq==='Bar')t='Load the bar with your working weight';
- else if(e.eq==='Free Weights')t=w?`Pick up ${w/2}${u} in each hand`:'Pick up your dumbbells';
+ else if(e.eq==='Free Weights')t='Pick up '+fwPick(e,w,u);
  else if(e.eq==='Machine')t=w?`Set the machine to ${w}${u}`:'Adjust the machine to your setting';
  else t=`Find a clear space and grab a mat if you use one${w?`<div class="sm" style="font-size:17px;margin-top:10px">Add ${w}${u}</div>`:''}`;
  return t+(e.o?`<div class="sm" style="font-size:16px;margin-top:12px">${esc(e.o)}</div>`:'')}

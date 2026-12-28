@@ -35,3 +35,5 @@ html[data-look] .cal .cday.now .mpadd{color:#2b6a45;border-color:rgba(43,106,69,
 /* "+ Prep" stays on one line in the narrow day cells of small phones */
 .cal .cday .mpadd{white-space:nowrap}
 @media (max-width:359px){.cal .cday .mpadd{font-size:8.5px;letter-spacing:0;padding:3px 0}}
+/* Sheets never reach under the status bar, so the pull tab stays reachable (28/12/2026: Muscles worked went past the top) */
+html #sheet .mwc,html #req .mwc,html #mw .mwc,html #imp .mwc,html #wn .mwc{max-height:calc(var(--vvh,100vh) - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 40px)}

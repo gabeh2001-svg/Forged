@@ -67,6 +67,8 @@ Last updated 19/12/2026. Live: version 2.1 (rolled out 28/12/2026: Update-line f
 
 - Find foods by typing (28/12, Gabe's screen recording: typing “scrambled eggs” only offered Estimate): Log sheet gets a Foods section from `feMatch` over foods-4.json (UK CoFID rows first), and a weight sheet (`lfSheet` in src/views/log.js) that logs name + grams with fibre, sugar and micronutrients. What's new entry under key 2026.12.28 (APP_VER moved on; the Workout tiles line now targets 2026.12.22 by key).
 
+- 28/12 evening (Gabe's notes): sheet max-height respects safe areas (20-shared.css); one dumbbell/pair wording (`fwPick`, exBlock0; weight is per dumbbell, paste-a-plan no longer doubles); kettlebell = Free Weights + `kb` flag (v101 XEQ, v103 save); supersets via links in the list (`bldList` in src/views/builder.js, `SWL.training.ssToggle` with unit test; xSuperBox no longer shown); copy day (`cpSheet`). Journey `builder`. Gabe chose "audit first, you tick" for the declutter; worst screens: Workout builder, Diet and Log; AI tells to strip: wordy explainer lines and chatty labels.
+
 ## Next
 - 2.0 is live. Next publish: check `/.netlify/functions/budget` first (credits reset on the 22nd).
 - Run `node tests/migrate/run.mjs` on the testers' backups when they arrive (Sarah, Mum, Gabe).
