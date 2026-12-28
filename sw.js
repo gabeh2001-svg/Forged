@@ -6,7 +6,7 @@
    file names change whenever their contents do. Redirected responses are never stored as they are, because Safari
    refuses a saved page that came from a redirect. */
 try{importScripts('https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js')}catch(e){}
-const VERSION='2.0';
+const VERSION='2.1';
 const CACHE='swell-'+VERSION;
 const DATA='swell-data';
 const CORE=['./','manifest.json','swell-icon-180.png','swell-icon-512.png'];

@@ -18,4 +18,5 @@ for d in A B C; do cp manifest.json swell-icon-180.png swell-icon-512.png $SRV/$
 touch -d '-2 hours' $SRV/A/*; touch -d '-1 hour' $SRV/B/*; touch $SRV/C/*
 ln -sfn $SRV/A $SRV/live
 python3 tests/update/serve.py & S=$!; sleep 1
-node tests/update/update.mjs || R=$?; kill $S; rm -rf $SRV; exit ${R:-0}
+node tests/update/update.mjs || R=$?
+node tests/update/onesignal.mjs || R=$?; kill $S; rm -rf $SRV; exit ${R:-0}

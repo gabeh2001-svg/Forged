@@ -32,6 +32,17 @@ J.describe=async({p})=>{await p.evaluate(()=>{tab='diet';render()});await wait(3
  const s0=await p.evaluate(()=>JSON.stringify(S).length);ok(await act(p,'addm',null,'#app'),'no Add meal button');await wait(500);
  ok(await p.evaluate(()=>JSON.stringify(S).length)>s0&&await p.evaluate(()=>JSON.stringify(S).includes('Two eggs on toast')),'the meal wasn’t logged')};
 
+J.findfood=async({p})=>{await p.evaluate(()=>{tab='diet';render()});await wait(300);
+ ok(await act(p,'lgopen',null,'#app'),'no Log box on Diet');await wait(300);
+ await p.fill('#sheet [data-lgq]','scrambled eggs');let n=0;for(let i=0;i<40&&!n;i++){await wait(150);n=await p.evaluate(()=>document.querySelectorAll('#sheet [data-a=lgf]').length)}
+ ok(n>0,'typing a food shows no Foods from the food table');
+ ok(await p.evaluate(()=>/scrambled/i.test(document.querySelector('#sheet [data-a=lgf] b').textContent)),'first food isn’t scrambled egg');
+ const k0=await p.evaluate(()=>((S.meals||{})[today()]||[]).length);
+ await p.click('#sheet [data-a=lgf]');await wait(300);ok(await p.evaluate(()=>!!document.querySelector('#sheet [data-lfg]')),'no weight sheet');
+ await p.fill('#sheet [data-lfg]','150');await wait(100);ok(await p.evaluate(()=>+document.querySelector('#sheet [data-v=k]').textContent>150),'kcal didn’t update for 150 g');
+ await p.click('#sheet [data-a=lfadd]');await wait(400);
+ const m=await p.evaluate(()=>((S.meals||{})[today()]||[]).slice(-1)[0]);ok(await p.evaluate(()=>((S.meals||{})[today()]||[]).length)===k0+1&&/150 g/.test(m.n)&&m.k>150&&m.mi,'food not logged with its weight and nutrients');
+ ok(await p.evaluate(()=>!!document.querySelector('.sw-pill.u button')),'no Undo after adding');};
 J.workout=async({p})=>{await p.evaluate(()=>{W.k='p1|0'});await fake(p,'awgo');await wait(700);ok(await p.evaluate(()=>!!AW&&!!document.querySelector('#aw')),'guided workout didn’t open');
  await act(p,'wuskip');await wait(700);ok(await p.evaluate(()=>AW.ph)==='go','not on the first exercise after skipping the warm-up');
  await act(p,'awn');await wait(700);await act(p,'awn');await wait(700);ok(await p.evaluate(()=>AW.ph)==='set','not logging a set');

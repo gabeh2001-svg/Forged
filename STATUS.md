@@ -1,6 +1,6 @@
 # Swell status
 
-Last updated 19/12/2026. Live: version 2.0 (rolled out 19/12/2026, Gabe: "Push!"; budget couldn't be checked from this session, Gabe chose to push anyway).
+Last updated 19/12/2026. Live: version 2.1 (rolled out 28/12/2026: Update-line fix and find foods by typing; first publish of the cycle that started 22/12).
 
 ## Built
 - Everything up to v144 is live (see CHANGELOG.md).
@@ -62,6 +62,10 @@ Last updated 19/12/2026. Live: version 2.0 (rolled out 19/12/2026, Gabe: "Push!"
 
 - Release check for 2.0 (19/12): `bash tools/check.sh` passes (107 unit tests, 22 journeys, tour, taps on six pages, 0 dead overrides, 0 wrappers, slow network, quick screens). Full every-screen sweep: 408 screens over 4 layouts and the nature looks, 0 problems. Update test (`tests/update/run.sh`): data kept, Update waits while busy, one tap switches, opens offline, Put back works, no errors. Size 528 KB compressed (budget 560).
 - Workout picker (19/12, Gabe chose option B): “Different one?” dropdown replaced by swipe tiles (`workTiles` in src/views/workout.js, styles in src/styles/50-workout.css): name, exercises, time, tag Today/Chosen/next planned day; tap picks, only the hero switches. Golden `workout` and `workoutx` re-recorded for this change only. What's new entry added.
+
+- 2.1 fix (19/12 evening): endless Update line on 2.0 (OneSignal's sw.js?appId=… vs the app's plain sw.js register on each open). Fixed in v28 (register only if none) and v145 (`swVer`: same-version waiting worker skips quietly). Version 2.1; settingsx re-recorded (version text only). On `pending`, needs a publish.
+
+- Find foods by typing (28/12, Gabe's screen recording: typing “scrambled eggs” only offered Estimate): Log sheet gets a Foods section from `feMatch` over foods-4.json (UK CoFID rows first), and a weight sheet (`lfSheet` in src/views/log.js) that logs name + grams with fibre, sugar and micronutrients. What's new entry under key 2026.12.28 (APP_VER moved on; the Workout tiles line now targets 2026.12.22 by key).
 
 ## Next
 - 2.0 is live. Next publish: check `/.netlify/functions/budget` first (credits reset on the 22nd).
