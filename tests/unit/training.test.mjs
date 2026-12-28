@@ -20,3 +20,15 @@ test('personal bests: heaviest, then best set by estimated max, then most reps f
  b=T.best(null,{w:0,r:12},'Pull up','kg');assert.equal(b.msg,'Most Pull up reps yet: 12')});
 test('strength levels by body-weight ratio, scaled for women',()=>{assert.equal(T.level('bench',100,80,false).lv,2);assert.equal(T.level('bench',100,80,true).lv,3);assert.equal(T.level('dead',300,100,false).lv,4);assert.equal(T.level('bench',100,0,false).pos,0);
  assert.deepEqual(T.lifts({'bench press':{e1:100},'incline bench press':{e1:120},'back squat':{e1:140}}),{bench:{e1:100,k:'bench press'},squat:{e1:140,k:'back squat'}})});
+
+test('ssToggle: link, extend, unlink, singles dropped', () => {
+  let n = 0; const id = () => 'n' + (++n);
+  const L = [{n:'A'},{n:'B'},{n:'C'},{n:'D'}];
+  T.ssToggle(L, 0, id); assert.deepEqual(L.map(e => e.g || '-'), ['n1','n1','-','-']);
+  T.ssToggle(L, 1, id); assert.deepEqual(L.map(e => e.g || '-'), ['n1','n1','n1','-']);
+  T.ssToggle(L, 0, id); assert.deepEqual(L.map(e => e.g || '-'), ['-','n2','n2','-']);
+  T.ssToggle(L, 1, id); assert.deepEqual(L.map(e => e.g || '-'), ['-','-','-','-']);
+  const M = [{n:'A',g:'x'},{n:'B',g:'x'},{n:'C',g:'y'},{n:'D',g:'y'}];
+  T.ssToggle(M, 1, id); assert.deepEqual(M.map(e => e.g), ['x','x','x','x']);
+  assert.equal(T.ssToggle(M, 3, id), M);
+});

@@ -38,3 +38,10 @@ export const LEVELS=['Beginner','Novice','Intermediate','Advanced','Elite'];
 export function lifts(pr){const out={};Object.entries(pr||{}).forEach(([k,v])=>{LIFTS.forEach(([id,,re,no])=>{if(re.test(k)&&!no.test(k)&&v&&v.e1>0&&(!out[id]||v.e1>out[id].e1))out[id]={e1:v.e1,k}})});return out}
 // a lift's level: index into LEVELS, the ratio to body weight and where it sits on the scale (0 to 100)
 export function level(id,e1,bw,female){const th=LIFTS.find(x=>x[0]===id)[4].map(x=>x*(female?.65:1)),r=bw?e1/bw:0;let lv=0;th.forEach((x,i)=>{if(r>=x)lv=i});return{lv,r,pos:bw?Math.max(0,Math.min(100,r/th[4]*100)):0}}
+
+// Supersets in a day's list (28/12/2026): pair or unpair exercise i with the next one. Members of a superset share
+// `g` and sit next to each other; a group of one is no group. `id` makes a new group id. Changes the list in place.
+export function ssToggle(L,i,id=()=>'g'+Date.now().toString(36)){const a=L[i],b=L[i+1];if(!a||!b)return L;
+ if(a.g&&a.g===b.g){const ng=id(),g=a.g;for(let j=i+1;j<L.length&&L[j].g===g;j++)L[j].g=ng}
+ else{const g=a.g||b.g||id(),old=b.g;if(old&&old!==g)for(let j=i+1;j<L.length&&L[j].g===old;j++)L[j].g=g;a.g=g;b.g=g}
+ const n={};L.forEach(e=>{if(e.g)n[e.g]=(n[e.g]||0)+1});L.forEach(e=>{if(e.g&&n[e.g]<2)delete e.g});return L}

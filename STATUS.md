@@ -1,6 +1,6 @@
 # Swell status
 
-Last updated 19/12/2026. Live: version 2.1 (rolled out 28/12/2026: Update-line fix and find foods by typing; first publish of the cycle that started 22/12).
+Last updated 19/12/2026. Live: version 2.2 (rolled out 28/12/2026 evening: builder fixes, supersets in the list, copy day, kettlebells; second publish of the cycle from 22/12). Declutter audit doc waiting for Gabe's ticks.
 
 ## Built
 - Everything up to v144 is live (see CHANGELOG.md).
@@ -66,6 +66,8 @@ Last updated 19/12/2026. Live: version 2.1 (rolled out 28/12/2026: Update-line f
 - 2.1 fix (19/12 evening): endless Update line on 2.0 (OneSignal's sw.js?appId=… vs the app's plain sw.js register on each open). Fixed in v28 (register only if none) and v145 (`swVer`: same-version waiting worker skips quietly). Version 2.1; settingsx re-recorded (version text only). On `pending`, needs a publish.
 
 - Find foods by typing (28/12, Gabe's screen recording: typing “scrambled eggs” only offered Estimate): Log sheet gets a Foods section from `feMatch` over foods-4.json (UK CoFID rows first), and a weight sheet (`lfSheet` in src/views/log.js) that logs name + grams with fibre, sugar and micronutrients. What's new entry under key 2026.12.28 (APP_VER moved on; the Workout tiles line now targets 2026.12.22 by key).
+
+- 28/12 evening (Gabe's notes): sheet max-height respects safe areas (20-shared.css); one dumbbell/pair wording (`fwPick`, exBlock0; weight is per dumbbell, paste-a-plan no longer doubles); kettlebell = Free Weights + `kb` flag (v101 XEQ, v103 save); supersets via links in the list (`bldList` in src/views/builder.js, `SWL.training.ssToggle` with unit test; xSuperBox no longer shown); copy day (`cpSheet`). Journey `builder`. Gabe chose "audit first, you tick" for the declutter; worst screens: Workout builder, Diet and Log; AI tells to strip: wordy explainer lines and chatty labels.
 
 ## Next
 - 2.0 is live. Next publish: check `/.netlify/functions/budget` first (credits reset on the 22nd).

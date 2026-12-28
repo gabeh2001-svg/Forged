@@ -68,18 +68,20 @@ html[data-look] #ov.on .lwb i{animation:lwfill 3.4s cubic-bezier(.4,0,.2,1) forw
 @media (prefers-reduced-motion:reduce){html[data-look] #ov .lw path{animation:none;stroke-dashoffset:0}html[data-look] #ov #q{animation:none}}`;document.head.appendChild(st)})();
 // the exercise form
 const XTT=[['Target Reps','Reps'],['Rep Range','A range'],['Until Failure','To failure'],['Time Under Tension','Timed'],['Custom','Something else']];
-const XEQ=[['Bar','Barbell'],['Free Weights','Dumbbells'],['Machine','Machine'],['Body Weight','Bodyweight']];
+const XEQ=[['Bar','Barbell'],['Free Weights','Dumbbells'],['KB','Kettlebell'],['Machine','Machine'],['Body Weight','Bodyweight']];
+// kettlebells work like dumbbells (one or a pair, weight per bell) with their own name (28/12/2026)
+const xeqOn=k=>k==='KB'?X.eq==='Free Weights'&&!!X.kb:k==='Free Weights'?X.eq===k&&!X.kb:X.eq===k;
 function xWeightBox(){return hrun('xWeightBox',xWeightBox_0,this,arguments)}
 function xWeightBox_0(u){const eq=X.eq;
  if(eq==='Bar'){const bar=X.bar===''||X.bar==null?(u==='lb'?45:20):+X.bar;if(X.pl==null&&+X.w>0)X.pl=Math.max(0,(+X.w-bar)/2);const pl=+X.pl||0,tot=bar+2*pl;
-  return`<div class="xl"><span>How heavy?</span><small>Tell Swell the bar and what goes on each side. It adds it up.</small><div class="xcalc"><label>The bar (${u})<input type="number" inputmode="decimal" step="0.5" data-b="X.bar" value="${esc(X.bar===''||X.bar==null?bar:X.bar)}"></label><label>On each side (${u})<input type="number" inputmode="decimal" step="0.5" data-b="X.pl" value="${X.pl==null?'':esc(X.pl)}" placeholder="e.g. 20"></label></div>
+  return`<div class="xl"><span>Weight</span><div class="xcalc"><label>The bar (${u})<input type="number" inputmode="decimal" step="0.5" data-b="X.bar" value="${esc(X.bar===''||X.bar==null?bar:X.bar)}"></label><label>On each side (${u})<input type="number" inputmode="decimal" step="0.5" data-b="X.pl" value="${X.pl==null?'':esc(X.pl)}" placeholder="e.g. 20"></label></div>
   <div class="xtot"><span>Total on the bar<small data-xpl>${pl?esc(plates(pl))+' each side':'Just the bar'}</small></span><b data-xtot>${tot} ${u}</b></div></div>`}
- if(eq==='Body Weight')return`<label class="xl"><span>Adding any weight?</span><small>A vest, a belt or a dumbbell between your feet. Leave it empty if not.</small><input type="number" inputmode="decimal" step="0.5" data-b="X.w" value="${esc(X.w)}" placeholder="${u}"></label>`;
- return`<label class="xl"><span>${eq==='Free Weights'?'How heavy is each dumbbell?':'What’s the stack set to?'}</span><input type="number" inputmode="decimal" step="0.5" data-b="X.w" value="${esc(X.w)}" placeholder="${u}"></label>`}
+ if(eq==='Body Weight')return`<label class="xl"><span>Added weight (optional)</span><input type="number" inputmode="decimal" step="0.5" data-b="X.w" value="${esc(X.w)}" placeholder="${u}"></label>`;
+ return`<label class="xl"><span>${eq==='Free Weights'?'Weight of each dumbbell':'Stack setting'}</span><input type="number" inputmode="decimal" step="0.5" data-b="X.w" value="${esc(X.w)}" placeholder="${u}"></label>`}
 function xTargetBox(){return hrun('xTargetBox',xTargetBox_0,this,arguments)}
 function xTargetBox_0(){const t=X.t||'Target Reps';
  const val=t==='Until Failure'?'<small>Each set goes until you can’t do another rep.</small>':t==='Custom'?`<input placeholder="e.g. 5 lengths or 40 metres" data-b="X.cv" value="${esc(X.cv??X.v??'')}">`:t==='Rep Range'?`<div class="xcalc"><label>From<input type="number" inputmode="numeric" data-b="X.v1" value="${esc(X.v1)}" placeholder="8"></label><label>To<input type="number" inputmode="numeric" data-b="X.v2" value="${esc(X.v2)}" placeholder="12"></label></div>`:`<input type="number" inputmode="numeric" data-b="X.v" value="${esc(X.v)}" placeholder="${t==='Time Under Tension'?'Seconds':'e.g. 10'}">`;
- return`<div class="xl"><span>${t==='Time Under Tension'?'How long is each set?':'How many reps each set?'}</span><div class="chips">${XTT.map(([k,l])=>`<button class="chip ${t===k?'on':''}" data-a="xtt" data-i="${k}">${l}</button>`).join('')}</div>${val}</div>`}
+ return`<div class="xl"><span>${t==='Time Under Tension'?'Seconds per set':'Reps per set'}</span><div class="chips">${XTT.map(([k,l])=>`<button class="chip ${t===k?'on':''}" data-a="xtt" data-i="${k}">${l}</button>`).join('')}</div>${val}</div>`}
 function xSuperBox(d){const L=d.ex,me=X.ei,others=L.map((e,i)=>({e,i})).filter(o=>o.i!==me);if(!others.length)return'';
  const on=!!X.ssOn,M=X.ssM||[];const names=M.map(i=>L[i]&&L[i].n).filter(Boolean);
  return`<button class="xsw ${on?'on':''}" data-a="xsst"><span><b>Part of a superset?</b><small>Exercises done back to back, then a rest</small></span><i></i></button>
@@ -91,15 +93,14 @@ function xForm_0(d){const cardio=X.eq==='Cardio',u=U(),rest=(()=>{try{return D.d
  let cf='';if(cardio){cf=cardioFields().replace('>Activity<','>What are you doing?<').replace('>Style<','>Steady or intervals?<').replace('Duration (min)','How long? (minutes)').replace('Work (sec)','Work (seconds)').replace('Rest (sec)','Rest (seconds)').replace(/<div class="row">/g,'<div class="xcalc">')}
  return`<h2>${X.ei!=null?'Edit exercise':'Add exercise'}</h2><div class="xf">
  <div class="seg"><button class="${cardio?'':'on'}" data-a="xk" data-i="Strength">Strength</button><button class="${cardio?'on':''}" data-a="xk" data-i="Cardio">Cardio</button></div>
- <label class="xl"><span>${cardio?'Give it a name (optional)':'What’s the exercise?'}</span><input placeholder="${cardio?'e.g. Hill walk':'e.g. Bench press'}" data-b="X.n" value="${esc(X.n)}"></label>
- ${cardio?cf:`<label class="xl"><span>How many sets?</span><input type="number" inputmode="numeric" min="1" data-b="X.s" value="${esc(X.s)}" placeholder="e.g. 3"></label>
+ <label class="xl"><span>${cardio?'Name (optional)':'Exercise'}</span><input placeholder="${cardio?'e.g. Hill walk':'e.g. Bench press'}" data-b="X.n" value="${esc(X.n)}"></label>
+ ${cardio?cf:`<label class="xl"><span>Sets</span><input type="number" inputmode="numeric" min="1" data-b="X.s" value="${esc(X.s)}" placeholder="e.g. 3"></label>
  ${xTargetBox()}
- <div class="xl"><span>What are you using?</span><div class="chips">${XEQ.map(([k,l])=>`<button class="chip ${X.eq===k?'on':''}" data-a="xeq" data-i="${k}">${l}</button>`).join('')}</div></div>
+ <div class="xl"><span>Equipment</span><div class="chips">${XEQ.map(([k,l])=>`<button class="chip ${xeqOn(k)?'on':''}" data-a="xeq" data-i="${k}">${l}</button>`).join('')}</div></div>
  ${xWeightBox(u)}`}
  <div class="prev" ${X.n?'':'hidden'}>${X.n?prevX():''}</div>
- ${xSuperBox(d)}
- ${cardio?'':`<label class="xl"><span>Need more or less rest after this one?</span><small>Leave it empty to use the rest time for the whole day.</small><input type="number" inputmode="numeric" data-b="X.ro" placeholder="Seconds" value="${esc(X.ro)}"></label>`}
- <label class="xl"><span>Anything to remember?</span><input placeholder="e.g. Bench at height 3, slow on the way down" data-b="X.o" value="${esc(X.o)}"></label>
+ ${cardio?'':`<label class="xl"><span>Rest after this one (seconds)</span><input type="number" inputmode="numeric" data-b="X.ro" placeholder="Same as the day" value="${esc(X.ro)}"></label>`}
+ <label class="xl"><span>Notes</span><input placeholder="e.g. Bench at height 3, slow on the way down" data-b="X.o" value="${esc(X.o)}"></label>
  ${X.err?`<p class="err">${X.err}</p>`:''}
  <div class="xbtns"><button class="btn on" data-a="addx2">${X.ei!=null?'Save exercise':'Add to '+esc(d.name)}</button>${X.ei!=null?'<button class="btn" data-a="xcancel">Cancel</button>':''}</div></div>`}
 function xDress(){if(!S.nat||!NAT[S.nat]||tab!=='plan'||!D)return;const b=$('#app [data-a=addx2]');if(!b)return;const card=b.closest('.card');if(!card||card.querySelector('.xf'))return;const d=D.days[D.sel];if(!d)return;
@@ -111,7 +112,7 @@ document.addEventListener('input',e=>{const t=e.target;if(!t.matches||!t.matches
 // chips and switches
 window.addEventListener('click',e=>{const el=e.target.closest('.xf [data-a=xtt],.xf [data-a=xeq],.xf [data-a=xsst],.xf [data-a=xssm]');if(!el)return;e.stopImmediatePropagation();e.preventDefault();const a=el.dataset.a;
  if(a==='xtt')X.t=el.dataset.i;
- if(a==='xeq'){X.eq=el.dataset.i;if(X.eq!=='Bar')X.pl=null}
+ if(a==='xeq'){const k=el.dataset.i;X.kb=k==='KB'?1:0;X.eq=k==='KB'?'Free Weights':k;if(X.eq!=='Bar')X.pl=null}
  if(a==='xsst'){X.ssOn=!X.ssOn;if(!X.ssOn)X.ssM=[]}
  if(a==='xssm'){const i=+el.dataset.i;X.ssM=X.ssM||[];X.ssM=X.ssM.includes(i)?X.ssM.filter(x=>x!==i):[...X.ssM,i]}
  const y=scrollY;render();scrollTo(0,y)},true);

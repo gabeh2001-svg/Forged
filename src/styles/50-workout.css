@@ -13,3 +13,12 @@
 .wkst .wkt:focus-visible{outline:2px solid var(--sw-accent);outline-offset:2px}
 .wkst .wkpk+.wrest{margin-top:12px}
 @media (prefers-reduced-motion:reduce){.wkst .wkt{transition:none}.wkst .wkt:active{transform:none}}
+/* Plan builder: superset links between exercises (28/12/2026) */
+.sslk{display:flex;align-items:center;justify-content:center;gap:6px;margin:2px auto;min-height:32px;padding:0 14px;border-radius:999px;border:1px solid transparent;background:none;color:var(--sw-text-3);font:inherit;font-size:var(--sw-fs-xs);font-weight:700;cursor:pointer}
+.sslk svg{width:14px;height:14px}
+.sslk.on{border-style:solid;border-color:color-mix(in srgb,var(--sw-accent) 60%,transparent);color:var(--sw-accent)}
+.ssg .sslk{margin:0 auto}
+.chips .chip.cpd{border-style:dashed}
+#sheet .cpl{display:flex;flex-direction:column;gap:8px}
+#sheet .cpl .btn{display:flex;flex-direction:column;align-items:flex-start;text-align:left;margin:0}
+#sheet .cpl .btn small{font-size:var(--sw-fs-xs);opacity:.7;font-weight:500;margin-top:2px}

@@ -14,7 +14,7 @@
 //   new version otherwise takes over the next time Swell is opened from closed.
 // - The service worker pattern (precache a whole version, wait, skipWaiting on request, reload on controllerchange)
 //   follows web.dev, "The service worker lifecycle" (Jake Archibald; from memory).
-const VERSION='2.1',DATA_VER=2;
+const VERSION='2.2',DATA_VER=2;
 
 // ---- copies of the data, kept in IndexedDB (roomier than LocalStorage), newest three only
 const SNDB=()=>SNDB.p||(SNDB.p=new Promise((res,rej)=>{try{const r=indexedDB.open('swell-safety',1);r.onupgradeneeded=()=>r.result.createObjectStore('snap',{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}));

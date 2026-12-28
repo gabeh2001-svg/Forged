@@ -128,3 +128,8 @@ try{const t=(typeof TIPS!=='undefined'?TIPS:[]).find(x=>x.id==='barcode');if(t){
 // What's new for the next update
 RELEASES.push({v:'2026.12.28',date:'28 Dec',items:[{i:'<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/>',h:'Find any food by typing',p:'Type a food like “scrambled eggs” or “salt beef” in the Log box and pick it from thousands of everyday foods, then say how many grams.',tour:[{t:'diet',q:'.lgbox',h:'Find any food',p:'Tap here and type a food. Everyday foods appear under Foods; pick one and choose the weight.'}]}]});
 APP_VER='2026.12.28';
+RELEASES.push({v:'2026.12.28b',date:'28 Dec',items:[
+ {i:'<path d="M9 7h-2a4 4 0 0 0 0 8h2M15 7h2a4 4 0 0 1 0 8h-2M8 11h8"/>',h:'Supersets in one tap',p:'When building a plan, tap the link between two exercises to pair them. Tap Linked to split them.'},
+ {i:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',h:'Copy a day',p:'Copy a day of your plan into another day, or as a new one.'},
+ {i:'<circle cx="12" cy="14" r="6"/><path d="M9 8a3 3 0 0 1 6 0"/>',h:'Kettlebells, and one dumbbell',p:'Kettlebell is now an equipment choice, and one dumbbell or kettlebell is shown as just one.'}]});
+APP_VER='2026.12.28b';
